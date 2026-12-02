@@ -17,6 +17,7 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
       </button>
     ))}
     <button type="button" class="show-all" data-reset hidden>Show all</button>
+    <span class="hint muted" data-hint>Click to hide, double-click to show only one</span>
   </div>
 </div>
 <p class="muted cat-empty" data-empty hidden>
@@ -29,6 +30,7 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
     const toggles = [...root.querySelectorAll<HTMLButtonElement>('[data-toggle]')];
     const resets = [...document.querySelectorAll<HTMLButtonElement>('[data-reset]')];
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
     const items = [...document.querySelectorAll<HTMLElement>('[data-filter-item]')];
     const keys = toggles.map((t) => t.dataset.toggle!);
 
@@ -39,6 +41,7 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
       items.forEach((el) => (el.hidden = !on.has(el.dataset.m!)));
       const all = on.size === keys.length;
       resets[0].hidden = all;
+      hint.hidden = !all;
       empty.hidden = on.size > 0;
       history.replaceState(null, '', location.pathname + location.search + (all ? '' : `#${[...on].join(',')}`));
       window.dispatchEvent(new CustomEvent('categoryfilter', { detail: on }));
@@ -99,5 +102,9 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
   }
   .show-all:hover { text-decoration: underline; }
   .show-all[hidden] { display: none; }
+  /* The double-click shortcut, said once; gone after the first filter, and on touch screens. */
+  .hint { font-size: 0.78rem; margin-left: 4px; white-space: nowrap; }
+  .hint[hidden] { display: none; }
+  @media (hover: none) { .hint { display: none; } }
   .cat-empty { margin-top: 28px; }
 </style>
