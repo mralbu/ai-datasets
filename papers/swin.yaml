@@ -1,0 +1,22 @@
+title: "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows"
+short: Swin
+year: 2021
+venue: ICCV 2021
+authors: Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, Baining Guo
+category: vision
+arxiv: "2103.14030"
+one_liner: A Transformer that attends within small windows and merges patches as it goes deeper, so it can replace the ConvNet backbone in detection and segmentation.
+idea: >-
+  Compute self-attention only inside fixed local windows, so cost grows linearly with image size,
+  and shift the windows by half their width in every other layer so information crosses their
+  borders. Merge neighboring patches between stages to get feature maps at several scales, as a
+  convolutional network has.
+result: >-
+  87.3% top-1 on ImageNet-1K with ImageNet-22K pretraining, 58.7 box AP and 51.1 mask AP on COCO
+  test-dev (+2.7 and +2.6 over the previous best), and 53.5 mIoU on ADE20K (+3.2).
+why: >-
+  ViT matched ConvNets at classification but produced one coarse feature map and was too costly on
+  large images. Swin made a Transformer a drop-in backbone for dense tasks, topped detection and
+  segmentation leaderboards, and won the ICCV 2021 best paper award.
+datasets: [imagenet, coco, ade20k]
+builds_on: [vit]

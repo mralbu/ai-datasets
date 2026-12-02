@@ -1,0 +1,22 @@
+title: Very Deep Convolutional Networks for Large-Scale Image Recognition
+short: VGG
+year: 2014
+venue: ICLR 2015
+authors: Karen Simonyan, Andrew Zisserman
+category: vision
+arxiv: "1409.1556"
+one_liner: Only 3×3 convolutions, stacked 16 to 19 layers deep, and the depth alone made the network better.
+idea: >-
+  Use the smallest filter that still sees left, right, up and down, 3×3, everywhere. Two stacked
+  3×3 layers see as much as one 5×5 and three as much as a 7×7, with fewer parameters and more
+  non-linearities. Keep everything else fixed and add layers.
+result: >-
+  Error fell steadily with depth up to 19 layers. VGG took second place in ILSVRC-2014
+  classification (7.3% top-5 error, 6.8% after the deadline) and first in localization. Its
+  ImageNet features, unchanged, reached 89.3 mAP on PASCAL VOC 2012 classification.
+why: >-
+  The plain, uniform design was easy to understand and reuse. VGG-16 became the default feature
+  extractor for detection, segmentation and style transfer, and showed depth was the lever worth
+  pulling, which ResNet then made possible far beyond 19 layers.
+datasets: [imagenet, pascal-voc]
+builds_on: [alexnet]

@@ -1,0 +1,22 @@
+title: A ConvNet for the 2020s
+short: ConvNeXt
+year: 2022
+venue: CVPR 2022
+authors: Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, Saining Xie
+category: vision
+arxiv: "2201.03545"
+one_liner: Modernize a ResNet one design choice at a time, and a pure ConvNet matches Swin Transformers without any attention.
+idea: >-
+  Start from ResNet-50 and apply what Transformers brought, one change at a time, measuring each:
+  their training recipe, a new stage ratio, a patchify stem, depthwise convolutions, an
+  inverted bottleneck, 7×7 kernels, GELU, fewer activations and normalizations, LayerNorm.
+result: >-
+  ResNet-50 went from 76.1% to 82.0% ImageNet top-1, above Swin-T's 81.3%. At every size ConvNeXt
+  matched or beat Swin on ImageNet, on COCO detection (54.0 box AP against 53.0 for the base
+  models) and on ADE20K segmentation (53.1 mIoU against 51.7).
+why: >-
+  It showed that much of the Transformers' lead in vision came from training and design details,
+  not from attention itself. Convolutions are simpler and faster on most hardware, and ConvNeXt
+  became a common backbone again.
+datasets: [imagenet, coco, ade20k]
+builds_on: [resnet, swin]

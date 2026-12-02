@@ -1,0 +1,22 @@
+title: Vision backbones
+categories: [vision]
+one_liner: From eight layers on ImageNet to vision Transformers, and back to a modernized ConvNet that matches them.
+intro: >-
+  Most vision systems start from a backbone pretrained on ImageNet and reused for detection and
+  segmentation. Backbones grew deeper with small filters, then far deeper with residual shortcuts;
+  Transformers replaced convolutions once data was plentiful, regained locality and multiple
+  scales with shifted windows, and a ConvNet rebuilt with their design choices caught up again.
+datasets: [imagenet, pascal-voc, cifar10, coco, ade20k]
+steps:
+  - paper: alexnet
+    note: Showed a deep convolutional network trained on GPUs could beat hand-designed features on ImageNet, with eight layers and large 11×11 filters.
+  - paper: vgg
+    note: AlexNet's layout was shallow and hand-tuned; stacking only 3×3 convolutions 16 to 19 layers deep showed that depth itself drove accuracy.
+  - paper: resnet
+    note: Past about twenty layers, plain stacks like VGG trained worse, not better; identity shortcuts let 152 layers train and win ILSVRC 2015.
+  - paper: vit
+    note: Convolutions built in locality and still ruled vision; a plain Transformer on 16×16 patches matched them, given enough pretraining data.
+  - paper: swin
+    note: ViT's global attention grew quadratically with image size and gave one coarse scale; shifted local windows and patch merging made it a dense-prediction backbone.
+  - paper: convnext
+    note: Swin's gains looked like the work of attention; modernizing a ResNet one design choice at a time matched it with convolutions alone.

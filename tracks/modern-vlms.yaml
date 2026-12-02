@@ -15,8 +15,6 @@ steps:
     note: CLIP could match images to captions but not converse; gated cross-attention between a frozen vision encoder and a frozen LLM brought few-shot prompting to images.
   - paper: blip-2
     note: Flamingo's cross-attention added billions of trainable parameters tied to one LLM; a 188M-parameter Q-Former bridged off-the-shelf frozen encoders and LLMs far more cheaply.
-  - paper: siglip
-    note: CLIP's softmax over the whole batch made training costly and limited encoder quality; a pairwise sigmoid loss trained sharper vision towers without huge synchronized batches.
   - paper: llava
     note: BLIP-2's multi-stage Q-Former was complex and not tuned for chat; a plain linear projection plus GPT-4-written visual instructions set the minimal ViT-plus-LLM recipe.
   - paper: paligemma
