@@ -2,28 +2,26 @@ title: Modern VLMs
 categories: [vision, benchmark]
 one_liner: From contrastive web-caption alignment to native-resolution, fully open multimodal LLMs.
 intro: >-
-  Modern vision–language models grew out of a rapid series of simplifications and engineering
-  breakthroughs. Web-scale contrastive training first gave vision models open-vocabulary features;
-  gated cross-attention and Q-Formers plugged frozen vision encoders into frozen LLMs; pairwise
-  sigmoid loss sharpened the vision backbone while visual instruction tuning collapsed the adapter
-  into a plain projection; unfrozen multi-resolution pretraining turned small VLMs into versatile
-  transfer bases; dynamic resolution freed ViTs from square crops; and curated human data showed
-  open VLMs could rival proprietary models without distilling from them.
+  Modern vision–language models grew out of a fast series of simplifications. Web-scale
+  contrastive training gave vision encoders open-vocabulary features; adapters plugged frozen
+  encoders into frozen LLMs; a plain projection with instruction tuning replaced the adapters;
+  unfreezing and dynamic resolution made small VLMs read documents; and fully open human data
+  rivalled proprietary models.
 datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
 steps:
   - paper: clip
-    note: Replaced fixed class labels with 400 million web captions to learn general open-vocabulary vision encoders, though it could only score similarity rather than generate text or answer questions.
+    note: Replaced fixed class labels with 400 million web captions to learn open-vocabulary vision encoders, though it could only score similarity, not generate text.
   - paper: flamingo
-    note: CLIP could match images to captions but could not converse or reason in context; bridging a frozen vision encoder and frozen LLM with a Perceiver Resampler and gated cross-attention brought GPT-3-style few-shot prompting to interleaved images and text.
+    note: CLIP could match images to captions but not converse; gated cross-attention between a frozen vision encoder and a frozen LLM brought few-shot prompting to images.
   - paper: blip-2
-    note: Flamingo's interleaved cross-attention added billions of trainable parameters tied to one LLM; a lightweight 188M-parameter Q-Former bridged off-the-shelf frozen ViTs and frozen LLMs at a fraction of the compute.
+    note: Flamingo's cross-attention added billions of trainable parameters tied to one LLM; a 188M-parameter Q-Former bridged off-the-shelf frozen encoders and LLMs far more cheaply.
   - paper: siglip
-    note: As multimodal models leaned on contrastively trained vision towers, CLIP's global-batch softmax limited training efficiency and encoder quality; a pairwise sigmoid loss trained sharper vision backbones without massive synchronized batches.
+    note: CLIP's softmax over the whole batch made training costly and limited encoder quality; a pairwise sigmoid loss trained sharper vision towers without huge synchronized batches.
   - paper: llava
-    note: BLIP-2's multi-stage Q-Former was complex and not tuned for open-ended chat; dropping it for a plain linear projection and GPT-4-synthesized visual instruction tuning established the minimal ViT-plus-LLM recipe.
+    note: BLIP-2's multi-stage Q-Former was complex and not tuned for chat; a plain linear projection plus GPT-4-written visual instructions set the minimal ViT-plus-LLM recipe.
   - paper: paligemma
-    note: LLaVA froze a low-resolution CLIP encoder for chat; pairing SigLIP with Gemma, unfreezing the whole model under prefix-LM pretraining and scaling up to 896px turned a 3B VLM into a strong transfer base across VQA, OCR and documents.
+    note: LLaVA froze a low-resolution CLIP encoder; pairing SigLIP with Gemma, training everything and scaling to 896px made a 3B model a strong base for transfer.
   - paper: qwen2-vl
-    note: Fixed square checkpoints like PaliGemma's still squashed aspect ratios and capped fine detail; Naive Dynamic Resolution and Multimodal RoPE let one ViT+LLM read arbitrary image sizes, dense documents, charts and video natively.
+    note: Square inputs like PaliGemma's squashed aspect ratios and capped detail; dynamic resolution and multimodal RoPE let one model read any image size, documents and video.
   - paper: molmo
-    note: Top open-weight VLMs still hid their training mixtures or distilled from proprietary models; pairing a clean ViT+LLM pipeline with fully open human spoken captions and 2D pointing data (PixMo) matched frontier systems from scratch.
+    note: Top open-weight VLMs hid their training data or distilled proprietary models; a pipeline with fully open human captions and pointing data (PixMo) matched frontier systems.

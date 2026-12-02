@@ -1,5 +1,5 @@
 title: Modern LLMs
-categories: [text, benchmark]
+categories: [benchmark, text]
 one_liner: From an attention-only translation model to reasoning systems trained with reinforcement learning.
 intro: >-
   Large language models did not arrive in one jump. Starting from an architecture built for machine
@@ -20,4 +20,4 @@ steps:
   - paper: dpo
     note: InstructGPT's PPO pipeline needed a separate reward model and fragile RL tuning; DPO collapsed preference alignment into a single supervised loss.
   - paper: deepseek-r1
-    note: Prompted reasoning depended on examples written by people; reinforcement learning with checkable rewards let the model discover long chains of thought and self-correction on its own.
+    note: Prompted reasoning depended on examples written by people; reinforcement learning with checkable rewards let the model discover long chains of thought on its own.

@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Preview from '../components/Preview.astro';
 import CategoryFilter from '../components/CategoryFilter.astro';
+import TrackPills from '../components/TrackPills.astro';
 import {
-  checkTrackBuildsOn, getDatasets, getPapers, getTracks, MODALITIES, trackTimeline, url,
+  checkTrack, getDatasets, getPapers, getTracks, MODALITIES, trackCategory, trackTimeline, url,
   type Dataset, type Paper,
 } from '../lib/data';
 
 const [all, papers, tracks] = await Promise.all([getDatasets(), getPapers(), getTracks()]);
 const dsById = new Map(all.map((d) => [d.id, d]));
 const pById = new Map(papers.map((p) => [p.id, p]));
-for (const t of tracks) checkTrackBuildsOn(t, pById);
+for (const t of tracks) checkTrack(t, pById);
 
 // Per-mode category counts so the filter chips stay accurate in Datasets, Papers, and Both views.
 const countsByMode = {
@@ -44,7 +45,8 @@ const tracksPayload = Object.fromEntries(
         title: t.data.title,
         one_liner: t.data.one_liner,
         intro: t.data.intro,
-        color: t.data.categories[0] ?? 'other',
+        color: trackCategory(t),
+        pageUrl: url(`/t/${t.id}`),
         papersUrl: url(`/papers?track=${t.id}`),
         items: seq.map((it) =>
           it.kind === 'dataset'
@@ -67,17 +69,7 @@ const tracksPayload = Object.fromEntries(
       <button type="button" data-mode="both" aria-pressed="false">Both <span class="n" data-mode-count="both">{all.length + papers.length}</span></button>
     </div>
 
-    {tracks.length > 0 && (
-      <div class="track-pills" role="group" aria-label="Filter by track">
-        <span class="muted lbl">Track</span>
-        <button type="button" class="tpill" data-track="" aria-pressed="true">All</button>
-        {tracks.map((t) => (
-          <button type="button" class="tpill" data-track={t.id} data-m={t.data.categories[0] ?? 'other'} aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span>{t.data.title}
-          </button>
-        ))}
-      </div>
-    )}
+    <TrackPills />
   </div>
 
   <div data-cat-wrap>
@@ -88,7 +80,8 @@ const tracksPayload = Object.fromEntries(
     <div class="tb-head">
       <h2 data-tb-title></h2>
       <div class="tb-actions">
-        <a data-tb-papers href={url('/papers')}>See on Papers →</a>
+        <a data-tb-page href={url('/tracks')}>Read the track →</a>
+        <a data-tb-papers href={url('/papers')}>As cards on Papers</a>
         <button type="button" class="show-all" data-tb-clear>Show all</button>
       </div>
     </div>
@@ -136,7 +129,7 @@ const tracksPayload = Object.fromEntries(
 <script>
   type Mode = 'datasets' | 'papers' | 'both';
   interface TrackItemRef { kind: 'dataset' | 'paper'; id: string; step?: number; note?: string }
-  interface TrackData { id: string; title: string; one_liner: string; intro: string; color: string; papersUrl: string; items: TrackItemRef[] }
+  interface TrackData { id: string; title: string; one_liner: string; intro: string; color: string; pageUrl: string; papersUrl: string; items: TrackItemRef[] }
 
   const meta: { countsByMode: Record<Mode, Record<string, number>>; tracks: Record<string, TrackData> } = JSON.parse(
     document.getElementById('timeline-meta')!.textContent!,
@@ -160,6 +153,7 @@ const tracksPayload = Object.fromEntries(
   const banner = document.querySelector<HTMLElement>('[data-track-banner]')!;
   const tbTitle = banner.querySelector<HTMLElement>('[data-tb-title]')!;
   const tbIntro = banner.querySelector<HTMLElement>('[data-tb-intro]')!;
+  const tbPage = banner.querySelector<HTMLAnchorElement>('[data-tb-page]')!;
   const tbPapers = banner.querySelector<HTMLAnchorElement>('[data-tb-papers]')!;
   const tbClear = banner.querySelector<HTMLButtonElement>('[data-tb-clear]')!;
 
@@ -213,6 +207,7 @@ const tracksPayload = Object.fromEntries(
       banner.dataset.m = track.color;
       tbTitle.textContent = track.title;
       tbIntro.textContent = track.intro;
+      tbPage.href = track.pageUrl;
       tbPapers.href = track.papersUrl;
 
       const tDs = track.items.filter((x) => x.kind === 'dataset').length;
@@ -337,32 +332,8 @@ const tracksPayload = Object.fromEntries(
   .seg button[hidden] { display: none; }
   .seg .n { margin-left: 4px; font-size: 0.78rem; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.85; }
 
-  .track-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .lbl { font-size: 0.82rem; margin-right: 2px; }
-  .tpill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    font-size: 0.82rem; font-weight: 500; transition: border-color 0.15s, color 0.15s, background 0.15s;
-  }
-  .tpill:hover { color: var(--text); border-color: color-mix(in srgb, var(--c, var(--accent)) 45%, var(--border)); }
-  .tpill[aria-pressed='true'] {
-    color: var(--text); font-weight: 600;
-    border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, var(--border));
-    background: color-mix(in srgb, var(--c, var(--accent)) 10%, var(--surface));
-  }
-  .tpill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--accent)); }
-
   [data-cat-wrap][hidden], .track-banner[hidden] { display: none; }
-  .track-banner {
-    margin: 16px 0 4px; padding: 14px 18px; max-width: 760px;
-    border-left: 3px solid var(--c, var(--accent));
-  }
-  .tb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
-  .tb-head h2 { margin: 0; font-size: 1.15rem; }
-  .tb-actions { display: flex; align-items: baseline; gap: 12px; font-size: 0.85rem; }
-  .tb-actions .show-all { border: 0; background: none; padding: 0; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
-  .tb-actions .show-all:hover { color: var(--text); text-decoration: underline; }
-  .tb-intro { margin: 8px 0 0; font-size: 0.92rem; }
+  .track-banner { margin: 16px 0 4px; max-width: 760px; }
 
   /* Capped width keeps one-liners short and each preview next to its text. */
   .tl { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--border); max-width: 760px; }

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { checkTrack, getPapers, getTrackGroups, MODALITIES, url } from '../lib/data';
+
+const [groups, papers] = await Promise.all([getTrackGroups(), getPapers()]);
+const pById = new Map(papers.map((p) => [p.id, p]));
+const views = groups.map(({ m, tracks }) => ({
+  m,
+  tracks: tracks.map((t) => {
+    checkTrack(t, pById);
+    const steps = t.data.steps.map((s) => pById.get(s.paper.id)!);
+    const years = steps.map((p) => p.data.year);
+    return { t, steps, from: Math.min(...years), to: Math.max(...years) };
+  }),
+}));
+const total = views.reduce((n, g) => n + g.tracks.length, 0);
+---
+<Base title="Tracks · AI Datasets" description="Reading tracks: short sequences of classic papers that trace how a field moved forward, with the datasets it was measured on.">
+  <section class="hero">
+    <h1>Tracks</h1>
+    <p class="muted">
+      {total} short reading paths, one or more per field. Each follows 4–8 papers in order, says in a
+      sentence what every step fixed, and shows the datasets the work was measured on as they appeared.
+    </p>
+  </section>
+
+  {views.map(({ m, tracks }) => (
+    <section class="group" data-m={m}>
+      <h2><span class="cat-dot" aria-hidden="true"></span>{MODALITIES[m]}</h2>
+      <div class="cards">
+        {tracks.map(({ t, steps, from, to }) => (
+          <article class="card track" data-m={m}>
+            <div class="top">
+              <h3><a href={url(`/t/${t.id}`)}>{t.data.title}</a></h3>
+              <span class="span">{from}–{to}</span>
+            </div>
+            <p class="one">{t.data.one_liner}</p>
+            <p class="chain">
+              {steps.map((p, i) => (<>{i > 0 && <span class="ar" aria-hidden="true">→</span>}<span class="pname">{p.data.short}</span></>))}
+            </p>
+            <p class="meta muted">{steps.length} papers{t.data.datasets.length > 0 && ` · ${t.data.datasets.length} datasets`}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .hero { padding: 40px 0 8px; max-width: 680px; }
+  .hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .track { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-top: 3px solid var(--c); }
+  .track:hover { border-color: var(--c); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  h3 a { color: var(--text); }
+  /* The whole card opens the track page. */
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.88rem; white-space: nowrap; }
+  .one { margin: 0; font-size: 0.95rem; }
+  .chain { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.82rem; }
+  .pname { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); white-space: nowrap; }
+  .ar { color: var(--muted); font-size: 0.75rem; }
+  .meta { margin: auto 0 0; font-size: 0.82rem; }
+</style>

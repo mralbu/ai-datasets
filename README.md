@@ -19,11 +19,11 @@ away knowing the data.
 ```
 datasets/<id>.yaml      one file per dataset: facts, description, Hugging Face source, how to display it
 papers/<id>.yaml        one file per classic paper: our own summary, an alphaXiv link, the datasets it used
-tracks/<id>.yaml        one file per reading track: 5–8 papers in order, filtering /timeline and /papers
+tracks/<id>.yaml        one file per reading track: 4–8 papers in order, a page at /t/<id>, filters on /timeline and /papers
 scripts/papers.py       (uv) first-page images of papers, and the data behind their figures
 scripts/sample.py       (uv: polars, altair, pillow) samples rows from the Hugging Face dataset viewer
                         into a snapshot, then copies it to src/generated/ and public/samples/
-src/                    Astro site: catalog, papers, timeline, one page per dataset and paper, search (press /)
+src/                    Astro site: catalog, papers, tracks, timeline, one page per dataset, paper and track, search (press /)
                         and, for language models, /llms.txt, /llms-full.txt and .md pages (src/lib/llms.ts)
 samples branch          the snapshot: sampled rows, media and a manifest (generated, data only)
 justfile                shortcuts for everything below (run `just` to list them)
@@ -194,19 +194,24 @@ the dataset side.
 
 ## Add a track
 
-Tracks live in `tracks/<id>.yaml`. Each follows the history of a field through 5–8 papers in
-reading order, filtering `/timeline?track=<id>` (with its datasets woven in automatically) and
+Tracks live in `tracks/<id>.yaml`. Each follows the history of a field through 4–8 papers in
+reading order. It gets a page at `/t/<id>` (and `/t/<id>.md`) with its datasets woven in by year,
+is listed on `/tracks` under its first category, and filters `/timeline?track=<id>` and
 `/papers?track=<id>`. Keep `steps` linear (never re-sorted by year, so same-year papers stay in
-editorial order) and keep each `note` to one sentence on what the previous step left open and what
-changed—don't repeat the paper's `idea` or `why`. At build time, Astro warns if a step after the
-first has no `builds_on` link to an earlier step in the track. Mark a step `standalone: true` when it
+editorial order). The first `note` says what that paper set up; every later one is one sentence on
+what the previous step left open and what changed—don't repeat the paper's `idea` or `why`. Tracks
+are ordered by category, then by `order` if set, then by the year of their first paper.
+
+At build time, Astro warns if a step after the first has no `builds_on` link to an earlier step in
+the track, if a note runs past 25 words, or if the intro runs past 60. Mark a step `standalone: true` when it
 answers what the previous step left open without being its direct descendant: Foundations
 techniques (which keep `builds_on` empty by rule) or a rival approach (Whisper after HuBERT). Use it
 sparingly; a track whose steps are mostly standalone is a list, not a history.
 
 ```yaml
 title: Modern LLMs
-categories: [text, benchmark]       # optional; tracks may span categories
+categories: [benchmark, text]       # optional; the first one groups and colors the track
+order: 1                            # optional; position within that category
 one_liner: …
 intro: …
 datasets: [wmt14, superglue, gsm8k, hh-rlhf, mmlu-pro]  # optional; woven in by year

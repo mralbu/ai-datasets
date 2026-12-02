@@ -120,3 +120,13 @@ button:hover { border-color: var(--accent); }
   border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: var(--surface); white-space: nowrap;
 }
 a.dtag { color: var(--text); }
+
+/* Track banner (the intro card above a filtered track on /papers and /timeline). */
+.track-banner { padding: 14px 18px; border-left: 3px solid var(--c, var(--accent)); }
+.tb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.tb-head h2 { margin: 0; font-size: 1.15rem; }
+.tb-head .count { font-weight: 400; font-size: 0.9rem; }
+.tb-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 0.85rem; }
+.tb-actions .show-all { border: 0; background: none; padding: 0; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+.tb-actions .show-all:hover { color: var(--text); text-decoration: underline; }
+.tb-intro { margin: 8px 0 0; font-size: 0.92rem; max-width: 72ch; }

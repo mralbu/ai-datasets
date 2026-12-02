@@ -67,8 +67,34 @@ export async function ledTo(paperId: string): Promise<Paper[]> {
 
 export type Track = CollectionEntry<'tracks'>;
 
+/** The category a track is grouped and colored by: its first one. */
+export const trackCategory = (t: Track): string => t.data.categories[0] ?? 'other';
+
+/**
+ * Tracks in display order: by category (as in MODALITIES), then by `order`, then by the year of
+ * their first paper, so each field reads from its oldest story to its newest.
+ */
 export async function getTracks(): Promise<Track[]> {
-  return (await getCollection('tracks')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const [tracks, papers] = await Promise.all([getCollection('tracks'), getCollection('papers')]);
+  const year = new Map(papers.map((p) => [p.id, p.data.year]));
+  const cats = Object.keys(MODALITIES);
+  const rank = (t: Track) => [
+    cats.indexOf(trackCategory(t)),
+    t.data.order ?? Number.MAX_SAFE_INTEGER,
+    Math.min(...t.data.steps.map((s) => year.get(s.paper.id) ?? 9999)),
+  ];
+  return tracks.sort((a, b) => {
+    const [ra, rb] = [rank(a), rank(b)];
+    return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2] || a.data.title.localeCompare(b.data.title);
+  });
+}
+
+/** Tracks grouped by category, in display order (for /tracks and the track pickers). */
+export async function getTrackGroups(): Promise<{ m: string; tracks: Track[] }[]> {
+  const tracks = await getTracks();
+  return Object.keys(MODALITIES)
+    .map((m) => ({ m, tracks: tracks.filter((t) => trackCategory(t) === m) }))
+    .filter((g) => g.tracks.length);
 }
 
 export interface PaperTrackContext {
@@ -129,19 +155,29 @@ export function trackTimeline(track: Track, dsById: Map<string, Dataset>, pById:
 
 const warnedTracks = new Set<string>();
 
-/** Soft build-time check: warn when a track step has no builds_on link to any earlier step (unless marked standalone). */
-export function checkTrackBuildsOn(track: Track, pById: Map<string, Paper>): void {
+export const NOTE_MAX_WORDS = 25;
+export const INTRO_MAX_WORDS = 60;
+const words = (s: string) => s.trim().split(/\s+/).length;
+
+/**
+ * Soft build-time checks for a track: each step after the first should build on an earlier one
+ * (unless marked standalone), notes stay within NOTE_MAX_WORDS and the intro within INTRO_MAX_WORDS.
+ */
+export function checkTrack(track: Track, pById: Map<string, Paper>): void {
   if (warnedTracks.has(track.id)) return;
   warnedTracks.add(track.id);
+  const warn = (msg: string) => console.warn(`[tracks/${track.id}] ${msg}`);
   const seen = new Set<string>();
   for (const [i, step] of track.data.steps.entries()) {
     const pid = step.paper.id;
     const p = pById.get(pid);
     if (i > 0 && p && !step.standalone && !p.data.builds_on.some((b) => seen.has(b.id))) {
-      console.warn(`[tracks/${track.id}] step ${i + 1} (${pid}) has no builds_on link to any earlier step in this track`);
+      warn(`step ${i + 1} (${pid}) has no builds_on link to any earlier step in this track`);
     }
+    if (words(step.note) > NOTE_MAX_WORDS) warn(`step ${i + 1} (${pid}) note has ${words(step.note)} words (max ${NOTE_MAX_WORDS})`);
     seen.add(pid);
   }
+  if (words(track.data.intro) > INTRO_MAX_WORDS) warn(`intro has ${words(track.data.intro)} words (max ${INTRO_MAX_WORDS})`);
 }
 
 /** Features for a row: per-config for suites like GLUE, else the dataset's. */

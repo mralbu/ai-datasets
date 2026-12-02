@@ -1,7 +1,7 @@
 ---
 // Site search: a header button that opens a small palette. Press "/" (or Ctrl/⌘ K) anywhere to open it.
 // The index is tiny (one entry per dataset), so it is inlined as JSON and searched in the browser.
-import { getDatasets, getPapers, getTracks, url, MODALITIES, TAGS } from '../lib/data';
+import { getDatasets, getPapers, getTracks, trackCategory, url, MODALITIES, TAGS } from '../lib/data';
 const index = (await getDatasets()).map((d) => ({
   id: d.id,
   name: d.data.name,
@@ -40,14 +40,14 @@ for (const t of await getTracks()) {
     id: t.id,
     name: t.data.title,
     year: Math.min(...stepPapers.map((p) => p.data.year)),
-    m: t.data.categories[0] ?? 'other',
+    m: trackCategory(t),
     cat: 'Track',
     tags: t.data.categories.map((c) => MODALITIES[c]).join(' '),
     task: `Track (${stepPapers.length} papers): ${t.data.one_liner}`,
     line: `${stepPapers.map((p) => p.data.short).join(' ')} ${t.data.intro} track`,
     who: '',
     rel: [],
-    href: url(`/timeline?track=${t.id}`),
+    href: url(`/t/${t.id}`),
   });
 }
 ---

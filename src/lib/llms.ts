@@ -22,7 +22,7 @@ const ABOUT = `## About the site
 - Entries are chosen because they changed the field, were the standard benchmark for years, or appear in every introductory course. It is not a catalog: Hugging Face already is one.
 - "LLMs" is the category for language-model benchmarks and training data (instructions, preferences).
 - Papers: a short list of classic papers, each linked to at least one dataset on the site. The exception is Foundations, a papers-only category for training techniques that apply to any data and any model (optimizers, normalization, regularization, initialization, backpropagation); when their data is not on the site, the entry says in words what they were tested on. Summaries are written for the site; the alphaXiv link (or the publisher, for papers not on arXiv) leads to the full text.
-- Tracks: curated sequences of 5–8 papers that trace the history of a field in reading order, available as filters on /timeline (\`?track=<id>\`, with datasets woven in) and /papers (\`?track=<id>\`).
+- Tracks: curated sequences of 4–8 papers that trace the history of a field in reading order, each with a page at /t/<id> (and /t/<id>.md) with its datasets woven in by year, and as filters on /timeline and /papers (\`?track=<id>\`).
 - Samples are a fixed random selection of rows taken once from the Hugging Face dataset viewer, so pages are stable between visits. Where the official copy cannot be read by the viewer a community copy is used; each entry names the exact repository.
 - Samples stay under each dataset's own license. Gated benchmarks whose authors ask that questions not be published (GPQA, Humanity's Last Exam) are linked but not sampled.
 - Download snippets use the \`hf\` CLI, the 🤗 \`datasets\` library and Polars (\`hf://datasets/<repo>@~parquet/<config>/<split>/*.parquet\`). Check license and size first: some datasets are research-only, some are hundreds of gigabytes.`;
@@ -151,7 +151,7 @@ export function paperMarkdown(
       '',
       `${h(1)} Part of`,
       '',
-      ...inTracks.map(({ t, idx }) => `- [${t.data.title}](${abs(site, `/timeline?track=${t.id}`)}) (step ${idx + 1} of ${t.data.steps.length})`),
+      ...inTracks.map(({ t, idx }) => `- [${t.data.title}](${abs(site, `/t/${t.id}.md`)}) (step ${idx + 1} of ${t.data.steps.length})`),
     );
   }
   return out.join('\n') + '\n';
@@ -170,6 +170,7 @@ export function trackMarkdown(t: Track, site: URL | undefined, datasets: Dataset
     '',
     `> ${oneLine(d.one_liner)}`,
     '',
+    `Page: ${abs(site, `/t/${t.id}`)}`,
     `Timeline: ${abs(site, `/timeline?track=${t.id}`)}`,
     `Papers: ${abs(site, `/papers?track=${t.id}`)}`,
     ...(cats ? [`Categories: ${cats}`] : []),
@@ -203,7 +204,7 @@ export async function llmsTxt(site: URL | undefined): Promise<string> {
     '',
     `> ${SUMMARY}`,
     '',
-    `The site has ${count} datasets, a list of classic papers that use them, and curated tracks that filter the timeline and papers by field. Every dataset and paper page has a plain-Markdown version at the same URL plus \`.md\` ` +
+    `The site has ${count} datasets, a list of classic papers that use them, and curated reading tracks, each with its own page. Every dataset, paper and track page has a plain-Markdown version at the same URL plus \`.md\` ` +
       `(for example ${abs(site, '/d/mnist.md')}); ${abs(site, '/llms-full.txt')} has all of them in one file. ` +
       `The source, one YAML file per dataset, paper or track, is at https://github.com/mralbu/ai-datasets.`,
     '',
@@ -224,11 +225,11 @@ export async function llmsTxt(site: URL | undefined): Promise<string> {
       '',
       '## Tracks',
       '',
-      'Curated sequences of papers tracing the history of a field. Filter /timeline?track=<id> (with datasets woven in) or /papers?track=<id>.',
+      'Curated sequences of papers tracing the history of a field. Each has a page at /t/<id> and a Markdown version at /t/<id>.md; the same ids filter /timeline?track=<id> and /papers?track=<id>.',
       '',
       ...tracks.map((t) => {
         const chain = t.data.steps.map((s) => pById.get(s.paper.id)!.data.short).join(' → ');
-        return `- [${t.data.title}](${abs(site, `/timeline?track=${t.id}`)}): ${oneLine(t.data.one_liner)} (${chain})`;
+        return `- [${t.data.title}](${abs(site, `/t/${t.id}.md`)}): ${oneLine(t.data.one_liner)} (${chain})`;
       }),
     );
   }
@@ -247,6 +248,7 @@ export async function llmsTxt(site: URL | undefined): Promise<string> {
     `- [Everything in full](${abs(site, '/llms-full.txt')}): every dataset, paper and track entry in one file`,
     `- [Catalog](${abs(site, '/')}): the HTML catalog, filterable by category and by tag (\`?tag=medical\`, \`remote-sensing\`, \`driving\`, \`retrieval\`)`,
     `- [Papers](${abs(site, '/papers')}): the HTML list of papers, filterable by category or track (\`?track=<id>\`)`,
+    `- [Tracks](${abs(site, '/tracks')}): every reading track, grouped by category`,
     `- [Timeline](${abs(site, '/timeline')}): datasets, papers, or both by year (\`?show=datasets|papers|both\`, \`?track=<id>\`)`,
     `- [About](${abs(site, '/about')}): how entries are chosen and where samples come from`,
     `- [Source on GitHub](https://github.com/mralbu/ai-datasets): the Astro site, the dataset, paper and track YAML files, and the sampling script`,

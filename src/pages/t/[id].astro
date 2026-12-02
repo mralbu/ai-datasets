@@ -1,0 +1,168 @@
+---
+// One page per reading track: the intro, then its papers in editorial order with the track's
+// datasets woven in by year (trackTimeline), and the step notes saying what each paper fixed.
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/Preview.astro';
+import { existsSync } from 'node:fs';
+import {
+  checkTrack, getDatasets, getPapers, getTracks, MODALITIES, trackTimeline, url, type Track,
+} from '../../lib/data';
+
+export async function getStaticPaths() {
+  const all = await getTracks();
+  return all.map((t, i) => ({ params: { id: t.id }, props: { t, prev: all[i - 1], next: all[i + 1] } }));
+}
+interface Props { t: Track; prev?: Track; next?: Track }
+const { t, prev, next } = Astro.props;
+const d = t.data;
+const [datasets, papers] = await Promise.all([getDatasets(), getPapers()]);
+const dsById = new Map(datasets.map((x) => [x.id, x]));
+const pById = new Map(papers.map((x) => [x.id, x]));
+checkTrack(t, pById);
+const items = trackTimeline(t, dsById, pById);
+const steps = items.flatMap((it) => (it.kind === 'paper' ? [it] : []));
+const first = steps[0].p;
+const years = items.map((it) => it.year);
+const page1 = (id: string) =>
+  existsSync(new URL(`../../../public/papers/${id}.webp`, import.meta.url)) ? url(`/papers/${id}.webp`) : undefined;
+// For the side list: which steps use each of the track's datasets.
+const trackDs = items.flatMap((it) => (it.kind === 'dataset' ? [it.ds] : []));
+const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.step);
+---
+<Base title={`${d.title} · Tracks · AI Datasets`} description={d.one_liner} markdown={url(`/t/${t.id}.md`)}>
+  <p class="crumb"><a href={url('/tracks')}>Tracks</a> / {d.categories.map((c, i) => <>{i > 0 && ' '}<span class="tag" data-m={c}>{MODALITIES[c]}</span></>)}</p>
+  <h1>{d.title}</h1>
+  <p class="lede">{d.one_liner}</p>
+  <p class="intro muted">{d.intro}</p>
+  <div class="start">
+    <a class="cta" href={url(`/p/${first.id}`)}>Start with {first.data.short} →</a>
+    <span class="muted">{steps.length} papers{trackDs.length > 0 && ` · ${trackDs.length} datasets`} · {Math.min(...years)}–{Math.max(...years)}</span>
+  </div>
+
+  <div class="layout">
+    <ol class="seq">
+      {items.map((it) => it.kind === 'dataset' ? (
+        <li class="ds" data-m={it.ds.data.modality}>
+          <span class="y">{it.year}</span>
+          <div class="ds-body">
+            <p><span class="kind">Dataset</span> <a href={url(`/d/${it.ds.id}`)}><strong>{it.ds.data.name}</strong></a> <span class="muted">{it.ds.data.one_liner}</span></p>
+            <a class="preview" href={url(`/d/${it.ds.id}`)} tabindex="-1" aria-hidden="true"><Preview ds={it.ds} /></a>
+          </div>
+        </li>
+      ) : (
+        <li class="step card" data-m={it.p.data.category} id={`step-${it.step}`}>
+          <div class="num"><span class="badge">Step {it.step}</span><span class="y">{it.year}</span></div>
+          <div class="body">
+            <h2><a href={url(`/p/${it.p.id}`)}>{it.p.data.short}</a></h2>
+            {it.p.data.title !== it.p.data.short && <p class="full muted">{it.p.data.title}</p>}
+            <p class="note">{it.note}</p>
+            {it.p.data.datasets.length > 0 && (
+              <p class="on">
+                <span class="muted">Data:</span>
+                {it.p.data.datasets.map((r) => dsById.get(r.id)!).map((x) => (
+                  <a class="dtag" href={url(`/d/${x.id}`)} data-m={x.data.modality}><span class="dot" aria-hidden="true"></span>{x.data.name}</a>
+                ))}
+              </p>
+            )}
+          </div>
+          {page1(it.p.id) && (
+            <a class="page1" href={url(`/p/${it.p.id}`)} tabindex="-1" aria-hidden="true">
+              <img src={page1(it.p.id)} alt="" loading="lazy" width="88" />
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <aside class="side">
+      {trackDs.length > 0 && (
+        <section class="card box">
+          <h3>The data, in order</h3>
+          <ul>
+            {trackDs.map((x) => {
+              const used = usedBy(x.id);
+              return (
+                <li>
+                  <a href={url(`/d/${x.id}`)}>{x.data.name}</a> <span class="muted">({x.data.year}){used.length > 0 && ` · step${used.length > 1 ? 's' : ''} ${used.join(', ')}`}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      <section class="card box">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href={url(`/timeline?track=${t.id}`)}>On the timeline</a></li>
+          <li><a href={url(`/papers?track=${t.id}`)}>As cards on Papers</a></li>
+          <li><a href={url(`/t/${t.id}.md`)}>As Markdown</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <nav class="pager">
+    {prev ? <a href={url(`/t/${prev.id}`)}>← {prev.data.title}</a> : <span />}
+    <a class="muted" href={url('/tracks')}>All tracks</a>
+    {next ? <a href={url(`/t/${next.id}`)}>{next.data.title} →</a> : <span />}
+  </nav>
+</Base>
+
+<style>
+  .crumb { margin: 24px 0 0; font-size: 0.9rem; }
+  h1 { margin: 8px 0 6px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .lede { font-size: 1.1rem; margin: 0 0 8px; max-width: 68ch; }
+  .intro { margin: 0; max-width: 68ch; }
+  .start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 8px; font-size: 0.9rem; }
+  .cta {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 0.95rem;
+  }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  :global(:root[data-theme='dark']) .cta { color: #131316; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .cta { color: #131316; } }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 20px; }
+  .seq { flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .side { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+  .y { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kind, .badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 4px; padding: 0 5px;
+  }
+
+  /* Datasets: a dashed rail between the steps, with a glimpse of the data. */
+  .ds { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; margin-left: 18px; padding: 8px 0 10px 16px; border-left: 2px dashed color-mix(in srgb, var(--c) 40%, var(--border)); }
+  .ds p { margin: 0; font-size: 0.92rem; }
+  .ds-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .preview { display: block; color: inherit; max-width: 360px; }
+  .preview:hover { text-decoration: none; }
+
+  .step { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; padding: 16px 18px; border-top: 3px solid var(--c); scroll-margin-top: 80px; }
+  .num { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .num .y { font-size: 1.15rem; }
+  .body { min-width: 0; }
+  .body h2 { margin: 0; font-size: 1.2rem; }
+  .body h2 a { color: var(--text); }
+  .full { margin: 2px 0 0; font-size: 0.85rem; line-height: 1.35; }
+  .note { margin: 8px 0 0; font-size: 1rem; line-height: 1.55; }
+  .on { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.8rem; }
+  .on .dtag:hover { text-decoration: none; border-color: var(--c); }
+  .on .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .page1 img { display: block; width: 88px; height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgb(20 20 30 / 0.08); }
+  :global(:root[data-theme='dark']) .page1 img { filter: brightness(0.85); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .page1 img { filter: brightness(0.85); } }
+  @media (max-width: 560px) {
+    .step { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .num { flex-direction: row; align-items: baseline; gap: 10px; }
+    .page1 { display: none; }
+    .ds { grid-template-columns: minmax(0, 1fr); margin-left: 8px; }
+  }
+
+  .box { padding: 14px 18px; }
+  .box h3 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+
+  .pager { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.92rem; }
+</style>

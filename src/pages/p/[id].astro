@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { existsSync } from 'node:fs';
 import DatasetCard from '../../components/DatasetCard.astro';
 import PaperFigure from '../../components/figures/PaperFigure.astro';
-import { getDatasets, getPapers, ledTo, MODALITIES, paperLinks, tracksFor, url } from '../../lib/data';
+import { getDatasets, getPapers, ledTo, MODALITIES, paperLinks, trackCategory, tracksFor, url } from '../../lib/data';
 
 export async function getStaticPaths() {
   const all = await getPapers();
@@ -118,10 +118,10 @@ const facts: [string, string][] = [
   {inTracks.length > 0 && (
     <div class="track-bars" aria-label="Reading tracks">
       {inTracks.map(({ track, index, total, prev: tPrev, next: tNext }) => (
-        <nav class="card track-bar" data-m={track.data.categories[0] ?? 'other'} aria-label={`Track: ${track.data.title}`}>
+        <nav class="card track-bar" data-m={trackCategory(track)} aria-label={`Track: ${track.data.title}`}>
           <span class="tb-title">
             <span class="muted">Part of</span>{' '}
-            <a href={url(`/timeline?track=${track.id}`)}><strong>{track.data.title}</strong></a>{' '}
+            <a href={url(`/t/${track.id}`)}><strong>{track.data.title}</strong></a>{' '}
             <span class="muted">({index + 1} of {total})</span>
           </span>
           <span class="tb-nav">

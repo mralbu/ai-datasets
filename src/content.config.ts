@@ -255,14 +255,18 @@ const papers = defineCollection({
     }),
 });
 
-// Curated reading tracks in /tracks: each follows the history of a field through 5–8 papers
-// in editorial order (never re-sorted by year), filtering /timeline (with its datasets woven in)
-// and /papers. Each step's note is one sentence on what the previous step left open and what changed.
+// Curated reading tracks in /tracks: each follows the history of a field through 4–8 papers
+// in editorial order (never re-sorted by year), with a page at /t/<id> and filters on /timeline
+// (with its datasets woven in) and /papers. Step 1's note says what it set up; every later note is
+// one sentence on what the previous step left open and what changed. The build warns when a note
+// runs past 25 words or an intro past 60 (checkTrack in src/lib/data.ts).
 const tracks = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './tracks' }),
   schema: z.object({
     title: z.string(),
-    categories: z.array(category).default([]),
+    categories: z.array(category).default([]), // the first one groups and colors the track
+    // Position within its category on /tracks and in the track pickers; default: by first paper's year.
+    order: z.number().int().optional(),
     one_liner: z.string(),
     intro: z.string(),
     datasets: z.array(reference('datasets')).default([]),
@@ -270,13 +274,14 @@ const tracks = defineCollection({
       .array(
         z.object({
           paper: reference('papers'),
-          note: z.string(), // one sentence: what the previous step left open, and what this one changed
+          note: z.string(), // step 1: what it set up; later: what the previous step left open, and what changed
           // The step answers the problem the previous one left open without citing it as lineage
           // (Foundations techniques, rival approaches). Skips the builds_on warning; use sparingly.
           standalone: z.boolean().default(false),
         }),
       )
-      .min(2),
+      .min(4, { message: 'A track needs at least 4 steps' })
+      .max(8, { message: 'A track has at most 8 steps; split it into two' }),
   }),
 });
 

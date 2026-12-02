@@ -9,6 +9,7 @@ const home = url('/').replace(/\/$/, '');
 const nav = [
   { href: url('/'), label: 'Catalog', active: path === home },
   { href: url('/papers'), label: 'Papers', active: path.startsWith(url('/papers')) || path.startsWith(url('/p/')) },
+  { href: url('/tracks'), label: 'Tracks', active: path.startsWith(url('/tracks')) || path.startsWith(url('/t/')) },
   { href: url('/timeline'), label: 'Timeline', active: path.startsWith(url('/timeline')) },
   { href: url('/about'), label: 'About', active: path.startsWith(url('/about')) },
 ];
@@ -33,7 +34,7 @@ const nav = [
         <a class="brand" href={url('/')}>AI Datasets</a>
         <div class="right">
           <nav>
-            {nav.map((n) => <a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
+            {nav.map((n) => <a href={n.href} class:list={[{ 'nav-about': n.label === 'About' }]} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
           </nav>
           <Search />
           <a class="round tip tip-end gh" href="https://github.com/mralbu/ai-datasets" aria-label="Source on GitHub" data-tip="Source on GitHub">
@@ -50,7 +51,7 @@ const nav = [
     <footer class="wrap muted">
       Samples come from the <a href="https://huggingface.co/docs/dataset-viewer">Hugging Face dataset viewer</a>{' '}
       and remain under each dataset's own license. Shown for education.{' '}
-      <a href="https://github.com/mralbu/ai-datasets">Source on GitHub</a>.
+      <a href="https://github.com/mralbu/ai-datasets">Source on GitHub</a>. <a href={url('/about')}>About this site</a>.
     </footer>
     <script>
       const root = document.documentElement;
@@ -98,9 +99,10 @@ const nav = [
     .right { gap: 10px; }
     .round { width: 32px; height: 32px; }
   }
-  /* Very narrow phones: "Catalog" already links home, so drop the name to make room. */
   /* Phones: "Catalog" already links home, so drop the name, and the GitHub icon moves to the footer. */
   @media (max-width: 520px) { .brand { display: none; } .bar { justify-content: flex-end; } .gh { display: none; } }
+  /* Five nav items do not fit a phone header; About stays reachable from the footer. */
+  @media (max-width: 440px) { .nav-about { display: none; } }
   @media (max-width: 360px) { nav { gap: 9px; font-size: 0.86rem; } .right { gap: 8px; } }
   main { padding-bottom: 48px; }
   footer { font-size: 0.85rem; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--border); }
