@@ -38,7 +38,7 @@ const total = views.reduce((n, g) => n + g.tracks.length, 0);
             <p class="chain">
               {steps.map((p, i) => (<>{i > 0 && <span class="ar" aria-hidden="true">→</span>}<span class="pname">{p.data.short}</span></>))}
             </p>
-            <p class="meta muted">{steps.length} papers{t.data.datasets.length > 0 && ` · ${t.data.datasets.length} datasets`}</p>
+            <p class="meta muted">{steps.length} papers{t.data.datasets.length > 0 && ` · ${t.data.datasets.length} dataset${t.data.datasets.length === 1 ? '' : 's'}`}</p>
           </article>
         ))}
       </div>

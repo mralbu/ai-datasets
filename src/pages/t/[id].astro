@@ -36,7 +36,7 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   <p class="intro muted">{d.intro}</p>
   <div class="start">
     <a class="cta" href={url(`/p/${first.id}`)}>Start with {first.data.short} →</a>
-    <span class="muted">{steps.length} papers{trackDs.length > 0 && ` · ${trackDs.length} datasets`} · {Math.min(...years)}–{Math.max(...years)}</span>
+    <span class="muted">{steps.length} papers{trackDs.length > 0 && ` · ${trackDs.length} dataset${trackDs.length === 1 ? '' : 's'}`} · {Math.min(...years)}–{Math.max(...years)}</span>
   </div>
 
   <div class="layout">
