@@ -1,7 +1,7 @@
 title: Adaptive Subgradient Methods for Online Learning and Stochastic Optimization
 short: AdaGrad
-year: 2011
-venue: JMLR 2011
+year: 2010
+venue: JMLR 2011 (COLT 2010)
 authors: John Duchi, Elad Hazan, Yoram Singer
 category: foundations
 url: https://jmlr.org/papers/v12/duchi11a.html

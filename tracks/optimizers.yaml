@@ -1,18 +1,18 @@
 title: Optimizers
 categories: [foundations, llm]
-one_liner: From momentum that let plain SGD train deep networks to an optimizer that orthogonalizes every update and needs half the compute.
+one_liner: From per-weight step sizes and momentum to an optimizer that orthogonalizes every update and needs half the compute.
 intro: >-
   A gradient says which way to move each weight but not how far. Each step here changed that
-  answer: momentum carried speed through flat directions, adaptive methods gave each weight its own
-  step size, decoupled decay fixed their regularization, learning-rate rules let batches grow, and
+  answer: adaptive methods gave each weight its own step size, momentum carried speed through flat
+  directions, decoupled decay fixed adaptive regularization, learning-rate rules let batches grow, and
   matrix-aware updates finally treated layers as matrices rather than lists of numbers.
 datasets: [mnist, cifar10, imagenet, coco, mmlu, gsm8k, humaneval]
 steps:
-  - paper: sgd-momentum
-    note: Plain SGD with momentum was thought too weak for deep nets; a good random start plus high, slowly rising Nesterov momentum matched second-order methods.
   - paper: adagrad
+    note: One learning rate moved every weight alike; scaling each weight's step by its past gradients let rare, informative features learn fast.
+  - paper: sgd-momentum
     standalone: true
-    note: Momentum still moved every weight with one learning rate; scaling each weight's step by its past gradients let rare, informative features learn fast.
+    note: Plain SGD with momentum was thought too weak for deep nets; a good random start plus high, slowly rising Nesterov momentum matched second-order methods.
   - paper: adam
     note: AdaGrad's steps only shrink as gradients pile up; Adam's moving averages forget old gradients, add momentum, and one default setting works almost everywhere.
   - paper: adamw
@@ -21,6 +21,6 @@ steps:
     standalone: true
     note: Using many GPUs means huge batches, which hurt accuracy; scaling the learning rate with batch size, after a warmup, held it up to 8k images.
   - paper: shampoo
-    note: Every optimizer treated a layer's weights as independent numbers; Shampoo preconditions each weight matrix from both sides, at a per-step cost close to Adam's.
+    note: Diagonal optimizers treated a layer's weights as independent numbers; Shampoo preconditions each weight matrix from both sides, near Adam's step cost on mid-sized models.
   - paper: muon
-    note: Shampoo's matrix roots were costly to compute; Muon orthogonalizes each momentum update with five Newton–Schulz steps and matched AdamW with about half the compute.
+    note: Shampoo's matrix roots grew costly at large-model sizes; Muon orthogonalizes each momentum update with five Newton–Schulz steps and matched AdamW with about half the compute.
