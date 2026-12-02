@@ -20,6 +20,9 @@ const legend = (l: Layer, cell: { classes?: Record<string, number> }) => {
 const fmt = (m: number) => `${m.toFixed(1)} m`;
 // Inferno, reversed so that near is bright: the usual look of a depth map.
 const INFERNO = ['#fcffa4', '#fb9b06', '#ed6925', '#cf4446', '#a52c60', '#781c6d', '#4a0c6b', '#1b0c41', '#000004'];
+// The colors span 0 m to the farthest reading; the bar shows only the slice from the nearest one,
+// so "near" sits on the color that pixel actually gets.
+const barScale = (c: { min: number; max: number }) => Math.round(100 / (1 - Math.min(0.95, c.max ? c.min / c.max : 0)));
 const palette = JSON.stringify(Object.fromEntries(d.layers.filter((l) => l.classes).map((l) => [l.field, l.classes])));
 ---
 <div class="dense" data-dense data-layer={d.layers[0].field} data-palette={palette} data-ramp={JSON.stringify(INFERNO)}>
@@ -58,7 +61,7 @@ const palette = JSON.stringify(Object.fromEntries(d.layers.filter((l) => l.class
               if (l.type === 'depth') return (
                 <p class="legend ramp" data-for={l.field}>
                   <span>near {fmt(c.min)}</span>
-                  <span class="bar" style={`background: linear-gradient(to right, ${INFERNO.join(', ')})`}></span>
+                  <span class="bar" style={`background: linear-gradient(to right, ${INFERNO.join(', ')}) right / ${barScale(c)}% 100% no-repeat`}></span>
                   <span>far {fmt(c.max)}</span>
                   <span class="none-key"><i></i>no reading</span>
                 </p>

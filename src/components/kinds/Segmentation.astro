@@ -102,7 +102,7 @@ const legend = (objs: Obj[]) => {
   /* Toolbar: "Hide masks" shows the photo alone; "Solid masks" is what a segmentation model outputs. */
   :global(.no-masks) svg { display: none; }
   :global(.solid) polygon { fill: var(--c); stroke: #000; stroke-opacity: 0.35; }
-  :global(.solid) .frame img { opacity: 0; }
+  :global(.solid:not(.no-masks)) .frame img { opacity: 0; }
   figcaption { padding: 10px 12px 12px; }
   .scene { margin: 0 0 8px; font-size: 0.78rem; text-transform: capitalize; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; font-size: 0.78rem; }

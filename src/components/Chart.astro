@@ -9,11 +9,17 @@ const { spec } = Astro.props;
     const t = document.documentElement.dataset.theme;
     return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   };
+  // Re-embedding on a theme change: finalize the previous view first so its listeners and timers go.
+  const views = new WeakMap<HTMLElement, Promise<{ finalize: () => void }>>();
   const render = () => {
     for (const el of document.querySelectorAll<HTMLElement>('figure.chart')) {
       const spec = JSON.parse(el.dataset.spec!);
       spec.background = 'transparent';
-      embed(el, spec, { actions: false, theme: isDark() ? 'dark' : undefined, renderer: 'svg' });
+      const prev = views.get(el);
+      const next = (prev ? prev.then((r) => r.finalize(), () => {}) : Promise.resolve()).then(() =>
+        embed(el, spec, { actions: false, theme: isDark() ? 'dark' : undefined, renderer: 'svg' }),
+      );
+      views.set(el, next);
     }
   };
   render();

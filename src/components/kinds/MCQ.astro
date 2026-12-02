@@ -12,9 +12,11 @@ const letters = 'ABCDEFGHIJ';
     const plain = !Array.isArray(raw) && !Array.isArray(raw?.text);
     const choices: string[] = Array.isArray(raw) ? raw : plain ? Object.values(raw) : raw.text;
     const keys: string[] | undefined = Array.isArray(raw) ? undefined : plain ? Object.keys(raw) : raw.label;
-    // Answer: ClassLabel int (MMLU), "3" (HellaSwag) or a key like "B" or "4" (ARC).
+    // Answer: ClassLabel int (MMLU), "3" (HellaSwag), a key like "B" or "4" (ARC), or a letter
+    // over a plain list.
     const a = r.row[d.answer];
-    const correct = keys ? keys.indexOf(String(a)) : Number(a);
+    const correct = keys ? keys.indexOf(String(a))
+      : typeof a === 'string' && /^[A-J]$/.test(a.trim()) ? letters.indexOf(a.trim()) : Number(a);
     return (
       <article class="card reveal-box" data-item hidden={i >= k}>
         {d.subject && <span class="tag">{String(r.row[d.subject]).replaceAll('_', ' ')}</span>}

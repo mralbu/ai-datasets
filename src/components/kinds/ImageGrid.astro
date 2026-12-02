@@ -34,7 +34,7 @@ const perClass = d.class_grid && d.label
     <div class:list={['grid-img', { thumbs: d.thumb }]}>
       {perClass.map((r) => (
         <figure>
-          <img class="pixelated" src={url(r.row[d.image].src)} width={r.row[d.image].width} height={r.row[d.image].height} style={imgStyle(r.row[d.image])} alt={lab(r)} loading="lazy" />
+          <img class:list={[{ pixelated: !d.thumb }]} src={url(r.row[d.image].src)} width={r.row[d.image].width} height={r.row[d.image].height} style={imgStyle(r.row[d.image])} alt={lab(r)} loading="lazy" />
           <figcaption>{lab(r)}</figcaption>
         </figure>
       ))}

@@ -2,8 +2,10 @@ import katex from 'katex';
 
 const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// $$…$$, \[…\], \(…\) and $…$ (an escaped \$ is a literal dollar sign).
-const MATH = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|(?<!\\)\$((?:\\\$|[^$])+?)\$/g;
+// $$…$$, \[…\], \(…\) and $…$ (an escaped \$ is a literal dollar sign). A $ opens math only after an
+// even run of backslashes (\\$x$ is a line break, then math); inside, a backslash and the character
+// after it are read as a pair, so \$ never closes the span.
+const MATH = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|(?<=(?:^|[^\\])(?:\\\\)*)\$((?:\\[\s\S]|[^\\$])+?)\$/g;
 
 /** Text with LaTeX math (as in the MATH dataset) to HTML, rendered at build time with KaTeX. */
 export function renderMath(text: string): string {

@@ -1,6 +1,6 @@
 ---
 // A tiny glimpse of the data, for catalog cards and timeline popovers.
-import { getSamples, memberNote, url, type Dataset } from '../lib/data';
+import { getSamples, labelOf, memberNote, url, type Dataset } from '../lib/data';
 import Grid from './kinds/Grid.astro';
 import SeriesPlot from './SeriesPlot.astro';
 import { seriesOf } from '../lib/series';
@@ -25,7 +25,7 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
   {!s && <span>Samples not fetched</span>}
   {s && imageField && (
     <div class:list={['strip', { photos: d.kind !== 'image' || d.thumb }]}>
-      {rows.slice(0, d.kind === 'image' && !d.thumb ? 8 : 4).map((r) => (
+      {rows.filter((r) => r.row[imageField]?.src).slice(0, d.kind === 'image' && !d.thumb ? 8 : 4).map((r) => (
         <img class="pixelated" src={url(r.row[imageField].src)} alt="" loading="lazy" />
       ))}
     </div>
@@ -35,7 +35,7 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
   {s && d.kind === 'retrieval' && <p>⌕ {snippet(r0[d.query])}</p>}
   {s && d.kind === 'preference' && <p>{snippet(String(r0[d.chosen]).replace(/^\s*Human:\s*/, ''))}</p>}
   {s && d.kind === 'record' && <p>{snippet(Object.values(r0).find((v) => typeof v === 'string'))}</p>}
-  {s && d.kind === 'audio' && <p class="mono">♪ {snippet(d.text ? r0[d.text] : [r0[d.label ?? '']].flat().join(', '), 110)}</p>}
+  {s && d.kind === 'audio' && <p class="mono">♪ {snippet(d.text ? r0[d.text] : d.label ? [r0[d.label]].flat().map((v) => labelOf(s, d.label!, v, rows[0])).join(', ') : '', 110)}</p>}
   {s && d.kind === 'code' && (d.prompt_lang === 'python'
     ? <code>{firstLine(String(r0[d.prompt]))}</code>
     : <p>{d.title && <code>{r0[d.title]}</code>} {snippet(r0[d.prompt], 110)}</p>)}

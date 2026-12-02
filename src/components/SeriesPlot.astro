@@ -25,7 +25,7 @@ const hover = compact ? undefined : JSON.stringify({
     {p.zero !== undefined && <line class="zero" x1="0" x2={W} y1={p.zero} y2={p.zero} />}
     {p.split !== undefined && <rect class="ahead" x={p.split} y="0" width={W - p.split} height={H} />}
     {p.band && <path class="band" d={p.band} />}
-    {p.lines.map((d, i) => <path class="line" d={d} style={i ? `opacity: ${0.75 - i * 0.15}` : undefined} />)}
+    {p.lines.map((d, i) => <path class="line" d={d} style={i ? `opacity: ${Math.max(0.25, 0.75 - i * 0.15)}` : undefined} />)}
     {p.future && <path class="future" d={p.future} />}
     {!compact && <line class="cross" x1="0" x2="0" y1="0" y2={H} />}
   </svg>
@@ -50,6 +50,7 @@ const hover = compact ? undefined : JSON.stringify({
     const fmt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 });
     const move = (e: PointerEvent) => {
       const r = svg.getBoundingClientRect();
+      if (!h.i.length || r.width === 0) return;
       const target = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (h.n - 1);
       let k = 0;
       for (let j = 1; j < h.i.length; j++) if (Math.abs(h.i[j] - target) < Math.abs(h.i[k] - target)) k = j;

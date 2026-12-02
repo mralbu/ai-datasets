@@ -9,20 +9,25 @@ const { d, rows, k } = Astro.props;
     const rawAns = r.row[d.answers];
     const ans: { text: string[]; answer_start: number[] } = Array.isArray(rawAns)
       ? { text: rawAns.map((a: any) => a.span_text ?? ''), answer_start: rawAns.map((a: any) => a.span_start ?? -1) }
-      : rawAns;
+      : rawAns ?? { text: [], answer_start: [] };
     const rawQ = r.row[d.question];
     const question = Array.isArray(rawQ) ? rawQ.map((q: any) => q.input_text ?? q).join(' / ') : rawQ;
-    const start = ans.answer_start[0];
-    const end = start + ans.text[0].length;
-    const variants = [...new Set(ans.text)];
+    const texts = ans.text ?? [];
+    const start = ans.answer_start?.[0];
+    // Unanswerable questions (SQuAD 2.0) and spans that weren't found (start -1) have nothing to mark.
+    const hasSpan = (texts[0]?.length ?? 0) > 0 && Number.isInteger(start) && start >= 0 && start < ctx.length;
+    const end = hasSpan ? start + texts[0].length : 0;
+    const variants = [...new Set(texts.filter(Boolean))];
     return (
       <article class="card reveal-box" data-item hidden={i >= k}>
         {d.title && <span class="tag">{String(r.row[d.title]).replaceAll('_', ' ')}</span>}
         <p class="q">{question}</p>
-        <p class="ctx">{ctx.slice(0, start)}<mark class="ans">{ctx.slice(start, end)}</mark>{ctx.slice(end)}</p>
+        {hasSpan
+          ? <p class="ctx">{ctx.slice(0, start)}<mark class="ans">{ctx.slice(start, end)}</mark>{ctx.slice(end)}</p>
+          : <p class="ctx">{ctx}</p>}
         <button type="button" data-reveal>Show answer span</button>
         <p class="answers muted">
-          Reference answers ({ans.text.length}): {variants.map((v, j) => <>{j > 0 && ' · '}<q>{v}</q></>)}
+          Reference answers ({texts.length}): {variants.length === 0 && 'none (unanswerable)'}{variants.map((v, j) => <>{j > 0 && ' · '}<q>{v}</q></>)}
         </p>
       </article>
     );

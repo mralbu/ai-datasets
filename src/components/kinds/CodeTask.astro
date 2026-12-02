@@ -45,5 +45,5 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
   details { margin-top: 8px; }
   article :global(pre) { margin: 6px 0; font-size: 0.82rem; max-height: 480px; }
   .prose { overflow-wrap: anywhere; font-size: 0.92rem; }
-  .prose + .more { display: block; }
+  .prose + .more:not([hidden]) { display: block; }
 </style>

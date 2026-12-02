@@ -136,6 +136,11 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
         el.hidden = !show.has(i);
         el.classList.remove('revealed', 'open');
         el.querySelectorAll('audio').forEach((a) => a.pause());
+        el.querySelectorAll('details[open]').forEach((x) => x.removeAttribute('open'));
+        el.querySelectorAll('[data-passage].open, [data-para].open').forEach((x) => {
+          x.classList.remove('open');
+          x.setAttribute('aria-expanded', 'false');
+        });
       });
       // Show the picked items in a new random order, not dataset order.
       const parent = items[0].parentElement!;

@@ -16,7 +16,8 @@ export interface Series {
 }
 
 const num = (v: unknown): number | null => {
-  const x = typeof v === 'string' ? Number(v) : v;
+  // Number('') is 0, so a blank cell would plot as a real zero.
+  const x = typeof v === 'string' ? (v.trim() === '' ? null : Number(v)) : v;
   return typeof x === 'number' && Number.isFinite(x) ? x : null;
 };
 
@@ -135,12 +136,22 @@ export function plot(sr: Series, W = 1000, H = 100, maxBuckets = 500): Plot {
   const buckets = Math.min(maxBuckets, n);
   if (n > maxBuckets * 1.5) {
     const size = n / buckets;
-    const top: string[] = [], bot: string[] = [];
+    // The min–max band, one polygon per run of non-empty buckets so it doesn't bridge gaps.
+    const bands: string[] = [];
+    let top: string[] = [], bot: string[] = [];
+    const closeBand = () => {
+      if (top.length > 1) bands.push(`M${top.join('L')}L${bot.join('L')}Z`);
+      top = []; bot = [];
+    };
     out.lines = sr.channels.map((ch) => {
       let d = '', pen = false;
       for (let b = 0; b < buckets; b++) {
         const seg = ch.slice(Math.floor(b * size), Math.floor((b + 1) * size)).filter((v): v is number => v !== null);
-        if (!seg.length) { pen = false; continue; }
+        if (!seg.length) {
+          pen = false;
+          if (ch === sr.channels[0]) closeBand();
+          continue;
+        }
         const mean = seg.reduce((a, c) => a + c, 0) / seg.length;
         const x = f(X((b + 0.5) * size));
         d += `${pen ? 'L' : 'M'}${x} ${f(Y(mean))}`;
@@ -150,17 +161,20 @@ export function plot(sr: Series, W = 1000, H = 100, maxBuckets = 500): Plot {
           bot.unshift(`${x} ${f(Y(Math.min(...seg)))}`);
         }
       }
+      if (ch === sr.channels[0]) closeBand();
       return d;
     });
-    if (top.length > 1) out.band = `M${top.join('L')}L${bot.join('L')}Z`;
+    if (bands.length) out.band = bands.join('');
   } else {
     out.lines = sr.channels.map((ch) => linePath(ch));
   }
-  if (fut.length) {
+  if (fut.length && n > 0) {
     // Join the forecast to the last point of history so the dashes continue the line.
     const last = sr.channels[0]?.[n - 1] ?? null;
     out.future = linePath([last, ...fut], n - 1);
     out.split = f(X(n - 1));
+  } else if (fut.length) {
+    out.future = linePath(fut);
   }
   if (lo < 0 && hi > 0) out.zero = f(Y(0));
 
