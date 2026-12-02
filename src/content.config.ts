@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { TAGS, type Tag } from './lib/tags';
 
-const link = z.object({ title: z.string(), url: z.string().url() });
+const link = z.object({ title: z.string(), url: z.url() });
 
 // How samples are rendered. Field names refer to columns in the Hugging Face dataset.
 const display = z.discriminatedUnion('kind', [
@@ -174,17 +174,17 @@ const datasets = defineCollection({
     labels: z.string(),
     license: z.string(),
     paper: link.optional(),
-    homepage: z.string().url().optional(),
+    homepage: z.url().optional(),
     why: z.string(),
     trivia: z.array(z.string()).default([]),
     config_notes: z.record(z.string(), z.string()).default({}),
     // Related datasets: link to Hugging Face (hf), or a homepage (url) when there is no HF copy,
     // plus id when the dataset also has a page on this site.
     lineage: z
-      .array(z.object({ name: z.string(), note: z.string().optional(), hf: z.string().optional(), url: z.string().url().optional(), id: z.string().optional() }))
+      .array(z.object({ name: z.string(), note: z.string().optional(), hf: z.string().optional(), url: z.url().optional(), id: z.string().optional() }))
       .default([]),
     landmark_papers: z
-      .array(z.object({ title: z.string(), year: z.number().int(), url: z.string().url() }))
+      .array(z.object({ title: z.string(), year: z.number().int(), url: z.url() }))
       .default([]),
     source: z.object({
       hf: z.string(),
@@ -241,8 +241,8 @@ const papers = defineCollection({
       authors: z.string(),
       category,
       arxiv: z.string().regex(/^\d{4}\.\d{4,5}$/).optional(), // gives the arXiv and alphaXiv links
-      url: z.string().url().optional(), // canonical page, for papers that are not on arXiv
-      pdf: z.string().url().optional(), // direct PDF for the first-page image (scripts/papers.py), when not on arXiv
+      url: z.url().optional(), // canonical page, for papers that are not on arXiv
+      pdf: z.url().optional(), // direct PDF for the first-page image (scripts/papers.py), when not on arXiv
       one_liner: z.string(),
       idea: z.string(), // the key idea, in a few plain sentences
       result: z.string(), // the headline result, with numbers
