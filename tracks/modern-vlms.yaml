@@ -5,7 +5,7 @@ intro: >-
   Modern vision–language models grew out of a fast series of simplifications. Web-scale
   contrastive training gave vision encoders open-vocabulary features; adapters plugged frozen
   encoders into frozen LLMs; a plain projection with instruction tuning replaced the adapters;
-  unfreezing and dynamic resolution made small VLMs read documents; and fully open human data
+  a sigmoid loss made sharper encoders; unfreezing and dynamic resolution made small VLMs read documents; and fully open human data
   rivalled proprietary models.
 datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
 steps:
@@ -17,8 +17,10 @@ steps:
     note: Flamingo's cross-attention added billions of trainable parameters tied to one LLM; a 188M-parameter Q-Former bridged off-the-shelf frozen encoders and LLMs far more cheaply.
   - paper: llava
     note: BLIP-2's multi-stage Q-Former was complex and not tuned for chat; a plain linear projection plus GPT-4-written visual instructions set the minimal ViT-plus-LLM recipe.
+  - paper: siglip
+    note: LLaVA reused CLIP, whose softmax loss needed huge synchronized batches; scoring each image–caption pair with a sigmoid trained stronger encoders on far less hardware.
   - paper: paligemma
-    note: LLaVA froze a low-resolution CLIP encoder; pairing SigLIP with Gemma, training everything and scaling to 896px made a 3B model a strong base for transfer.
+    note: LLaVA-style models kept their encoder frozen; pairing SigLIP with Gemma, training everything and scaling to 896px made a 3B model a strong base for transfer.
   - paper: qwen2-vl
     note: Square inputs like PaliGemma's squashed aspect ratios and capped detail; dynamic resolution and multimodal RoPE let one model read any image size, documents and video.
   - paper: molmo
