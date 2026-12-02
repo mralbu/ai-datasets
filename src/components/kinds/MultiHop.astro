@@ -25,7 +25,7 @@ const paragraphs = (r: SampleRow) => {
         <p class="q">{r.row[d.question]}</p>
         <ol class="paras">
           {ps.map((p) => (
-            <li class:list={{ gold: p.gold }} data-para>
+            <li class:list={{ gold: p.gold }} data-para tabindex="0" role="button" aria-expanded="false">
               <span class="t">{p.title}</span>
               <span class="body">{p.sents.map((s, j) => (p.marks[j] ? <mark>{s}</mark> : s))}</span>
             </li>
@@ -42,7 +42,14 @@ const paragraphs = (r: SampleRow) => {
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-para]').forEach((li) => li.addEventListener('click', () => li.classList.toggle('open')));
+  // Click, Enter or Space opens the whole text.
+  document.querySelectorAll<HTMLElement>('[data-para]').forEach((li) => {
+    const flip = () => li.setAttribute('aria-expanded', String(li.classList.toggle('open')));
+    li.addEventListener('click', flip);
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+  });
 </script>
 
 <style>

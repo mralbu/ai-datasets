@@ -29,7 +29,7 @@ const passagesOf = (r: SampleRow) => {
         </p>
         <ol class="passages">
           {ps.map((p) => (
-            <li class:list={{ sel: p.sel }} data-passage>
+            <li class:list={{ sel: p.sel }} data-passage tabindex="0" role="button" aria-expanded="false">
               {p.url && <span class="src">{host(p.url)}</span>}
               <span class="txt">{p.text}</span>
             </li>
@@ -48,10 +48,14 @@ const passagesOf = (r: SampleRow) => {
 </div>
 
 <script>
-  // Passages are clamped to three lines; a click shows the whole text.
-  document.querySelectorAll<HTMLElement>('[data-passage]').forEach((li) =>
-    li.addEventListener('click', () => li.classList.toggle('open')),
-  );
+  // Passages are clamped to three lines; a click (or Enter/Space) shows the whole text.
+  document.querySelectorAll<HTMLElement>('[data-passage]').forEach((li) => {
+    const flip = () => li.setAttribute('aria-expanded', String(li.classList.toggle('open')));
+    li.addEventListener('click', flip);
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+  });
 </script>
 
 <style>
