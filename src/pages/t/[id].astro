@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import Preview from '../../components/Preview.astro';
 import { existsSync } from 'node:fs';
+import path from 'node:path';
 import {
   checkTrack, getDatasets, getPapers, getTracks, MODALITIES, trackTimeline, url, type Track,
 } from '../../lib/data';
@@ -23,7 +24,7 @@ const items = trackTimeline(t, dsById, pById);
 const steps = items.flatMap((it) => (it.kind === 'paper' ? [it] : []));
 const years = items.map((it) => it.year);
 const page1 = (id: string) =>
-  existsSync(new URL(`../../../public/papers/${id}.webp`, import.meta.url)) ? url(`/papers/${id}.webp`) : undefined;
+  existsSync(path.resolve(process.cwd(), 'public/papers', `${id}.webp`)) ? url(`/papers/${id}.webp`) : undefined;
 // For the side list: which steps use each of the track's datasets.
 const trackDs = items.flatMap((it) => (it.kind === 'dataset' ? [it.ds] : []));
 const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.step);
