@@ -1,0 +1,23 @@
+title: "Time Series Analysis: Forecasting and Control"
+short: Box–Jenkins (ARIMA)
+year: 1970
+venue: Holden-Day (book)
+authors: George E. P. Box, Gwilym M. Jenkins
+category: timeseries
+url: https://search.worldcat.org/title/98158
+one_liner: The book that turned forecasting into a recipe, ARIMA, and named the airline model after its most famous series.
+idea: >-
+  Make a series stationary by differencing it, then describe what is left with autoregressive terms
+  (its own past) and moving-average terms (past shocks), seasonal versions included. Choose the
+  model in a fixed cycle: identify candidates from the autocorrelations, estimate them, check the
+  residuals, and repeat until they look like noise.
+result: >-
+  On the log of Series G, 144 monthly airline passenger counts, a seasonal ARIMA(0,1,1)×(0,1,1)₁₂
+  with just two parameters captures twelve years of growth and seasonality. It is still called the
+  "airline model".
+why: >-
+  Before Box and Jenkins, forecasting was a collection of special-purpose methods. Their book gave a
+  general family of models and a step-by-step way to pick one, and ARIMA stayed the default
+  forecasting baseline for half a century. Neural forecasters are still compared against it.
+datasets: [airline-passengers]
+builds_on: [yule-1927]

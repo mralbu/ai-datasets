@@ -1,0 +1,26 @@
+title: Forecasting
+categories: [timeseries]
+one_liner: From two coefficients fitted to sunspots to pretrained models that forecast series they have never seen.
+intro: >-
+  Forecasting began with one equation per series and spent decades as statistics' territory.
+  ARIMA turned it into a recipe; neural models learned across thousands of series and then beat the
+  M4 competition outright; Transformers stretched the horizon and were briefly beaten by linear
+  models; and pretraining on many datasets made zero-shot forecasting work.
+datasets: [sunspots, airline-passengers, electricity, m4, ett]
+steps:
+  - paper: yule-1927
+    note: Treated a series as driven by its own recent past plus random shocks, with two coefficients fitted to sunspot numbers.
+  - paper: box-jenkins
+    note: Autoregression alone could not handle trend or seasonality; differencing, moving-average terms and a fixed fitting routine made ARIMA a recipe.
+  - paper: deepar
+    note: ARIMA fitted one model per series; one recurrent network trained across thousands of related series shared what it learned and forecast distributions.
+  - paper: n-beats
+    standalone: true
+    note: Neural forecasters still lost to statistical hybrids in the M4 competition; a pure stack of fully connected blocks beat the winner.
+  - paper: informer
+    standalone: true
+    note: Recurrent models could not look far ahead and full attention was too costly; sparse attention made forecasts hundreds of steps out practical.
+  - paper: patchtst
+    note: Simple linear models then beat these Transformers; feeding each channel's patches as tokens, like words, put Transformers back on top.
+  - paper: chronos
+    note: Every model so far was trained on the data it forecast; a T5 language model trained on tokenized series forecasts new ones zero-shot.

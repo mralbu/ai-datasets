@@ -129,7 +129,7 @@ export function trackTimeline(track: Track, dsById: Map<string, Dataset>, pById:
 
 const warnedTracks = new Set<string>();
 
-/** Soft build-time check: warn when a track step has no builds_on link to any earlier step. */
+/** Soft build-time check: warn when a track step has no builds_on link to any earlier step (unless marked standalone). */
 export function checkTrackBuildsOn(track: Track, pById: Map<string, Paper>): void {
   if (warnedTracks.has(track.id)) return;
   warnedTracks.add(track.id);
@@ -137,7 +137,7 @@ export function checkTrackBuildsOn(track: Track, pById: Map<string, Paper>): voi
   for (const [i, step] of track.data.steps.entries()) {
     const pid = step.paper.id;
     const p = pById.get(pid);
-    if (i > 0 && p && !p.data.builds_on.some((b) => seen.has(b.id))) {
+    if (i > 0 && p && !step.standalone && !p.data.builds_on.some((b) => seen.has(b.id))) {
       console.warn(`[tracks/${track.id}] step ${i + 1} (${pid}) has no builds_on link to any earlier step in this track`);
     }
     seen.add(pid);

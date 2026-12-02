@@ -199,7 +199,10 @@ reading order, filtering `/timeline?track=<id>` (with its datasets woven in auto
 `/papers?track=<id>`. Keep `steps` linear (never re-sorted by year, so same-year papers stay in
 editorial order) and keep each `note` to one sentence on what the previous step left open and what
 changed—don't repeat the paper's `idea` or `why`. At build time, Astro warns if a step after the
-first has no `builds_on` link to an earlier step in the track.
+first has no `builds_on` link to an earlier step in the track. Mark a step `standalone: true` when it
+answers what the previous step left open without being its direct descendant: Foundations
+techniques (which keep `builds_on` empty by rule) or a rival approach (Whisper after HuBERT). Use it
+sparingly; a track whose steps are mostly standalone is a list, not a history.
 
 ```yaml
 title: Modern LLMs
@@ -212,6 +215,7 @@ steps:
     note: …                         # one sentence: what changed from what came before
   - paper: gpt-3
     note: …
+    # standalone: true              # optional, for steps with no builds_on link; see above
 ```
 
 ## Deploy

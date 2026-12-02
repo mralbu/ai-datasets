@@ -1,0 +1,23 @@
+title: "Deep Speech 2: End-to-End Speech Recognition in English and Mandarin"
+short: Deep Speech 2
+year: 2015
+venue: ICML 2016
+authors: Dario Amodei, Rishita Anubhai, Eric Battenberg, Carl Case, Jared Casper, Bryan Catanzaro, et al. (Baidu Research)
+category: audio
+arxiv: "1512.02595"
+one_liner: One neural network, trained end to end on thousands of hours, replaces the speech recognition pipeline in two very different languages.
+idea: >-
+  Map spectrograms straight to characters with convolutional layers, a deep stack of bidirectional
+  recurrent layers and the CTC loss, with no phonemes or pronunciation dictionary. Batch normalization
+  in the recurrent layers, sorting the first epoch by utterance length, and heavily optimized GPU
+  training made it possible to train on roughly 12,000 hours of English and 9,400 of Mandarin.
+result: >-
+  5.33% word error rate on LibriSpeech test-clean, against 5.83% for crowd workers, and 13.25% on
+  test-other, against 12.69%.
+why: >-
+  Speech recognition had been built from separately trained acoustic models, pronunciation lexicons
+  and language models. Deep Speech 2 showed that one network plus data and compute could match
+  people on read speech and carry over to Mandarin with few changes, the end-to-end approach every
+  later system took.
+datasets: [librispeech]
+builds_on: [batch-norm]

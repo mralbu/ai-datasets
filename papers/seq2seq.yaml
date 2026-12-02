@@ -1,0 +1,22 @@
+title: Sequence to Sequence Learning with Neural Networks
+short: Seq2seq
+year: 2014
+venue: NeurIPS 2014
+authors: Ilya Sutskever, Oriol Vinyals, Quoc V. Le
+category: text
+arxiv: "1409.3215"
+one_liner: One network reads a sentence, another writes its translation, with no hand-built rules in between.
+idea: >-
+  A deep LSTM reads the source sentence word by word and compresses it into a single fixed-size
+  vector; a second LSTM generates the translation from that vector, one word at a time. Feeding the
+  source sentence in reverse order put the first words of each sentence close together and made
+  training much easier.
+result: >-
+  On WMT'14 English–French an ensemble of five LSTMs reached 34.8 BLEU, above a phrase-based system's
+  33.3, and 36.5 when used to rescore that system's candidates, close to the best published 37.0.
+why: >-
+  Machine translation had been a pipeline of aligned phrases, reordering rules and language models.
+  Seq2seq showed that a general network trained end to end could compete, and its encoder–decoder
+  shape became the template for translation, summarization and speech recognition. Its single
+  fixed-length vector was also the bottleneck that attention was invented to remove.
+datasets: [wmt14]

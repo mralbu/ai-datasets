@@ -1,0 +1,21 @@
+title: "Conformer: Convolution-augmented Transformer for Speech Recognition"
+short: Conformer
+year: 2020
+venue: Interspeech 2020
+authors: Anmol Gulati, James Qin, Chung-Cheng Chiu, Niki Parmar, Yu Zhang, Jiahui Yu, Wei Han, Shibo Wang, Zhengdong Zhang, Yonghui Wu, Ruoming Pang
+category: audio
+arxiv: "2005.08100"
+one_liner: Self-attention for the whole utterance plus convolution for the fine detail, in one block that became the standard speech encoder.
+idea: >-
+  Self-attention sees the whole utterance but is weak at local patterns; convolutions are the
+  reverse. Each Conformer block puts a self-attention module and a convolution module between two
+  half-step feed-forward layers, so the encoder models both global context and local acoustics.
+result: >-
+  2.1% / 4.3% word error rate on LibriSpeech test-clean / test-other without a language model and
+  1.9% / 3.9% with one; a 10M-parameter version reached 2.7% / 6.3%.
+why: >-
+  Recurrent encoders were slow to train and pure Transformers missed local acoustic detail. The
+  Conformer block fixed both in a few lines, set the LibriSpeech record, and became the default
+  encoder in production and open-source speech recognizers.
+datasets: [librispeech]
+builds_on: [transformer]

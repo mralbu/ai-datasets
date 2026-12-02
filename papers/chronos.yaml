@@ -1,0 +1,22 @@
+title: "Chronos: Learning the Language of Time Series"
+short: Chronos
+year: 2024
+venue: TMLR 2024
+authors: Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen, Xiyuan Zhang, Pedro Mercado, Huibin Shen, Oleksandr Shchur, et al.
+category: timeseries
+arxiv: "2403.07815"
+one_liner: Turn numbers into tokens, train an unmodified language model on them, and forecast series it has never seen.
+idea: >-
+  Scale each series by its mean and round the values into 4,096 bins, so a series becomes a sequence
+  of tokens. Train off-the-shelf T5 models on many public datasets plus synthetic series from
+  Gaussian processes, with the usual next-token loss; sampled tokens give probabilistic forecasts.
+result: >-
+  Models from 20M to 710M parameters beat local statistical models and task-specific deep models on
+  15 datasets seen in training (including electricity and M4), and on 27 unseen ones (including ETT)
+  matched models trained on each dataset, with no training at all.
+why: >-
+  Until Chronos, a forecaster was trained on the series it had to forecast. Chronos and its
+  contemporaries showed a single pretrained model could forecast new series zero-shot, as language
+  models answer new questions, and made pretrained forecasting a practical default.
+datasets: [electricity, m4, ett]
+builds_on: [t5, deepar]

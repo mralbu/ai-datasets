@@ -1,0 +1,23 @@
+title: Speech recognition
+categories: [audio]
+one_liner: From one network replacing a hand-built pipeline to a single model that transcribes almost anything.
+intro: >-
+  Speech recognizers were pipelines of acoustic models, pronunciation dictionaries and language
+  models until one end-to-end network matched people on read speech. Encoders then combined
+  attention with convolution, self-supervised pretraining cut the need for transcripts to minutes,
+  and weak supervision at web scale traded LibriSpeech records for robustness everywhere else.
+datasets: [librispeech]
+steps:
+  - paper: deep-speech-2
+    note: Replaced phonemes and pronunciation dictionaries with one network trained end to end on about 12,000 hours of transcribed English.
+  - paper: conformer
+    standalone: true
+    note: Recurrent networks were slow and attention alone missed fine local detail; putting convolution inside Transformer blocks captured both.
+  - paper: wav2vec2
+    standalone: true
+    note: These models still needed thousands of transcribed hours; pretraining on unlabeled audio cut that to as little as ten minutes.
+  - paper: hubert
+    note: wav2vec 2.0 learned its targets jointly with the model; predicting fixed clusters of masked frames, refined over rounds, matched or beat it.
+  - paper: whisper
+    standalone: true
+    note: Models fine-tuned on LibriSpeech broke on accents and noise; training on 680,000 hours of web transcripts made one model robust without fine-tuning.

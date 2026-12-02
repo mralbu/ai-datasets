@@ -271,6 +271,9 @@ const tracks = defineCollection({
         z.object({
           paper: reference('papers'),
           note: z.string(), // one sentence: what the previous step left open, and what this one changed
+          // The step answers the problem the previous one left open without citing it as lineage
+          // (Foundations techniques, rival approaches). Skips the builds_on warning; use sparingly.
+          standalone: z.boolean().default(false),
         }),
       )
       .min(2),

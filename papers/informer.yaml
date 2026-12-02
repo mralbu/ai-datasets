@@ -1,0 +1,22 @@
+title: "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting"
+short: Informer
+year: 2020
+venue: AAAI 2021
+authors: Haoyi Zhou, Shanghang Zhang, Jieqi Peng, Shuai Zhang, Jianxin Li, Hui Xiong, Wancai Zhang
+category: timeseries
+arxiv: "2012.07436"
+one_liner: A Transformer made cheap enough to forecast hundreds of steps ahead, and the paper that introduced the ETT dataset.
+idea: >-
+  Full self-attention costs grow with the square of the input length, too much for long histories.
+  ProbSparse attention lets only the few queries with sharply peaked attention do the full
+  computation, attention "distilling" halves the sequence between layers, and the decoder emits the
+  whole forecast in one pass instead of step by step.
+result: >-
+  Attention cost dropped from O(L²) to O(L log L). On ETT, electricity load and weather, Informer beat
+  ARIMA, Prophet, DeepAR, LSTM models and earlier efficient Transformers at horizons up to 960 steps.
+why: >-
+  Informer framed long-horizon forecasting as its own problem, won the AAAI 2021 best paper award,
+  and its ETT data and benchmark settings became the standard test for the long series of
+  Transformer forecasters that followed.
+datasets: [ett, electricity]
+builds_on: [transformer]

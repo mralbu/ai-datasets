@@ -1,0 +1,24 @@
+title: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+short: T5
+year: 2019
+venue: JMLR 2020
+authors: Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, Peter J. Liu
+category: text
+arxiv: "1910.10683"
+one_liner: Every language task written as text in, text out, and a careful study of which pretraining choices actually matter.
+idea: >-
+  Cast every task, from translation to classification to question answering, as feeding the model
+  a string with a task prefix ("summarize:", "translate English to German:") and training it to
+  produce a string. With one encoder–decoder Transformer and one loss, compare pretraining
+  objectives, architectures, data sets and fine-tuning strategies one at a time, then scale the best
+  recipe up to 11 billion parameters on C4, a new cleaned crawl of the web.
+result: >-
+  The 11B model set records on GLUE (90.3), SuperGLUE (88.9, against a human baseline of 89.8),
+  SQuAD and CNN/DailyMail summarization.
+why: >-
+  After BERT, new pretraining methods appeared monthly and were hard to compare. T5 tested them
+  head to head under one setup, settled on span corruption as the objective, and released C4 and its
+  models. The text-to-text framing became the way instruction-tuned models are trained, and C4
+  became a standard pretraining corpus.
+datasets: [c4, glue, superglue, squad, cnn-dailymail, wmt14]
+builds_on: [transformer, bert]

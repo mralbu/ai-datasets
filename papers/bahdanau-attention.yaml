@@ -19,3 +19,4 @@ why: >-
   windows into what a neural network was doing. Three years later the Transformer kept the
   attention and dropped the recurrent network.
 datasets: [wmt14]
+builds_on: [seq2seq]

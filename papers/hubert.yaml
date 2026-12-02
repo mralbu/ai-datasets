@@ -1,0 +1,22 @@
+title: "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units"
+short: HuBERT
+year: 2021
+venue: IEEE/ACM Transactions on Audio, Speech, and Language Processing 2021
+authors: Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, Abdelrahman Mohamed
+category: audio
+arxiv: "2106.07447"
+one_liner: BERT for speech, with targets made by clustering the audio first.
+idea: >-
+  Speech has no vocabulary to predict, so make one: cluster audio frames with k-means (first on
+  MFCC features, later on the model's own features) and train a Transformer to predict the cluster
+  of each masked frame, with the loss only on masked frames. Each round of re-clustering gives
+  better targets.
+result: >-
+  Matched or beat wav2vec 2.0 on LibriSpeech fine-tuning with 10 minutes to 960 hours of labels; a
+  1-billion-parameter model cut word errors by up to 19% and 13% relative on dev-other and test-other.
+why: >-
+  HuBERT made masked prediction work for continuous audio with a simple offline step instead of a
+  contrastive loss. Its discrete units went on to serve as tokens for speech generation and
+  textless language models, not only for recognition.
+datasets: [librispeech]
+builds_on: [wav2vec2, bert]

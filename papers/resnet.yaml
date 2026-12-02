@@ -18,4 +18,4 @@ why: >-
   Residual connections fixed that with almost no extra cost, and they are now in nearly every deep
   architecture, including every Transformer. It is one of the most cited papers in all of science.
 datasets: [imagenet, cifar10, coco]
-builds_on: [alexnet]
+builds_on: [alexnet, batch-norm]

@@ -1,0 +1,20 @@
+title: Pretrain, then fine-tune
+categories: [text]
+one_liner: From learning translation end to end to one pretrained model that treats every task as text in, text out.
+intro: >-
+  Neural NLP started with translation: one network reading a sentence, another writing it out.
+  Attention removed the fixed-size bottleneck between them, the Transformer removed recurrence, and
+  BERT showed one model pretrained on unlabeled text could be fine-tuned for almost any task. T5
+  then compared the recipes head to head and cast every task as text-to-text.
+datasets: [wmt14, squad, glue, superglue, c4, cnn-dailymail]
+steps:
+  - paper: seq2seq
+    note: Showed one network could read a sentence and write its translation, squeezing the source into a single fixed-length vector.
+  - paper: bahdanau-attention
+    note: That single vector became a bottleneck on long sentences; letting the decoder attend over every source word removed it.
+  - paper: transformer
+    note: Recurrence still forced word-by-word computation; attention alone, with no recurrence, trained in parallel and translated better.
+  - paper: bert
+    note: Each task still trained its own model; pretraining one bidirectional encoder on unlabeled text, then fine-tuning, set records on GLUE and SQuAD.
+  - paper: t5
+    note: Pretraining recipes multiplied and were hard to compare; casting every task as text-to-text on the new C4 corpus tested them head to head.

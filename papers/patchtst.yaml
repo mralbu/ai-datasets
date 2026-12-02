@@ -1,0 +1,21 @@
+title: "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers"
+short: PatchTST
+year: 2022
+venue: ICLR 2023
+authors: Yuqi Nie, Nam H. Nguyen, Phanwadee Sinthong, Jayant Kalagnanam
+category: timeseries
+arxiv: "2211.14730"
+one_liner: Cut each series into patches and treat them like words, and Transformers forecast better than the linear models that had just beaten them.
+idea: >-
+  Instead of one token per time step, split each series into short patches (16 steps, say) and embed
+  each patch as a token, as ViT does with image patches. Forecast every channel of a multivariate
+  series separately with the same shared Transformer ("channel independence").
+result: >-
+  Across ETT, electricity, traffic and weather, PatchTST cut mean squared error by 21% on average
+  against the best earlier Transformer forecasters, and beat the simple linear baselines too.
+why: >-
+  In 2022 a one-layer linear model had outperformed Informer and its successors, and the field asked
+  whether Transformers were useful for forecasting at all. PatchTST answered yes, with the right
+  tokens, and patching became the standard input format for time series foundation models.
+datasets: [ett, electricity]
+builds_on: [informer, vit, transformer]
