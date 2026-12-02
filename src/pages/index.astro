@@ -67,19 +67,26 @@ const counts = Object.fromEntries(groups.map((g) => [g.m, g.items.length]));
     banner.hidden = false;
     banner.querySelector('[data-tag-name]')!.textContent = names[tag];
     for (const g of document.querySelectorAll<HTMLElement>('[data-group]')) {
-      let any = false;
+      let n = 0;
       for (const slot of g.querySelectorAll<HTMLElement>('.card-slot')) {
         const entry = slot.querySelector<HTMLElement>('.entry');
         const on = (entry?.dataset.tags ?? '').split(' ').includes(tag);
         slot.classList.toggle('off-tag', !on);
-        any ||= on;
+        if (on) n++;
       }
-      g.classList.toggle('off-tag', !any);
+      g.classList.toggle('off-tag', !n);
+      // The category chips count only the tagged datasets; categories without any are hidden.
+      const chip = document.querySelector<HTMLElement>(`[data-cat-filter] [data-toggle="${g.dataset.m}"]`);
+      if (chip) {
+        chip.style.display = n ? '' : 'none';
+        chip.querySelector('.n')!.textContent = String(n);
+      }
       // Show all matching tagged datasets without requiring an extra click.
       g.classList.add('expanded');
       const bar = g.querySelector<HTMLElement>('.fold-bar');
       if (bar) bar.hidden = true;
     }
+    window.dispatchEvent(new Event('categoryfilter:sync'));
   }
 
   // Per-category foldable limit (6 cards initially, expandable with the bottom button).

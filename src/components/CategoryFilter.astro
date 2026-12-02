@@ -34,16 +34,23 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
     const items = [...document.querySelectorAll<HTMLElement>('[data-filter-item]')];
     const keys = toggles.map((t) => t.dataset.toggle!);
 
+    // A page may hide chips that have nothing to show (timeline modes); those keep
+    // their pressed state but don't count toward "all" or "none selected".
+    const shown = (t: HTMLButtonElement) => t.style.display !== 'none' && !t.hidden;
     const current = () =>
       new Set(toggles.filter((t) => t.getAttribute('aria-pressed') === 'true').map((t) => t.dataset.toggle!));
+    const sync = (on: Set<string>) => {
+      const visible = toggles.filter(shown).map((t) => t.dataset.toggle!);
+      const all = visible.every((k) => on.has(k));
+      resets[0].hidden = all;
+      hint.hidden = !all;
+      empty.hidden = visible.some((k) => on.has(k));
+      history.replaceState(null, '', location.pathname + location.search + (on.size === keys.length ? '' : `#${[...on].join(',')}`));
+    };
     const apply = (on: Set<string>) => {
       toggles.forEach((t) => t.setAttribute('aria-pressed', String(on.has(t.dataset.toggle!))));
       items.forEach((el) => (el.hidden = !on.has(el.dataset.m!)));
-      const all = on.size === keys.length;
-      resets[0].hidden = all;
-      hint.hidden = !all;
-      empty.hidden = on.size > 0;
-      history.replaceState(null, '', location.pathname + location.search + (all ? '' : `#${[...on].join(',')}`));
+      sync(on);
       window.dispatchEvent(new CustomEvent('categoryfilter', { detail: on }));
     };
     const toggle = (k: string) => {
@@ -53,8 +60,13 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
     };
     const solo = (k: string) => {
       const on = current();
-      apply(on.size === 1 && on.has(k) ? new Set(keys) : new Set([k]));
+      const visibleOn = toggles.filter((t) => shown(t) && on.has(t.dataset.toggle!));
+      if (visibleOn.length === 1 && on.has(k)) return apply(new Set(keys));
+      // Hidden chips keep their state, so they come back as they were.
+      apply(new Set([k, ...toggles.filter((t) => !shown(t) && on.has(t.dataset.toggle!)).map((t) => t.dataset.toggle!)]));
     };
+    // Pages that hide or show chips ask for the reset/hint/empty state to be recomputed.
+    window.addEventListener('categoryfilter:sync', () => sync(current()));
 
     // A single click waits briefly to see if it becomes a double-click, so a
     // double-click doesn't flash items off and on. Keyboard (detail 0) is immediate.

@@ -264,7 +264,8 @@ const tracksPayload = Object.fromEntries(
       decades.forEach((h) => {
         h.hidden = !allItems.some((li) => !li.hidden && li.dataset.decade === h.dataset.decade);
       });
-      if (catEmpty) catEmpty.hidden = on.size > 0;
+      if (catEmpty) catEmpty.hidden = catChips.some((c) => c.style.display !== 'none' && on.has(c.dataset.toggle!));
+      window.dispatchEvent(new Event('categoryfilter:sync'));
     }
     updateUrl();
   }
