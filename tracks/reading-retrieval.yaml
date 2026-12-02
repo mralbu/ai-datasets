@@ -2,12 +2,12 @@ title: Reading and retrieval
 categories: [text]
 one_liner: From models that find the answer in a given paragraph to models that search Wikipedia before they answer.
 intro: >-
-  Question answering began as reading comprehension: given a paragraph, point to the answer. Hand-
-  built attention readers mastered SQuAD, then one pretrained model fine-tuned for the task beat
-  them all. Answering without a given paragraph needed search: learned dense retrieval beat
+  Question answering began as reading comprehension: given a paragraph, point to the answer.
+  Hand-built attention readers mastered SQuAD, then one pretrained model fine-tuned for the task
+  beat them all. Answering without a given paragraph needed search: learned dense retrieval beat
   keyword search, and a generator that retrieves passages before writing gave the approach its
   name.
-datasets: [squad, cnn-dailymail, glue, natural-questions, ms-marco]
+datasets: [squad, cnn-dailymail, natural-questions, ms-marco]
 steps:
   - paper: bidaf
     note: Set the pattern of the SQuAD era, a task-specific reader where question and passage attend to each other before it points to the answer.

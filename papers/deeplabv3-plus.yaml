@@ -20,4 +20,4 @@ why: >-
   into one clean, fast architecture that became the default production baseline for convolutional
   segmentation for years.
 datasets: [pascal-voc, cityscapes]
-builds_on: [fcn, pspnet, resnet]
+builds_on: [fcn, deeplab, pspnet, resnet]

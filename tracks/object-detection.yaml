@@ -1,6 +1,6 @@
 title: Object detection
 categories: [vision]
-one_liner: From slow sliding proposals on PASCAL VOC to end-to-end Transformer set prediction on COCO.
+one_liner: From slow region proposals on PASCAL VOC to end-to-end Transformer set prediction on COCO.
 intro: >-
   Finding every object in an image and boxing it tightly took a decade of shedding hand-crafted
   scaffolding. Deep features first won on top of external region proposals, then

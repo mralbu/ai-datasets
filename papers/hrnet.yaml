@@ -12,7 +12,7 @@ idea: >-
   across the depth of the network, then concatenate all four upsampled streams at the end for dense
   pixel prediction.
 result: >-
-  81.1% mIoU on Cityscapes val (81.6% on test) with HRNetV2-W48 trained only on fine annotations,
+  81.1% mIoU on Cityscapes val with HRNetV2-W48 trained only on fine annotations,
   alongside top marks on COCO human pose estimation and object detection.
 why: >-
   Standard vision backbones were built for image classification: they shrink the image down to a

@@ -7,8 +7,8 @@ category: timeseries
 arxiv: "2403.07815"
 one_liner: Turn numbers into tokens, train an unmodified language model on them, and forecast series it has never seen.
 idea: >-
-  Scale each series by its mean and round the values into 4,096 bins, so a series becomes a sequence
-  of tokens. Train off-the-shelf T5 models on many public datasets plus synthetic series from
+  Scale each series by its mean absolute value and round the values into 4,094 bins, so a series
+  becomes a sequence of tokens. Train off-the-shelf T5 models on many public datasets plus synthetic series from
   Gaussian processes, with the usual next-token loss; sampled tokens give probabilistic forecasts.
 result: >-
   Models from 20M to 710M parameters beat local statistical models and task-specific deep models on

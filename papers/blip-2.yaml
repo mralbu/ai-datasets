@@ -15,7 +15,7 @@ idea: >-
 result: >-
   65.0% zero-shot accuracy on VQA v2—beating Flamingo-80B (56.3%) by 8.7 points while training 54×
   fewer parameters (188M vs 10.2B)—plus 97.6% R@1 image-to-text retrieval on Flickr30k and 121.6
-  CIDEr zero-shot on COCO.
+  CIDEr zero-shot on NoCaps.
 why: >-
   Flamingo showed that frozen vision and language models could work together, but its custom
   cross-attention layers were massive and tied to one proprietary LLM. BLIP-2 made multimodal

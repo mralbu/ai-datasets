@@ -6,7 +6,7 @@ intro: >-
   contrastive training gave vision encoders open-vocabulary features; adapters plugged frozen
   encoders into frozen LLMs; a plain projection with instruction tuning replaced the adapters;
   a sigmoid loss made sharper encoders; unfreezing and dynamic resolution made small VLMs read documents; and fully open human data
-  rivalled proprietary models.
+  rivaled proprietary models.
 datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
 steps:
   - paper: clip

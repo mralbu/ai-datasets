@@ -11,7 +11,7 @@ steps:
   - paper: fcn
     note: Classifiers threw away spatial layout to output one label; turning their fully connected layers into convolutions, with skip connections, made end-to-end pixel labeling possible.
   - paper: deeplab
-    note: FCN's predictions came out 32 times coarser than the image; atrous convolution kept them dense, and a CRF snapped labels to object edges.
+    note: FCN's deepest features were 32 times coarser than the image; atrous convolution kept them 4× denser, and a CRF snapped labels to object edges.
   - paper: pspnet
     note: Local convolutions still mislabeled regions that needed whole-scene context; multi-scale pyramid pooling gave every pixel a view of the entire image.
   - paper: mask-rcnn

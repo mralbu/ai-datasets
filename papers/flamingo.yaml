@@ -14,7 +14,7 @@ idea: >-
   trained on web pages with mixed images and text.
 result: >-
   Flamingo-80B reached 56.3% zero-shot and 67.6% 32-shot on VQA v2, 113.8 CIDEr on COCO captions
-  and 36.0% 32-shot on TextVQA without OCR—and when fine-tuned set a new state of the art of 82.0%
+  and 37.9% 32-shot on TextVQA without OCR—and when fine-tuned set a new state of the art of 82.0%
   on VQA v2.
 why: >-
   CLIP aligned images with short captions, but could not generate text or hold a multi-image

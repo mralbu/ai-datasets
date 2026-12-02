@@ -12,7 +12,7 @@ idea: >-
   Replace RoIPool with RoIAlign, using bilinear interpolation instead of integer rounding so pooled
   features stay aligned to exact pixels.
 result: >-
-  35.7 mask AP and 37.1 box AP on COCO test-dev with ResNet-101-FPN at 5 frames per second, plus
+  35.7 mask AP and 38.2 box AP on COCO test-dev with ResNet-101-FPN at 5 frames per second, plus
   62.7 keypoint AP on COCO human pose and 32.0 AP on Cityscapes instance segmentation (with COCO
   pretraining).
 why: >-

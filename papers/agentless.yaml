@@ -1,7 +1,7 @@
 title: "Agentless: Demystifying LLM-based Software Engineering Agents"
 short: Agentless
 year: 2024
-venue: arXiv July 2024
+venue: FSE 2025
 authors: Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang
 category: llm
 arxiv: "2407.01489"
@@ -14,7 +14,7 @@ idea: >-
 result: >-
   With GPT-4o it resolved 32.0% of SWE-bench Lite at about $0.70 per issue, the best of any
   open-source system at the time and ahead of SWE-agent's 18.3% with the same model. Checking every
-  Lite task by hand, the authors found that 4.3% contained the exact fix in the issue text and 10%
+  Lite task by hand, the authors found that 4.3% contained the exact fix in the issue text and 9.3%
   lacked the information needed to solve them.
 why: >-
   It reset the baseline: a simple, cheap pipeline matched agents that took dozens of turns. OpenAI

@@ -2,7 +2,7 @@ title: "Deep Speech 2: End-to-End Speech Recognition in English and Mandarin"
 short: Deep Speech 2
 year: 2015
 venue: ICML 2016
-authors: Dario Amodei, Rishita Anubhai, Eric Battenberg, Carl Case, Jared Casper, Bryan Catanzaro, et al. (Baidu Research)
+authors: Dario Amodei, Sundaram Ananthanarayanan, Rishita Anubhai, Jingliang Bai, Eric Battenberg, Carl Case, et al. (Baidu Research)
 category: audio
 arxiv: "1512.02595"
 one_liner: One neural network, trained end to end on thousands of hours, replaces the speech recognition pipeline in two very different languages.

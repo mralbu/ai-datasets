@@ -13,7 +13,7 @@ idea: >-
   and Stack Exchange.
 result: >-
   LLaMA-13B beat the 175B GPT-3 on most benchmarks, and LLaMA-65B was competitive with Chinchilla
-  and PaLM-540B: 50.9% on GSM8K (above Minerva-62B) and 23.7% pass@1 on HumanEval, though
+  and PaLM-540B: 50.9% on GSM8K (69.7% with majority voting, above Minerva-62B's 68.5%) and 23.7% pass@1 on HumanEval, though
   63.4% on MMLU trailed Chinchilla's 67.5%.
 why: >-
   The weights went to researchers and leaked to everyone within a week. Open models took off from

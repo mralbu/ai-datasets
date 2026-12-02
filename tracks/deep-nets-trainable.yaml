@@ -4,8 +4,8 @@ one_liner: From the learning rule itself to the tricks that took networks from a
 intro: >-
   Backpropagation said how to train a network with hidden layers, but for two decades deep ones
   trained badly. Each step here removed one obstacle: signals that faded at the wrong initial scale,
-  too little data and compute, overfitting, learning rates tuned by hand, layer inputs that kept
-  shifting, and finally depth itself.
+  too little data and compute, overfitting, learning rates tuned by hand, activations whose
+  scale drifted in training, and finally depth itself.
 datasets: [mnist, cifar10, imagenet]
 steps:
   - paper: backprop
@@ -24,6 +24,6 @@ steps:
     note: Plain gradient descent needed its learning rate tuned for every problem; per-weight step sizes made one default setting work almost everywhere.
   - paper: batch-norm
     standalone: true
-    note: Training still crawled as each layer's inputs shifted under it; normalizing activations per mini-batch allowed much higher learning rates.
+    note: Training still crawled at low learning rates as activation scales drifted; normalizing activations per mini-batch allowed much higher rates and less careful initialization.
   - paper: resnet
     note: Even with normalization, deeper plain networks trained worse than shallow ones; identity shortcuts made 152 layers train better than 34.
