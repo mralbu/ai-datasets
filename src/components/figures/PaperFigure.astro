@@ -1,7 +1,8 @@
 ---
 // The figure for a paper page: its idea drawn on data from this site, with a caption.
 // Each figure is its own component; papers without one render nothing.
-import type { Paper } from '../../lib/data';
+import { getSamples, type Paper } from '../../lib/data';
+import { vitSample } from './vit-sample';
 import VitPatches from './VitPatches.astro';
 import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
@@ -12,17 +13,23 @@ import PatchTstPatches from './PatchTstPatches.astro';
 import ChronosTokens from './ChronosTokens.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
-const FIGURES: Record<string, { C: any; caption: string }> = {
+// `needs`: the dataset whose local sample the figure draws; without it the figure renders nothing,
+// so the card is left out too.
+const vitLabel = vitSample()?.label;
+const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   vit: {
     C: VitPatches,
-    caption: 'An ImageNet validation photo (a black swan), cropped to the central 224×224 pixels as in evaluation and cut into 14×14 = 196 patches of 16×16. ViT flattens each patch into a vector and reads them in order, row by row, like the words of a sentence, after a learned [class] token whose output is the prediction. Outlined: the first two patches and part of row 8.',
+    needs: 'imagenet',
+    caption: `An ImageNet validation photo${vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : ''}, cropped to the central 224×224 pixels as in evaluation and cut into 14×14 = 196 patches of 16×16. ViT flattens each patch into a vector and reads them in order, row by row, like the words of a sentence, after a learned [class] token whose output is the prediction. Outlined: the first two patches and part of row 8.`,
   },
   yolo: {
     C: YoloGrid,
+    needs: 'pascal-voc',
     caption: 'A PASCAL VOC image with YOLO\'s 7×7 grid. Each object is the job of the one cell that contains the center of its box (highlighted); that cell predicts the box and the class, and the whole grid is predicted in a single pass of the network. Dashed: the annotated boxes.',
   },
   clip: {
     C: ClipGrid,
+    needs: 'flickr30k',
     caption: 'CLIP\'s training objective on four Flickr30k images and their captions. The image and text encoders are trained so that each image scores highest with its own caption (the diagonal) and low with every other caption in the batch. CLIP did this with batches of 32,768 pairs from the web.',
   },
   'fisher-1936': {
@@ -46,7 +53,8 @@ const FIGURES: Record<string, { C: any; caption: string }> = {
     caption: 'The last 512 readings (five and a third days at 15-minute steps, up to 1 January 2015) of one client in the Electricity data, which is in Chronos\'s training corpus; 512 is also its context length. Each reading is divided by the mean absolute value of the context and put in one of 4,094 equal bins from −15 to 15, and the bin number is the token: the line reads in kW on the left and in tokens on the right. A standard T5 model is then trained on such sequences with the usual next-token loss. Token numbers follow equation (1) of the paper; the released code shifts them to make room for PAD and EOS. Hover for a reading.',
   },
 };
-const f = FIGURES[p.id];
+const entry = FIGURES[p.id];
+const f = entry && (!entry.needs || getSamples(entry.needs)) ? entry : undefined;
 ---
 {f && (
   <figure class="card fig">

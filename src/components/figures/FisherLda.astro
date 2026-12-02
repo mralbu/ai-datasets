@@ -7,6 +7,8 @@ const xs = data.points.map((p) => p.ld1);
 const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
 const W = 640, H = 210, L = 92, R = 16, T = 12, B = 34, row = (H - T - B) / 3;
 const x = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
+// The axis is centered (scripts/papers.py projects X minus its mean), so the printed weights
+// apply to centered measurements.
 // Small deterministic jitter so overlapping flowers stay visible.
 const jit = (i: number) => (((i * 7919) % 97) / 97 - 0.5) * row * 0.5;
 const ticks = Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i).filter((t) => t % 2 === 0);
@@ -34,7 +36,7 @@ const formula = data.features.map((f, i) => `${w[i] >= 0 && i ? '+ ' : i ? '− 
     ))}
     <text class="tick" x={(L + W - R) / 2} y={H - 4} text-anchor="middle">first discriminant (one weighted sum of the four measurements)</text>
   </svg>
-  <p class="formula muted">Discriminant = {formula} <span>({Math.round(data.share[0] * 100)}% of the separation between species)</span></p>
+  <p class="formula muted">Discriminant = {formula} <span>(each measurement taken from its mean over the 150 flowers, so 0 is the average flower; {Math.round(data.share[0] * 100)}% of the separation between species)</span></p>
 </div>
 <style>
   .fisher svg { width: 100%; max-width: 680px; height: auto; display: block; }

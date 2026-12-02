@@ -1,10 +1,9 @@
 ---
 // ViT: an ImageNet validation photo cropped to 224×224 and cut into 14×14 patches of 16×16 px,
 // then the first patches laid out as the sequence the Transformer reads.
-import { getSamples, labelOf, url } from '../../lib/data';
-const s = getSamples('imagenet');
-// A sample whose subject fills the center of the crop; any sample works if it is missing.
-const row = s?.rows.find((r) => labelOf(s, 'label', r.row.label).startsWith('black swan')) ?? s?.rows[0];
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+const row = vitSample()?.row;
 const img = row?.row.image as { src: string; width: number; height: number } | undefined;
 // The mirror is resized to 256 px on the short side; ImageNet evaluation takes the central 224×224.
 const crop = img && { x: (img.width - 224) / 2, y: (img.height - 224) / 2 };
