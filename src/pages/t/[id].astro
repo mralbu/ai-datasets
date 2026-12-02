@@ -22,7 +22,8 @@ const pById = new Map(papers.map((x) => [x.id, x]));
 checkTrack(t, pById);
 const items = trackTimeline(t, dsById, pById);
 const steps = items.flatMap((it) => (it.kind === 'paper' ? [it] : []));
-const years = items.map((it) => it.year);
+// The span of the papers, as on /tracks; the datasets woven in can be older.
+const years = steps.map((s) => s.year);
 const page1 = (id: string) =>
   existsSync(path.resolve(process.cwd(), 'public/papers', `${id}.webp`)) ? url(`/papers/${id}.webp`) : undefined;
 // For the side list: which steps use each of the track's datasets.
