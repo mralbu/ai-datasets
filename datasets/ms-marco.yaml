@@ -3,7 +3,7 @@ year: 2016
 modality: text
 tags: [retrieval]
 task: Passage ranking and question answering over web search results
-one_liner: A million real Bing queries, each with ten web passages and a human-written answer.
+one_liner: A million real Bing queries with candidate web passages and human-written answers when one exists.
 creators: Tri Nguyen, Mir Rosenberg, Xia Song, Jianfeng Gao, Saurabh Tiwary, Rangan Majumder, Li Deng (Microsoft)
 size: 1,010,916 queries; 8.8 million passages in the ranking collection
 splits: { train: 808731, validation: 101093, test: 101092 }

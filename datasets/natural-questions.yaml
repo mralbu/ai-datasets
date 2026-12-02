@@ -24,9 +24,9 @@ why: >-
   answers from it, which is the recipe behind retrieval-augmented LLMs.
 trivia:
   - About half of the questions have no paragraph answer on the page, and only about a third have a short answer. The samples here come from a subset that has one.
-  - Questions had to be at least eight words, or start with "who", "when" or "where", to filter for real questions.
+  - Queries had to be at least eight words long, and were further filtered with heuristics such as starting with "who", "when" or "where", to keep real questions.
   - The development and test sets have five annotators per question, because people often disagree on what counts as the answer.
-  - In NQ-Open, models must find the answer in all of Wikipedia; DPR's dense retriever beat keyword search (BM25) there by 9 to 19 points.
+  - In NQ-Open, models must find the answer in all of Wikipedia; DPR's dense retriever beat keyword search (BM25) there by 19 points (78.4% vs 59.1% top-20 retrieval accuracy).
 lineage:
   - { name: SQuAD, note: "2016, questions written while reading the paragraph", hf: rajpurkar/squad, id: squad }
   - { name: TriviaQA, note: "2017, trivia questions with evidence documents", hf: mandarjoshi/trivia_qa }

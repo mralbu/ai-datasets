@@ -8,7 +8,7 @@ size: 1,865 tasks in the paper; 642 public (V2), plus held-out and commercial se
 splits: { test: 642 }
 input: A PR description, a list of requirements and the new interfaces, plus the repository at the base commit
 labels: The developers' patch, and tests that must go from failing to passing
-license: Not stated on the dataset card; the code comes from GPL and AGPL repositories
+license: MIT for the harness and tooling; the task code comes from GPL and AGPL repositories
 paper:
   title: "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?"
   url: https://arxiv.org/abs/2509.16941

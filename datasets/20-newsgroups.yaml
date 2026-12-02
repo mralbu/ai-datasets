@@ -18,7 +18,7 @@ why: >-
   fetch_20newsgroups, so it is still many people's first text dataset.
 trivia:
   - Some groups are close cousins (five comp.* groups, three talk.politics.*), so the confusions are as instructive as the accuracy.
-  - Headers, signatures and quoted replies give the answer away. scikit-learn recommends removing them, and this copy has the headers stripped.
+  - Headers, signatures and quoted replies give the answer away. scikit-learn recommends removing them, and this copy has headers, signatures and quotes stripped.
   - In the "by date" split, test posts were written after the training posts.
 lineage:
   - { name: Reuters-21578, note: "1987 newswire, the other classic", url: "https://archive.ics.uci.edu/dataset/137/reuters+21578+text+categorization+collection" }

@@ -5,11 +5,11 @@ tags: [medical]
 task: Skin lesion segmentation and melanoma classification
 one_liner: Dermoscopy photos of moles and other skin lesions, each with an expert outline of the lesion.
 creators: International Skin Imaging Collaboration (Noel Codella, Veronica Rotemberg, Philipp Tschandl, M. Emre Celebi, Allan Halpern and others)
-size: 3,694 images with lesion masks (task 1); 10,015 images in 7 diagnoses (task 3, HAM10000)
+size: 3,694 images with lesion masks (task 1); 10,015 training images (11,720 total) in 7 diagnoses (task 3, HAM10000)
 splits: { train: 2594, validation: 100, test: 1000 }
 input: Dermoscopy photo (a magnified, lit view of the skin), from 540×722 to 6,708×4,439 pixels
 labels: A mask of the lesion (task 1); its dermoscopic features (task 2); one of 7 diagnoses (task 3)
-license: CC BY-NC 4.0
+license: CC0 (tasks 1 and 2); CC BY-NC 4.0 (task 3, HAM10000)
 paper:
   title: "Skin Lesion Analysis Toward Melanoma Detection 2018: A Challenge Hosted by the International Skin Imaging Collaboration (ISIC)"
   url: https://arxiv.org/abs/1902.03368
@@ -17,7 +17,7 @@ homepage: https://challenge.isic-archive.com/landing/2018/
 why: >-
   Melanoma is curable when caught early, and dermatologists judge moles by
   looking at them through a dermatoscope, a task that seemed made for image
-  models. The ISIC archive and its yearly challenges (2016 to 2020) gave the
+  models. The ISIC archive and its yearly challenges (from 2016) gave the
   field its public benchmark. Images from the archive were part of the data
   behind Esteva et al. (Nature, 2017), the paper that reported
   dermatologist-level skin cancer classification, and the 2018 lesion outlines

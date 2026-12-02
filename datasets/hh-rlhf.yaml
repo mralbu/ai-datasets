@@ -29,7 +29,6 @@ lineage:
   - { name: UltraFeedback, note: "2023, preferences rated by GPT-4 instead of people", hf: openbmb/UltraFeedback }
   - { name: Chatbot Arena Conversations, note: "2023, real user votes between two models (gated)", hf: lmsys/chatbot_arena_conversations }
 landmark_papers:
-  - { title: "Training language models to follow instructions with human feedback (InstructGPT)", year: 2022, url: "https://arxiv.org/abs/2203.02155" }
   - { title: "Constitutional AI: Harmlessness from AI Feedback", year: 2022, url: "https://arxiv.org/abs/2212.08073" }
   - { title: "Direct Preference Optimization (DPO)", year: 2023, url: "https://arxiv.org/abs/2305.18290" }
 source: { hf: Anthropic/hh-rlhf, config: default, split: test, n: 9, seed: 40 }

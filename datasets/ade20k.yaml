@@ -18,7 +18,7 @@ why: >-
   segmentation labels every pixel. ADE20K's 150-class "SceneParsing"
   benchmark, covering walls, floors, sky and roads as well as things, became
   the standard test for segmentation models, scored by mean intersection over
-  union (mIoU): PSPNet, DeepLab, SegFormer and Mask2Former all report it, and
+  union (mIoU): PSPNet, SegFormer and Mask2Former all report it, and
   it is now a common test of general vision backbones.
 trivia:
   - Almost all images were annotated by one person, Adela Barriuso, for consistency. Re-annotating 61 images six months later, she matched her own labels on about 82% of pixels.
@@ -33,7 +33,6 @@ lineage:
   - { name: SA-1B, note: "2023, 1.1 billion masks without class names, for Segment Anything", url: "https://ai.meta.com/datasets/segment-anything/" }
 landmark_papers:
   - { title: "Pyramid Scene Parsing Network (PSPNet)", year: 2017, url: "https://arxiv.org/abs/1612.01105" }
-  - { title: "Encoder-Decoder with Atrous Separable Convolution (DeepLabv3+)", year: 2018, url: "https://arxiv.org/abs/1802.02611" }
   - { title: "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers", year: 2021, url: "https://arxiv.org/abs/2105.15203" }
   - { title: "Masked-attention Mask Transformer for Universal Image Segmentation (Mask2Former)", year: 2021, url: "https://arxiv.org/abs/2112.01527" }
 source:

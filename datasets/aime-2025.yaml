@@ -25,7 +25,7 @@ why: >-
 trivia:
   - "Only the final integer is graded, so models are usually scored on several samples per problem and averaged (pass@1), because one run of 30 problems is noisy: each problem is worth 3.3 points."
   - The exam is given in two sittings, AIME I and AIME II, a week apart in February.
-  - "Students qualify through the AMC 10 or AMC 12, roughly the top 2.5% and 5% of scorers."
+  - "Students qualify through the AMC 10 or AMC 12; the cutoffs, once the top 2.5% and 5% of scorers, have admitted more students since 2020."
   - MathArena evaluates models on each new competition within days of the exam, before the problems can reach training data.
 lineage:
   - { name: MATH, note: "2021, 12,500 competition problems, now saturated", hf: EleutherAI/hendrycks_math, id: math }
@@ -34,7 +34,6 @@ lineage:
   - { name: USAMO 2025, note: "2025, full proofs graded by humans", hf: MathArena/usamo_2025 }
   - { name: GSM8K, note: "2021, grade-school word problems", hf: openai/gsm8k, id: gsm8k }
 landmark_papers:
-  - { title: "Learning to Reason with LLMs (OpenAI o1)", year: 2024, url: "https://openai.com/index/learning-to-reason-with-llms/" }
-  - { title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", year: 2025, url: "https://arxiv.org/abs/2501.12948" }
+  - { title: "MathArena: Evaluating LLMs on Uncontaminated Math Competitions", year: 2025, url: "https://arxiv.org/abs/2505.23281" }
 source: { hf: MathArena/aime_2025, config: default, split: train, n: 12, seed: 25, fetch_all: true }
 display: { kind: qa, question: problem, answer: answer, tags: [problem_type], math: true, answer_label: Show answer }

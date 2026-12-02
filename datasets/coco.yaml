@@ -22,7 +22,7 @@ trivia:
   - Boxes are stored as [x, y, width, height] in pixels, from the top-left corner. Many bugs come from assuming [x1, y1, x2, y2].
   - The label list has 91 slots but only 80 are used; ids like "street sign" and "hat" were dropped, which is why category ids have gaps.
   - The standard metric averages precision over IoU thresholds from 0.5 to 0.95, which rewards tight boxes.
-  - About 1 in 10 annotations is a "crowd" region (a group of people or objects) handled specially in scoring.
+  - About 1% of annotations are "crowd" regions (a group of people or objects) handled specially in scoring.
 lineage:
   - { name: Pascal VOC, note: "2005–2012, 20 classes, the predecessor", hf: TNILab/pascal_voc2012_det_train_val, id: pascal-voc }
   - { name: ADE20K, note: "2017, every pixel labeled, 150-class benchmark", hf: 1aurent/ADE20K, id: ade20k }
@@ -33,7 +33,7 @@ lineage:
   - { name: VQA v2, note: "2017, 1.1 million questions about COCO images", hf: lmms-lab-encoder/VQAv2, id: vqa-v2 }
 landmark_papers:
   - { title: "Faster R-CNN", year: 2015, url: "https://arxiv.org/abs/1506.01497" }
-  - { title: "You Only Look Once (YOLO)", year: 2015, url: "https://arxiv.org/abs/1506.02640" }
+  - { title: "YOLO9000: Better, Faster, Stronger (YOLOv2)", year: 2016, url: "https://arxiv.org/abs/1612.08242" }
   - { title: "Mask R-CNN", year: 2017, url: "https://arxiv.org/abs/1703.06870" }
   - { title: "End-to-End Object Detection with Transformers (DETR)", year: 2020, url: "https://arxiv.org/abs/2005.12872" }
 source: { hf: rafaelpadilla/coco2017, config: default, split: val, n: 18, seed: 11 }

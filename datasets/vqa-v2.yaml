@@ -23,7 +23,7 @@ why: >-
   models for years, from bottom-up attention and ViLBERT to Flamingo and the
   first multimodal LLMs.
 trivia:
-  - A model's answer gets full credit if at least three of the ten people gave it, and a third of the credit per person otherwise. That is the percentage shown with each answer.
+  - A model's answer earns a third of the credit per person who gave it, up to full credit at three of ten; that is the percentage shown with each answer. The official scorer averages over leave-one-out subsets, so three matches score 0.90.
   - About 38% of questions are yes/no, 12% are about numbers, and the rest are "other".
   - Many questions have no single right answer. Ten people often disagree on counting, colors and how much detail to give.
   - The images are COCO's, so VQA, COCO captions and Visual Genome often describe the same photos.
@@ -51,4 +51,4 @@ source:
   max_image_px: 640
 display: { kind: vqa, image: image, question: question, answers: answers, type: answer_type }
 download:
-  note: "A Parquet copy of the validation and test questions with their COCO images and all ten answers. Training questions and annotations are on visualqa.org."
+  note: "A Parquet copy of the validation and test questions with their COCO images; validation has all ten answers, while test answers were never released. Training questions and annotations are on visualqa.org."

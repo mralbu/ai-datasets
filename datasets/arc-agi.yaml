@@ -6,7 +6,7 @@ one_liner: Infer the rule from a few input→output grid pairs, then apply it to
 creators: François Chollet
 size: 800 public tasks in ARC-AGI-1 (400 training, 400 evaluation); 1,000 training tasks in ARC-AGI-2
 splits: { training: 400, evaluation: 400 }
-input: 2–5 demonstration pairs of grids (up to 30×30, 10 colors) and a test input
+input: A few (typically 2–5) demonstration pairs of grids (up to 30×30, 10 colors) and a test input
 labels: The exact output grid (every cell must match)
 license: Apache 2.0
 paper:

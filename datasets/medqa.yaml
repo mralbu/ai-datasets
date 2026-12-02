@@ -17,8 +17,8 @@ homepage: https://github.com/jind11/MedQA
 why: >-
   "Passes the medical licensing exam" was the headline that made medical LLMs
   news. The US exam (USMLE) needs about 60% to pass. In December 2022,
-  Google's Med-PaLM was the first model to clear that bar on MedQA, with
-  67.6%; a few months later Med-PaLM 2 and GPT-4 scored over 85%, better than
+  Google's Flan-PaLM was the first model to clear that bar on MedQA, with
+  67.6% (Med-PaLM, tuned from it, scored 67.2%); a few months later Med-PaLM 2 and GPT-4 scored over 85%, better than
   most human test takers. It became the standard medical benchmark for LLMs,
   and the standard example of why exam scores are not the same as being a
   good doctor.

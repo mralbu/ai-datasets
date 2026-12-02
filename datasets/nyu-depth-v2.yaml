@@ -15,8 +15,7 @@ paper:
 homepage: https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html
 why: >-
   The Microsoft Kinect (2010) made depth sensing cheap, and NYU Depth V2 used
-  it to record homes, offices and stores in New York, Philadelphia and
-  Princeton. It became the benchmark for predicting depth from a single photo:
+  it to record homes, offices and stores in three US cities. It became the benchmark for predicting depth from a single photo:
   from Eigen et al. (2014), the first deep network for the task, to MiDaS,
   DPT and Depth Anything, nearly every depth paper reports its error on NYU.
   Its labels also made it a standard test for indoor segmentation and for
@@ -24,7 +23,7 @@ why: >-
 trivia:
   - The Kinect gives no reading on shiny, dark or far surfaces and at object edges. In the labeled set these holes were filled by colorization (Levin et al.), so the depth maps look smoother than raw sensor data.
   - The standard split is by scene, so test rooms never appear in training.
-  - Depth is scored as RMSE in meters and as δ<1.25, the share of pixels within 25% of the true depth. Modern models pass 98%.
+  - Depth is scored as RMSE in meters and as δ<1.25, the share of pixels within a factor of 1.25 of the true depth. Modern models pass 98%.
   - The surface normals are computed from the depth. Colors encode the direction a surface faces (x, y, z mapped to red, green, blue).
   - Hover over a photo to read the depth and class under the pointer.
 lineage:
@@ -32,7 +31,7 @@ lineage:
   - { name: NYU Depth V1, note: "2011, 64 scenes, the first version", url: "https://cs.nyu.edu/~fergus/datasets/nyu_depth_v1.html" }
   - { name: KITTI, note: "2012, outdoor driving depth from a laser scanner", hf: KingRam/Kitti-Object-Detection-Evaluation-2012, id: kitti }
   - { name: SUN RGB-D, note: "2015, 10,335 RGB-D images including NYU's", url: "https://rgbd.cs.princeton.edu/" }
-  - { name: ScanNet, note: "2017, 1,513 scanned rooms in 3D", url: "http://www.scan-net.org/" }
+  - { name: ScanNet, note: "2017, 1,513 3D scans of 707 indoor spaces", url: "http://www.scan-net.org/" }
   - { name: Cityscapes, note: "2016, outdoor segmentation, with stereo depth", hf: Antreas/Cityscapes, id: cityscapes }
 landmark_papers:
   - { title: "Depth Map Prediction from a Single Image using a Multi-Scale Deep Network", year: 2014, url: "https://arxiv.org/abs/1406.2283" }
