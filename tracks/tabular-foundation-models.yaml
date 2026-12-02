@@ -1,0 +1,28 @@
+title: Tabular foundation models
+categories: [tabular]
+one_liner: From boosted trees that ruled Kaggle to Transformers pretrained on synthetic tables that fit a new dataset in one forward pass.
+intro: >-
+  For years, tables were the one kind of data where deep learning did not win. Gradient-boosted
+  trees set the bar; tabular networks tried attention and Transformers and kept falling short of
+  tuned trees; then models pretrained on millions of synthetic tables learned to fit a new table in
+  one forward pass, and now lead on small and mid-sized tables.
+datasets: [tabular-benchmark, openml-cc18, tabarena]
+steps:
+  - paper: xgboost
+    note: Boosted trees with second-order gradients, sparsity-aware splits and out-of-core training became fast enough to be the default model for tables.
+  - paper: tabnet
+    standalone: true
+    note: Deep networks lagged trees on tables; sparse attention choosing a few features per step beat boosted trees on Covertype, Poker Hand and Higgs.
+  - paper: ft-transformer
+    note: Each deep tabular model had its own benchmark; on shared ones a plain Transformer over per-column tokens led the networks, but tuned trees held on.
+  - paper: grinsztajn-2022
+    note: Comparisons still disagreed on whether networks had caught up; 45 curated datasets showed tuned trees ahead at every search budget, and explained why.
+  - paper: tabpfn
+    standalone: true
+    note: Every model so far was fitted to each table; a Transformer pretrained on millions of synthetic tables classifies small new ones in one forward pass.
+  - paper: tabpfn-v2
+    note: TabPFN handled only small numerical classification; a cell-level model trained on 100 million synthetic tables added regression, categories and missing values, beating 4-hour-tuned baselines.
+  - paper: tabicl
+    note: TabPFN v2's attention over every cell limited it to about 10,000 rows; compressing each row to one vector first scaled in-context learning to 100,000-row tables.
+  - paper: tabarena
+    note: Each paper still picked its own datasets and frozen baselines; a maintained, 51-table benchmark ranked TabPFN v2 first on the tables it fits.

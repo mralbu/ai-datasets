@@ -1,0 +1,28 @@
+title: "TabICL: A Tabular Foundation Model for In-Context Learning on Large Data"
+short: TabICL
+year: 2025
+venue: ICML 2025
+authors: Jingang Qu, David Holzmüller, Gaël Varoquaux, Marine Le Morvan
+category: tabular
+arxiv: "2502.05564"
+one_liner: A TabPFN-style classifier that squeezes each row into one vector before in-context learning, so it scales from thousands of training rows to hundreds of thousands.
+idea: >-
+  TabPFNv2 attends across rows and columns at every layer, which gets expensive on large tables.
+  TabICL first embeds each column with a set transformer, then compresses each row into a single
+  vector with a small row-wise transformer, and only then runs in-context learning over the rows,
+  with the labels added in that last stage. It is pretrained only on synthetic tables, including new
+  ones generated with XGBoost models, growing from 1,024 to 60,000 rows per table during training;
+  tasks with more than 10 classes are split into a hierarchy of smaller ones.
+result: >-
+  On 200 classification datasets from the TALENT benchmark, it matched TabPFNv2 (the difference
+  was not statistically significant) and beat tuned CatBoost, RealMLP and ModernNCA, while taking
+  1.1 seconds per 1,000 samples against minutes for tuning. It was 1.5 times faster than TabPFNv2
+  on small datasets and 3 to 10 times faster on large ones, and on the 53 datasets with over
+  10,000 samples it beat both TabPFNv2 and CatBoost.
+why: >-
+  Tabular foundation models had looked like a tool for small data, where trees were weakest. TabICL
+  showed that a model trained only on synthetic tables could stay ahead as datasets grew to
+  100,000 rows, the range where tuned gradient boosting had seemed safe, and it was released with
+  its pretraining code.
+datasets: [tabarena]
+builds_on: [tabpfn-v2, tabpfn]

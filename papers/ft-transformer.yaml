@@ -1,0 +1,27 @@
+title: Revisiting Deep Learning Models for Tabular Data
+short: FT-Transformer
+year: 2021
+venue: NeurIPS 2021
+authors: Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, Artem Babenko
+category: tabular
+arxiv: "2106.11959"
+one_liner: Tested deep tabular models under one tuning protocol and found that a plain Transformer over per-feature embeddings beat the rest.
+idea: >-
+  Turn every column into its own token: a numerical value multiplies a learned vector and adds a
+  learned bias, a categorical value looks up an embedding. Add a [CLS] token, run a standard
+  Transformer over the tokens, and predict from the [CLS] output. Compare it, a ResNet-style MLP,
+  six published tabular networks and two boosted-tree libraries on the same 11 datasets, with the
+  same splits and the same hyperparameter search for every model.
+result: >-
+  FT-Transformer had the best average rank among nine deep models (1.8, against 3.3 for the ResNet),
+  and the simple ResNet beat every earlier tabular network, TabNet included, on average. Against
+  ensembles of tuned XGBoost and CatBoost there was no clear winner: the trees still won on
+  California Housing, Adult and Yahoo, while FT-Transformer won on datasets such as Covertype and
+  Jannis.
+why: >-
+  Papers on deep tabular models each used their own datasets and protocols, so their claims could
+  not be compared. This one gave the field a common yardstick, two strong baselines and the
+  Transformer design that later tabular networks started from, while stating plainly that
+  gradient-boosted trees were not beaten.
+datasets: [tabular-benchmark, openml-cc18]
+builds_on: [transformer, tabnet, xgboost]

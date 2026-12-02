@@ -1,0 +1,55 @@
+name: TabArena
+year: 2025
+modality: tabular
+task: Living benchmark of tabular classification and regression, with a public leaderboard
+one_liner: 51 tables kept from 1,053 after a manual check, and a maintained leaderboard where trees, deep networks and foundation models are ranked by Elo.
+creators: Nick Erickson, Lennart Purucker, Andrej Tschalzev, David Holzmüller, Prateek Mutalik Desai, David Salinas, Frank Hutter (AWS, University of Freiburg, University of Mannheim, Inria and others)
+size: 51 datasets (30 binary, 8 multiclass, 13 regression) of 748 to 150,000 rows and 5 to 1,777 columns
+splits: { datasets: 51 }
+input: One row of features, numerical, categorical or both, from a real prediction task
+labels: A class or a number; scored by repeated cross-validation (ROC AUC, log loss or RMSE)
+license: Varies by dataset (each had to be published under a license that allows research use)
+paper:
+  title: "TabArena: A Living Benchmark for Machine Learning on Tabular Data"
+  url: https://arxiv.org/abs/2506.16791
+homepage: https://tabarena.ai
+why: >-
+  Earlier tabular benchmarks were frozen at publication, kept datasets later
+  found to be leaky, synthetic or images in disguise, and compared models that
+  had since improved. TabArena's authors went through the 1,053 datasets used
+  by 14 earlier benchmarks by hand and kept only 51 real, IID prediction tasks
+  of 500 to 250,000 training rows. Every model gets the same tuning protocol and
+  cross-validation, results go on a public leaderboard, and maintainers add
+  new models and data over time. Its first results showed tuned and ensembled
+  deep networks catching up with boosted trees, and tabular foundation models
+  leading on the smaller tables.
+trivia:
+  - Most of the 1,053 candidates failed the manual check, as duplicates, data that is not really tabular, tasks with no real prediction use, tiny tables, license or quality problems, or rows that are not independent.
+  - Models are ranked by Elo, as in chess. The default random forest is pinned at 1,000, and a 400-point gap means 10-to-1 odds of winning on a dataset.
+  - Setting up version 0.1 trained about 25 million models, some 15 years of compute.
+  - Foundation models were ranked on the subsets they can handle, 33 datasets for TabPFNv2 (up to 10,000 training rows and 500 features) and 36 classification datasets for TabICL.
+  - Small datasets (under 2,500 rows) are evaluated with 10 repetitions of 3-fold cross-validation, larger ones with 3, so luck in one split does not decide a rank.
+  - The samples come from BeyondArena (2026), TabArena's newer collection of 142 datasets. It holds 49 of the 51, sometimes cleaned again (houses has 19,675 rows there, 20,640 in version 0.1); anneal and diabetes are not in it.
+config_notes:
+  houses: "Houses: a California block group in the 1990 census; predict the log median house value"
+  credit_g: "Credit-g: a German bank's loan applicant, good or bad customer"
+  diamonds: "Diamonds: carat, cut, color, clarity and size; predict the (log) price"
+  maternal_health_risk: "Maternal health risk: a pregnant woman's age, blood pressure, blood sugar, temperature and heart rate; low, mid or high risk"
+  airfoil_self_noise: "Airfoil self-noise: an airfoil in a wind tunnel; predict the sound pressure level in decibels"
+  bank_customer_churn: "Bank customer churn: a bank customer's profile and balance; did they leave?"
+lineage:
+  - { name: BeyondArena, note: "2026, 142 datasets that add time-based and grouped splits, text and high-cardinality columns", hf: TabArena/BeyondArena }
+  - { name: Tabular Benchmark (Grinsztajn et al.), note: "2022, one of the 14 benchmarks screened", id: tabular-benchmark }
+  - { name: OpenML-CC18, note: "2018, another of the 14; 72 classification datasets", id: openml-cc18 }
+landmark_papers:
+  - { title: "Beyond IID: How General Are Tabular Foundation Models, Really?", year: 2026, url: "https://arxiv.org/abs/2606.30410" }
+source:
+  hf: TabArena/BeyondArena
+  split: train
+  configs: [houses, credit_g, diamonds, maternal_health_risk, airfoil_self_noise, bank_customer_churn]
+  n: 3
+  seed: 51
+display: { kind: table, targets: { diamonds: price } }
+download:
+  config: houses
+  note: "One config per dataset; each folder also holds the target, task type and cross-validation splits as JSON. The exact 51 datasets of version 0.1 are OpenML suite 457 (alias tabarena-v0.1)."

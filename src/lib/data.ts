@@ -221,3 +221,10 @@ export { TAGS, type Tag } from './tags';
 
 /** The standard ARC display palette for colors 0–9. */
 export const ARC_COLORS = ['#000000', '#0074D9', '#FF4136', '#2ECC40', '#FFDC00', '#AAAAAA', '#F012BE', '#FF851B', '#7FDBFF', '#870C25'];
+
+/** A suite member's readable name and description: config_notes read "Name: what a row is". */
+export function memberNote(config: string, notes: Record<string, string> = {}): { name: string; about: string } {
+  const note = notes[config] ?? '';
+  const cut = note.indexOf(': ');
+  return cut > 0 ? { name: note.slice(0, cut), about: note.slice(cut + 2) } : { name: config, about: note };
+}

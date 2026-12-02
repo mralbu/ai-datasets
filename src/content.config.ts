@@ -44,6 +44,8 @@ const display = z.discriminatedUnion('kind', [
       })
       .optional(),
     columns: z.array(z.string()).optional(), // columns to show (default: all)
+    // A suite of tables: the target column of each member (by config), when it is not the last one.
+    targets: z.record(z.string(), z.string()).optional(),
   }),
   z.object({
     kind: z.literal('qa'),

@@ -1,0 +1,55 @@
+name: Tabular Benchmark (Grinsztajn et al.)
+year: 2022
+modality: tabular
+task: Benchmark suite of tabular classification and regression
+one_liner: 45 real-world tables, curated so that trees and neural networks could finally be compared on the same ground.
+creators: Léo Grinsztajn, Edouard Oyallon, Gaël Varoquaux (Inria Saclay, Sorbonne University)
+size: 45 datasets as 59 tables (16 numerical and 7 mixed classification, 19 numerical and 17 mixed regression), from 3,434 to 5.5 million rows
+splits: { tables: 59 }
+input: One row of 4 to 419 columns, numerical only or numerical plus categorical depending on the table
+labels: Two balanced classes (classification) or a number, log-transformed when heavy-tailed (regression)
+license: Varies by dataset (taken from OpenML, UCI and Kaggle); no license stated on the Hugging Face copy
+paper:
+  title: "Why do tree-based models still outperform deep learning on tabular data?"
+  url: https://arxiv.org/abs/2207.08815
+homepage: https://github.com/LeoGrin/tabular-benchmark
+why: >-
+  Every new tabular network came with its own handful of datasets, so claims
+  that deep learning had caught up with trees could not be checked. This
+  benchmark fixed the data: 45 tables of real, heterogeneous features, with
+  time series, artificial and deterministic problems and too-easy tasks
+  removed, and the training sets cut to 10,000 rows. On it, tuned XGBoost,
+  random forests and gradient boosting beat MLPs, ResNets, FT-Transformer
+  and SAINT at every search budget. It became a standard place to test a new
+  tabular model, and the bar later deep models had to clear.
+trivia:
+  - "Each classification target was made binary and balanced: the two most common classes kept, with the same number of rows in each. Covertype here is the two most frequent forest types, not all seven."
+  - Several datasets come twice, once with only numerical columns and once with their categorical columns too (covertype, electricity, house_sales, diamonds and others), which is why 45 datasets make 59 tables.
+  - Rows and columns with missing values were dropped, and categorical columns with more than 20 values removed, so those problems do not muddy the comparison.
+  - A dataset counted as too easy, and was left out, if a single tree or a linear model came within 5% of both a ResNet and gradient boosting.
+  - The authors published every point of their hyperparameter searches, about 20,000 compute hours, so a new model can be compared without rerunning the baselines.
+  - In 2023 the retrieval model TabR beat tuned boosted trees on average on its medium-sized tasks, the result this benchmark was built to make hard.
+config_notes:
+  clf_num_Higgs: "Higgs: simulated particle collisions, signal (a Higgs boson) or background, from 24 kinematic features"
+  clf_cat_covertype: "Covertype: a 30 m patch of Colorado forest from elevation, slope, distances and soil type; Spruce/Fir (1) or Lodgepole Pine (2), the two most common covers"
+  clf_num_california: "California: a 1990 census block group; is its median house value above the median?"
+  clf_num_jannis: "Jannis: 54 anonymized features from an AutoML challenge, two classes"
+  clf_cat_electricity: "Electricity: half-hourly prices and demand in New South Wales and Victoria; will the price go up or down?"
+  reg_cat_diamonds: "Diamonds: carat, cut, color, clarity and size; predict the (log) price"
+lineage:
+  - { name: OpenML-CC18, note: "2018, 72 classification datasets, an earlier curated suite that also includes images", id: openml-cc18 }
+  - { name: TabArena, note: "2025, 51 datasets re-curated from 1,053 used by 14 benchmarks, including this one", id: tabarena }
+  - { name: TabReD, note: "2024, 8 industrial tables with time-based splits, after leaks were found in some academic benchmarks", url: "https://arxiv.org/abs/2406.19380" }
+landmark_papers:
+  - { title: "TabR: Tabular Deep Learning Meets Nearest Neighbors in 2023", year: 2023, url: "https://arxiv.org/abs/2307.14338" }
+  - { title: "TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling", year: 2024, url: "https://arxiv.org/abs/2410.24210" }
+source:
+  hf: inria-soda/tabular-benchmark
+  split: train
+  configs: [clf_num_Higgs, clf_cat_covertype, clf_num_california, clf_num_jannis, clf_cat_electricity, reg_cat_diamonds]
+  n: 3
+  seed: 22
+display: { kind: table }
+download:
+  config: clf_num_Higgs
+  note: "One config per table, named task_features_dataset (clf_num_Higgs, reg_cat_diamonds…), each a single CSV with the target as the last column. The same tables are on OpenML as benchmark suites 297 to 300."

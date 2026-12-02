@@ -11,6 +11,7 @@ import AudioList from './kinds/AudioList.astro';
 import ArcGrid from './kinds/ArcGrid.astro';
 import Record from './kinds/Record.astro';
 import Table from './kinds/Table.astro';
+import SuiteTables from './kinds/SuiteTables.astro';
 import Translation from './kinds/Translation.astro';
 import Annotated from './kinds/Annotated.astro';
 import ImageMCQ from './kinds/ImageMCQ.astro';
@@ -31,7 +32,9 @@ const rows = s.rows;
 const SHOW: Record<string, number> = { image: 24, boxes: 6, text: 4, qa: 3, extractive: 3, mcq: 4, code: 2, audio: 4, grid: 2, record: 9, table: 8, translation: 6, annotated: 6, image_mcq: 3, preference: 3, segmentation: 4, dense: 4, retrieval: 2, vqa: 6, scene_graph: 2, multihop: 2, series: 12 };
 // A window of a long-format series is one chart per column, all shown.
 const windowCols = d.kind === 'series' && s.window ? [d.value].flat().length : 0;
-const k = windowCols || (d.kind === 'image' && d.thumb ? 12 : SHOW[d.kind]);
+// A suite of tables lists its member tables, each opening to all of its sampled rows.
+const tableSuite = d.kind === 'table' && (s.parts?.length ?? 0) > 1;
+const k = windowCols || (tableSuite ? rows.length : d.kind === 'image' && d.thumb ? 12 : SHOW[d.kind]);
 const items = windowCols || rows.length;
 const first = rows[0];
 const splitInfo = s.parts && s.parts.length > 1
@@ -55,7 +58,11 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
 ---
 <section class="samples" data-k={k}>
   <div class="toolbar">
-    {s.window ? (
+    {tableSuite ? (
+      <span class="muted">
+        {s.parts!.length} of the suite's tables, {Math.round(rows.length / s.parts!.length)} sampled rows each
+      </span>
+    ) : s.window ? (
       <span class="muted">
         {s.window.n.toLocaleString('en-US')} consecutive rows (rows {(s.window.start + 1).toLocaleString('en-US')}–{(s.window.start + s.window.n).toLocaleString('en-US')}
         of {s.num_rows_total.toLocaleString('en-US')} in {splitInfo})
@@ -85,7 +92,9 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
   {d.kind === 'audio' && <AudioList s={s} d={d} rows={rows} k={k} />}
   {d.kind === 'grid' && <ArcGrid d={d} rows={rows} k={k} />}
   {d.kind === 'record' && <Record s={s} d={d} notes={ds.data.config_notes} rows={rows} k={k} />}
-  {d.kind === 'table' && <Table s={s} d={d} rows={rows} k={k} />}
+  {d.kind === 'table' && (tableSuite
+    ? <SuiteTables s={s} d={d} notes={ds.data.config_notes} rows={rows} />
+    : <Table s={s} d={d} rows={rows} k={k} />)}
   {d.kind === 'translation' && <Translation d={d} rows={rows} k={k} />}
   {d.kind === 'annotated' && <Annotated s={s} d={d} rows={rows} k={k} />}
   {d.kind === 'image_mcq' && <ImageMCQ d={d} rows={rows} k={k} />}

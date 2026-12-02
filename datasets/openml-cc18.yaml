@@ -1,0 +1,60 @@
+name: OpenML-CC18
+year: 2018
+modality: tabular
+task: Benchmark suite of 72 classification tasks
+one_liner: 72 classification datasets hand-picked from OpenML, each with fixed cross-validation splits, so any classifier can be run on all of them with a few lines of code.
+creators: Bernd Bischl, Giuseppe Casalicchio, Matthias Feurer, Pieter Gijsbers, Frank Hutter, Michel Lang, Rafael G. Mantovani, Jan N. van Rijn, Joaquin Vanschoren (OpenML)
+size: 72 datasets of 500 to 96,320 rows and 5 to 3,073 columns
+splits: { tasks: 72 }
+input: One row of features, numerical and categorical, sometimes with missing values
+labels: A class (2 to 46 classes, depending on the dataset), scored over 10-fold cross-validation
+license: Varies by dataset (only publicly licensed OpenML datasets were included)
+paper:
+  title: "OpenML Benchmarking Suites"
+  url: https://arxiv.org/abs/1708.03731
+homepage: https://www.openml.org/s/99
+why: >-
+  Papers on classifiers used to pick their own few UCI datasets, which made
+  results hard to compare and easy to cherry-pick. OpenML-CC18 is a fixed list:
+  every verified, publicly licensed OpenML dataset as of mid-2018 with 500 to
+  100,000 rows, fewer than 5,000 features after one-hot encoding, no class
+  under 20 examples, no time or group structure, and not solvable by a single
+  decision tree. Each comes as an OpenML task with its splits, so one call
+  fetches the whole suite and results can be shared online. It became a
+  common testbed for new classifiers and AutoML systems, and TabPFN was first
+  measured on its small datasets.
+trivia:
+  - It also contains images flattened into pixel columns, MNIST, Fashion-MNIST, CIFAR-10 and Devnagari script, which Grinsztajn et al. (2022) gave as a reason tabular deep-learning papers did not use it.
+  - The authors list their own mistakes in the paper. sick merges classes of an older dataset, electricity has time features, balance-scale is artificial, and MNIST should be split by writer.
+  - Its predecessor, OpenML100, had 100 datasets and looser rules.
+  - More than 3.8 million runs of thousands of machine-learning pipelines have been shared on its tasks, so a new result can be set against a large existing record.
+  - TabPFN (2022) was tested on its 30 datasets with at most 2,000 rows, 100 features and 10 classes, and mainly on the 18 of those with only numerical features and no missing values.
+  - The sample below comes from a copy with readable column names (age_years for age); on OpenML the columns keep their original names.
+config_notes:
+  adult: "Adult: a person from the 1994 US census; does their income exceed $50K a year?"
+  credit-g: "Credit-g: a German bank's loan applicant, good or bad credit risk"
+  diabetes: "Diabetes: a woman of Pima heritage; did she test positive for diabetes?"
+  car: "Car: is a car acceptable, judged from price, upkeep, doors, seats, boot and safety? (4 classes)"
+  vehicle: "Vehicle: shape features of a vehicle silhouette; bus, van, Opel or Saab?"
+  phoneme: "Phoneme: five harmonic amplitudes of a spoken sound; nasal or oral vowel?"
+lineage:
+  - { name: OpenML100, note: "2017, the 100-dataset predecessor", url: "https://www.openml.org/s/14" }
+  - { name: AutoML Benchmark, note: "2019, classification and regression suites for AutoML tools, partly drawn from CC18", url: "https://www.openml.org/s/271" }
+  - { name: OpenML-CTR23, note: "2023, the curated regression counterpart, 35 tasks", url: "https://www.openml.org/s/353" }
+  - { name: Tabular Benchmark (Grinsztajn et al.), note: "2022, 45 datasets curated to compare trees and neural networks", id: tabular-benchmark }
+  - { name: TabArena, note: "2025, 51 datasets re-curated from 1,053 used by 14 benchmarks, CC18 among them", id: tabarena }
+landmark_papers:
+  - { title: "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second", year: 2022, url: "https://arxiv.org/abs/2207.01848" }
+  - { title: "Data vs classifiers, who wins?", year: 2021, url: "https://arxiv.org/abs/2107.07451" }
+source:
+  hf: carlahq/demo-tabular-benchmarks
+  split: train
+  configs: [adult, credit-g, diabetes, car, vehicle, phoneme]
+  n: 3
+  seed: 18
+display:
+  kind: table
+  targets: { adult: income_bracket, credit-g: credit_risk_classification, diabetes: diabetes_diagnosis, car: car_acceptability, vehicle: vehicle_type, phoneme: phoneme_sound_class }
+download:
+  config: adult
+  note: "No Hugging Face copy of the whole suite is readable by the dataset viewer. The samples come from a demo repo that holds 10 of the 72 datasets (adult, bank-marketing, blood-transfusion-service-center, breast-w, car, credit-g, diabetes, phoneme, spambase, vehicle) with the same rows but renamed columns. For the full suite with its splits, use OpenML: openml.study.get_suite(99) in Python."

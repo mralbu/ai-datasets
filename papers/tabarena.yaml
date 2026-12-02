@@ -1,0 +1,29 @@
+title: "TabArena: A Living Benchmark for Machine Learning on Tabular Data"
+short: TabArena
+year: 2025
+venue: NeurIPS 2025 Datasets and Benchmarks
+authors: Nick Erickson, Lennart Purucker, Andrej Tschalzev, David Holzmüller, Prateek Mutalik Desai, David Salinas, Frank Hutter
+category: tabular
+arxiv: "2506.16791"
+one_liner: A hand-curated, continuously maintained tabular benchmark that tunes and ensembles every model before ranking it.
+idea: >-
+  The authors went through 1,053 datasets used by 14 earlier benchmarks and kept only 51, dropping
+  duplicates, images in disguise, synthetic or non-IID data, tiny tables, leaks and bad licenses.
+  Each of 16 models gets a default run, 200 random hyperparameter configurations checked with 8-fold
+  cross-validation, and a post-hoc ensemble of those configurations, all scored with Elo. Unlike a
+  paper benchmark, it is versioned software with maintainers and a public leaderboard that new
+  models and datasets can join.
+result: >-
+  About 25 million trained models and 15 years of compute later, tuned CatBoost was the best single
+  configuration, but with ensembling the top three were TabM, LightGBM and RealMLP, so deep learning
+  had caught up with boosted trees. On the 33 datasets small enough for TabPFNv2 it led by a large
+  margin, and on the 36 classification datasets TabICL can handle, TabICL with default settings
+  ranked third. Choosing models on a single holdout split instead of cross-validation underrated
+  every model.
+why: >-
+  Earlier benchmarks were frozen at publication, with stale baselines and flaws nobody fixed, and
+  most of their datasets fail a careful look. TabArena became the shared leaderboard on which new
+  tabular models, foundation models above all, report their scores, and it argued that the trees
+  against deep learning debate matters less than which models help an ensemble.
+datasets: [tabarena]
+builds_on: [grinsztajn-2022, tabpfn-v2, tabicl]

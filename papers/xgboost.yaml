@@ -1,0 +1,28 @@
+title: "XGBoost: A Scalable Tree Boosting System"
+short: XGBoost
+year: 2016
+venue: KDD 2016
+authors: Tianqi Chen, Carlos Guestrin
+category: tabular
+arxiv: "1603.02754"
+one_liner: A gradient tree boosting system built to be fast and to scale, which became the default model for tabular data.
+idea: >-
+  Boost regression trees one at a time, using first and second derivatives of the loss and a
+  penalty on the number of leaves and the size of their weights. Most of the work is in the system:
+  data is sorted once into compressed column blocks so split finding is a linear scan that runs in
+  parallel across features, a weighted quantile sketch proposes split points for large data, and
+  each split learns a default direction for missing values while visiting only the entries that
+  are present. Blocks can be compressed and sharded across disks to train out of memory.
+result: >-
+  On 1M Higgs events it reached a test AUC of 0.8304 at 0.68 seconds per tree, against 0.8302 at
+  28.5 seconds for scikit-learn and 0.6224 for R's gbm. Skipping missing entries made training 50
+  times faster on sparse insurance data. It trained on all 1.7 billion Criteo click examples on a
+  single machine from disk, and on as few as four machines in a cluster, where Spark MLlib and H2O
+  handled only subsets.
+why: >-
+  It made boosted trees fast enough to be the first thing anyone tried on a table. By the paper's
+  count, 17 of the 29 winning Kaggle solutions published in 2015 used it, as did every top-10 team
+  at KDD Cup 2015. Tuned gradient-boosted trees became the baseline every deep tabular model since
+  has had to beat.
+datasets: [tabular-benchmark]
+builds_on: []

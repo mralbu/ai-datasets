@@ -1,6 +1,6 @@
 ---
 // A tiny glimpse of the data, for catalog cards and timeline popovers.
-import { getSamples, url, type Dataset } from '../lib/data';
+import { getSamples, memberNote, url, type Dataset } from '../lib/data';
 import Grid from './kinds/Grid.astro';
 import SeriesPlot from './SeriesPlot.astro';
 import { seriesOf } from '../lib/series';
@@ -17,6 +17,8 @@ const snippet = (t: unknown, n = 140) => {
 const imageField = d.kind === 'image' || d.kind === 'boxes' || d.kind === 'annotated' || d.kind === 'segmentation' || d.kind === 'dense' || d.kind === 'vqa' || d.kind === 'scene_graph' ? d.image : d.kind === 'image_mcq' ? d.images[0] : undefined;
 const firstLine = (code: string) => code.split('\n').find((l) => l.startsWith('def ')) ?? '';
 const firstSeries = s && d.kind === 'series' ? seriesOf(s, d)[0] : undefined;
+// A suite of tables shows its member tables, not the first one's columns.
+const suite = d.kind === 'table' && (s?.parts?.length ?? 0) > 1;
 const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
 ---
 <div class="preview">
@@ -41,7 +43,9 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
     <p>{snippet(r0[d.translation][d.source], 80)} → {snippet(r0[d.translation][d.target], 80)}</p>
   )}
   {firstSeries && <SeriesPlot sr={firstSeries} height={60} compact />}
-  {s && d.kind === 'table' && <code>{s.features.map((f) => f.name).join(' · ')}</code>}
+  {s && d.kind === 'table' && (suite
+    ? <p class="tables">{s.parts!.length} of its tables: {s.parts!.map((p) => memberNote(p.config, ds.data.config_notes).name).join(' · ')}</p>
+    : <code>{s.features.map((f) => f.name).join(' · ')}</code>)}
   {s && d.kind === 'grid' && r0[d.train]?.[0] && (
     <div class="arc-mini">
       <Grid g={r0[d.train][0].input} max={64} /><span>→</span><Grid g={r0[d.train][0].output} max={64} />
@@ -51,6 +55,7 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
 <style>
   .preview { min-height: 64px; font-size: 0.85rem; color: var(--muted); }
   .preview p { margin: 0; font-style: italic; }
+  .preview p.tables { font-style: normal; }
   .mono { font-family: ui-monospace, Menlo, monospace; font-style: normal !important; font-size: 0.78rem; }
   .strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
   .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: #000; }

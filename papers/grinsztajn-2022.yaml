@@ -1,0 +1,27 @@
+title: Why do tree-based models still outperform deep learning on tabular data?
+short: Trees vs deep learning
+year: 2022
+venue: NeurIPS 2022 Datasets and Benchmarks
+authors: Léo Grinsztajn, Edouard Oyallon, Gaël Varoquaux
+category: tabular
+arxiv: "2207.08815"
+one_liner: A benchmark of 45 tabular datasets on which tuned tree ensembles beat tuned neural networks, and three reasons why.
+idea: >-
+  Pick real, heterogeneous, not-too-easy tables from OpenML and cap training sets at 10,000 rows.
+  Run about 400 random-search iterations per dataset for Random Forest, gradient-boosted trees,
+  XGBoost, an MLP, a ResNet, FT-Transformer and SAINT, and score the best model found after each
+  budget. Then change the data, smoothing the target, dropping or adding useless columns, rotating
+  the features, and watch which models suffer.
+result: >-
+  Tree-based models came out ahead at every search budget on all four benchmarks (numerical or mixed
+  features, classification or regression), and the gap stayed wide after hundreds of iterations.
+  Smoothing the target hurt trees but barely touched networks, extra useless columns hurt the
+  MLP-like networks most, and randomly rotating the features flipped the ranking so that networks
+  came out on top.
+why: >-
+  It turned "trees win on tables" from folklore into a shared benchmark with 20,000 compute hours of
+  released search results, and named what a tabular network needs: fitting irregular functions,
+  ignoring useless columns and respecting the meaning of each column. Its suite became a standard
+  test bed for the tabular models that followed.
+datasets: [tabular-benchmark]
+builds_on: [ft-transformer, xgboost]

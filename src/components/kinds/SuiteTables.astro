@@ -1,0 +1,100 @@
+---
+// A suite of tables (Grinsztajn's benchmark, OpenML-CC18, TabArena): one line per member table,
+// which opens to its sampled rows turned sideways (one line per column, target first), so a
+// 55-column table reads top to bottom instead of scrolling off the page.
+import { featuresFor, memberNote, type Samples, type SampleRow } from '../../lib/data';
+interface Props { s: Samples; d: { targets?: Record<string, string> }; notes?: Record<string, string>; rows: SampleRow[] }
+const { s, d, notes = {}, rows } = Astro.props;
+const FIRST_COLS = 12; // columns shown before "Show all"
+const fmt = (v: unknown) => (v === null || v === undefined ? '∅' : typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : String(v));
+
+const members = (s.parts ?? []).map((p) => {
+  const mine = rows.filter((r) => r.config === p.config);
+  const features = featuresFor(s, mine[0]);
+  const target = d.targets?.[p.config] ?? features.at(-1)!.name;
+  const dtype = String(features.find((f) => f.name === target)?.type.dtype ?? '');
+  // A float target is a regression; strings, integers and class labels are classes.
+  const task = dtype.startsWith('float') ? 'regression' : 'classification';
+  const { name, about } = memberNote(p.config, notes);
+  const cols = [target, ...features.map((f) => f.name).filter((c) => c !== target)];
+  return { config: p.config, name, about, task, target, cols, rows: mine, n: p.num_rows_total };
+});
+---
+<div class="suite card">
+  <div class="head line" aria-hidden="true">
+    <span>Table</span><span>Task</span><span class="num">Rows</span><span class="num">Features</span><span>Target</span>
+  </div>
+  {members.map((m, i) => (
+    <details class="member" open={i === 0}>
+      <summary class="line">
+        <span class="name">{m.name}</span>
+        <span class="muted">{m.task}</span>
+        <span class="num">{m.n.toLocaleString('en-US')}</span>
+        <span class="num">{(m.cols.length - 1).toLocaleString('en-US')}</span>
+        <code>{m.target}</code>
+      </summary>
+      <div class="body">
+        {m.about && <p class="about">{m.about} <span class="muted">({m.config})</span></p>}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Column</th>{m.rows.map((_, i) => <th class="num">Row {i + 1}</th>)}</tr></thead>
+            <tbody>
+              {m.cols.map((c, i) => (
+                <tr class:list={{ target: i === 0, extra: i >= FIRST_COLS }}>
+                  <th scope="row">{c}{i === 0 && c !== 'target' && <span class="muted"> · target</span>}</th>
+                  {m.rows.map((r) => <td class:list={['num', { missing: r.row[c] == null }]}>{fmt(r.row[c])}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {m.cols.length > FIRST_COLS && (
+          <button type="button" class="more" data-all-cols>Show all {m.cols.length} columns</button>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+<p class="muted note">Click a table to see or hide its sampled rows. ∅ = missing value</p>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-all-cols]')) {
+    const label = btn.textContent;
+    btn.addEventListener('click', () => {
+      const all = btn.closest('.member')!.classList.toggle('all');
+      btn.textContent = all ? 'Show fewer columns' : label;
+    });
+  }
+</script>
+
+<style>
+  .suite { padding: 4px 0; font-size: 0.9rem; }
+  .line { display: grid; grid-template-columns: minmax(9rem, 1.4fr) 7rem 6rem 5rem minmax(8rem, 1.4fr); gap: 12px; align-items: baseline; padding: 9px 16px; }
+  .head { font-weight: 600; font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .member + .member, .head + .member { border-top: 1px solid var(--border); }
+  .member:first-of-type { border-top: 0; }
+  .suite summary.line { cursor: pointer; color: var(--text); font-size: inherit; list-style: none; }
+  summary.line::-webkit-details-marker { display: none; }
+  summary.line:hover { background: var(--code-bg); }
+  .name { font-weight: 600; }
+  .name::before { content: '▸'; display: inline-block; width: 1.1em; color: var(--muted); transition: transform 0.15s; }
+  .member[open] .name::before { transform: rotate(90deg); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .body { padding: 2px 16px 16px; }
+  .about { margin: 0 0 10px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 5px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: left; }
+  thead th { font-weight: 600; background: var(--code-bg); }
+  tbody th { font-weight: 500; font-family: var(--mono, ui-monospace, monospace); font-size: 0.8rem; }
+  td.num, th.num { text-align: right; }
+  tr.target { background: var(--accent-soft); }
+  .member:not(.all) tr.extra { display: none; }
+  .missing { color: var(--muted); }
+  .note { font-size: 0.8rem; margin: 6px 0 0; }
+  @media (max-width: 640px) {
+    .line { grid-template-columns: 1fr auto; }
+    .line > :nth-child(2), .line > :nth-child(4), .line > :nth-child(5) { display: none; }
+  }
+</style>
