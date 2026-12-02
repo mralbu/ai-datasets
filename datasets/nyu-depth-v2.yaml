@@ -33,6 +33,7 @@ lineage:
   - { name: SUN RGB-D, note: "2015, 10,335 RGB-D images including NYU's", url: "https://rgbd.cs.princeton.edu/" }
   - { name: ScanNet, note: "2017, 1,513 3D scans of 707 indoor spaces", url: "http://www.scan-net.org/" }
   - { name: Cityscapes, note: "2016, outdoor segmentation, with stereo depth", hf: Antreas/Cityscapes, id: cityscapes }
+  - { name: ADE20K, note: "2017, everyday indoor and outdoor scenes labeled pixel by pixel", hf: 1aurent/ADE20K, id: ade20k }
 landmark_papers:
   - { title: "Depth Map Prediction from a Single Image using a Multi-Scale Deep Network", year: 2014, url: "https://arxiv.org/abs/1406.2283" }
   - { title: "Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer (MiDaS)", year: 2019, url: "https://arxiv.org/abs/1907.01341" }

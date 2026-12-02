@@ -31,6 +31,7 @@ lineage:
   - { name: ChartQA, note: "2022, visual and arithmetic reasoning over plots and charts", hf: HuggingFaceM4/ChartQA, id: chartqa }
   - { name: MP-DocVQA, note: "2023, multi-page extension requiring cross-page lookup", url: "https://arxiv.org/abs/2212.05935" }
   - { name: MMMU, note: "2023, college-level multimodal reasoning", hf: MMMU/MMMU, id: mmmu }
+  - { name: VQA v2, note: "2017, open-ended questions about everyday photos", hf: lmms-lab-encoder/VQAv2, id: vqa-v2 }
 landmark_papers:
   - { title: "OCR-free Document Understanding Transformer (Donut)", year: 2022, url: "https://arxiv.org/abs/2111.15664" }
 source:

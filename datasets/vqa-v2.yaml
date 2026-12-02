@@ -36,6 +36,7 @@ lineage:
   - { name: TextVQA, note: "2019, questions that require reading text inside photos", hf: lmms-lab-encoder/textvqa, id: textvqa }
   - { name: DocVQA, note: "2020, reading scanned forms, tables and documents", hf: HuggingFaceM4/DocumentVQA, id: docvqa }
   - { name: MMMU, note: "2023, college-level questions about images", hf: MMMU/MMMU, id: mmmu }
+  - { name: MS COCO, note: "2014, the source of its images", hf: rafaelpadilla/coco2017, id: coco }
 landmark_papers:
   - { title: "Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering", year: 2018, url: "https://arxiv.org/abs/1707.07998" }
   - { title: "ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks", year: 2019, url: "https://arxiv.org/abs/1908.02265" }

@@ -34,6 +34,7 @@ lineage:
   - { name: ADE20K, note: "2017, scene parsing of everyday scenes, 150 classes", hf: 1aurent/ADE20K, id: ade20k }
   - { name: Mapillary Vistas, note: "2017, 25,000 street images from around the world", url: "https://www.mapillary.com/dataset/vistas" }
   - { name: BDD100K, note: "2018, driving video from US cities, with weather and night", url: "https://bdd-data.berkeley.edu/" }
+  - { name: NYU Depth V2, note: "2012, indoor RGB-D scenes with depth and segmentation labels", hf: tanganke/nyuv2, id: nyu-depth-v2 }
 landmark_papers:
   - { title: "Pyramid Scene Parsing Network (PSPNet)", year: 2017, url: "https://arxiv.org/abs/1612.01105" }
   - { title: "Encoder-Decoder with Atrous Separable Convolution (DeepLabv3+)", year: 2018, url: "https://arxiv.org/abs/1802.02611" }

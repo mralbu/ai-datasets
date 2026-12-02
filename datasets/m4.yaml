@@ -37,6 +37,7 @@ lineage:
   - { name: M3 Competition, note: "2000, 3,003 series; the benchmark before M4", url: "https://forecasters.org/resources/time-series-data/m3-competition/" }
   - { name: M5 Competition, note: "2020, Walmart sales", id: m5 }
   - { name: GIFT-Eval, note: "2024, the benchmark for foundation models; includes M4", id: gift-eval }
+  - { name: Air Passengers, note: "1970, the classic single monthly series from Box and Jenkins", hf: duol/airpassengers, id: airline-passengers }
 landmark_papers:
   - { title: "A hybrid method of exponential smoothing and recurrent neural networks for time series forecasting (ES-RNN)", year: 2020, url: "https://doi.org/10.1016/j.ijforecast.2019.03.017" }
   - { title: "N-BEATS: Neural basis expansion analysis for interpretable time series forecasting", year: 2019, url: "https://arxiv.org/abs/1905.10437" }

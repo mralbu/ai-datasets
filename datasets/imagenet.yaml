@@ -29,6 +29,7 @@ lineage:
   - { name: ImageNet-21k, note: "the full 21k-class hierarchy", hf: timm/imagenet-22k-wds }
   - { name: ImageNetV2, note: "2019, new test set, accuracy drops ~11–14 points", hf: vaishaal/ImageNetV2 }
   - { name: Imagenette, note: "2019, 10 easy classes for quick experiments", url: "https://github.com/fastai/imagenette" }
+  - { name: PASCAL VOC, note: "2005–2012, the 20-class challenge before ImageNet's", hf: TNILab/pascal_voc2012_det_train_val, id: pascal-voc }
 landmark_papers:
   - { title: "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)", year: 2012, url: "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks" }
   - { title: "Very Deep Convolutional Networks (VGG)", year: 2014, url: "https://arxiv.org/abs/1409.1556" }

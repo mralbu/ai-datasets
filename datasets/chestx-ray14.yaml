@@ -35,6 +35,7 @@ lineage:
   - { name: MIMIC-CXR, note: "2019, 377,110 X-rays with reports (credentialed access)", url: "https://physionet.org/content/mimic-cxr/" }
   - { name: PadChest, note: "2019, 160,000 X-rays from Spain, labeled by physicians in part", url: "https://bimcv.cipf.es/bimcv-projects/padchest/" }
   - { name: VinDr-CXR, note: "2020, 18,000 X-rays from Vietnam, each read by radiologists", url: "https://vindr.ai/datasets/cxr" }
+  - { name: ISIC 2018, note: "2018, dermoscopy photos with lesion masks and diagnoses", hf: MedOtter/ISIC2018, id: isic }
 landmark_papers:
   - { title: "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning", year: 2017, url: "https://arxiv.org/abs/1711.05225" }
   - { title: "Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging", year: 2019, url: "https://arxiv.org/abs/1909.12475" }

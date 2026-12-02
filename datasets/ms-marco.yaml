@@ -33,6 +33,7 @@ lineage:
   - { name: Natural Questions, note: "2019, real Google queries answered from Wikipedia", hf: google-research-datasets/natural_questions, id: natural-questions }
   - { name: BEIR, note: "2021, 18 retrieval datasets to test models trained on MS MARCO elsewhere", hf: BeIR/msmarco }
   - { name: MTEB, note: "2022, the text embedding leaderboard; retrieval is one of its tasks", url: "https://huggingface.co/spaces/mteb/leaderboard" }
+  - { name: HotpotQA, note: "2018, multi-hop questions over pairs of Wikipedia paragraphs", hf: hotpotqa/hotpot_qa, id: hotpotqa }
 landmark_papers:
   - { title: "Passage Re-ranking with BERT", year: 2019, url: "https://arxiv.org/abs/1901.04085" }
   - { title: "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT", year: 2020, url: "https://arxiv.org/abs/2004.12832" }

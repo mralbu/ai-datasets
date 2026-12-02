@@ -139,7 +139,8 @@ the first fetch fills it, which takes 10 minutes or more for the whole catalog.
    some datasets contain offensive material, and a different `seed` picks other rows.
 3. Related datasets (`lineage`) take `hf: <owner/name>` to link to Hugging Face, or `url:` when
    there is no HF copy, and `id:` when the dataset also has a page on this site. Link back from the
-   related entries too.
+   related entries too, except on hub datasets (MMLU, SQuAD, ImageNet, MNIST) that many entries
+   point to; there, keep only the closest relatives.
 
 The schema lives in `src/content.config.ts`; the build fails on a malformed entry.
 
