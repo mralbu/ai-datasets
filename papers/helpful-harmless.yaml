@@ -3,7 +3,7 @@ short: Helpful and harmless
 year: 2022
 venue: arXiv 2022
 authors: Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, et al.
-category: benchmark
+category: llm
 arxiv: "2204.05862"
 one_liner: Anthropic's RLHF assistant, and the public preference data on helpfulness and harmlessness that much of open alignment research has trained on since.
 idea: >-

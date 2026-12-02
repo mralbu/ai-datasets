@@ -1,6 +1,6 @@
 name: MMLU
 year: 2020
-modality: benchmark
+modality: llm
 task: Multiple-choice knowledge and reasoning across 57 subjects
 one_liner: 15,908 four-option exam questions, from high-school math to law and medicine.
 creators: Dan Hendrycks, Collin Burns, Steven Basart et al.

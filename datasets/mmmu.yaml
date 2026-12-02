@@ -1,6 +1,6 @@
 name: MMMU
 year: 2023
-modality: benchmark
+modality: llm
 task: College-level multiple choice with images (multimodal models)
 one_liner: 11,500 exam questions over charts, diagrams, maps, music and more, across 30 subjects.
 creators: Xiang Yue, Yuansheng Ni, Kai Zhang et al.

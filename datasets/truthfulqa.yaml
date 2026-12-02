@@ -1,6 +1,6 @@
 name: TruthfulQA
 year: 2021
-modality: benchmark
+modality: llm
 task: Truthfulness (avoid repeating common falsehoods)
 one_liner: 817 questions written so that the popular answer is false.
 creators: Stephanie Lin, Jacob Hilton, Owain Evans

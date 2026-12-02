@@ -1,6 +1,6 @@
 name: Terminal-Bench
 year: 2025
-modality: benchmark
+modality: llm
 task: End-to-end tasks for agents working in a real Linux terminal
 one_liner: Compile, debug, train, configure servers or crack a puzzle in a Docker container; tests check the result.
 creators: Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini et al. (Stanford, Laude Institute)

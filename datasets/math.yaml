@@ -1,6 +1,6 @@
 name: MATH
 year: 2021
-modality: benchmark
+modality: llm
 task: Competition mathematics with worked solutions
 one_liner: 12,500 competition problems (AMC, AIME and others) in 7 subjects and 5 difficulty levels.
 creators: Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, Jacob Steinhardt

@@ -1,5 +1,5 @@
 title: Reasoning models
-categories: [benchmark, text]
+categories: [llm, text]
 order: 3
 one_liner: From prompting models to show their work to models trained by reinforcement learning to reason at length.
 intro: >-

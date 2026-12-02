@@ -1,6 +1,6 @@
 name: GSM8K
 year: 2021
-modality: benchmark
+modality: llm
 task: Multi-step grade-school math word problems
 one_liner: 8.5k grade-school math word problems with step-by-step solutions.
 creators: Karl Cobbe et al. (OpenAI)

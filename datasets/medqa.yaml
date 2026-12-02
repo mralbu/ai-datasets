@@ -1,6 +1,6 @@
 name: MedQA (USMLE)
 year: 2020
-modality: benchmark
+modality: llm
 tags: [medical]
 task: Multiple-choice medical licensing exam questions
 one_liner: Questions in the style of the US medical licensing exam, mostly short clinical cases with four options.

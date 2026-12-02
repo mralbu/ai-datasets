@@ -1,6 +1,6 @@
 name: IFEval
 year: 2023
-modality: benchmark
+modality: llm
 task: Following instructions that a program can check
 one_liner: 541 prompts with constraints like "no commas" or "at least 300 words", checked by code instead of a judge model.
 creators: Jeffrey Zhou, Tianjian Lu, Swaroop Mishra et al. (Google)

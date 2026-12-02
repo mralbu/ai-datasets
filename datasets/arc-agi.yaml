@@ -1,6 +1,6 @@
 name: ARC-AGI
 year: 2019
-modality: benchmark
+modality: llm
 task: Few-shot abstract reasoning on colored grids
 one_liner: Infer the rule from a few input→output grid pairs, then apply it to a new grid.
 creators: François Chollet

@@ -1,6 +1,6 @@
 name: SWE-bench Pro
 year: 2025
-modality: benchmark
+modality: llm
 task: Long-horizon software engineering in real Go, Python, TypeScript and JavaScript repositories
 one_liner: Multi-file changes from 11 copyleft repositories, graded by hidden tests in a container.
 creators: Xiang Deng, Jeff Da, Edwin Pan et al. (Scale AI)

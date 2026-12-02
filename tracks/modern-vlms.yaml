@@ -1,5 +1,5 @@
 title: Modern VLMs
-categories: [vision, benchmark]
+categories: [vision, llm]
 one_liner: From contrastive web-caption alignment to native-resolution, fully open multimodal LLMs.
 intro: >-
   Modern vision–language models grew out of a fast series of simplifications. Web-scale

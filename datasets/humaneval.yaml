@@ -1,6 +1,6 @@
 name: HumanEval
 year: 2021
-modality: benchmark
+modality: llm
 task: Code generation (write a Python function from its docstring)
 one_liner: 164 hand-written Python problems graded by unit tests.
 creators: Mark Chen et al. (OpenAI)

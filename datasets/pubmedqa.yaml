@@ -1,6 +1,6 @@
 name: PubMedQA
 year: 2019
-modality: benchmark
+modality: llm
 tags: [medical]
 task: Yes/no/maybe questions answered from biomedical research abstracts
 one_liner: Paper titles turned into questions, to be answered yes, no or maybe from the paper's abstract.

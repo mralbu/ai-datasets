@@ -1,6 +1,6 @@
 name: SimpleQA Verified
 year: 2025
-modality: benchmark
+modality: llm
 task: Short factual questions with one indisputable answer (hallucination test)
 one_liner: 1,000 hard trivia questions; a model is rewarded for being right and for saying "I don't know" over guessing.
 creators: Lukas Haas, Gal Yona, Giovanni D'Antonio, Sasha Goldshtein, Dipanjan Das (Google DeepMind, Google Research)

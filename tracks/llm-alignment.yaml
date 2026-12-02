@@ -1,5 +1,5 @@
 title: Aligning language models
-categories: [benchmark, text]
+categories: [llm, text]
 order: 2
 one_liner: From a model that completes text to assistants tuned on human preferences, with and without reinforcement learning.
 intro: >-

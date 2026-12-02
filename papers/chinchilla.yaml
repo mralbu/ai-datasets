@@ -3,7 +3,7 @@ short: Chinchilla
 year: 2022
 venue: NeurIPS 2022
 authors: Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, et al.
-category: benchmark
+category: llm
 arxiv: "2203.15556"
 one_liner: For a fixed compute budget, train a smaller model on more data; 70 billion parameters on 1.4 trillion tokens beat models four times its size.
 idea: >-

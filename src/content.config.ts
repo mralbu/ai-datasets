@@ -161,7 +161,7 @@ const datasets = defineCollection({
   schema: z.object({
     name: z.string(),
     year: z.number().int(),
-    modality: z.enum(['vision', 'text', 'tabular', 'timeseries', 'audio', 'benchmark', 'other']),
+    modality: z.enum(['vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'other']),
     tags: z.array(z.enum(Object.keys(TAGS) as [Tag, ...Tag[]])).default([]), // see src/lib/tags.ts
     task: z.string(),
     one_liner: z.string(),
@@ -221,7 +221,7 @@ const datasets = defineCollection({
   }),
 });
 
-const category = z.enum(['foundations', 'vision', 'text', 'tabular', 'timeseries', 'audio', 'benchmark', 'other']);
+const category = z.enum(['foundations', 'vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'other']);
 
 // One YAML file per classic paper in /papers. Every paper links to at least one dataset on the site:
 // the section is about the history of the field as told through its data, not a reading list.

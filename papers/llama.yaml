@@ -3,7 +3,7 @@ short: LLaMA
 year: 2023
 venue: arXiv 2023
 authors: Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al.
-category: benchmark
+category: llm
 arxiv: "2302.13971"
 one_liner: Smaller models trained longer on public data alone, matching models many times their size, with the weights given to researchers.
 idea: >-

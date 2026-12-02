@@ -1,6 +1,6 @@
 name: MMLU-Pro
 year: 2024
-modality: benchmark
+modality: llm
 task: Harder, reasoning-heavy multiple choice with ten options
 one_liner: 12,032 exam questions in 14 subjects, with up to ten options instead of MMLU's four.
 creators: Yubo Wang, Xueguang Ma, Ge Zhang et al. (TIGER-Lab, University of Waterloo)

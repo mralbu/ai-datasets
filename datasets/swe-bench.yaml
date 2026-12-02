@@ -1,6 +1,6 @@
 name: SWE-bench
 year: 2023
-modality: benchmark
+modality: llm
 task: Fix real GitHub issues in real Python repositories
 one_liner: 2,294 GitHub issues from 12 Python projects; a fix counts only if the project's tests pass.
 creators: Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, Karthik Narasimhan (Princeton)

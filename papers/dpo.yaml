@@ -3,7 +3,7 @@ short: DPO
 year: 2023
 venue: NeurIPS 2023
 authors: Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn
-category: benchmark
+category: llm
 arxiv: "2305.18290"
 one_liner: RLHF without the reinforcement learning, as one simple loss on pairs of preferred and rejected answers.
 idea: >-

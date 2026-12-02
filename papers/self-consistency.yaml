@@ -3,7 +3,7 @@ short: Self-consistency
 year: 2022
 venue: ICLR 2023
 authors: Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed H. Chi, Sharan Narang, Aakanksha Chowdhery, Denny Zhou
-category: benchmark
+category: llm
 arxiv: "2203.11171"
 one_liner: Sample many chains of thought instead of one, and take the most common final answer.
 idea: >-

@@ -210,7 +210,7 @@ export const MODALITIES: Record<string, string> = {
   foundations: 'Foundations', // papers only: training techniques for any data and any model
   vision: 'Vision',
   text: 'Text',
-  benchmark: 'LLMs', // benchmarks and training data (instructions, preferences) for language models
+  llm: 'LLMs', // benchmarks and training data (instructions, preferences) for language models
   tabular: 'Tabular',
   timeseries: 'Time series',
   audio: 'Audio',

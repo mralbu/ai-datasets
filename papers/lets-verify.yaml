@@ -3,7 +3,7 @@ short: Let's Verify Step by Step
 year: 2023
 venue: ICLR 2024
 authors: Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, Karl Cobbe
-category: benchmark
+category: llm
 arxiv: "2305.20050"
 one_liner: Grade every step of a solution, not just the final answer, and a verifier picks correct math solutions far more reliably.
 idea: >-

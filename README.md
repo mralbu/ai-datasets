@@ -76,7 +76,13 @@ the first fetch fills it, which takes 10 minutes or more for the whole catalog.
 ## Add a dataset
 
 1. `just new <id> <similar-id>` and fill it in. `modality` is the category (`vision`, `text`,
-   `benchmark` (shown as "LLMs"), `tabular`, `timeseries`, `audio`, `other`). Optional `tags` cut across
+   `llm` (shown as "LLMs"), `tabular`, `timeseries`, `audio`, `other`). **LLMs or Text?** `llm` is
+   for data used today mainly to test or train general-purpose language models: knowledge, reasoning,
+   math and code evals, and instruction or preference data (MMLU, GSM8K, HumanEval, Alpaca,
+   HH-RLHF). `text` is for NLP task datasets and corpora: classify, extract, translate, summarize,
+   retrieve, pretrain (IMDB, SQuAD, WMT14, MS MARCO, C4). The test is what the data is used for
+   now, not when it was made: ARC and HellaSwag predate LLMs but are LLM evals today, while
+   SuperGLUE and Natural Questions stay in Text. Optional `tags` cut across
    categories: `medical`, `remote-sensing`, `driving`, `retrieval` (the list lives in `src/lib/tags.ts`). `display.kind` picks the renderer;
    field names are columns of the Hugging Face dataset:
 
@@ -210,7 +216,7 @@ sparingly; a track whose steps are mostly standalone is a list, not a history.
 
 ```yaml
 title: Scaling language models
-categories: [benchmark, text]       # optional; the first one groups and colors the track
+categories: [llm, text]             # optional; the first one groups and colors the track
 order: 1                            # optional; position within that category
 one_liner: …
 intro: …

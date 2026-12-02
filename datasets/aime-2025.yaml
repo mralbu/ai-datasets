@@ -1,6 +1,6 @@
 name: AIME 2025
 year: 2025
-modality: benchmark
+modality: llm
 task: Competition math with integer answers, the standard test for reasoning models
 one_liner: The 30 problems of the 2025 American Invitational Mathematics Examination; each answer is an integer from 0 to 999.
 creators: Mathematical Association of America (problems); MathArena, ETH Zurich (this dataset)

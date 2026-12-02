@@ -1,6 +1,6 @@
 name: AI2 ARC
 year: 2018
-modality: benchmark
+modality: llm
 task: Grade-school science multiple choice
 one_liner: 7,787 real science exam questions; the Challenge set is the 2,590 that simple methods fail.
 creators: Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, Oyvind Tafjord (Allen Institute for AI)

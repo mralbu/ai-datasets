@@ -3,7 +3,7 @@ short: InstructGPT
 year: 2022
 venue: NeurIPS 2022
 authors: Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al.
-category: benchmark
+category: llm
 arxiv: "2203.02155"
 one_liner: The recipe that turned a raw language model into an assistant, a few months before ChatGPT.
 idea: >-

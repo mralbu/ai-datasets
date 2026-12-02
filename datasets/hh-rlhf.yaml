@@ -1,6 +1,6 @@
 name: Anthropic HH-RLHF
 year: 2022
-modality: benchmark
+modality: llm
 task: Human preference data for RLHF (helpful and harmless)
 one_liner: "170k pairs of assistant replies to the same conversation, and which one a person preferred."
 creators: Yuntao Bai et al. (Anthropic)

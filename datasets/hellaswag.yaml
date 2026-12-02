@@ -1,6 +1,6 @@
 name: HellaSwag
 year: 2019
-modality: benchmark
+modality: llm
 task: Commonsense sentence completion (pick the right ending)
 one_liner: Pick the most plausible ending for a video caption or how-to step. Easy for people, hard for 2019 models.
 creators: Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, Yejin Choi

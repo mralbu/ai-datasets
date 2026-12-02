@@ -3,7 +3,7 @@ short: GPT-3
 year: 2020
 venue: NeurIPS 2020
 authors: Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al.
-category: benchmark
+category: llm
 arxiv: "2005.14165"
 one_liner: A 175-billion-parameter language model that learns new tasks from a few examples in its prompt.
 idea: >-

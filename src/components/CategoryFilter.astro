@@ -75,7 +75,8 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
     );
     resets.forEach((r) => r.addEventListener('click', () => apply(new Set(keys))));
 
-    const fromHash = location.hash.slice(1).split(',').filter((k) => keys.includes(k));
+    // 'benchmark' was the LLMs key until 2026-12; keep old links working.
+    const fromHash = location.hash.slice(1).split(',').map((k) => (k === 'benchmark' ? 'llm' : k)).filter((k) => keys.includes(k));
     apply(fromHash.length ? new Set(fromHash) : new Set(keys));
   }
 </script>

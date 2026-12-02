@@ -1,5 +1,5 @@
 title: Scaling language models
-categories: [benchmark, text]
+categories: [llm, text]
 order: 1
 one_liner: From an attention-only translation model to small open models that match giants by training longer on public data.
 intro: >-
