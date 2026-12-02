@@ -1,0 +1,21 @@
+title: Denoising Diffusion Probabilistic Models
+short: DDPM
+year: 2020
+venue: NeurIPS 2020
+authors: Jonathan Ho, Ajay Jain, Pieter Abbeel
+category: vision
+arxiv: "2006.11239"
+one_liner: Learn to undo noise one small step at a time, and generate images by denoising pure noise.
+idea: >-
+  Destroy an image by adding a little Gaussian noise over a thousand steps, then train a network to
+  reverse each step. Predicting the noise that was added turns the training objective into simple
+  denoising. To generate, start from pure noise and denoise step by step.
+result: >-
+  On CIFAR-10, an FID of 3.17 and an Inception score of 9.46, the best of any unconditional model
+  at the time, GANs included. It also generated 256×256 faces (CelebA-HQ, a high-resolution subset
+  of CelebA) and LSUN scenes.
+why: >-
+  It was the first time diffusion models matched GANs on image quality, with a stable training
+  objective and no adversary. Within two years diffusion had replaced GANs as the main way to
+  generate images, and later video and audio.
+datasets: [cifar10, celeba]

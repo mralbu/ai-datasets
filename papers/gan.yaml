@@ -1,0 +1,23 @@
+title: Generative Adversarial Nets
+short: GAN
+year: 2014
+venue: NeurIPS 2014
+authors: Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio
+category: vision
+arxiv: "1406.2661"
+one_liner: Train a generator against a discriminator that tries to tell its fakes from real data.
+idea: >-
+  A generator turns random noise into samples; a discriminator is trained to tell those samples
+  from real data, and the generator is trained to fool it. If both are flexible enough, the game
+  ends when the generator reproduces the data distribution. No likelihood, Markov chains or
+  inference network is needed, only backpropagation.
+result: >-
+  On MNIST its samples scored a Parzen-window log-likelihood of 225, above deep belief networks
+  (138) and generative stochastic networks (214). It also produced CIFAR-10 samples, without
+  numbers; on the Toronto Face Database it trailed the best baseline.
+why: >-
+  Adversarial training produced much sharper images than likelihood-based models of the time and
+  led the field for six years, from DCGAN to StyleGAN, until diffusion models took over. The idea
+  of a learned critic as a loss spread to super-resolution, translation between image domains and
+  beyond.
+datasets: [mnist, cifar10]

@@ -19,4 +19,4 @@ why: >-
   the gap was not architectural but a training imbalance between foreground and background, and its
   one-line loss modification became a standard tool well beyond object detection.
 datasets: [coco]
-builds_on: [yolo, faster-rcnn, resnet]
+builds_on: [yolo, faster-rcnn, fpn, resnet]

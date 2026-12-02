@@ -1,0 +1,21 @@
+title: Auto-Encoding Variational Bayes
+short: VAE
+year: 2013
+venue: ICLR 2014
+authors: Diederik P. Kingma, Max Welling
+category: vision
+arxiv: "1312.6114"
+one_liner: An autoencoder whose code is a probability distribution, trained with ordinary backpropagation thanks to one change of variables.
+idea: >-
+  An encoder maps each image to a distribution over hidden codes, a decoder maps codes back to
+  images, and both are trained to maximize a bound on the likelihood of the data. The
+  reparameterization trick writes a random code as a deterministic function of the input plus
+  independent noise, so gradients flow through the sampling step.
+result: >-
+  On MNIST and a set of face images it trained faster and reached better likelihood bounds than
+  wake-sleep and Monte Carlo EM, and learned smooth two-dimensional maps of digits and faces.
+why: >-
+  It made deep latent-variable models trainable with the same tools as any neural network. The
+  reparameterization trick spread far beyond generative models, and VAE-style autoencoders now
+  compress images for latent diffusion models such as Stable Diffusion.
+datasets: [mnist]

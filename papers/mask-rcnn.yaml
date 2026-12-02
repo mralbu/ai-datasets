@@ -20,4 +20,4 @@ why: >-
   showed that pixel masks—and even human pose keypoints—could be added as another cheap head on top
   of Faster R-CNN, turning two-stage detection into a general framework for instance-level vision.
 datasets: [coco, cityscapes]
-builds_on: [faster-rcnn, resnet]
+builds_on: [faster-rcnn, fpn, fcn, resnet]

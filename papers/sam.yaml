@@ -1,0 +1,23 @@
+title: Segment Anything
+short: SAM
+year: 2023
+venue: ICCV 2023
+authors: Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, et al.
+category: vision
+arxiv: "2304.02643"
+one_liner: A model that cuts out whatever you point at, in any image, trained on a billion masks.
+idea: >-
+  Define segmentation as answering a prompt: a click, a box or a rough mask in, a valid mask out,
+  even when the prompt is ambiguous. A large ViT encodes the image once; a small decoder answers
+  each prompt in about 50 ms. A data engine with the model in the loop produced SA-1B, 1.1 billion
+  masks on 11 million images.
+result: >-
+  From a single click it beat the previous interactive model on 16 of 23 unseen datasets, including
+  ADE20K and Cityscapes. Prompted with a detector's boxes on COCO it reached 46.5 mask AP with no
+  COCO training, below a supervised model's 51.0 but rated higher by human judges.
+why: >-
+  Segmentation models had been trained for one dataset's classes. SAM made masks a general tool
+  that works on new kinds of images without retraining, and its dataset was 400 times larger than
+  any before. It became a standard component in labeling tools and in other vision systems.
+datasets: [coco, ade20k, cityscapes]
+builds_on: [vit, mae, clip, detr]

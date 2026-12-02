@@ -1,0 +1,22 @@
+title: Semantic Image Segmentation with Deep Convolutional Nets and Fully Connected CRFs
+short: DeepLab
+year: 2014
+venue: ICLR 2015
+authors: Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos, Kevin Murphy, Alan L. Yuille
+category: vision
+arxiv: "1412.7062"
+one_liner: Keep a classifier's feature maps dense with atrous convolution, then sharpen the edges with a fully connected CRF.
+idea: >-
+  Turn an ImageNet-trained VGG-16 into a fully convolutional network, but skip its last
+  downsampling steps and spread the filters out instead ("atrous" or dilated convolution), so it
+  outputs scores every 8 pixels rather than every 32 without losing its field of view. A fully
+  connected conditional random field then snaps the coarse labels to the image's edges.
+result: >-
+  71.6% mean IoU on the PASCAL VOC 2012 test set, the best result at the time; the CRF alone added
+  about 4 points.
+why: >-
+  Dilated convolution became the standard way to keep resolution in segmentation networks:
+  PSPNet and later DeepLab versions are built on it. The CRF step was dropped within a few years,
+  as networks learned sharp boundaries on their own.
+datasets: [pascal-voc]
+builds_on: [fcn, vgg]

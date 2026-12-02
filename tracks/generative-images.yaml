@@ -1,0 +1,23 @@
+title: Generative image models
+categories: [vision]
+one_liner: From blurry digits sampled from a learned code to text-to-image models that run on one GPU.
+intro: >-
+  Generating images means learning the distribution of the data well enough to sample new
+  examples from it. Variational autoencoders made that trainable with backpropagation;
+  adversarial training made samples sharp; convolutions made it scale; denoising diffusion
+  matched GANs without an adversary; and moving diffusion into a compressed latent space made
+  high-resolution text-to-image generation affordable.
+datasets: [mnist, cifar10, svhn, celeba, imagenet, coco]
+steps:
+  - paper: vae
+    note: Made deep generative models trainable with backpropagation, by sampling a latent code through the reparameterization trick and decoding it into an image.
+  - paper: gan
+    standalone: true
+    note: Likelihood-trained models like VAEs gave blurry samples; a generator trained only to fool a discriminator learned to produce sharp ones.
+  - paper: dcgan
+    note: GANs with fully connected layers were unstable beyond tiny images; all-convolutional networks with batch normalization trained reliably and learned meaningful latent spaces.
+  - paper: ddpm
+    standalone: true
+    note: GAN training stayed fragile and prone to collapse; learning to reverse gradual noising matched GAN quality on CIFAR-10 with a simple denoising loss.
+  - paper: latent-diffusion
+    note: Diffusion on pixels cost hundreds of GPU-days at high resolution; running it on a compressed latent, with cross-attention for text, cut that drastically.

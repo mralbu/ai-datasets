@@ -20,4 +20,4 @@ why: >-
   multi-scale global context head fixes these scene-level errors, making pyramid pooling a
   standard ingredient in dense prediction.
 datasets: [ade20k, cityscapes, pascal-voc]
-builds_on: [fcn, resnet]
+builds_on: [fcn, deeplab, resnet]

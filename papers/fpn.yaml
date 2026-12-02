@@ -1,0 +1,23 @@
+title: Feature Pyramid Networks for Object Detection
+short: FPN
+year: 2016
+venue: CVPR 2017
+authors: Tsung-Yi Lin, Piotr Dollár, Ross Girshick, Kaiming He, Bharath Hariharan, Serge Belongie
+category: vision
+arxiv: "1612.03144"
+one_liner: Give a detector strong features at every scale by sending the deep, coarse ones back down to the fine ones.
+idea: >-
+  A ConvNet already computes feature maps at several resolutions, but only the deepest know what
+  they are looking at. Add a top-down path that upsamples those deep maps and merges them, through
+  1×1 lateral connections, with the sharper maps of the same size. Then detect objects on every
+  level of the resulting pyramid.
+result: >-
+  Added to Faster R-CNN with a ResNet-101, it reached 36.2 AP on COCO test-dev, above every
+  earlier single model including competition winners, with +2.3 AP over the same detector on a
+  single feature map and at 6 frames per second.
+why: >-
+  Small objects had been the weak spot of deep detectors, and image pyramids that fixed it were
+  too slow. FPN gave most of the benefit at almost no cost and became the default neck of
+  detectors and segmenters: RetinaNet and Mask R-CNN both use it.
+datasets: [coco]
+builds_on: [faster-rcnn, resnet]

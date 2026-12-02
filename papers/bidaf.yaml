@@ -1,0 +1,21 @@
+title: Bidirectional Attention Flow for Machine Comprehension
+short: BiDAF
+year: 2016
+venue: ICLR 2017
+authors: Minjoon Seo, Aniruddha Kembhavi, Ali Farhadi, Hannaneh Hajishirzi
+category: text
+arxiv: "1611.01603"
+one_liner: A reader that lets the question and the passage attend to each other at every word, then points to the answer span.
+idea: >-
+  Encode the passage and question with character and word embeddings and a bidirectional LSTM.
+  Compute attention both ways, from passage to question and from question to passage, at every
+  word, and pass the full attended sequence on instead of squeezing it into one vector. A final
+  layer predicts where the answer starts and ends.
+result: >-
+  On SQuAD, 68.0 exact match and 77.3 F1 for one model (73.3 and 81.1 for an ensemble), above all
+  published systems, and 76.9% and 79.6% accuracy on the CNN and Daily Mail cloze tests.
+why: >-
+  BiDAF was the reference architecture of the SQuAD era: task-specific readers built from LSTMs
+  and attention. With ELMo embeddings it was still among the strongest baselines BERT was compared
+  against, and the gap BERT opened ended the era of hand-built readers.
+datasets: [squad, cnn-dailymail]

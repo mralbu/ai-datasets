@@ -1,0 +1,21 @@
+title: High-Resolution Image Synthesis with Latent Diffusion Models
+short: Latent diffusion
+year: 2021
+venue: CVPR 2022
+authors: Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer
+category: vision
+arxiv: "2112.10752"
+one_liner: Run diffusion in a compressed latent space instead of on pixels, and steer it with text through cross-attention.
+idea: >-
+  First train an autoencoder that compresses images by a factor of 4 to 8 per side while keeping
+  what matters to the eye. Then train the diffusion model on those small latents, not on pixels.
+  Cross-attention layers let text, class labels or layouts condition the denoiser.
+result: >-
+  Class-conditional FID 3.60 on ImageNet, CelebA-HQ faces at FID 5.11, and text-to-image FID 12.6
+  on COCO with a model trained on LAION-400M, at a fraction of the compute of pixel-space diffusion.
+why: >-
+  Pixel-space diffusion needed hundreds of GPU-days. Working in latents made high-resolution
+  diffusion affordable, and the same team's Stable Diffusion, a latent diffusion model trained on
+  LAION-5B, was released openly in 2022 and put text-to-image generation on ordinary GPUs.
+datasets: [imagenet, coco, celeba]
+builds_on: [ddpm, vae]

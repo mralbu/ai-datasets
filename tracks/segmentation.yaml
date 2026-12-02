@@ -1,0 +1,25 @@
+title: Segmentation
+categories: [vision]
+one_liner: From turning classifiers into dense pixel labelers on PASCAL VOC to one model that cuts out anything you point at.
+intro: >-
+  Labeling every pixel pits wide context, to know what is in the scene, against high resolution,
+  to trace crisp edges. Fully convolutional networks made it end to end; dilated convolutions and
+  pyramid pooling added context; a mask branch separated individual objects; Transformers
+  simplified the models and unified the tasks; and a billion masks made segmentation promptable.
+datasets: [pascal-voc, nyu-depth-v2, cityscapes, coco, ade20k]
+steps:
+  - paper: fcn
+    note: Classifiers threw away spatial layout to output one label; turning their fully connected layers into convolutions, with skip connections, made end-to-end pixel labeling possible.
+  - paper: deeplab
+    note: FCN's predictions came out 32 times coarser than the image; atrous convolution kept them dense, and a CRF snapped labels to object edges.
+  - paper: pspnet
+    note: Local convolutions still mislabeled regions that needed whole-scene context; multi-scale pyramid pooling gave every pixel a view of the entire image.
+  - paper: mask-rcnn
+    note: Semantic labels merged touching objects of the same class; a small FCN mask branch on each detected box segmented every instance separately.
+  - paper: segformer
+    note: Convolutional segmenters needed dilated modules or region heads to see wide context; a hierarchical Vision Transformer got it natively, with a tiny MLP decoder.
+  - paper: mask2former
+    note: Semantic, instance and panoptic segmentation still used separate architectures; predicting masks from Transformer queries with masked attention unified all three.
+  - paper: sam
+    standalone: true
+    note: Earlier models learned a fixed set of classes from one dataset; prompting with points or boxes, trained on a billion masks, segmented new images zero-shot.

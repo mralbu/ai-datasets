@@ -1,0 +1,23 @@
+title: Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks
+short: DCGAN
+year: 2015
+venue: ICLR 2016
+authors: Alec Radford, Luke Metz, Soumith Chintala
+category: vision
+arxiv: "1511.06434"
+one_liner: A short list of architecture rules that made convolutional GANs train reliably, and showed what their latent space had learned.
+idea: >-
+  Build both networks from convolutions only: strided convolutions instead of pooling, no fully
+  connected hidden layers, batch normalization in nearly every layer, ReLU in the generator and
+  leaky ReLU in the discriminator. Then use the trained discriminator as a feature extractor and
+  probe the generator by doing arithmetic on its inputs.
+result: >-
+  Trained on ImageNet without labels, its discriminator features reached 82.8% on CIFAR-10 with a
+  linear classifier, and 22.5% error on SVHN with 1,000 labels, a record. Vector arithmetic worked
+  on faces: smiling woman − neutral woman + neutral man gave a smiling man.
+why: >-
+  Earlier GANs were hard to train beyond small images. DCGAN's recipe was copied by almost every
+  GAN that followed, and its latent-space arithmetic made the idea of a learned, meaningful image
+  space concrete.
+datasets: [imagenet, cifar10, svhn, mnist]
+builds_on: [gan, batch-norm, adam]

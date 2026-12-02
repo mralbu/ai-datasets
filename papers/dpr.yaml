@@ -1,0 +1,24 @@
+title: Dense Passage Retrieval for Open-Domain Question Answering
+short: DPR
+year: 2020
+venue: EMNLP 2020
+authors: Vladimir Karpukhin, Barlas Oğuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih
+category: text
+arxiv: "2004.04906"
+one_liner: Find the passage that answers a question by comparing learned embeddings, not shared words.
+idea: >-
+  Encode every Wikipedia passage once with one BERT model and each question with another, and
+  retrieve by dot product. Train the two encoders on question–passage pairs, using the other
+  passages in the batch plus one keyword-search hit as negatives. A BERT reader then extracts the
+  answer.
+result: >-
+  On Natural Questions, the right passage was in the top 20 for 78.4% of questions against 59.1%
+  for BM25 keyword search, and end-to-end exact match rose to 41.5%. SQuAD was the exception:
+  its questions were written by people looking at the passage, so they share words with it, and
+  BM25 still won.
+why: >-
+  Keyword search had been surprisingly hard to beat. DPR showed learned dense retrieval beats it
+  with nothing but question–answer pairs, and became the retriever inside RAG and the template for
+  the embedding search behind most retrieval-augmented systems.
+datasets: [natural-questions, squad]
+builds_on: [bert]

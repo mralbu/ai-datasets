@@ -18,4 +18,4 @@ why: >-
   then generate from them. It showed that grounding answers in retrieved text reduces made-up facts
   and lets a model use knowledge it was never trained on.
 datasets: [natural-questions, ms-marco]
-builds_on: [bert, transformer]
+builds_on: [dpr, bert, transformer]
