@@ -1,0 +1,888 @@
+{
+ "features": [
+  {
+   "name": "MedianIncome",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "HousingMedianAge",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "TotalRooms",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "TotalBedrooms",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "Population",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "Households",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "Latitude",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "Longitude",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "LnMedianHouseValue",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-02T04:59:25+00:00",
+ "id": "tabarena",
+ "num_rows_total": 87132,
+ "parts": [
+  {
+   "config": "houses",
+   "features": [
+    {
+     "name": "MedianIncome",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "HousingMedianAge",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "TotalRooms",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "TotalBedrooms",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Population",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Households",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Latitude",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Longitude",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "LnMedianHouseValue",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    }
+   ],
+   "num_rows_total": 19675,
+   "split": "train"
+  },
+  {
+   "config": "credit_g",
+   "features": [
+    {
+     "name": "checking_status",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "duration_months",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "credit_history",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "credit_purpose",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "credit_amount",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "savings_status",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "employment_since",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "installment_rate_percent",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "personal_status_sex",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "other_debtors",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "residence_since",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "property",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "age_years",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "other_installment_plans",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "housing",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "existing_credits_count",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "job",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "people_liable",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "telephone",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "foreign_worker",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "good_or_bad_customer",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 1000,
+   "split": "train"
+  },
+  {
+   "config": "diamonds",
+   "features": [
+    {
+     "name": "carat",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "cut",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "color",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "clarity",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "depth",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "table",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "price",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "x",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "y",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "z",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    }
+   ],
+   "num_rows_total": 53940,
+   "split": "train"
+  },
+  {
+   "config": "maternal_health_risk",
+   "features": [
+    {
+     "name": "Age",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "SystolicBP",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "DiastolicBP",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "BS",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "BodyTemp",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "HeartRate",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "RiskLevel",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 1014,
+   "split": "train"
+  },
+  {
+   "config": "airfoil_self_noise",
+   "features": [
+    {
+     "name": "frequency",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "attack-angle",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "chord-length",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "free-stream-velocity",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "suction-side-displacement-thickness",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "scaled-sound-pressure",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    }
+   ],
+   "num_rows_total": 1503,
+   "split": "train"
+  },
+  {
+   "config": "bank_customer_churn",
+   "features": [
+    {
+     "name": "credit_score",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "country",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "gender",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "age",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "tenure",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "balance",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "products_number",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "credit_card",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "active_member",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "estimated_salary",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "churn",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 10000,
+   "split": "train"
+  }
+ ],
+ "revision": "2ecfe882ccfb814fc27c4de10a64ceefd5d7655c",
+ "rows": [
+  {
+   "config": "houses",
+   "row": {
+    "Households": 202.0,
+    "HousingMedianAge": 28.0,
+    "Latitude": 34.07,
+    "LnMedianHouseValue": 12.141534124392603,
+    "Longitude": -118.26,
+    "MedianIncome": 2.625,
+    "Population": 673.0,
+    "TotalBedrooms": 184.0,
+    "TotalRooms": 579.0
+   },
+   "row_idx": 8049,
+   "truncated": []
+  },
+  {
+   "config": "credit_g",
+   "row": {
+    "age_years": 25,
+    "checking_status": "<0 DM",
+    "credit_amount": 1371,
+    "credit_history": "existing credits paid duly till now",
+    "credit_purpose": "car (new)",
+    "duration_months": 24,
+    "employment_since": "1 <= ... < 4 years",
+    "existing_credits_count": 1,
+    "foreign_worker": "yes",
+    "good_or_bad_customer": "bad",
+    "housing": "rent",
+    "installment_rate_percent": 4,
+    "job": "skilled employee / official",
+    "other_debtors": "none",
+    "other_installment_plans": "none",
+    "people_liable": 1,
+    "personal_status_sex": "female: divorced/separated/married",
+    "property": "real estate",
+    "residence_since": 4,
+    "savings_status": "unknown / no savings",
+    "telephone": "none"
+   },
+   "row_idx": 922,
+   "truncated": []
+  },
+  {
+   "config": "diamonds",
+   "row": {
+    "carat": 1.05,
+    "clarity": "VVS2",
+    "color": "F",
+    "cut": "Ideal",
+    "depth": 61.5,
+    "price": 9.120196822123217,
+    "table": 57.0,
+    "x": 6.51,
+    "y": 6.57,
+    "z": 4.02
+   },
+   "row_idx": 48026,
+   "truncated": []
+  },
+  {
+   "config": "maternal_health_risk",
+   "row": {
+    "Age": 30,
+    "BS": 15.0,
+    "BodyTemp": 98.0,
+    "DiastolicBP": 100,
+    "HeartRate": 70,
+    "RiskLevel": "high risk",
+    "SystolicBP": 140
+   },
+   "row_idx": 684,
+   "truncated": []
+  },
+  {
+   "config": "airfoil_self_noise",
+   "row": {
+    "attack-angle": 17.4,
+    "chord-length": 0.0254,
+    "free-stream-velocity": 55.5,
+    "frequency": 2500,
+    "scaled-sound-pressure": 124.931,
+    "suction-side-displacement-thickness": 0.0165706
+   },
+   "row_idx": 83,
+   "truncated": []
+  },
+  {
+   "config": "bank_customer_churn",
+   "row": {
+    "active_member": 0,
+    "age": 55,
+    "balance": 117561.49,
+    "churn": "Yes",
+    "country": "France",
+    "credit_card": 1,
+    "credit_score": 817,
+    "estimated_salary": 95941.55,
+    "gender": "Female",
+    "products_number": 1,
+    "tenure": 10
+   },
+   "row_idx": 7913,
+   "truncated": []
+  },
+  {
+   "config": "houses",
+   "row": {
+    "Households": 1781.0,
+    "HousingMedianAge": 6.0,
+    "Latitude": 34.58,
+    "LnMedianHouseValue": 11.695247021764184,
+    "Longitude": -117.78,
+    "MedianIncome": 3.8803,
+    "Population": 6163.0,
+    "TotalBedrooms": 1864.0,
+    "TotalRooms": 10263.0
+   },
+   "row_idx": 7999,
+   "truncated": []
+  },
+  {
+   "config": "credit_g",
+   "row": {
+    "age_years": 30,
+    "checking_status": "no checking account",
+    "credit_amount": 12680,
+    "credit_history": "critical account / other credits existing",
+    "credit_purpose": "car (new)",
+    "duration_months": 21,
+    "employment_since": ">= 7 years",
+    "existing_credits_count": 1,
+    "foreign_worker": "yes",
+    "good_or_bad_customer": "bad",
+    "housing": "for free",
+    "installment_rate_percent": 4,
+    "job": "management / self-employed / highly qualified",
+    "other_debtors": "none",
+    "other_installment_plans": "none",
+    "people_liable": 1,
+    "personal_status_sex": "male: single",
+    "property": "unknown / no property",
+    "residence_since": 4,
+    "savings_status": "unknown / no savings",
+    "telephone": "yes, registered"
+   },
+   "row_idx": 884,
+   "truncated": []
+  },
+  {
+   "config": "diamonds",
+   "row": {
+    "carat": 0.3,
+    "clarity": "VVS2",
+    "color": "F",
+    "cut": "Premium",
+    "depth": 61.1,
+    "price": 6.602587892189336,
+    "table": 59.0,
+    "x": 4.29,
+    "y": 4.32,
+    "z": 2.63
+   },
+   "row_idx": 48007,
+   "truncated": []
+  },
+  {
+   "config": "maternal_health_risk",
+   "row": {
+    "Age": 12,
+    "BS": 7.9,
+    "BodyTemp": 102.0,
+    "DiastolicBP": 60,
+    "HeartRate": 66,
+    "RiskLevel": "high risk",
+    "SystolicBP": 90
+   },
+   "row_idx": 649,
+   "truncated": []
+  },
+  {
+   "config": "airfoil_self_noise",
+   "row": {
+    "attack-angle": 15.6,
+    "chord-length": 0.1016,
+    "free-stream-velocity": 71.3,
+    "frequency": 200,
+    "scaled-sound-pressure": 130.898,
+    "suction-side-displacement-thickness": 0.0437259
+   },
+   "row_idx": 29,
+   "truncated": []
+  },
+  {
+   "config": "bank_customer_churn",
+   "row": {
+    "active_member": 0,
+    "age": 47,
+    "balance": 0.0,
+    "churn": "Yes",
+    "country": "France",
+    "credit_card": 0,
+    "credit_score": 567,
+    "estimated_salary": 110900.43,
+    "gender": "Female",
+    "products_number": 1,
+    "tenure": 2
+   },
+   "row_idx": 7849,
+   "truncated": []
+  },
+  {
+   "config": "houses",
+   "row": {
+    "Households": 308.0,
+    "HousingMedianAge": 22.0,
+    "Latitude": 38.34,
+    "LnMedianHouseValue": 11.708492248514204,
+    "Longitude": -122.71,
+    "MedianIncome": 2.6033,
+    "Population": 699.0,
+    "TotalBedrooms": 335.0,
+    "TotalRooms": 1249.0
+   },
+   "row_idx": 8043,
+   "truncated": []
+  },
+  {
+   "config": "credit_g",
+   "row": {
+    "age_years": 25,
+    "checking_status": "no checking account",
+    "credit_amount": 999,
+    "credit_history": "existing credits paid duly till now",
+    "credit_purpose": "radio/television",
+    "duration_months": 24,
+    "employment_since": ">= 7 years",
+    "existing_credits_count": 2,
+    "foreign_worker": "yes",
+    "good_or_bad_customer": "good",
+    "housing": "own",
+    "installment_rate_percent": 4,
+    "job": "skilled employee / official",
+    "other_debtors": "none",
+    "other_installment_plans": "none",
+    "people_liable": 1,
+    "personal_status_sex": "male: single",
+    "property": "car or other (not savings)",
+    "residence_since": 2,
+    "savings_status": "unknown / no savings",
+    "telephone": "none"
+   },
+   "row_idx": 902,
+   "truncated": []
+  },
+  {
+   "config": "diamonds",
+   "row": {
+    "carat": 0.32,
+    "clarity": "VS2",
+    "color": "G",
+    "cut": "Premium",
+    "depth": 62.4,
+    "price": 6.579251212010101,
+    "table": 59.0,
+    "x": 4.36,
+    "y": 4.33,
+    "z": 2.71
+   },
+   "row_idx": 48004,
+   "truncated": []
+  },
+  {
+   "config": "maternal_health_risk",
+   "row": {
+    "Age": 19,
+    "BS": 7.2,
+    "BodyTemp": 98.0,
+    "DiastolicBP": 75,
+    "HeartRate": 66,
+    "RiskLevel": "low risk",
+    "SystolicBP": 120
+   },
+   "row_idx": 646,
+   "truncated": []
+  },
+  {
+   "config": "airfoil_self_noise",
+   "row": {
+    "attack-angle": 2.0,
+    "chord-length": 0.2286,
+    "free-stream-velocity": 71.3,
+    "frequency": 1000,
+    "scaled-sound-pressure": 128.956,
+    "suction-side-displacement-thickness": 0.00293031
+   },
+   "row_idx": 18,
+   "truncated": []
+  },
+  {
+   "config": "bank_customer_churn",
+   "row": {
+    "active_member": 1,
+    "age": 31,
+    "balance": 128927.93,
+    "churn": "No",
+    "country": "Germany",
+    "credit_card": 1,
+    "credit_score": 645,
+    "estimated_salary": 2850.01,
+    "gender": "Female",
+    "products_number": 1,
+    "tenure": 1
+   },
+   "row_idx": 7871,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "houses",
+  "hf": "TabArena/BeyondArena",
+  "split": "train"
+ }
+}

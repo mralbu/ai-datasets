@@ -344,6 +344,13 @@
    "fetched_at": "2026-11-08T03:10:19+00:00",
    "rows": 8
   },
+  "openml-cc18": {
+   "fingerprint": "64c4db39ec488292",
+   "hf": "carlahq/demo-tabular-benchmarks",
+   "revision": "7ce238cba27306b7e2aaf75f480cb961457e28b2",
+   "fetched_at": "2026-12-02T04:59:20+00:00",
+   "rows": 18
+  },
   "palmer-penguins": {
    "fingerprint": "efd2e9e6e790d4f4",
    "hf": "SIH/palmer-penguins",
@@ -427,6 +434,20 @@
    "revision": "2d52cb3df914a3fcf80c7f66738b3a88ae37fc50",
    "fetched_at": "2026-11-08T03:30:39+00:00",
    "rows": 10
+  },
+  "tabarena": {
+   "fingerprint": "eea1ec73cafaa999",
+   "hf": "TabArena/BeyondArena",
+   "revision": "2ecfe882ccfb814fc27c4de10a64ceefd5d7655c",
+   "fetched_at": "2026-12-02T04:59:25+00:00",
+   "rows": 18
+  },
+  "tabular-benchmark": {
+   "fingerprint": "550a3b74c9912814",
+   "hf": "inria-soda/tabular-benchmark",
+   "revision": "8d0ff9103525b7e3579b180230fddb3186258301",
+   "fetched_at": "2026-12-02T04:59:29+00:00",
+   "rows": 18
   },
   "terminal-bench": {
    "fingerprint": "f39ec80e3780942d",

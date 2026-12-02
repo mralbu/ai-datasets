@@ -1,0 +1,1990 @@
+{
+ "features": [
+  {
+   "name": "lepton_pT",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "lepton_eta",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "lepton_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "missing_energy_magnitude",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "missing_energy_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_1_pt",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_1_eta",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_1_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_2_pt",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_2_eta",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_2_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_3_pt",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_3_eta",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_3_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_4_pt",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_4_eta",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "jet_4_phi",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_jj",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_jjj",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_lv",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_jlv",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_bb",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_wbb",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "m_wwbb",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "target",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-02T04:59:29+00:00",
+ "id": "tabular-benchmark",
+ "num_rows_total": 1534468,
+ "parts": [
+  {
+   "config": "clf_num_Higgs",
+   "features": [
+    {
+     "name": "lepton_pT",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "lepton_eta",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "lepton_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "missing_energy_magnitude",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "missing_energy_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_1_pt",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_1_eta",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_1_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_2_pt",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_2_eta",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_2_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_3_pt",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_3_eta",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_3_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_4_pt",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_4_eta",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "jet_4_phi",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_jj",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_jjj",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_lv",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_jlv",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_bb",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_wbb",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "m_wwbb",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "target",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    }
+   ],
+   "num_rows_total": 940160,
+   "split": "train"
+  },
+  {
+   "config": "clf_cat_covertype",
+   "features": [
+    {
+     "name": "Elevation",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Aspect",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Slope",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Horizontal_Distance_To_Hydrology",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Vertical_Distance_To_Hydrology",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Horizontal_Distance_To_Roadways",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Hillshade_9am",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Hillshade_Noon",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Hillshade_3pm",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Horizontal_Distance_To_Fire_Points",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Wilderness_Area1",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Wilderness_Area2",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Wilderness_Area3",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Wilderness_Area4",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type1",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type2",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type3",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type4",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type5",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type6",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type7",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type8",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type9",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type10",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type11",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type12",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type13",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type14",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type15",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type16",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type17",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type18",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type19",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type20",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type21",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type22",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type23",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type24",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type25",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type26",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type27",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type28",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type29",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type30",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type31",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type32",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type33",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type34",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type35",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type36",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type37",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type38",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type39",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "Soil_Type40",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "class",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    }
+   ],
+   "num_rows_total": 423680,
+   "split": "train"
+  },
+  {
+   "config": "clf_num_california",
+   "features": [
+    {
+     "name": "MedInc",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "HouseAge",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "AveRooms",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "AveBedrms",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Population",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "AveOccup",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Latitude",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "Longitude",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "price_above_median",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    }
+   ],
+   "num_rows_total": 20634,
+   "split": "train"
+  },
+  {
+   "config": "clf_num_jannis",
+   "features": [
+    {
+     "name": "V1",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V2",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V3",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V4",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V5",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V6",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V7",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V8",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V9",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V10",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V11",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V12",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V13",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V14",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V15",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V16",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V17",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V18",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V19",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V20",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V21",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V22",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V23",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V24",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V25",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V26",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V27",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V28",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V29",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V30",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V31",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V32",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V33",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V34",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V35",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V36",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V37",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V38",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V39",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V40",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V41",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V42",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V43",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V44",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V45",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V46",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V47",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V48",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V49",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V50",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V51",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V52",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V53",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "V54",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "class",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    }
+   ],
+   "num_rows_total": 57580,
+   "split": "train"
+  },
+  {
+   "config": "clf_cat_electricity",
+   "features": [
+    {
+     "name": "date",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "day",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "period",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "nswprice",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "nswdemand",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "vicprice",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "vicdemand",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "transfer",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "class",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 38474,
+   "split": "train"
+  },
+  {
+   "config": "reg_cat_diamonds",
+   "features": [
+    {
+     "name": "carat",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "cut",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "color",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "clarity",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "depth",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "table",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "x",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "y",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "z",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "price",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    }
+   ],
+   "num_rows_total": 53940,
+   "split": "train"
+  }
+ ],
+ "revision": "8d0ff9103525b7e3579b180230fddb3186258301",
+ "rows": [
+  {
+   "config": "clf_num_Higgs",
+   "row": {
+    "jet_1_eta": 0.6772918701171876,
+    "jet_1_phi": 0.1853222250938415,
+    "jet_1_pt": 1.0260924100875854,
+    "jet_2_eta": 0.1613082885742187,
+    "jet_2_phi": -0.2310123592615127,
+    "jet_2_pt": 0.5591374039649964,
+    "jet_3_eta": 1.065163731575012,
+    "jet_3_phi": -1.7171056270599363,
+    "jet_3_pt": 0.8916295170783997,
+    "jet_4_eta": -0.829119801521301,
+    "jet_4_phi": 1.638493895530701,
+    "jet_4_pt": 0.8769959211349486,
+    "lepton_eta": -0.0107678119093179,
+    "lepton_pT": 0.8791757225990295,
+    "lepton_phi": 1.5135233402252195,
+    "m_bb": 0.8871826529502868,
+    "m_jj": 0.7249917984008788,
+    "m_jjj": 1.0948572158813477,
+    "m_jlv": 0.7679266333580018,
+    "m_lv": 0.98816841840744,
+    "m_wbb": 0.8895378708839417,
+    "m_wwbb": 0.8190683722496032,
+    "missing_energy_magnitude": 0.6918849349021912,
+    "missing_energy_phi": -1.392269730567932,
+    "target": 0
+   },
+   "row_idx": 147265,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_covertype",
+   "row": {
+    "Aspect": 51.0,
+    "Elevation": 3044.0,
+    "Hillshade_3pm": 148,
+    "Hillshade_9am": 221,
+    "Hillshade_Noon": 232,
+    "Horizontal_Distance_To_Fire_Points": 1337.0,
+    "Horizontal_Distance_To_Hydrology": 180.0,
+    "Horizontal_Distance_To_Roadways": 700.0,
+    "Slope": 3,
+    "Soil_Type1": 0,
+    "Soil_Type10": 0,
+    "Soil_Type11": 0,
+    "Soil_Type12": 0,
+    "Soil_Type13": 0,
+    "Soil_Type14": 0,
+    "Soil_Type15": 0,
+    "Soil_Type16": 0,
+    "Soil_Type17": 0,
+    "Soil_Type18": 0,
+    "Soil_Type19": 0,
+    "Soil_Type2": 0,
+    "Soil_Type20": 0,
+    "Soil_Type21": 0,
+    "Soil_Type22": 0,
+    "Soil_Type23": 1,
+    "Soil_Type24": 0,
+    "Soil_Type25": 0,
+    "Soil_Type26": 0,
+    "Soil_Type27": 0,
+    "Soil_Type28": 0,
+    "Soil_Type29": 0,
+    "Soil_Type3": 0,
+    "Soil_Type30": 0,
+    "Soil_Type31": 0,
+    "Soil_Type32": 0,
+    "Soil_Type33": 0,
+    "Soil_Type34": 0,
+    "Soil_Type35": 0,
+    "Soil_Type36": 0,
+    "Soil_Type37": 0,
+    "Soil_Type38": 0,
+    "Soil_Type39": 0,
+    "Soil_Type4": 0,
+    "Soil_Type40": 0,
+    "Soil_Type5": 0,
+    "Soil_Type6": 0,
+    "Soil_Type7": 0,
+    "Soil_Type8": 0,
+    "Soil_Type9": 0,
+    "Vertical_Distance_To_Hydrology": -13.0,
+    "Wilderness_Area1": 1,
+    "Wilderness_Area2": 0,
+    "Wilderness_Area3": 0,
+    "Wilderness_Area4": 0,
+    "class": 2
+   },
+   "row_idx": 368109,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_california",
+   "row": {
+    "AveBedrms": 1.0476190476190477,
+    "AveOccup": 3.1876750700280114,
+    "AveRooms": 4.7478991596638656,
+    "HouseAge": 40,
+    "Latitude": 34.03,
+    "Longitude": -118.3,
+    "MedInc": 2.7125,
+    "Population": 1138.0,
+    "price_above_median": 0
+   },
+   "row_idx": 7599,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_jannis",
+   "row": {
+    "V1": 0.0424711,
+    "V10": 45.1572,
+    "V11": 42.6562,
+    "V12": 44.0331,
+    "V13": 28.5518,
+    "V14": 31.8085,
+    "V15": 38.5759,
+    "V16": 1.30259,
+    "V17": 1.80214,
+    "V18": 1.80426,
+    "V19": 45.2028,
+    "V2": 0.377083,
+    "V20": 2.13011,
+    "V21": 1.61356,
+    "V22": 13.814,
+    "V23": 8.70224,
+    "V24": 11.051,
+    "V25": 0.261152,
+    "V26": -0.341092,
+    "V27": -0.112036,
+    "V28": 80.9066,
+    "V29": 0.872917,
+    "V3": 0.563889,
+    "V30": -3.66481,
+    "V31": 6.09533,
+    "V32": 0.622622,
+    "V33": 17.2306,
+    "V34": 0.0698571,
+    "V35": 11.8508,
+    "V36": 0.831854,
+    "V37": 252.462,
+    "V38": 0.971875,
+    "V39": 158.493,
+    "V4": 0.657,
+    "V40": 53.8308,
+    "V41": 1.44845,
+    "V42": 17.6287,
+    "V43": 6.87493,
+    "V44": 252.627,
+    "V45": 61.0775,
+    "V46": 0.952856,
+    "V47": 0.157798,
+    "V48": 0.0600487,
+    "V49": 179.332,
+    "V5": 0.855844,
+    "V50": 0.293834,
+    "V51": 36.1536,
+    "V52": 10.678,
+    "V53": 0.330417,
+    "V54": 1.05537,
+    "V6": 0.343436,
+    "V7": 0.545638,
+    "V8": 0.0926557,
+    "V9": 0.800261,
+    "class": 1
+   },
+   "row_idx": 36268,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_electricity",
+   "row": {
+    "class": "UP",
+    "date": 0.911331,
+    "day": 3,
+    "nswdemand": 0.517703,
+    "nswprice": 0.057464,
+    "period": 0.404255,
+    "transfer": 0.453509,
+    "vicdemand": 0.604091,
+    "vicprice": 0.003812
+   },
+   "row_idx": 37825,
+   "truncated": []
+  },
+  {
+   "config": "reg_cat_diamonds",
+   "row": {
+    "carat": 1.02,
+    "clarity": 2,
+    "color": 4,
+    "cut": 2,
+    "depth": 60.8,
+    "price": 8.566364235422688,
+    "table": 58.0,
+    "x": 6.47,
+    "y": 6.49,
+    "z": 3.94
+   },
+   "row_idx": 12474,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_Higgs",
+   "row": {
+    "jet_1_eta": -1.2397931814193726,
+    "jet_1_phi": 0.6094193458557129,
+    "jet_1_pt": 1.0031906366348264,
+    "jet_2_eta": 1.1268537044525146,
+    "jet_2_phi": -0.9755967259407042,
+    "jet_2_pt": 1.1890326738357544,
+    "jet_3_eta": 0.0456853285431861,
+    "jet_3_phi": -0.8095586895942688,
+    "jet_3_pt": 1.891793131828308,
+    "jet_4_eta": -0.054594200104475,
+    "jet_4_phi": -1.7410260438919067,
+    "jet_4_pt": 1.216792345046997,
+    "lepton_eta": 1.0576759576797483,
+    "lepton_pT": 0.3954826593399047,
+    "lepton_phi": 1.18449068069458,
+    "m_bb": 0.9604712724685668,
+    "m_jj": 0.8649734258651732,
+    "m_jjj": 1.7118090391159055,
+    "m_jlv": 1.1305453777313232,
+    "m_lv": 0.9842000007629396,
+    "m_wbb": 1.5685173273086546,
+    "m_wwbb": 1.2227838039398191,
+    "missing_energy_magnitude": 0.5094558596611023,
+    "missing_energy_phi": 1.58738911151886,
+    "target": 0
+   },
+   "row_idx": 147218,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_covertype",
+   "row": {
+    "Aspect": 296.0,
+    "Elevation": 3127.0,
+    "Hillshade_3pm": 191,
+    "Hillshade_9am": 185,
+    "Hillshade_Noon": 236,
+    "Horizontal_Distance_To_Fire_Points": 2165.0,
+    "Horizontal_Distance_To_Hydrology": 531.0,
+    "Horizontal_Distance_To_Roadways": 1194.0,
+    "Slope": 12,
+    "Soil_Type1": 0,
+    "Soil_Type10": 0,
+    "Soil_Type11": 0,
+    "Soil_Type12": 0,
+    "Soil_Type13": 0,
+    "Soil_Type14": 0,
+    "Soil_Type15": 0,
+    "Soil_Type16": 0,
+    "Soil_Type17": 0,
+    "Soil_Type18": 0,
+    "Soil_Type19": 0,
+    "Soil_Type2": 0,
+    "Soil_Type20": 0,
+    "Soil_Type21": 0,
+    "Soil_Type22": 0,
+    "Soil_Type23": 0,
+    "Soil_Type24": 0,
+    "Soil_Type25": 0,
+    "Soil_Type26": 0,
+    "Soil_Type27": 0,
+    "Soil_Type28": 0,
+    "Soil_Type29": 0,
+    "Soil_Type3": 0,
+    "Soil_Type30": 0,
+    "Soil_Type31": 0,
+    "Soil_Type32": 1,
+    "Soil_Type33": 0,
+    "Soil_Type34": 0,
+    "Soil_Type35": 0,
+    "Soil_Type36": 0,
+    "Soil_Type37": 0,
+    "Soil_Type38": 0,
+    "Soil_Type39": 0,
+    "Soil_Type4": 0,
+    "Soil_Type40": 0,
+    "Soil_Type5": 0,
+    "Soil_Type6": 0,
+    "Soil_Type7": 0,
+    "Soil_Type8": 0,
+    "Soil_Type9": 0,
+    "Vertical_Distance_To_Hydrology": 147.0,
+    "Wilderness_Area1": 0,
+    "Wilderness_Area2": 0,
+    "Wilderness_Area3": 1,
+    "Wilderness_Area4": 0,
+    "class": 2
+   },
+   "row_idx": 368041,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_california",
+   "row": {
+    "AveBedrms": 1.116822429906542,
+    "AveOccup": 2.663551401869159,
+    "AveRooms": 5.154205607476635,
+    "HouseAge": 17,
+    "Latitude": 38.9,
+    "Longitude": -123.69,
+    "MedInc": 2.1985,
+    "Population": 1140.0,
+    "price_above_median": 0
+   },
+   "row_idx": 7627,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_jannis",
+   "row": {
+    "V1": 0.0770081,
+    "V10": 126.528,
+    "V11": 153.846,
+    "V12": 158.799,
+    "V13": 10.5616,
+    "V14": 12.2964,
+    "V15": 13.3934,
+    "V16": -3.084,
+    "V17": -3.72259,
+    "V18": -3.68287,
+    "V19": 80.759,
+    "V2": 0.447222,
+    "V20": -5.18605,
+    "V21": -3.39466,
+    "V22": 2.97876,
+    "V23": 0.764544,
+    "V24": 1.1942,
+    "V25": -4.68873,
+    "V26": 3.37033,
+    "V27": -3.16183,
+    "V28": 75.8103,
+    "V29": 0.404167,
+    "V3": 0.21875,
+    "V30": 2.33032,
+    "V31": 13.0141,
+    "V32": 0.647897,
+    "V33": 10.9162,
+    "V34": 0.410091,
+    "V35": 12.919,
+    "V36": 0.962133,
+    "V37": 112.903,
+    "V38": 0.452778,
+    "V39": 83.7904,
+    "V4": 0.181043,
+    "V40": 49.3984,
+    "V41": 0.0403599,
+    "V42": 66.331,
+    "V43": 2.92686,
+    "V44": 69.4451,
+    "V45": 27.8984,
+    "V46": 0.178086,
+    "V47": 0.41699,
+    "V48": 0.0589712,
+    "V49": 84.9432,
+    "V5": 0.899599,
+    "V50": -0.634347,
+    "V51": 57.7545,
+    "V52": 27.7112,
+    "V53": 0.45485,
+    "V54": 0.589579,
+    "V6": 0.369189,
+    "V7": 0.215466,
+    "V8": 0.0350943,
+    "V9": 0.212836,
+    "class": 1
+   },
+   "row_idx": 36262,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_electricity",
+   "row": {
+    "class": "UP",
+    "date": 0.91142,
+    "day": 5,
+    "nswdemand": 0.489884,
+    "nswprice": 0.047946,
+    "period": 0.553191,
+    "transfer": 0.357895,
+    "vicdemand": 0.579751,
+    "vicprice": 0.003216
+   },
+   "row_idx": 37856,
+   "truncated": []
+  },
+  {
+   "config": "reg_cat_diamonds",
+   "row": {
+    "carat": 1.06,
+    "clarity": 3,
+    "color": 0,
+    "cut": 2,
+    "depth": 62.3,
+    "price": 8.566744970245486,
+    "table": 55.0,
+    "x": 6.54,
+    "y": 6.5,
+    "z": 4.06
+   },
+   "row_idx": 12483,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_Higgs",
+   "row": {
+    "jet_1_eta": -0.1109311953186988,
+    "jet_1_phi": -0.9218706488609314,
+    "jet_1_pt": 1.3317857980728145,
+    "jet_2_eta": -1.0121110677719116,
+    "jet_2_phi": 0.3078300654888153,
+    "jet_2_pt": 0.9916159510612488,
+    "jet_3_eta": -0.4640538990497588,
+    "jet_3_phi": -1.5839691162109375,
+    "jet_3_pt": 0.4545080065727233,
+    "jet_4_eta": -1.2363704442977903,
+    "jet_4_phi": 1.247280836105347,
+    "jet_4_pt": 1.1948857307434082,
+    "lepton_eta": -1.1152483224868774,
+    "lepton_pT": 0.5656810998916627,
+    "lepton_phi": 0.7172974348068237,
+    "m_bb": 0.7874086499214172,
+    "m_jj": 0.8342992067337037,
+    "m_jjj": 0.8169981837272643,
+    "m_jlv": 0.79753178358078,
+    "m_lv": 0.9850941300392152,
+    "m_wbb": 0.8793923854827881,
+    "m_wwbb": 0.7614506483078003,
+    "missing_energy_magnitude": 0.3831751048564911,
+    "missing_energy_phi": -1.581271290779113,
+    "target": 0
+   },
+   "row_idx": 147190,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_covertype",
+   "row": {
+    "Aspect": 118.0,
+    "Elevation": 3016.0,
+    "Hillshade_3pm": 122,
+    "Hillshade_9am": 238,
+    "Hillshade_Noon": 231,
+    "Horizontal_Distance_To_Fire_Points": 1132.0,
+    "Horizontal_Distance_To_Hydrology": 272.0,
+    "Horizontal_Distance_To_Roadways": 532.0,
+    "Slope": 10,
+    "Soil_Type1": 0,
+    "Soil_Type10": 0,
+    "Soil_Type11": 0,
+    "Soil_Type12": 0,
+    "Soil_Type13": 0,
+    "Soil_Type14": 0,
+    "Soil_Type15": 0,
+    "Soil_Type16": 0,
+    "Soil_Type17": 0,
+    "Soil_Type18": 0,
+    "Soil_Type19": 0,
+    "Soil_Type2": 0,
+    "Soil_Type20": 0,
+    "Soil_Type21": 0,
+    "Soil_Type22": 0,
+    "Soil_Type23": 1,
+    "Soil_Type24": 0,
+    "Soil_Type25": 0,
+    "Soil_Type26": 0,
+    "Soil_Type27": 0,
+    "Soil_Type28": 0,
+    "Soil_Type29": 0,
+    "Soil_Type3": 0,
+    "Soil_Type30": 0,
+    "Soil_Type31": 0,
+    "Soil_Type32": 0,
+    "Soil_Type33": 0,
+    "Soil_Type34": 0,
+    "Soil_Type35": 0,
+    "Soil_Type36": 0,
+    "Soil_Type37": 0,
+    "Soil_Type38": 0,
+    "Soil_Type39": 0,
+    "Soil_Type4": 0,
+    "Soil_Type40": 0,
+    "Soil_Type5": 0,
+    "Soil_Type6": 0,
+    "Soil_Type7": 0,
+    "Soil_Type8": 0,
+    "Soil_Type9": 0,
+    "Vertical_Distance_To_Hydrology": 34.0,
+    "Wilderness_Area1": 1,
+    "Wilderness_Area2": 0,
+    "Wilderness_Area3": 0,
+    "Wilderness_Area4": 0,
+    "class": 2
+   },
+   "row_idx": 368120,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_california",
+   "row": {
+    "AveBedrms": 1.0932400932400932,
+    "AveOccup": 4.146853146853147,
+    "AveRooms": 3.916083916083916,
+    "HouseAge": 30,
+    "Latitude": 33.82,
+    "Longitude": -118.22,
+    "MedInc": 3.6086,
+    "Population": 1779.0,
+    "price_above_median": 0
+   },
+   "row_idx": 7633,
+   "truncated": []
+  },
+  {
+   "config": "clf_num_jannis",
+   "row": {
+    "V1": 0.0350984,
+    "V10": 28.6854,
+    "V11": 23.5858,
+    "V12": 23.7906,
+    "V13": 21.2535,
+    "V14": 21.0111,
+    "V15": 26.0861,
+    "V16": 2.697,
+    "V17": 3.38387,
+    "V18": 3.5539,
+    "V19": 34.8155,
+    "V2": 0.310417,
+    "V20": 3.46668,
+    "V21": 2.46894,
+    "V22": 10.7088,
+    "V23": 3.25784,
+    "V24": 4.30228,
+    "V25": 1.95946,
+    "V26": 0.230494,
+    "V27": -1.68461,
+    "V28": 83.084,
+    "V29": 0.127778,
+    "V3": 0.155556,
+    "V30": 5.09475,
+    "V31": 38.3368,
+    "V32": 0.0651515,
+    "V33": 19.2508,
+    "V34": 0.440945,
+    "V35": 1.59664,
+    "V36": 0.0325262,
+    "V37": 68.651,
+    "V38": 0.0472222,
+    "V39": 183.555,
+    "V4": 0.609011,
+    "V40": 23.3266,
+    "V41": -0.845357,
+    "V42": 58.3102,
+    "V43": 3.25716,
+    "V44": 178.698,
+    "V45": 19.7798,
+    "V46": 0.468728,
+    "V47": 0.442308,
+    "V48": 0.0304501,
+    "V49": 79.2925,
+    "V5": 0.936288,
+    "V50": 0.623055,
+    "V51": 3.97622,
+    "V52": 4.58976,
+    "V53": 0.273981,
+    "V54": 0.991207,
+    "V6": 0.297777,
+    "V7": 0.127687,
+    "V8": 0.0600165,
+    "V9": 0.27313,
+    "class": 1
+   },
+   "row_idx": 36230,
+   "truncated": []
+  },
+  {
+   "config": "clf_cat_electricity",
+   "row": {
+    "class": "UP",
+    "date": 0.911508,
+    "day": 0,
+    "nswdemand": 0.314192,
+    "nswprice": 0.044734,
+    "period": 0.978723,
+    "transfer": 0.631579,
+    "vicdemand": 0.365355,
+    "vicprice": 0.002881
+   },
+   "row_idx": 37898,
+   "truncated": []
+  },
+  {
+   "config": "reg_cat_diamonds",
+   "row": {
+    "carat": 1.02,
+    "clarity": 2,
+    "color": 0,
+    "cut": 2,
+    "depth": 62.3,
+    "price": 8.569216219483389,
+    "table": 56.0,
+    "x": 6.49,
+    "y": 6.45,
+    "z": 4.03
+   },
+   "row_idx": 12534,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "clf_num_Higgs",
+  "hf": "inria-soda/tabular-benchmark",
+  "split": "train"
+ }
+}
