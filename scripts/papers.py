@@ -73,6 +73,10 @@ def cmd_pages(ids: list[str], force: bool) -> int:
     PAGES_OUT.mkdir(parents=True, exist_ok=True)
     files = sorted(PAPERS.glob("*.yaml"))
     if ids:
+        unknown = sorted(set(ids) - {f.stem for f in files})
+        if unknown:
+            print(f"error: unknown paper ids: {', '.join(unknown)}", file=sys.stderr)
+            return 1
         files = [f for f in files if f.stem in ids]
     todo = [f for f in files if force or not (PAGES_OUT / f"{f.stem}.webp").exists()]
     if todo and shutil.which("pdftoppm") is None:
@@ -333,6 +337,10 @@ FIGURES = {"fisher-1936": fisher, "yule-1927": yule, "box-jenkins": airline, "pa
 
 
 def cmd_figures(names: list[str]) -> int:
+    unknown = sorted(set(names) - set(FIGURES))
+    if unknown:
+        print(f"error: unknown figures: {', '.join(unknown)} (known: {', '.join(FIGURES)})", file=sys.stderr)
+        return 1
     FIGURES_OUT.mkdir(parents=True, exist_ok=True)
     with httpx.Client(follow_redirects=True, timeout=120) as client:
         for name, fn in FIGURES.items():

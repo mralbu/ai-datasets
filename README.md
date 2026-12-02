@@ -66,6 +66,8 @@ just dev       # http://localhost:4321
 | `just dev` | dev server at the site root |
 | `just build` / `just preview` | build at the site root (as `dev` does), and serve it locally |
 | `just new <id> <like>` | start `datasets/<id>.yaml` from an existing entry |
+| `just paper-pages [ids…]` | render the first-page image of papers that have none yet (needs `pdftoppm`) |
+| `just paper-figures [names…]` | recompute the data behind the paper figures drawn from site datasets |
 | `just deploy-refetch ids…` | run the deploy workflow on GitHub with forced re-fetches (needs `gh`) |
 | `just clean` | remove build output and caches (keeps `.samples/`) |
 

@@ -52,7 +52,8 @@ jobs:
           if [ "$REFETCH" = "all" ]; then
             uv run scripts/sample.py --strict --force
           elif [ -n "$REFETCH" ]; then
-            uv run scripts/sample.py --strict --force $REFETCH
+            read -r -a ids <<< "$REFETCH"
+            uv run scripts/sample.py --strict --force -- "${ids[@]}"
             uv run scripts/sample.py --strict  # then the rest as usual
           else
             uv run scripts/sample.py --strict

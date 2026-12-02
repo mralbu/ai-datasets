@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import shutil
@@ -145,9 +146,10 @@ def stratified_sample(client: httpx.Client, src: dict, total: int, n: int, rng: 
     n = min(n, total)
     if n <= 0:
         return []
-    per_page = int(src.get("rows_per_page", ROWS_PER_PAGE_USED))
     # source.page: fewer rows per request, for rows that are megabytes each (NYU's raw arrays).
     page_len = int(src.get("page", PAGE))
+    # A page can't give more rows than it holds; otherwise k is too small and n comes up short.
+    per_page = min(int(src.get("rows_per_page", ROWS_PER_PAGE_USED)), page_len)
     k = max(1, min(-(-n // per_page), total // page_len or 1))
     bounds = [round(total * j / k) for j in range(k + 1)]
     rows: list[dict] = []
@@ -167,7 +169,8 @@ def stratified_sample(client: httpx.Client, src: dict, total: int, n: int, rng: 
 def round_sig(v, digits: int = 5):
     """Round floats to a few significant digits: series are drawn, not computed with."""
     if isinstance(v, float):
-        return float(f"{v:.{digits}g}")
+        # NaN and inf aren't valid JSON; a missing point is drawn as a gap.
+        return float(f"{v:.{digits}g}") if math.isfinite(v) else None
     if isinstance(v, list):
         return [round_sig(x, digits) for x in v]
     return v
@@ -583,6 +586,10 @@ def main(argv: list[str]) -> int:
     strict, force = parsed.strict, parsed.force
 
     catalog, failures = load_catalog()
+    unknown = sorted(only - set(catalog))
+    if unknown:
+        warn(f"unknown dataset ids: {', '.join(unknown)}")
+        return 1
     headers = {"User-Agent": "ai-datasets-sampler/0.1 (static educational site)"}
     with httpx.Client(timeout=180, headers=headers, follow_redirects=True) as client:
         if parsed.check:
@@ -625,7 +632,7 @@ def main(argv: list[str]) -> int:
                 media_dir.parent.mkdir(parents=True, exist_ok=True)
                 tmp_media.rename(media_dir)
             # Stable, indented JSON so changes read well as diffs on the samples branch.
-            json_path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+            json_path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n")
             entries[ds_id] = {
                 "fingerprint": fp,
                 "hf": meta["source"]["hf"],
