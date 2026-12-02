@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Preview from '../components/Preview.astro';
 import CategoryFilter from '../components/CategoryFilter.astro';
-import TrackPills from '../components/TrackPills.astro';
 import {
   checkTrack, getDatasets, getPapers, getTracks, MODALITIES, trackCategory, trackTimeline, url,
   type Dataset, type Paper,
@@ -47,7 +46,6 @@ const tracksPayload = Object.fromEntries(
         intro: t.data.intro,
         color: trackCategory(t),
         pageUrl: url(`/t/${t.id}`),
-        papersUrl: url(`/papers?track=${t.id}`),
         items: seq.map((it) =>
           it.kind === 'dataset'
             ? { kind: 'dataset', id: it.ds.id }
@@ -69,7 +67,7 @@ const tracksPayload = Object.fromEntries(
       <button type="button" data-mode="both" aria-pressed="false">Both <span class="n" data-mode-count="both">{all.length + papers.length}</span></button>
     </div>
 
-    <TrackPills />
+    <a class="follow" href={url('/tracks')}>Follow a track →</a>
   </div>
 
   <div data-cat-wrap>
@@ -81,7 +79,6 @@ const tracksPayload = Object.fromEntries(
       <h2 data-tb-title></h2>
       <div class="tb-actions">
         <a data-tb-page href={url('/tracks')}>Read the track →</a>
-        <a data-tb-papers href={url('/papers')}>As cards on Papers</a>
         <button type="button" class="show-all" data-tb-clear>Show all</button>
       </div>
     </div>
@@ -129,7 +126,7 @@ const tracksPayload = Object.fromEntries(
 <script>
   type Mode = 'datasets' | 'papers' | 'both';
   interface TrackItemRef { kind: 'dataset' | 'paper'; id: string; step?: number; note?: string }
-  interface TrackData { id: string; title: string; one_liner: string; intro: string; color: string; pageUrl: string; papersUrl: string; items: TrackItemRef[] }
+  interface TrackData { id: string; title: string; one_liner: string; intro: string; color: string; pageUrl: string; items: TrackItemRef[] }
 
   const meta: { countsByMode: Record<Mode, Record<string, number>>; tracks: Record<string, TrackData> } = JSON.parse(
     document.getElementById('timeline-meta')!.textContent!,
@@ -145,7 +142,6 @@ const tracksPayload = Object.fromEntries(
   const modeCounts = Object.fromEntries(
     (['datasets', 'papers', 'both'] as Mode[]).map((m) => [m, document.querySelector<HTMLElement>(`[data-mode-count="${m}"]`)!]),
   ) as Record<Mode, HTMLElement>;
-  const trackBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-track]')];
   const catWrap = document.querySelector<HTMLElement>('[data-cat-wrap]')!;
   const catEmpty = document.querySelector<HTMLElement>('[data-empty]');
   const catChips = [...document.querySelectorAll<HTMLButtonElement>('[data-cat-filter] [data-toggle]')];
@@ -154,7 +150,6 @@ const tracksPayload = Object.fromEntries(
   const tbTitle = banner.querySelector<HTMLElement>('[data-tb-title]')!;
   const tbIntro = banner.querySelector<HTMLElement>('[data-tb-intro]')!;
   const tbPage = banner.querySelector<HTMLAnchorElement>('[data-tb-page]')!;
-  const tbPapers = banner.querySelector<HTMLAnchorElement>('[data-tb-papers]')!;
   const tbClear = banner.querySelector<HTMLButtonElement>('[data-tb-clear]')!;
 
   const totalDatasets = allItems.filter((li) => li.dataset.kind === 'dataset').length;
@@ -197,7 +192,6 @@ const tracksPayload = Object.fromEntries(
 
   function render() {
     modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    trackBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.track ?? '') === activeTrack)));
 
     const track = activeTrack ? meta.tracks[activeTrack] : undefined;
     catWrap.hidden = Boolean(track);
@@ -208,7 +202,6 @@ const tracksPayload = Object.fromEntries(
       tbTitle.textContent = track.title;
       tbIntro.textContent = track.intro;
       tbPage.href = track.pageUrl;
-      tbPapers.href = track.papersUrl;
 
       const tDs = track.items.filter((x) => x.kind === 'dataset').length;
       const tP = track.items.filter((x) => x.kind === 'paper').length;
@@ -282,17 +275,6 @@ const tracksPayload = Object.fromEntries(
       render();
     }),
   );
-  trackBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const next = b.dataset.track ?? '';
-      activeTrack = next;
-      if (activeTrack) {
-        const hasDs = meta.tracks[activeTrack].items.some((x) => x.kind === 'dataset');
-        mode = hasDs ? 'both' : 'papers';
-      }
-      render();
-    }),
-  );
   tbClear.addEventListener('click', () => {
     activeTrack = '';
     render();
@@ -318,19 +300,7 @@ const tracksPayload = Object.fromEntries(
 
 <style>
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 16px 0 0; }
-  .seg {
-    display: inline-flex; padding: 3px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface); gap: 2px;
-  }
-  .seg button {
-    border: 0; background: transparent; padding: 5px 12px; border-radius: 7px;
-    font-size: 0.85rem; color: var(--muted); font-weight: 500;
-    transition: background 0.15s, color 0.15s;
-  }
-  .seg button:hover { color: var(--text); }
-  .seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .seg button[hidden] { display: none; }
-  .seg .n { margin-left: 4px; font-size: 0.78rem; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.85; }
+  .follow { font-size: 0.85rem; white-space: nowrap; }
 
   [data-cat-wrap][hidden], .track-banner[hidden] { display: none; }
   .track-banner { margin: 16px 0 4px; max-width: 760px; }

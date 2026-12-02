@@ -21,7 +21,6 @@ const pById = new Map(papers.map((x) => [x.id, x]));
 checkTrack(t, pById);
 const items = trackTimeline(t, dsById, pById);
 const steps = items.flatMap((it) => (it.kind === 'paper' ? [it] : []));
-const first = steps[0].p;
 const years = items.map((it) => it.year);
 const page1 = (id: string) =>
   existsSync(new URL(`../../../public/papers/${id}.webp`, import.meta.url)) ? url(`/papers/${id}.webp`) : undefined;
@@ -34,13 +33,18 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   <h1>{d.title}</h1>
   <p class="lede">{d.one_liner}</p>
   <p class="intro muted">{d.intro}</p>
-  <div class="start">
-    <a class="cta" href={url(`/p/${first.id}`)}>Start with {first.data.short} →</a>
-    <span class="muted">{steps.length} papers{trackDs.length > 0 && ` · ${trackDs.length} dataset${trackDs.length === 1 ? '' : 's'}`} · {Math.min(...years)}–{Math.max(...years)}</span>
-  </div>
+
+  {trackDs.length > 0 && (
+    <div class="seg" role="group" aria-label="Show in this track" data-show-toggle>
+      <button type="button" data-show="papers" aria-pressed="true">Papers <span class="n">{steps.length}</span></button>
+      <button type="button" data-show="datasets" aria-pressed="false">Datasets <span class="n">{trackDs.length}</span></button>
+      <button type="button" data-show="both" aria-pressed="false">Both <span class="n">{steps.length + trackDs.length}</span></button>
+    </div>
+  )}
+  <p class="meta muted">{steps.length} papers{trackDs.length > 0 && ` · ${trackDs.length} dataset${trackDs.length === 1 ? '' : 's'}`} · {Math.min(...years)}–{Math.max(...years)}</p>
 
   <div class="layout">
-    <ol class="seq">
+    <ol class="seq" data-show="papers">
       {items.map((it) => it.kind === 'dataset' ? (
         <li class="ds" data-m={it.ds.data.modality}>
           <span class="y">{it.year}</span>
@@ -94,7 +98,6 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
         <h3>Elsewhere</h3>
         <ul>
           <li><a href={url(`/timeline?track=${t.id}`)}>On the timeline</a></li>
-          <li><a href={url(`/papers?track=${t.id}`)}>As cards on Papers</a></li>
           <li><a href={url(`/t/${t.id}.md`)}>As Markdown</a></li>
         </ul>
       </section>
@@ -108,19 +111,37 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   </nav>
 </Base>
 
+<script>
+  // Papers, datasets or both (?show=papers|datasets|both); papers by default.
+  type Show = 'papers' | 'datasets' | 'both';
+  const seq = document.querySelector<HTMLElement>('.seq')!;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-show-toggle] [data-show]')];
+  const set = (show: Show) => {
+    seq.dataset.show = show;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === show)));
+    const q = new URLSearchParams(location.search);
+    if (show === 'papers') q.delete('show');
+    else q.set('show', show);
+    const search = q.toString();
+    history.replaceState(null, '', location.pathname + (search ? `?${search}` : '') + location.hash);
+  };
+  if (btns.length) {
+    btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.show as Show)));
+    const q = new URLSearchParams(location.search).get('show');
+    if (q === 'datasets' || q === 'both') set(q);
+  }
+</script>
+
 <style>
   .crumb { margin: 24px 0 0; font-size: 0.9rem; }
   h1 { margin: 8px 0 6px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
   .lede { font-size: 1.1rem; margin: 0 0 8px; max-width: 68ch; }
   .intro { margin: 0; max-width: 68ch; }
-  .start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 8px; font-size: 0.9rem; }
-  .cta {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px;
-    background: var(--accent); color: #fff; font-weight: 600; font-size: 0.95rem;
-  }
-  .cta:hover { text-decoration: none; filter: brightness(1.08); }
-  :global(:root[data-theme='dark']) .cta { color: #131316; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .cta { color: #131316; } }
+  .seg { margin-top: 18px; }
+  .meta { margin: 10px 0 0; font-size: 0.9rem; }
+  .intro + .meta { margin-top: 18px; } /* tracks without datasets have no toggle */
+
+  .seq[data-show='papers'] > .ds, .seq[data-show='datasets'] > .step { display: none; }
 
   .layout { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 20px; }
   .seq { flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }

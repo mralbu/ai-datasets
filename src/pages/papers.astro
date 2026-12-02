@@ -1,23 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaperCard from '../components/PaperCard.astro';
-import TrackPills from '../components/TrackPills.astro';
 import CategoryFilter from '../components/CategoryFilter.astro';
-import { getPapers, getTracks, MODALITIES, trackCategory, url } from '../lib/data';
+import { getPapers, getTracks, MODALITIES, url } from '../lib/data';
 
 const FOLD_LIMIT = 6;
 const [all, tracks] = await Promise.all([getPapers(), getTracks()]);
-const pById = new Map(all.map((p) => [p.id, p]));
 
 const groups = Object.keys(MODALITIES)
   .map((m) => ({ m, items: all.filter((p) => p.data.category === m) }))
   .filter((g) => g.items.length);
 const counts = Object.fromEntries(groups.map((g) => [g.m, g.items.length]));
-
-const trackViews = tracks.map((t) => ({
-  t,
-  steps: t.data.steps.map((s, i) => ({ step: i + 1, p: pById.get(s.paper.id)!, note: s.note })),
-}));
+const trackIds = JSON.stringify(tracks.map((t) => t.id));
 ---
 <Base title="Papers · AI Datasets" description="Classic AI papers, each linked to the datasets it was built and measured on.">
   <section class="hero">
@@ -28,99 +22,50 @@ const trackViews = tracks.map((t) => ({
     </p>
   </section>
 
-  <div class="pills"><TrackPills /></div>
+  <CategoryFilter counts={counts} />
+  <div hidden data-track-ids={trackIds} data-track-base={url('/t/')}></div>
 
-  <div data-cat-wrap>
-    <CategoryFilter counts={counts} />
-  </div>
-
-  {trackViews.map(({ t, steps }) => (
-    <section class="track-view" data-track-view={t.id} data-m={trackCategory(t)} hidden>
-      <div class="card track-banner">
-        <div class="tb-head">
-          <h2>{t.data.title} <span class="muted count">({steps.length} papers)</span></h2>
-          <div class="tb-actions">
-            <a href={url(`/t/${t.id}`)}>Read the track →</a>
-            <a href={url(`/timeline?track=${t.id}`)}>On the timeline</a>
-            <button type="button" class="show-all" data-track-clear>Show all</button>
-          </div>
-        </div>
-        <p class="tb-intro muted">{t.data.intro}</p>
-      </div>
-      <div class="cards">
-        {steps.map(({ step, p, note }) => (
-          <div class="card-slot"><PaperCard p={p} step={step} note={note} /></div>
-        ))}
-      </div>
-    </section>
-  ))}
-
-  <div data-groups-wrap>
-    {groups.map(({ m, items }) => {
-      const extra = items.length - FOLD_LIMIT;
-      return (
-        <section data-filter-item data-m={m} data-fold-section={extra > 0 ? m : undefined}>
-          <h2><span class="cat-dot" aria-hidden="true"></span>{MODALITIES[m]}</h2>
-          <div class="cards">
-            {items.map((p, i) => (
-              <div class="card-slot" data-extra={i >= FOLD_LIMIT ? '' : undefined}>
-                <PaperCard p={p} />
-              </div>
-            ))}
-          </div>
-          {extra > 0 && (
-            <div class="fold-bar">
-              <button
-                type="button"
-                class="fold-btn"
-                data-fold-toggle
-                aria-expanded="false"
-                aria-label={`Show all ${items.length} ${MODALITIES[m]} papers`}
-                data-more={`+${extra} more ▾`}
-                data-less="Show less ▴"
-                data-label-more={`Show all ${items.length} ${MODALITIES[m]} papers`}
-                data-label-less={`Show fewer ${MODALITIES[m]} papers`}
-              >
-                +{extra} more ▾
-              </button>
+  {groups.map(({ m, items }) => {
+    const extra = items.length - FOLD_LIMIT;
+    return (
+      <section data-filter-item data-m={m} data-fold-section={extra > 0 ? m : undefined}>
+        <h2><span class="cat-dot" aria-hidden="true"></span>{MODALITIES[m]}</h2>
+        <div class="cards">
+          {items.map((p, i) => (
+            <div class="card-slot" data-extra={i >= FOLD_LIMIT ? '' : undefined}>
+              <PaperCard p={p} />
             </div>
-          )}
-        </section>
-      );
-    })}
-  </div>
+          ))}
+        </div>
+        {extra > 0 && (
+          <div class="fold-bar">
+            <button
+              type="button"
+              class="fold-btn"
+              data-fold-toggle
+              aria-expanded="false"
+              aria-label={`Show all ${items.length} ${MODALITIES[m]} papers`}
+              data-more={`+${extra} more ▾`}
+              data-less="Show less ▴"
+              data-label-more={`Show all ${items.length} ${MODALITIES[m]} papers`}
+              data-label-less={`Show fewer ${MODALITIES[m]} papers`}
+            >
+              +{extra} more ▾
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  })}
 </Base>
 
 <script>
-  // Track filter (?track=<id>): switches between the category grid and an ordered track view.
-  const trackBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-track]')];
-  const trackViews = [...document.querySelectorAll<HTMLElement>('[data-track-view]')];
-  const catWrap = document.querySelector<HTMLElement>('[data-cat-wrap]')!;
-  const groupsWrap = document.querySelector<HTMLElement>('[data-groups-wrap]')!;
-  const catEmpty = document.querySelector<HTMLElement>('[data-empty]');
-  const validTracks = new Set(trackViews.map((v) => v.dataset.trackView!));
-
-  function setTrack(id: string) {
-    const active = validTracks.has(id) ? id : '';
-    trackBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.track ?? '') === active)));
-    trackViews.forEach((v) => (v.hidden = v.dataset.trackView !== active));
-    catWrap.hidden = Boolean(active);
-    groupsWrap.hidden = Boolean(active);
-    if (catEmpty) {
-      const anyCat = Boolean(document.querySelector('[data-cat-filter] [data-toggle][aria-pressed="true"]'));
-      catEmpty.hidden = Boolean(active) || anyCat;
-    }
-
-    const q = new URLSearchParams(location.search);
-    if (active) q.set('track', active);
-    else q.delete('track');
-    const search = q.toString();
-    history.replaceState(null, '', location.pathname + (search ? `?${search}` : '') + (active ? '' : location.hash));
+  // Old links: /papers?track=<id> now lives on the track page.
+  const trackLinks = document.querySelector<HTMLElement>('[data-track-ids]')!;
+  const oldTrack = new URLSearchParams(location.search).get('track');
+  if (oldTrack && (JSON.parse(trackLinks.dataset.trackIds!) as string[]).includes(oldTrack)) {
+    location.replace(trackLinks.dataset.trackBase + oldTrack);
   }
-
-  trackBtns.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track ?? '')));
-  document.querySelectorAll<HTMLButtonElement>('[data-track-clear]').forEach((b) => b.addEventListener('click', () => setTrack('')));
-  setTrack(new URLSearchParams(location.search).get('track') ?? '');
 
   // Per-category foldable limit (6 cards initially, expandable with the bottom button).
   for (const sec of document.querySelectorAll<HTMLElement>('[data-fold-section]')) {
@@ -140,9 +85,6 @@ const trackViews = tracks.map((t) => ({
   section[hidden], [hidden] { display: none !important; }
   h2 { scroll-margin-top: 120px; }
 
-  .pills { margin-top: 14px; }
-  .track-view { margin-top: 18px; }
-  .track-view .track-banner { margin-bottom: 18px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .card-slot { display: flex; }
   .card-slot > :global(.card) { width: 100%; }

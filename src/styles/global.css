@@ -125,8 +125,22 @@ a.dtag { color: var(--text); }
 .track-banner { padding: 14px 18px; border-left: 3px solid var(--c, var(--accent)); }
 .tb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
 .tb-head h2 { margin: 0; font-size: 1.15rem; }
-.tb-head .count { font-weight: 400; font-size: 0.9rem; }
 .tb-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 0.85rem; }
 .tb-actions .show-all { border: 0; background: none; padding: 0; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
 .tb-actions .show-all:hover { color: var(--text); text-decoration: underline; }
 .tb-intro { margin: 8px 0 0; font-size: 0.92rem; max-width: 72ch; }
+
+/* Segmented control: one of a few views (timeline, track pages). */
+.seg {
+  display: inline-flex; padding: 3px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); gap: 2px;
+}
+.seg button {
+  border: 0; background: transparent; padding: 5px 12px; border-radius: 7px;
+  font-size: 0.85rem; color: var(--muted); font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.seg button[hidden] { display: none; }
+.seg .n { margin-left: 4px; font-size: 0.78rem; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.85; }

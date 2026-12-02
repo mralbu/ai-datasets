@@ -172,7 +172,6 @@ export function trackMarkdown(t: Track, site: URL | undefined, datasets: Dataset
     '',
     `Page: ${abs(site, `/t/${t.id}`)}`,
     `Timeline: ${abs(site, `/timeline?track=${t.id}`)}`,
-    `Papers: ${abs(site, `/papers?track=${t.id}`)}`,
     ...(cats ? [`Categories: ${cats}`] : []),
     '',
     oneLine(d.intro),
@@ -225,7 +224,7 @@ export async function llmsTxt(site: URL | undefined): Promise<string> {
       '',
       '## Tracks',
       '',
-      'Curated sequences of papers tracing the history of a field. Each has a page at /t/<id> and a Markdown version at /t/<id>.md; the same ids filter /timeline?track=<id> and /papers?track=<id>.',
+      'Curated sequences of papers tracing the history of a field. Each has a page at /t/<id> and a Markdown version at /t/<id>.md; the same ids filter /timeline?track=<id>.',
       '',
       ...tracks.map((t) => {
         const chain = t.data.steps.map((s) => pById.get(s.paper.id)!.data.short).join(' → ');
