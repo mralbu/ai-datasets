@@ -89,7 +89,7 @@ export async function getTracks(): Promise<Track[]> {
   });
 }
 
-/** Tracks grouped by category, in display order (for /tracks and the track pickers). */
+/** Tracks grouped by category, in display order (for /tracks). */
 export async function getTrackGroups(): Promise<{ m: string; tracks: Track[] }[]> {
   const tracks = await getTracks();
   return Object.keys(MODALITIES)

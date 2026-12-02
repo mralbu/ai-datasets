@@ -121,7 +121,7 @@ button:hover { border-color: var(--accent); }
 }
 a.dtag { color: var(--text); }
 
-/* Track banner (the intro card above a filtered track on /papers and /timeline). */
+/* Track banner (the intro card above a filtered track on /timeline). */
 .track-banner { padding: 14px 18px; border-left: 3px solid var(--c, var(--accent)); }
 .tb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
 .tb-head h2 { margin: 0; font-size: 1.15rem; }

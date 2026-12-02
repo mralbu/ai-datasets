@@ -1,5 +1,5 @@
 // Plain-Markdown versions of the site for language models (https://llmstxt.org):
-// /llms.txt (index), /llms-full.txt (every entry in full), /d/<id>.md and /p/<id>.md.
+// /llms.txt (index), /llms-full.txt (every entry in full), /d/<id>.md, /p/<id>.md and /t/<id>.md.
 import {
   getDatasets, getPapers, getSamples, getTracks, MODALITIES, paperLinks, TAGS, trackTimeline, url,
   type Dataset, type Paper, type Track,
@@ -22,7 +22,7 @@ const ABOUT = `## About the site
 - Entries are chosen because they changed the field, were the standard benchmark for years, or appear in every introductory course. It is not a catalog: Hugging Face already is one.
 - "LLMs" is the category for language-model benchmarks and training data (instructions, preferences).
 - Papers: a short list of classic papers, each linked to at least one dataset on the site. The exception is Foundations, a papers-only category for training techniques that apply to any data and any model (optimizers, normalization, regularization, initialization, backpropagation); when their data is not on the site, the entry says in words what they were tested on. Summaries are written for the site; the alphaXiv link (or the publisher, for papers not on arXiv) leads to the full text.
-- Tracks: curated sequences of 4–8 papers that trace the history of a field in reading order, each with a page at /t/<id> (and /t/<id>.md) with its datasets woven in by year, and as filters on /timeline and /papers (\`?track=<id>\`).
+- Tracks: curated sequences of 4–8 papers that trace the history of a field in reading order, each with a page at /t/<id> (and /t/<id>.md) with its datasets woven in by year, and as a filter on /timeline (\`?track=<id>\`).
 - Samples are a fixed random selection of rows taken once from the Hugging Face dataset viewer, so pages are stable between visits. Where the official copy cannot be read by the viewer a community copy is used; each entry names the exact repository.
 - Samples stay under each dataset's own license. Gated benchmarks whose authors ask that questions not be published (GPQA, Humanity's Last Exam) are linked but not sampled.
 - Download snippets use the \`hf\` CLI, the 🤗 \`datasets\` library and Polars (\`hf://datasets/<repo>@~parquet/<config>/<split>/*.parquet\`). Check license and size first: some datasets are research-only, some are hundreds of gigabytes.`;
@@ -246,7 +246,7 @@ export async function llmsTxt(site: URL | undefined): Promise<string> {
     '',
     `- [Everything in full](${abs(site, '/llms-full.txt')}): every dataset, paper and track entry in one file`,
     `- [Catalog](${abs(site, '/')}): the HTML catalog, filterable by category and by tag (\`?tag=medical\`, \`remote-sensing\`, \`driving\`, \`retrieval\`)`,
-    `- [Papers](${abs(site, '/papers')}): the HTML list of papers, filterable by category or track (\`?track=<id>\`)`,
+    `- [Papers](${abs(site, '/papers')}): the HTML list of papers, filterable by category`,
     `- [Tracks](${abs(site, '/tracks')}): every reading track, grouped by category`,
     `- [Timeline](${abs(site, '/timeline')}): datasets, papers, or both by year (\`?show=datasets|papers|both\`, \`?track=<id>\`)`,
     `- [About](${abs(site, '/about')}): how entries are chosen and where samples come from`,

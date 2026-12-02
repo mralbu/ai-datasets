@@ -258,8 +258,8 @@ const papers = defineCollection({
 });
 
 // Curated reading tracks in /tracks: each follows the history of a field through 4–8 papers
-// in editorial order (never re-sorted by year), with a page at /t/<id> and filters on /timeline
-// (with its datasets woven in) and /papers. Step 1's note says what it set up; every later note is
+// in editorial order (never re-sorted by year), with a page at /t/<id> and a filter on /timeline
+// (with its datasets woven in). Step 1's note says what it set up; every later note is
 // one sentence on what the previous step left open and what changed. The build warns when a note
 // runs past 25 words or an intro past 60 (checkTrack in src/lib/data.ts).
 const tracks = defineCollection({

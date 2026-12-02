@@ -19,7 +19,7 @@ away knowing the data.
 ```
 datasets/<id>.yaml      one file per dataset: facts, description, Hugging Face source, how to display it
 papers/<id>.yaml        one file per classic paper: our own summary, an alphaXiv link, the datasets it used
-tracks/<id>.yaml        one file per reading track: 4–8 papers in order, a page at /t/<id>, filters on /timeline and /papers
+tracks/<id>.yaml        one file per reading track: 4–8 papers in order, a page at /t/<id>, a filter on /timeline
 scripts/papers.py       (uv) first-page images of papers, and the data behind their figures
 scripts/sample.py       (uv: polars, altair, pillow) samples rows from the Hugging Face dataset viewer
                         into a snapshot, then copies it to src/generated/ and public/samples/
@@ -203,8 +203,8 @@ the dataset side.
 
 Tracks live in `tracks/<id>.yaml`. Each follows the history of a field through 4–8 papers in
 reading order. It gets a page at `/t/<id>` (and `/t/<id>.md`) with its datasets woven in by year,
-is listed on `/tracks` under its first category, and filters `/timeline?track=<id>` and
-`/papers?track=<id>`. Keep `steps` linear (never re-sorted by year, so same-year papers stay in
+is listed on `/tracks` under its first category, and filters `/timeline?track=<id>` (old
+`/papers?track=<id>` links redirect to the track page). Keep `steps` linear (never re-sorted by year, so same-year papers stay in
 editorial order). The first `note` says what that paper set up; every later one is one sentence on
 what the previous step left open and what changed—don't repeat the paper's `idea` or `why`. Tracks
 are ordered by category, then by `order` if set, then by the year of their first paper.
