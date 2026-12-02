@@ -1,0 +1,24 @@
+title: "Agentless: Demystifying LLM-based Software Engineering Agents"
+short: Agentless
+year: 2024
+venue: arXiv July 2024
+authors: Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang
+category: llm
+arxiv: "2407.01489"
+one_liner: A fixed three-step pipeline, with no agent deciding what to do next, that fixed more GitHub issues than open-source agents at a fraction of the cost.
+idea: >-
+  Do not let the model plan or call tools. First localize the bug, narrowing down from files to
+  functions to lines. Then sample many candidate patches for those lines. Finally have the model
+  write tests that reproduce the issue, run them with the project's regression tests, and submit
+  the patch that passes and that most samples agree on.
+result: >-
+  With GPT-4o it resolved 32.0% of SWE-bench Lite at about $0.70 per issue, the best of any
+  open-source system at the time and ahead of SWE-agent's 18.3% with the same model. Checking every
+  Lite task by hand, the authors found that 4.3% contained the exact fix in the issue text and 10%
+  lacked the information needed to solve them.
+why: >-
+  It reset the baseline: a simple, cheap pipeline matched agents that took dozens of turns. OpenAI
+  used Agentless to report SWE-bench scores for GPT-4o and o1, and its audit of flawed tasks
+  pointed the same way as SWE-bench Verified, the human-checked subset released that summer.
+datasets: [swe-bench]
+builds_on: [swe-agent, swe-bench]

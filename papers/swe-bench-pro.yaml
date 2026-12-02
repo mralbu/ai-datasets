@@ -1,0 +1,25 @@
+title: "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?"
+short: SWE-bench Pro
+year: 2025
+venue: arXiv September 2025
+authors: Xiang Deng, Jeff Da, Edwin Pan, Yannis Yiming He, Charles Ide, Kanak Garg, Niklas Lauffer, Andrew Park, Nitin Pasari, Chetan Rane, et al.
+category: llm
+arxiv: "2509.16941"
+one_liner: A harder SWE-bench built from copyleft and private codebases, with multi-file changes that take a professional hours or days.
+idea: >-
+  Keep SWE-bench's recipe (real change, real repository, hidden tests) but resist contamination and
+  raise the difficulty. Public and held-out tasks come only from GPL-licensed repositories, which
+  are legally awkward to train on; a commercial set comes from 18 startups' private code. Fixes
+  under 10 lines are excluded, and people rewrite each task with explicit requirements and the
+  interfaces the tests expect, so a correct solution is not failed for a naming choice.
+result: >-
+  Its 1,865 tasks span Python, Go, JavaScript and TypeScript, and reference fixes average 107 lines
+  across 4.1 files. With the SWE-agent scaffold the best model, Claude Sonnet 4.5, resolved 43.6%
+  of the 731 public tasks; on the private commercial set no model passed 18%. Without the written
+  requirements, GPT-5's score fell from 25.9% to 8.4%.
+why: >-
+  As SWE-bench Verified approached saturation and its public Python projects were likely in
+  training data, SWE-bench Pro gave labs a harder, cleaner coding-agent score, and it is now
+  reported next to Verified. Its held-out set is kept private to detect overfitting later.
+datasets: [swe-bench-pro, swe-bench]
+builds_on: [swe-bench, swe-agent]

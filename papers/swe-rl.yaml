@@ -1,0 +1,26 @@
+title: "SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution"
+short: SWE-RL
+year: 2025
+venue: NeurIPS 2025
+authors: Yuxiang Wei, Olivier Duchenne, Jade Copet, Quentin Carbonneaux, Lingming Zhang, Daniel Fried, Gabriel Synnaeve, Rishabh Singh, Sida I. Wang
+category: llm
+arxiv: "2502.18449"
+one_liner: Trained an open model to fix GitHub issues with reinforcement learning on public pull requests, rewarding patches by how closely they match the real fix.
+idea: >-
+  Collect 273,000 GitHub pull requests that fix a reported bug. Show the model the issue and the
+  full files involved, let it think and then write search-and-replace edits, and reward it by how
+  similar its patch is to the one the developers merged (−1 for a malformed answer). Optimize with
+  GRPO, the reinforcement-learning method used for DeepSeek-R1. No execution and no outputs from
+  stronger proprietary models are needed.
+result: >-
+  Llama3-SWE-RL-70B resolved 41.0% of SWE-bench Verified with a simplified Agentless pipeline, the
+  best for any model under 100B parameters, against 36.2% for the same model fine-tuned on
+  synthetic data. Trained only on bug fixing, it also improved on math (MATH 63.2 to 73.7),
+  HumanEval+ and MMLU, while the fine-tuned model got worse on average.
+why: >-
+  Earlier open coding models were mostly trained to imitate GPT-4o or Claude. SWE-RL showed that
+  the history of open-source software is itself a reward signal, and that reinforcement learning on
+  real engineering work teaches reasoning that transfers, which is how frontier coding agents are
+  now trained.
+datasets: [swe-bench, humaneval, math, mmlu]
+builds_on: [agentless, deepseek-r1]

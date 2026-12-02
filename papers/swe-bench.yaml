@@ -1,0 +1,26 @@
+title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+short: SWE-bench
+year: 2023
+venue: ICLR 2024
+authors: Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, Karthik Narasimhan
+category: llm
+arxiv: "2310.06770"
+one_liner: Turned 2,294 real GitHub issues into tasks where a model must patch the repository so that the project's own tests pass.
+idea: >-
+  Take merged pull requests from 12 popular Python projects that close an issue and add tests.
+  Keep those whose tests fail before the fix and pass after it, and that install and run cleanly.
+  The model sees the issue text and the whole repository at the commit before the fix, writes a
+  patch, and is graded by the hidden tests, which must start passing while the old ones keep
+  passing.
+result: >-
+  Given files picked by BM25 retrieval, the best model, Claude 2, resolved 1.96% of issues; GPT-4
+  resolved 1.3%. Even when handed exactly the files the real fix edited, Claude 2 reached only
+  4.8%. Longer contexts made models worse at finding what to change, and their patches were less
+  than half the length of the developers'.
+why: >-
+  It moved coding evaluation from self-contained puzzles to real repositories, and its near-zero
+  scores invited the agent systems that followed. Its human-checked subset, SWE-bench Verified
+  (2024), became the headline number for coding agents, and the same recipe was reused for more
+  languages and harder sets.
+datasets: [swe-bench]
+builds_on: [codex]

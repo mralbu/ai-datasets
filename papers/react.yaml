@@ -1,0 +1,26 @@
+title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+short: ReAct
+year: 2022
+venue: ICLR 2023
+authors: Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao
+category: llm
+arxiv: "2210.03629"
+one_liner: Prompt a language model to alternate thoughts with actions, read what each action returns, and keep going until the task is done.
+idea: >-
+  Chain-of-thought reasons only from what the model already knows, so it can invent facts. ReAct
+  lets the model write a thought, then an action, such as searching Wikipedia or looking up a word
+  in a page, then reads the result as an observation and writes the next thought. A few
+  hand-written examples of such thought–action–observation traces are enough to prompt the
+  pattern.
+result: >-
+  With PaLM-540B and a three-command Wikipedia tool, ReAct was more grounded than chain-of-thought
+  on HotpotQA: 6% of its correct answers rested on hallucinated facts, against 14% for
+  chain-of-thought, and combining the two gave the best exact match (35.1). In the ALFWorld text
+  game and the WebShop shopping site, one or two examples beat imitation and reinforcement-learning
+  agents trained on thousands of tasks, by 34 and 10 points of success rate.
+why: >-
+  The loop of thinking, calling a tool and reading the result is how almost every LLM agent still
+  works, from search assistants to coding agents. Tool calling in today's model APIs is the same
+  pattern built into the model.
+datasets: [hotpotqa]
+builds_on: [chain-of-thought]

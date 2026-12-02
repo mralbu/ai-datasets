@@ -1,0 +1,28 @@
+title: Coding agents
+categories: [llm]
+order: 4
+one_liner: From a model that writes one Python function to agents that fix real repositories and work in a terminal on their own.
+intro: >-
+  Code is the easiest place to check a language model's work: run the tests. This track follows
+  that idea from single functions to whole systems. Models learned to act as well as answer,
+  benchmarks moved from toy problems to real GitHub issues and terminals, and the agents
+  went from prompted loops to models trained by reinforcement learning on real software.
+datasets: [humaneval, hotpotqa, swe-bench, swe-bench-pro, terminal-bench]
+steps:
+  - paper: codex
+    note: Fine-tuning GPT-3-style models on GitHub code, and grading programs by running unit tests, took HumanEval from 0% to 28.8% solved on the first try.
+  - paper: react
+    standalone: true
+    note: Codex wrote code but never ran it or looked anything up; interleaving reasoning with actions like Wikipedia searches turned a prompted model into an agent.
+  - paper: swe-bench
+    note: Agents and code models faced only short, self-contained problems; 2,294 real GitHub issues, checked by each project's own tests, stumped them, under 2% solved.
+  - paper: swe-agent
+    note: Reading retrieved files once left models unable to explore or test; an agent with search, a file viewer and a linting editor solved 12.5%.
+  - paper: agentless
+    note: Agent loops were costly and hard to debug; a fixed pipeline of localize, repair and test-based selection beat every open-source agent at $0.70 per issue.
+  - paper: swe-rl
+    note: Pipelines like Agentless still needed GPT-4o or Claude; reinforcement learning on 273k public pull requests took open Llama 3 70B to 41% on SWE-bench Verified.
+  - paper: swe-bench-pro
+    note: SWE-bench Verified was nearing saturation and possibly leaked into training; copyleft and private codebases needing multi-file fixes averaging 107 lines left frontier agents under 45%.
+  - paper: terminal-bench
+    note: Grading only patches ignores building, configuring and debugging systems; 89 tasks in real terminals, checked by the final container state, kept top agents under 65%.
