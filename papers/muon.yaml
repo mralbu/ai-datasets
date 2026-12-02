@@ -1,0 +1,28 @@
+title: Muon is Scalable for LLM Training
+short: Muon
+year: 2025
+venue: arXiv February 2025
+authors: Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, et al.
+category: foundations
+arxiv: "2502.16982"
+one_liner: Shows that Muon, which orthogonalizes each weight matrix's update, trains large language models with about half the compute AdamW needs.
+idea: >-
+  Muon, introduced by Keller Jordan in a 2024 blog post, takes the momentum of each weight matrix's
+  gradient and replaces it with the nearest orthogonal matrix, computed with five cheap
+  Newton–Schulz iterations instead of a singular value decomposition. Every direction of the
+  update then gets the same size, so a few dominant directions cannot take over. To make it work at
+  scale, this paper added AdamW-style weight decay and scaled each matrix's update so its size
+  matches AdamW's, letting Muon reuse AdamW's learning rate and weight decay.
+result: >-
+  In scaling-law experiments Muon matched AdamW with about 52% of the training compute. Moonlight,
+  a mixture-of-experts model with 16B parameters (about 3B active) trained on 5.7T tokens with Muon,
+  scored 70.0 on MMLU, 77.4 on GSM8K and 48.1 on HumanEval, against 54.7, 34.0 and 28.0 for
+  Llama 3.2 3B trained on 9T tokens. At 1.2T tokens, the same model trained with AdamW scored
+  29.3 on HumanEval to Muon's 37.2.
+why: >-
+  For years AdamW was the only optimizer anyone trusted for large language models. Muon had set
+  training-speed records for small models on CIFAR-10 and GPT-2; this paper showed it holds up at trillions of
+  tokens, and released the code and checkpoints. Moonshot's Kimi K2, with a trillion parameters,
+  was later trained with a variant of Muon.
+datasets: [mmlu, mmlu-pro, gsm8k, math, humaneval]
+builds_on: [adamw, shampoo]

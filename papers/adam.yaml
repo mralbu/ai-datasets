@@ -21,3 +21,4 @@ why: >-
   the default choice. Its convergence proof later turned out to be flawed, and the variant AdamW,
   with decoupled weight decay, is what trains most large language models today.
 datasets: [mnist, imdb, cifar10]
+builds_on: [adagrad]

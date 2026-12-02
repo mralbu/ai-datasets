@@ -1,0 +1,25 @@
+title: "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour"
+short: Large-minibatch SGD
+year: 2017
+venue: arXiv June 2017
+authors: Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew Tulloch, Yangqing Jia, Kaiming He
+category: foundations
+arxiv: "1706.02677"
+one_liner: Two simple rules, scale the learning rate with the batch and warm it up gradually, let 256 GPUs train ResNet-50 in an hour without losing accuracy.
+idea: >-
+  Splitting training across many GPUs means much larger batches. Linear scaling rule: when the batch
+  grows k times, multiply the learning rate by k, so one large step stands in for k small ones. That
+  breaks down early in training, when the network changes fast, so start from the small learning
+  rate and raise it steadily over the first five epochs (a gradual warmup).
+result: >-
+  ResNet-50 trained with 8,192 images per batch on 256 GPUs in one hour reached 23.74% top-1 error
+  on ImageNet, against 23.60% for the usual 256-image batch, which took 29 hours on 8 GPUs. Without
+  warmup the error was 24.84%, and beyond 8k images accuracy fell quickly. The fast-trained
+  networks transferred to COCO detection and segmentation with the same accuracy.
+why: >-
+  It turned "use more GPUs" from a research problem into a recipe, and showed that large batches
+  failed because of optimization early in training, not poor generalization. Learning-rate warmup
+  and scaling the learning rate with the batch are now part of almost every large training run,
+  including every large language model.
+datasets: [imagenet, coco]
+builds_on: [resnet]

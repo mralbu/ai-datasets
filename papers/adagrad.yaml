@@ -1,0 +1,27 @@
+title: Adaptive Subgradient Methods for Online Learning and Stochastic Optimization
+short: AdaGrad
+year: 2011
+venue: JMLR 2011
+authors: John Duchi, Elad Hazan, Yoram Singer
+category: foundations
+url: https://jmlr.org/papers/v12/duchi11a.html
+pdf: https://jmlr.org/papers/volume12/duchi11a/duchi11a.pdf
+one_liner: Gives every weight its own learning rate, shrinking with the gradients it has already seen, so rare but informative features still learn quickly.
+idea: >-
+  Keep, for every weight, the sum of its squared gradients so far, and divide its step by the square
+  root of that sum. Weights that get large or frequent gradients take small steps; weights that are
+  rarely touched, like the weights of rare features, keep taking large ones. The full version uses
+  the whole matrix of gradient outer products as a preconditioner; the diagonal version, which only
+  needs one number per weight, is the one people use.
+result: >-
+  The adaptive versions beat their non-adaptive counterparts on every task tried: on 15,000
+  ImageNet image-ranking tasks, average precision rose from 0.504 to 0.602 while using 73% of the
+  input features, and on kernelized MNIST test error fell from 10.8% to 6.6%. It also had lower
+  error on Reuters news classification and census income prediction.
+why: >-
+  AdaGrad came with regret guarantees as good as the best fixed preconditioner chosen in hindsight,
+  and made learning rates much less fiddly to set. Its steps only shrink, which stalls long training
+  runs, so RMSProp and Adam replaced the sum with a moving average; Shampoo later revived the full-matrix
+  version in a form that fits neural networks.
+datasets: [imagenet, mnist]
+tested_on: Reuters RCV1 news classification and the UCI census income data.
