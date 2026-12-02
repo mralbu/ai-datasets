@@ -1,0 +1,59 @@
+---
+// PatchTST's input on ETTh1 (src/paper-figures/patchtst.json, from scripts/papers.py figures):
+// a 336-hour look-back, padded with S copies of its last value, cut into overlapping patches.
+import data from '../../paper-figures/patchtst.json';
+const { L, P, S, N } = data;
+const vals = data.points.map((p) => p.ot);
+const last = vals[vals.length - 1];
+const padded = [...vals, ...Array(S).fill(last)];
+const W = 680, H = 270, Lm = 36, R = 10, T = 12;
+const plotH = 150, rowY = T + plotH + 18, rowH = 14, gap = 6;
+const total = padded.length;
+const lo = Math.floor(Math.min(...vals)), hi = Math.ceil(Math.max(...vals));
+const x = (i: number) => Lm + (i / (total - 1)) * (W - Lm - R);
+const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * plotH;
+const line = (from: number, to: number) =>
+  padded.slice(from, to).map((v, k) => `${k ? 'L' : 'M'}${x(from + k).toFixed(1)},${y(v).toFixed(1)}`).join('');
+const yt = [lo, Math.round((lo + hi) / 2), hi];
+const days = Array.from({ length: Math.floor(L / 24) + 1 }, (_, d) => d * 24).filter((t) => t <= L);
+const step = (W - Lm - R) / (total - 1);
+---
+<div class="patchtst">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A ${L}-hour oil temperature series cut into ${N} overlapping patches of ${P} hours, each starting ${S} hours after the previous one`}>
+    {yt.map((t) => (<><line class="grid" x1={Lm} x2={W - R} y1={y(t)} y2={y(t)} /><text class="tick" x={Lm - 6} y={y(t) + 4} text-anchor="end">{t}°</text></>))}
+    {data.patches.map(([a], k) => k % 2 === 0 && <rect class="stripe" x={x(a)} y={T} width={x(a + S) - x(a)} height={plotH} />)}
+    <path class="ot" d={line(0, L)} />
+    <path class="pad" d={line(L - 1, total)} />
+    {data.patches.map(([a, b], k) => (
+      <rect class:list={['patch', { first: k < 2 }]} x={x(a) + 0.5} y={rowY + (k % 2) * (rowH + gap)} width={x(b - 1) - x(a) - 1 + step} height={rowH} rx="3">
+        <title>{`Patch ${k + 1} of ${N}: hours ${a}–${b - 1}${b > L ? ' (includes padding)' : ''}`}</title>
+      </rect>
+    ))}
+    <text class="tick" x={x(0)} y={rowY + 2 * (rowH + gap) + 12}>patch 1</text>
+    <text class="tick" x={x(data.patches[1][0])} y={rowY + 2 * (rowH + gap) + 24}>patch 2 starts {S} h later</text>
+    <text class="tick" x={W - R} y={rowY + 2 * (rowH + gap) + 12} text-anchor="end">patch {N}</text>
+    {days.map((t) => <text class="tick day" x={x(t)} y={T + plotH + 12} text-anchor="middle">{t === L ? `${t} h` : t}</text>)}
+  </svg>
+  <p class="legend">
+    <span><i class="sw ot-sw"></i>Oil temperature, ETTh1, hourly</span>
+    <span><i class="sw pad-sw"></i>{S} copies of the last value, as padding</span>
+    <span><i class="box"></i>One patch = one token</span>
+  </p>
+  <p class="eq muted">L = {L} hours, P = {P}, S = {S}: ⌊(L − P) / S⌋ + 2 = {N} tokens instead of {L}</p>
+</div>
+<style>
+  .patchtst svg { width: 100%; max-width: 700px; height: auto; display: block; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .stripe { fill: color-mix(in srgb, var(--c-timeseries) 6%, transparent); }
+  .ot { fill: none; stroke: var(--c-timeseries); stroke-width: 1.6; stroke-linejoin: round; }
+  .pad { fill: none; stroke: var(--c-timeseries); stroke-width: 1.6; stroke-dasharray: 3 2; }
+  .patch { fill: color-mix(in srgb, var(--c-timeseries) 22%, transparent); stroke: var(--c-timeseries); stroke-width: 0.8; }
+  .patch.first { fill: color-mix(in srgb, var(--c-timeseries) 55%, transparent); }
+  .patch:hover { fill: var(--c-timeseries); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-size: 0.82rem; }
+  .sw { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--c-timeseries); }
+  .pad-sw { border-top-style: dashed; }
+  .box { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin-right: 6px; border-radius: 3px; border: 0.8px solid var(--c-timeseries); background: color-mix(in srgb, var(--c-timeseries) 22%, transparent); }
+  .eq { font-size: 0.82rem; margin: 4px 0 0; }
+</style>

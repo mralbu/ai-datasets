@@ -1,0 +1,65 @@
+---
+// Chronos' tokenizer on one electricity client (src/paper-figures/chronos.json, from
+// scripts/papers.py figures): 512 readings, divided by their mean absolute value and binned
+// into 4,094 uniform bins between -15 and 15. Left axis kW, right axis the token it becomes.
+import data from '../../paper-figures/chronos.json';
+const pts = data.points;
+const { B, scale } = data;
+const W = 680, H = 252, L = 44, R = 48, T = 24, Bm = 24;
+const n = pts.length;
+const kw = pts.map((p) => p.kw);
+const lo = Math.floor(Math.min(...kw) / 50) * 50, hi = Math.ceil(Math.max(...kw) / 50) * 50;
+const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
+const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - Bm);
+// Token j sits at the bin center -15 + 30 (j - 1) / (B - 1) times the scale, in kW.
+const kwOf = (tok: number) => (-15 + (30 * (tok - 1)) / (B - 1)) * scale;
+const tokOf = (v: number) => Math.round(((v / scale + 15) * (B - 1)) / 30) + 1;
+const tokTicks = (() => {
+  const a = Math.ceil(tokOf(lo) / 50) * 50, b = Math.floor(tokOf(hi) / 50) * 50;
+  return Array.from({ length: (b - a) / 50 + 1 }, (_, i) => a + i * 50);
+})();
+const kwTicks = Array.from({ length: (hi - lo) / 50 + 1 }, (_, i) => lo + i * 50);
+const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.kw).toFixed(1)}`).join('');
+const days = pts.map((_, i) => i).filter((i) => i % 96 === 0);
+const tail = pts.slice(-10);
+const step = (W - L - R) / (n - 1);
+---
+<div class="chronos">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${n} readings of an electricity client, each mapped to a token between ${Math.min(...pts.map((p) => p.token))} and ${Math.max(...pts.map((p) => p.token))}`}>
+    {kwTicks.map((t) => (<><line class="grid" x1={L} x2={W - R} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 6} y={y(t) + 4} text-anchor="end">{t}</text></>))}
+    {tokTicks.map((t) => <text class="tick tok" x={W - R + 6} y={y(kwOf(t)) + 4}>{t}</text>)}
+    <text class="tick" x={L - 6} y={T - 12} text-anchor="end">kW</text>
+    <text class="tick tok" x={W - R + 6} y={T - 12}>token</text>
+    {days.map((i) => <text class="tick" x={x(i)} y={H - 6} text-anchor="start">{`day ${i / 96 + 1}`}</text>)}
+    <path class="kw" d={path} />
+    {pts.map((p, i) => (
+      <rect class="hit" x={x(i) - step / 2} y={T} width={step} height={H - T - Bm}>
+        <title>{`${p.kw} kW → ${p.kw} / ${scale} = ${p.scaled} → token ${p.token}`}</title>
+      </rect>
+    ))}
+  </svg>
+  <p class="seq" aria-label="The last ten tokens of the context">
+    <span class="muted">Last 10 tokens:</span>
+    {tail.map((p) => <code title={`${p.kw} kW`}>{p.token}</code>)}
+    <span class="muted">→ the model predicts the next token, then the next…</span>
+  </p>
+  <p class="eq muted">
+    Scale s = mean |x| = {scale.toFixed(1)} kW; token = bin of x / s among {B.toLocaleString('en')} bins from −15 to 15,
+    so one token step is {data.bin_kw.toFixed(2)} kW here.
+  </p>
+</div>
+<style>
+  .chronos svg { width: 100%; max-width: 700px; height: auto; display: block; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tok { fill: var(--c-timeseries); }
+  .kw { fill: none; stroke: var(--c-timeseries); stroke-width: 1.3; stroke-linejoin: round; }
+  .hit { fill: transparent; }
+  .hit:hover { fill: color-mix(in srgb, var(--text) 10%, transparent); }
+  .seq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0 0; font-size: 0.82rem; }
+  .seq code {
+    font-size: 0.8rem; padding: 1px 6px; border-radius: 4px;
+    background: color-mix(in srgb, var(--c-timeseries) 14%, transparent); color: var(--text);
+  }
+  .eq { font-size: 0.82rem; margin: 4px 0 0; }
+</style>

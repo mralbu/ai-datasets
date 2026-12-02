@@ -1,0 +1,66 @@
+---
+// Box and Jenkins' airline model on Air Passengers (src/paper-figures/box-jenkins.json, from
+// scripts/papers.py figures): fitted on 1949–1957, then forecast 36 months with a 95% interval.
+import data from '../../paper-figures/box-jenkins.json';
+type Pt = { month: string; actual: number; fc?: number; lo?: number; hi?: number };
+const pts = data.points as Pt[];
+const W = 680, H = 250, L = 40, R = 14, T = 14, B = 28;
+const n = pts.length;
+const vmax = Math.ceil(Math.max(...pts.map((p) => Math.max(p.actual, p.hi ?? 0))) / 100) * 100;
+const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
+const y = (v: number) => T + (1 - v / vmax) * (H - T - B);
+const path = (vals: [number, number][]) => vals.map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+const fcIdx = pts.map((p, i) => [p, i] as const).filter(([p]) => p.fc !== undefined);
+const first = fcIdx[0][1];
+const actual = path(pts.map((p, i) => [i, p.actual]));
+const fc = path(fcIdx.map(([p, i]) => [i, p.fc!]));
+const band =
+  path(fcIdx.map(([p, i]) => [i, p.hi!])) +
+  fcIdx.slice().reverse().map(([p, i]) => `L${x(i).toFixed(1)},${y(p.lo!).toFixed(1)}`).join('') + 'Z';
+const yt = Array.from({ length: vmax / 100 + 1 }, (_, i) => i * 100);
+const years = pts.map((p, i) => [p.month, i] as const).filter(([m]) => m.endsWith('-01'));
+const step = (W - L - R) / (n - 1);
+const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
+---
+<div class="airline">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Monthly airline passengers 1949 to 1960; a model fitted to 1949–1957 forecasts 1958–1960 and the actual values stay inside its 95% interval">
+    {yt.map((t) => (<><line class="grid" x1={L} x2={W - R} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 6} y={y(t) + 4} text-anchor="end">{t}</text></>))}
+    {years.map(([m, i]) => <text class="tick" x={x(i)} y={H - 8} text-anchor="start">{m.slice(0, 4)}</text>)}
+    <path class="band" d={band} />
+    <line class="cut" x1={x(first - 0.5)} x2={x(first - 0.5)} y1={T} y2={H - B} />
+    <text class="tick" x={x(first - 0.5) - 6} y={T + 10} text-anchor="end">fitted</text>
+    <text class="tick" x={x(first - 0.5) + 6} y={T + 10}>forecast</text>
+    <path class="actual" d={actual} />
+    <path class="fc" d={fc} />
+    {pts.map((p, i) => (
+      <rect class="hit" x={x(i) - step / 2} y={T} width={step} height={H - T - B}>
+        <title>{`${p.month}: ${p.actual} thousand passengers${p.fc !== undefined ? `; forecast ${p.fc} (95%: ${p.lo}–${p.hi})` : ''}`}</title>
+      </rect>
+    ))}
+  </svg>
+  <p class="legend">
+    <span><i class="sw actual-sw"></i>Passengers per month, thousands</span>
+    <span><i class="sw fc-sw"></i>Airline-model forecast from December 1957</span>
+    <span><i class="sw band-sw"></i>95% interval</span>
+  </p>
+  <p class="eq muted">
+    (1−B)(1−B<sup>12</sup>) log y<sub>t</sub> = (1 − {data.theta}B)(1 − {data.Theta}B<sup>12</sup>) a<sub>t</sub>{' '}
+    · off by {pct(data.mape)} on average over {data.horizon} months · {data.inside95} of {data.horizon} inside the interval
+  </p>
+</div>
+<style>
+  .airline svg { width: 100%; max-width: 700px; height: auto; display: block; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .cut { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+  .band { fill: color-mix(in srgb, var(--c-timeseries) 16%, transparent); stroke: none; }
+  .actual { fill: none; stroke: var(--c-timeseries); stroke-width: 2; stroke-linejoin: round; }
+  .fc { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 3; opacity: 0.8; }
+  .hit { fill: transparent; }
+  .hit:hover { fill: color-mix(in srgb, var(--text) 8%, transparent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-size: 0.82rem; }
+  .sw { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--c-timeseries); }
+  .fc-sw { border-top: 1.5px dashed var(--text); opacity: 0.8; }
+  .band-sw { height: 10px; border: 0; background: color-mix(in srgb, var(--c-timeseries) 16%, transparent); }
+  .eq { font-size: 0.82rem; margin: 4px 0 0; }
+</style>

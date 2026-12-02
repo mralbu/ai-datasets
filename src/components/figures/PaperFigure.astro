@@ -7,6 +7,9 @@ import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
 import FisherLda from './FisherLda.astro';
 import YuleAr2 from './YuleAr2.astro';
+import BoxJenkinsAirline from './BoxJenkinsAirline.astro';
+import PatchTstPatches from './PatchTstPatches.astro';
+import ChronosTokens from './ChronosTokens.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
 const FIGURES: Record<string, { C: any; caption: string }> = {
@@ -29,6 +32,18 @@ const FIGURES: Record<string, { C: any; caption: string }> = {
   'yule-1927': {
     C: YuleAr2,
     caption: 'Yearly mean sunspot numbers from 1818, where the daily record on this site begins, to 1924, the last year in Yule\'s data, with an AR(2) model fitted to them: each year predicted from the two before. Values are on today\'s revised SILSO scale, not Wolfer\'s numbers that Yule used; 1835–1837 have too few observed days and are left out. Hover for a year.',
+  },
+  'box-jenkins': {
+    C: BoxJenkinsAirline,
+    caption: 'Air Passengers, the book\'s Series G: monthly international airline passengers, 1949–1960. The airline model was fitted here by least squares to the logs of 1949–1957 only, then asked for the next 36 months. Two parameters carry both the trend and a seasonal swing that grows with the level, which is why the model works on logs. Hover for a month.',
+  },
+  patchtst: {
+    C: PatchTstPatches,
+    caption: 'The first 336 hours (two weeks) of ETTh1\'s oil temperature, from July 2016: PatchTST\'s default look-back window. Padded with 8 copies of its last value, it is cut into 16-hour patches that each start 8 hours after the previous one, so neighbors overlap by half; each patch becomes one Transformer token. The other six ETT variables are patched the same way and fed separately, through the same weights. Hover a patch.',
+  },
+  chronos: {
+    C: ChronosTokens,
+    caption: 'The last 512 readings (five and a third days at 15-minute steps, up to 1 January 2015) of one client in the Electricity data, which is in Chronos\'s training corpus; 512 is also its context length. Each reading is divided by the mean absolute value of the context and put in one of 4,094 equal bins from −15 to 15, and the bin number is the token: the line reads in kW on the left and in tokens on the right. A standard T5 model is then trained on such sequences with the usual next-token loss. Token numbers follow equation (1) of the paper; the released code shifts them to make room for PAD and EOS. Hover for a reading.',
   },
 };
 const f = FIGURES[p.id];

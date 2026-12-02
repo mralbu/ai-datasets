@@ -9,7 +9,9 @@ papers/<id>.yaml), renders page 1 with poppler's pdftoppm and saves a small WebP
 already have an image are skipped unless --force. A paper with no reachable PDF just has no image.
 
 figures: fetches whole datasets from the Hugging Face dataset viewer and computes what a figure
-shows (Fisher's discriminant on all 150 iris flowers, Yule's AR(2) fit on yearly sunspot means).
+shows (Fisher's discriminant on all 150 iris flowers, Yule's AR(2) fit on yearly sunspot means,
+Box and Jenkins' airline model, PatchTST's patches of an ETT series, Chronos' tokens of an
+electricity series).
 The figures themselves are Astro components in src/components/figures/.
 """
 
@@ -218,7 +220,116 @@ def yule(client: httpx.Client) -> dict:
     }
 
 
-FIGURES = {"fisher-1936": fisher, "yule-1927": yule}
+def airline(client: httpx.Client) -> dict:
+    """Box and Jenkins' airline model on Series G (Air Passengers): ARIMA(0,1,1)x(0,1,1)_12 on
+    log passengers, (1-B)(1-B^12) z_t = (1 - theta B)(1 - Theta B^12) a_t, fitted by conditional
+    least squares on 1949–1957 and forecast 36 months ahead with 95% intervals."""
+    df = viewer_rows(client, "duol/airpassengers", "default", "train")
+    months, y = df["Month"].to_list(), df["#Passengers"].cast(pl.Float64).to_numpy()
+    z, n_fit, horizon = np.log(y), 108, 36
+
+    def residuals(th: float, Th: float, zz: np.ndarray) -> np.ndarray:
+        w = zz[13:] - zz[12:-1] - zz[1:-12] + zz[:-13]
+        e = np.zeros(len(w) + 13)
+        for t in range(len(w)):  # e[t+13] is the shock at w[t]; earlier shocks start at zero
+            e[t + 13] = w[t] + th * e[t + 12] + Th * e[t + 1] - th * Th * e[t]
+        return e
+
+    def sse(th: float, Th: float) -> float:
+        return float((residuals(th, Th, z[:n_fit])[13:] ** 2).sum())
+
+    # Coarse grid, then a finer one around the best point.
+    grid = np.linspace(-0.95, 0.95, 39)
+    th, Th = min(((a, b) for a in grid for b in grid), key=lambda ab: sse(*ab))
+    for step in (0.01, 0.001):
+        fine = [(th + i * step, Th + j * step) for i in range(-5, 6) for j in range(-5, 6)]
+        th, Th = min(fine, key=lambda ab: sse(*ab))
+    e = residuals(th, Th, z[:n_fit])
+    sigma2 = float((e[13:] ** 2).mean())
+    # Forecast: future shocks are zero; the model is integrated back through both differences.
+    zz, ee = list(z[:n_fit]), list(e)
+    for _ in range(horizon):
+        t = len(zz)
+        w_hat = -th * ee[-1] - Th * ee[-12] + th * Th * ee[-13]
+        zz.append(zz[t - 1] + zz[t - 12] - zz[t - 13] + w_hat)
+        ee.append(0.0)
+    # psi weights of (1 - th B)(1 - Th B^12) / ((1 - B)(1 - B^12)) for the interval widths.
+    tc = {0: 1.0, 1: -th, 12: -Th, 13: th * Th}
+    psi = []
+    for j in range(horizon):
+        v = tc.get(j, 0.0) + sum(c * psi[j - k] for k, c in ((1, 1.0), (12, 1.0), (13, -1.0)) if j - k >= 0)
+        psi.append(v)
+    sd = np.sqrt(sigma2 * np.cumsum(np.square(psi)))
+    fc = np.array(zz[n_fit:])
+    actual = y[n_fit:]
+    mape = float(np.mean(np.abs(np.exp(fc) - actual) / actual))
+    inside = int(np.sum((actual >= np.exp(fc - 1.96 * sd)) & (actual <= np.exp(fc + 1.96 * sd))))
+    return {
+        "source": "duol/airpassengers: monthly international airline passengers, thousands, 1949–1960",
+        "theta": round(th, 3), "Theta": round(Th, 3), "fit_until": months[n_fit - 1],
+        "mape": round(mape, 4), "inside95": inside, "horizon": horizon,
+        "points": [
+            {"month": m, "actual": float(v),
+             **({"fc": round(float(np.exp(fc[i - n_fit])), 1),
+                 "lo": round(float(np.exp(fc[i - n_fit] - 1.96 * sd[i - n_fit])), 1),
+                 "hi": round(float(np.exp(fc[i - n_fit] + 1.96 * sd[i - n_fit])), 1)} if i >= n_fit else {})}
+            for i, (m, v) in enumerate(zip(months, y))
+        ],
+    }
+
+
+def patchtst(client: httpx.Client) -> dict:
+    """PatchTST's default input on ETTh1: a 336-hour look-back of oil temperature (OT), padded
+    with S copies of its last value and cut into patches of length P = 16 with stride S = 8,
+    N = floor((L - P) / S) + 2 = 42 patches."""
+    L, P, S = 336, 16, 8
+    df = viewer_range(client, "ailuntz/ETT-small", "default", "train", L)  # rows 0–17,419 are ETTh1
+    ot = df["OT"].cast(pl.Float64).to_list()
+    n = (L - P) // S + 2
+    return {
+        "source": "ailuntz/ETT-small: ETTh1, the first 336 hours from 2016-07-01, oil temperature (°C)",
+        "L": L, "P": P, "S": S, "N": n, "start": df["date"][0],
+        "patches": [[k * S, k * S + P] for k in range(n)],  # [start, end) in the padded series
+        "points": [{"t": i, "ot": round(v, 2)} for i, v in enumerate(ot)],
+    }
+
+
+def chronos(client: httpx.Client) -> dict:
+    """Chronos' tokenizer on a 512-step context of one electricity client (15-minute kW, from the
+    corpus Chronos was trained on): mean scaling s = mean |x|, then uniform binning of x / s into
+    B = 4094 bins with centers from -15 to 15 (paper, sections 3.1 and 5.2). Token j is bin j of
+    equation (1); the released code adds an offset for the PAD and EOS tokens."""
+    C, B, lo, hi = 512, 4094, -15.0, 15.0
+
+    def client_row(i: int) -> dict:
+        cache = ROOT / ".cache" / f"electricity_15min-{i}.json"
+        if cache.exists():
+            return json.loads(cache.read_text())
+        r = client.get(f"{VIEWER}/rows", params={"dataset": "autogluon/chronos_datasets", "config": "electricity_15min", "split": "train", "offset": i, "length": 1})
+        r.raise_for_status()
+        row = r.json()["rows"][0]["row"]
+        row = {"id": row["id"], "timestamp": row["timestamp"][-C:], "kw": row["consumption_kW"][-C:]}
+        cache.parent.mkdir(exist_ok=True)
+        cache.write_text(json.dumps(row))
+        return row
+
+    # The first clients with the finest readings (most distinct values) in their last 512 steps.
+    rows = [client_row(i) for i in range(6)]
+    row = max(rows, key=lambda r: len(set(r["kw"])))
+    x = np.array(row["kw"], dtype=float)
+    s = float(np.abs(x).mean())
+    centers = np.linspace(lo, hi, B)
+    edges = (centers[:-1] + centers[1:]) / 2
+    tokens = np.searchsorted(edges, x / s, side="right") + 1  # 1..B, as in equation (1)
+    return {
+        "source": f"autogluon/chronos_datasets, electricity_15min, client {row['id']}: the last 512 readings",
+        "client": row["id"], "C": C, "B": B, "scale": round(s, 3), "bin_kw": round(30 * s / (B - 1), 4),
+        "start": row["timestamp"][0], "end": row["timestamp"][-1],
+        "points": [{"kw": round(float(v), 2), "scaled": round(float(v / s), 4), "token": int(k)} for v, k in zip(x, tokens)],
+    }
+
+
+FIGURES = {"fisher-1936": fisher, "yule-1927": yule, "box-jenkins": airline, "patchtst": patchtst, "chronos": chronos}
 
 
 def cmd_figures(names: list[str]) -> int:
