@@ -1,5 +1,5 @@
 ---
-// Legend-style category filter shared by the catalog and the timeline.
+// Legend-style category filter shared by the catalog, papers, tracks and timeline.
 // Click toggles a category; double-click shows only it (again: show all).
 // Elements marked data-filter-item data-m="<category>" are shown or hidden;
 // the page can listen for the "categoryfilter" event for anything else.
@@ -17,8 +17,8 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
       </button>
     ))}
     <button type="button" class="show-all" data-reset hidden>Show all</button>
-    <span class="hint muted" data-hint>Click to hide, double-click to show only one</span>
   </div>
+  <p class="hint muted" data-hint>Click to hide, double-click to show only one</p>
 </div>
 <p class="muted cat-empty" data-empty hidden>
   No categories selected. <button type="button" class="show-all" data-reset>Show all</button>
@@ -103,7 +103,7 @@ const cats = Object.keys(MODALITIES).filter((m) => counts[m]);
   .show-all:hover { text-decoration: underline; }
   .show-all[hidden] { display: none; }
   /* The double-click shortcut, said once; gone after the first filter, and on touch screens. */
-  .hint { font-size: 0.78rem; margin-left: 4px; white-space: nowrap; }
+  .hint { font-size: 0.78rem; margin: 8px 0 0; }
   .hint[hidden] { display: none; }
   @media (hover: none) { .hint { display: none; } }
   .cat-empty { margin-top: 28px; }

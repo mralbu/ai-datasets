@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CategoryFilter from '../components/CategoryFilter.astro';
 import { checkTrack, getPapers, getTrackGroups, MODALITIES, url } from '../lib/data';
 
 const [groups, papers] = await Promise.all([getTrackGroups(), getPapers()]);
@@ -14,6 +15,7 @@ const views = groups.map(({ m, tracks }) => ({
   }),
 }));
 const total = views.reduce((n, g) => n + g.tracks.length, 0);
+const counts = Object.fromEntries(views.map((g) => [g.m, g.tracks.length]));
 ---
 <Base title="Tracks · AI Datasets" description="Reading tracks: short sequences of classic papers that trace how a field moved forward, with the datasets it was measured on.">
   <section class="hero">
@@ -24,8 +26,10 @@ const total = views.reduce((n, g) => n + g.tracks.length, 0);
     </p>
   </section>
 
+  <CategoryFilter counts={counts} />
+
   {views.map(({ m, tracks }) => (
-    <section class="group" data-m={m}>
+    <section class="group" data-filter-item data-m={m}>
       <h2><span class="cat-dot" aria-hidden="true"></span>{MODALITIES[m]}</h2>
       <div class="cards">
         {tracks.map(({ t, steps, from, to }) => (
@@ -49,6 +53,8 @@ const total = views.reduce((n, g) => n + g.tracks.length, 0);
 <style>
   .hero { padding: 40px 0 8px; max-width: 680px; }
   .hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 12px; }
+  section[hidden] { display: none !important; }
+  h2 { scroll-margin-top: 120px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .track { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-top: 3px solid var(--c); }
   .track:hover { border-color: var(--c); }
