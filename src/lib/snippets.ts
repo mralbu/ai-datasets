@@ -15,7 +15,8 @@ export function snippets(ds: Dataset): Snippet[] {
   const named = config && config !== 'default';
   const q = (v: string) => JSON.stringify(v);
 
-  const others = configs.length > 1 ? `  # or any of: ${configs.slice(1, 6).join(', ')}${configs.length > 6 ? ', …' : ''}` : '';
+  // The sampled repo's configs say nothing about a canonical repo set in download.hf.
+  const others = !dl.hf && configs.length > 1 ? `  # or any of: ${configs.slice(1, 6).join(', ')}${configs.length > 6 ? ', …' : ''}` : '';
   const cli = [
     '# pip install -U huggingface_hub',
     ...(dl.gated ? ['hf auth login   # gated: accept the terms on the dataset page first'] : []),
@@ -34,7 +35,9 @@ export function snippets(ds: Dataset): Snippet[] {
     'print(ds)',
   ].join('\n');
 
-  // The Hub's Parquet conversion (refs/convert/parquet, "@~parquet") exists for every dataset the viewer can show.
+  // The Hub's Parquet conversion (refs/convert/parquet, "@~parquet") exists for every dataset the viewer can
+  // show: true of the sampled repo, but a canonical repo in download.hf may have none (loading scripts).
+  const parquet = dl.parquet ?? (!dl.hf || dl.hf === source.hf);
   const polars = [
     'import polars as pl',
     '',
@@ -46,7 +49,7 @@ export function snippets(ds: Dataset): Snippet[] {
   return [
     { id: 'cli', label: 'CLI', lang: 'bash', code: cli },
     { id: 'datasets', label: 'datasets', lang: 'python', code: py },
-    { id: 'polars', label: 'Polars', lang: 'python', code: polars },
+    ...(parquet ? [{ id: 'polars', label: 'Polars', lang: 'python', code: polars } as const] : []),
   ];
 }
 

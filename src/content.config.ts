@@ -216,6 +216,9 @@ const datasets = defineCollection({
         include: z.string().optional(), // glob for `hf download --include`, for one config of a big repo
         revision: z.string().optional(), // e.g. refs/convert/parquet for loading-script repos
         gated: z.boolean().default(false), // needs `hf auth login` and accepting terms on the Hub
+        // The canonical repo (hf) has the Hub's Parquet conversion, so the Polars snippet can use it.
+        // Assumed for the sampled repo; set it when hf points elsewhere and the conversion is checked.
+        parquet: z.boolean().optional(),
         note: z.string().optional(),
       })
       .default({ gated: false }),
