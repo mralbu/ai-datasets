@@ -1,0 +1,25 @@
+title: Language Models are Unsupervised Multitask Learners
+short: GPT-2
+year: 2019
+venue: OpenAI technical report 2019
+authors: Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever
+category: benchmark
+url: https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+pdf: https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+one_liner: A language model trained only on web text that summarizes, translates and answers questions without being trained to.
+idea: >-
+  Collect 40 GB of web pages that Reddit users had linked to (WebText) and train a Transformer
+  decoder of up to 1.5 billion parameters to predict the next word. To get a task done, write the
+  input the way that task appears on the web, such as an article followed by "TL;DR:", and let the
+  model continue.
+result: >-
+  With no training on any benchmark, it set records on 7 of 8 language-modeling datasets, including
+  a perplexity of 17.5 on WikiText-103. Tasks were weak: ROUGE-L 26.6 on CNN/Daily Mail, barely
+  above picking three random sentences, 5 BLEU on WMT-14 English→French and 4.1% on Natural
+  Questions.
+why: >-
+  The scores were poor, but every task improved steadily with model size and none had been trained
+  for. That trend was the case for GPT-3. OpenAI also held back the full model for nine months over
+  fears of misuse, which started the debate about how to release language models.
+datasets: [wikitext, cnn-dailymail, wmt14, natural-questions]
+builds_on: [transformer]

@@ -1,0 +1,23 @@
+title: "LLaMA: Open and Efficient Foundation Language Models"
+short: LLaMA
+year: 2023
+venue: arXiv 2023
+authors: Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al.
+category: benchmark
+arxiv: "2302.13971"
+one_liner: Smaller models trained longer on public data alone, matching models many times their size, with the weights given to researchers.
+idea: >-
+  Choose model size for the cost of running it, not of training it, and train well past the
+  compute-optimal point: 1 trillion tokens for the 7B and 13B models, 1.4 trillion for 33B and 65B.
+  Use only publicly available data: web crawls (C4 among them), GitHub, Wikipedia, books, arXiv
+  and Stack Exchange.
+result: >-
+  LLaMA-13B beat the 175B GPT-3 on most benchmarks, and LLaMA-65B was competitive with Chinchilla
+  and PaLM-540B: 50.9% on GSM8K (above Minerva-62B) and 23.7% pass@1 on HumanEval, though
+  63.4% on MMLU trailed Chinchilla's 67.5%.
+why: >-
+  The weights went to researchers and leaked to everyone within a week. Open models took off from
+  there: Alpaca, Vicuna and most fine-tuning work of 2023 started from LLaMA, and training small
+  models far past the Chinchilla optimum became the standard way to build models meant to be served.
+datasets: [mmlu, gsm8k, humaneval, math, hellaswag, ai2-arc, natural-questions, truthfulqa, c4]
+builds_on: [chinchilla]

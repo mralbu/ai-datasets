@@ -1,0 +1,24 @@
+title: Training Compute-Optimal Large Language Models
+short: Chinchilla
+year: 2022
+venue: NeurIPS 2022
+authors: Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, et al.
+category: benchmark
+arxiv: "2203.15556"
+one_liner: For a fixed compute budget, train a smaller model on more data; 70 billion parameters on 1.4 trillion tokens beat models four times its size.
+idea: >-
+  Train many models of different sizes on different amounts of text and, for each compute budget,
+  find the split that gives the lowest loss. Parameters and data turn out to matter equally: every
+  time the model doubles in size, its training tokens should double too, about 20 tokens per
+  parameter.
+result: >-
+  Chinchilla, 70B parameters on 1.4T tokens, used the same compute as the 280B-parameter Gopher
+  and beat it, GPT-3 and Megatron-Turing NLG across the board: 67.5% on MMLU against Gopher's
+  60.0%, and a WikiText-103 perplexity of 7.16 against 7.75.
+why: >-
+  Earlier scaling laws said to spend extra compute mostly on parameters, so GPT-3 and its successors
+  were large and under-trained, all on about 300B tokens. Chinchilla shifted the field to far more
+  data and smaller models that are cheaper to run, and "Chinchilla-optimal" became the reference
+  point later models deliberately trained past.
+datasets: [mmlu, wikitext, hellaswag, truthfulqa, natural-questions, c4]
+builds_on: [gpt-3]

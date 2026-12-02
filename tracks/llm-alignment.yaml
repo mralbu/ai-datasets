@@ -1,0 +1,20 @@
+title: Aligning language models
+categories: [benchmark, text]
+order: 2
+one_liner: From a model that completes text to assistants tuned on human preferences, with and without reinforcement learning.
+intro: >-
+  A pretrained language model continues text; an assistant answers what was asked and declines
+  what it should not. Closing that gap took human feedback: demonstrations and rankings optimized
+  with reinforcement learning, public preference data showing that helpfulness and harmlessness
+  can conflict, and finally one simple loss that does the job without a reward model.
+datasets: [superglue, truthfulqa, hh-rlhf, imdb]
+steps:
+  - paper: gpt-3
+    note: Showed a large enough language model could learn tasks from a few examples in its prompt, though it completed text rather than following requests.
+  - paper: instructgpt
+    note: Prompted completions were often unhelpful or untruthful; human demonstrations and rankings, optimized with reinforcement learning, turned GPT-3 into an assistant.
+  - paper: helpful-harmless
+    standalone: true
+    note: InstructGPT's feedback data stayed private and mostly measured helpfulness; Anthropic released separate helpfulness and harmlessness comparisons and showed the two pull against each other.
+  - paper: dpo
+    note: RLHF still needed a separate reward model and fragile PPO tuning; DPO turned preference pairs like HH-RLHF's into one supervised loss.

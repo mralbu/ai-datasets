@@ -1,0 +1,23 @@
+title: Let's Verify Step by Step
+short: Let's Verify Step by Step
+year: 2023
+venue: ICLR 2024
+authors: Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, Karl Cobbe
+category: benchmark
+arxiv: "2305.20050"
+one_liner: Grade every step of a solution, not just the final answer, and a verifier picks correct math solutions far more reliably.
+idea: >-
+  Have people label each step of model-written solutions to competition math problems as correct,
+  wrong or neutral, and train a reward model to predict those labels (process supervision). Compare
+  it with a reward model trained only on whether the final answer was right (outcome supervision),
+  using each to pick the best of many sampled solutions.
+result: >-
+  Choosing among 1,860 GPT-4 samples per problem on 500 MATH test problems, the process reward
+  model solved 78.2%, against 72.4% for the outcome model and 69.6% for majority voting. The
+  800,000 step labels were released as PRM800K.
+why: >-
+  It showed that checking reasoning step by step beats checking only answers, and released the
+  labels to prove it. Process reward models became a main line of work on reasoning; DeepSeek-R1
+  later reported trying them and preferring plain answer checks for reinforcement learning.
+datasets: [math]
+builds_on: [self-consistency]

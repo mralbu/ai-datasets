@@ -1,0 +1,21 @@
+title: Reasoning models
+categories: [benchmark, text]
+order: 3
+one_liner: From prompting models to show their work to models trained by reinforcement learning to reason at length.
+intro: >-
+  Large language models could answer in one jump but not work through a problem. Writing out the
+  steps was the first fix. Then came sampling many chains and voting, verifiers that check every
+  step, and finally reinforcement learning that rewards only correct final answers and lets long
+  reasoning emerge on its own.
+datasets: [gsm8k, ai2-arc, math, mmlu-pro]
+steps:
+  - paper: gpt-3
+    note: Showed few-shot prompting could replace fine-tuning across many tasks, yet multi-step arithmetic and logic stayed out of reach.
+  - paper: chain-of-thought
+    note: Models answered hard problems in one jump; examples that wrote out intermediate steps got the largest models reasoning step by step.
+  - paper: self-consistency
+    note: One greedy chain could go wrong at any step; sampling 40 chains and taking a majority vote added 18 points on GSM8K.
+  - paper: lets-verify
+    note: Voting fails when most chains agree on a wrong answer; a reward model trained on human labels for each step picked correct solutions more often.
+  - paper: deepseek-r1
+    note: Step-by-step human labels were costly to scale; reinforcement learning on final-answer checks alone taught a model to write long chains of thought itself.

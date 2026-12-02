@@ -1,0 +1,21 @@
+title: Scaling language models
+categories: [benchmark, text]
+order: 1
+one_liner: From an attention-only translation model to small open models that match giants by training longer on public data.
+intro: >-
+  Language models improved through one bet, refined each time: train a Transformer to predict the
+  next word, and scale it. GPT-2 found tasks emerging from web text, GPT-3 that examples in the
+  prompt could replace fine-tuning, Chinchilla that data matters as much as parameters, and LLaMA
+  that smaller models trained longer on public data could match the giants.
+datasets: [wmt14, wikitext, cnn-dailymail, superglue, hellaswag, mmlu, gsm8k, humaneval]
+steps:
+  - paper: transformer
+    note: Set the backbone, an attention-only architecture that trains in parallel across GPUs without the sequential bottleneck of recurrent networks.
+  - paper: gpt-2
+    note: Translation models learned one task from labeled pairs; a 1.5B-parameter decoder trained only on web text summarized, translated and answered questions zero-shot, if poorly.
+  - paper: gpt-3
+    note: GPT-2's zero-shot answers trailed fine-tuned models far behind; scaling to 175B parameters let a few examples in the prompt rival fine-tuning.
+  - paper: chinchilla
+    note: Models kept growing on roughly the same 300B tokens; for equal compute, a 70B model trained on 1.4T tokens beat ones four times larger.
+  - paper: llama
+    note: Compute-optimal models were still costly to serve and trained on private data; smaller models trained longer on public data alone beat GPT-3 at 13B.

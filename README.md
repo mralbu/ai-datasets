@@ -209,12 +209,12 @@ techniques (which keep `builds_on` empty by rule) or a rival approach (Whisper a
 sparingly; a track whose steps are mostly standalone is a list, not a history.
 
 ```yaml
-title: Modern LLMs
+title: Scaling language models
 categories: [benchmark, text]       # optional; the first one groups and colors the track
 order: 1                            # optional; position within that category
 one_liner: …
 intro: …
-datasets: [wmt14, superglue, gsm8k, hh-rlhf, mmlu-pro]  # optional; woven in by year
+datasets: [wmt14, wikitext, superglue, mmlu]  # optional; woven in by year
 steps:
   - paper: transformer
     note: …                         # one sentence: what changed from what came before

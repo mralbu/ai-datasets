@@ -1,0 +1,24 @@
+title: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback
+short: Helpful and harmless
+year: 2022
+venue: arXiv 2022
+authors: Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, et al.
+category: benchmark
+arxiv: "2204.05862"
+one_liner: Anthropic's RLHF assistant, and the public preference data on helpfulness and harmlessness that much of open alignment research has trained on since.
+idea: >-
+  Collect two separate sets of human comparisons: which of two replies is more helpful, and, from
+  people trying to provoke the model, which is less harmful. Train preference models on them, then
+  fine-tune a 52-billion-parameter assistant against those models with reinforcement learning
+  (PPO), refreshing the data, preference models and policy every week.
+result: >-
+  About 160,000 comparisons in total. A preference model trained only on helpfulness did much
+  worse than chance on harmlessness, and the reverse: the two goals pull against each other. For
+  the 13B and 52B models, RLHF cost nothing on MMLU, HellaSwag and ARC, and helped
+  zero-shot; small models paid a clear "alignment tax".
+why: >-
+  InstructGPT's feedback data stayed private. This paper published its comparisons as HH-RLHF,
+  which became the default dataset for anyone studying or reproducing preference tuning, including
+  DPO. Its finding that alignment is nearly free at scale made RLHF a standard step rather than a
+  trade-off.
+datasets: [hh-rlhf, mmlu, hellaswag, ai2-arc, truthfulqa, humaneval]

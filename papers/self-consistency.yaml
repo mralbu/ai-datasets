@@ -1,0 +1,21 @@
+title: Self-Consistency Improves Chain of Thought Reasoning in Language Models
+short: Self-consistency
+year: 2022
+venue: ICLR 2023
+authors: Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed H. Chi, Sharan Narang, Aakanksha Chowdhery, Denny Zhou
+category: benchmark
+arxiv: "2203.11171"
+one_liner: Sample many chains of thought instead of one, and take the most common final answer.
+idea: >-
+  A hard problem can be reasoned through in several ways that reach the same answer, while mistakes
+  tend to scatter. So instead of decoding a single chain of thought, sample dozens at a nonzero
+  temperature and vote on the final answers. No training, verifier or extra labels.
+result: >-
+  With 40 sampled chains, GSM8K accuracy rose from 56.5% to 74.4% on PaLM-540B and from 60.1% to
+  78.0% on code-davinci-002, with gains on ARC and other arithmetic and commonsense benchmarks.
+why: >-
+  It was the first clear sign that spending more computation at answer time buys accuracy, a
+  trade-off reasoning models now make by design. "maj@k" became a standard way to report results,
+  and the baseline every verifier and reward model had to beat.
+datasets: [gsm8k, ai2-arc, hotpotqa]
+builds_on: [chain-of-thought]

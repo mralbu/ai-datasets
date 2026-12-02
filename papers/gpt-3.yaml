@@ -18,4 +18,4 @@ why: >-
   research. It also changed evaluation: benchmarks were now run zero-shot and few-shot, and the
   paper's own checks for test questions leaking into the training data became standard practice.
 datasets: [superglue, hellaswag, ai2-arc]
-builds_on: [transformer]
+builds_on: [gpt-2]
