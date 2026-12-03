@@ -34,5 +34,5 @@ landmark_papers:
   - { title: "Show and Tell: A Neural Image Caption Generator", year: 2014, url: "https://arxiv.org/abs/1411.4555" }
   - { title: "Deep Visual-Semantic Alignments for Generating Image Descriptions", year: 2015, url: "https://arxiv.org/abs/1412.2306" }
   - { title: "Learning Transferable Visual Models From Natural Language Supervision (CLIP)", year: 2021, url: "https://arxiv.org/abs/2103.00020" }
-source: { hf: nlphuji/flickr30k, config: TEST, split: test, n: 12, seed: 32 }
+source: { hf: lmms-lab-encoder/flickr30k, config: default, split: test, n: 12, seed: 32 }
 display: { kind: annotated, image: image, captions: caption, thumb: 220 }

@@ -29,7 +29,7 @@ trivia:
   - Hover over a relationship to draw its subject (orange), its object (blue) and the arrow between them; hover over an object or a region phrase to see its box.
 lineage:
   - { name: MS COCO, note: "2014, half of Visual Genome's images come from it", hf: rafaelpadilla/coco2017, id: coco }
-  - { name: Flickr30k, note: "2014, captions with phrases linked to boxes (Entities)", hf: nlphuji/flickr30k, id: flickr30k }
+  - { name: Flickr30k, note: "2014, captions with phrases linked to boxes (Entities)", hf: lmms-lab-encoder/flickr30k, id: flickr30k }
   - { name: VQA v2, note: "2017, the VQA benchmark on COCO images", hf: lmms-lab-encoder/VQAv2, id: vqa-v2 }
   - { name: GQA, note: "2019, 22 million questions generated from these scene graphs", url: "https://cs.stanford.edu/people/dorarad/gqa/" }
   - { name: Open Images V6, note: "2020, relationships and localized narratives at larger scale", url: "https://storage.googleapis.com/openimages/web/index.html" }
