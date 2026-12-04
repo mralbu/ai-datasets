@@ -26,9 +26,9 @@ const steps = items.flatMap((it) => (it.kind === 'paper' ? [it] : []));
 const years = steps.map((s) => s.year);
 const page1 = (id: string) =>
   existsSync(path.resolve(process.cwd(), 'public/papers', `${id}.webp`)) ? url(`/papers/${id}.webp`) : undefined;
-// For the side list: which steps use each of the track's datasets.
+// For the side list: which papers in the track use each dataset.
 const trackDs = items.flatMap((it) => (it.kind === 'dataset' ? [it.ds] : []));
-const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.step);
+const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.p.data.short);
 ---
 <Base title={`${d.title} · Tracks · AI Datasets`} description={d.one_liner} markdown={url(`/t/${t.id}.md`)}>
   <p class="crumb"><a href={url('/tracks')}>Tracks</a> / {d.categories.map((c, i) => <>{i > 0 && ' '}<span class="tag" data-m={c}>{MODALITIES[c]}</span></>)}</p>
@@ -57,9 +57,12 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
         </li>
       ) : (
         <li class="step card" data-m={it.p.data.category} id={`step-${it.step}`}>
-          <div class="num"><span class="badge">Step {it.step}</span><span class="y">{it.year}</span></div>
+          <span class="y desk-y">{it.year}</span>
           <div class="body">
-            <h2><a href={url(`/p/${it.p.id}`)}>{it.p.data.short}</a></h2>
+            <div class="head-row">
+              <h2><a href={url(`/p/${it.p.id}`)}>{it.p.data.short}</a></h2>
+              <span class="y mob-y">{it.year}</span>
+            </div>
             {it.p.data.title !== it.p.data.short && <p class="full muted">{it.p.data.title}</p>}
             <p class="note">{it.note}</p>
             {it.p.data.datasets.length > 0 && (
@@ -89,7 +92,7 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
               const used = usedBy(x.id);
               return (
                 <li>
-                  <a href={url(`/d/${x.id}`)}>{x.data.name}</a> <span class="muted">({x.data.year}){used.length > 0 && ` · step${used.length > 1 ? 's' : ''} ${used.join(', ')}`}</span>
+                  <a href={url(`/d/${x.id}`)}>{x.data.name}</a> <span class="muted">({x.data.year}){used.length > 0 && ` · ${used.join(', ')}`}</span>
                 </li>
               );
             })}
@@ -150,7 +153,7 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   .side { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 
   .y { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .kind, .badge {
+  .kind {
     display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 4px; padding: 0 5px;
   }
@@ -162,9 +165,9 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   .preview { display: block; color: inherit; max-width: 360px; }
   .preview:hover { text-decoration: none; }
 
-  .step { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; padding: 16px 18px; border-top: 3px solid var(--c); scroll-margin-top: 80px; }
-  .num { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .num .y { font-size: 1.15rem; }
+  .step { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px 18px; border-top: 3px solid var(--c); scroll-margin-top: 80px; }
+  .desk-y { font-size: 1.05rem; color: var(--muted); line-height: 1.3; }
+  .mob-y { display: none; }
   .body { min-width: 0; }
   .body h2 { margin: 0; font-size: 1.2rem; }
   .body h2 a { color: var(--text); }
@@ -178,7 +181,9 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .page1 img { filter: brightness(0.85); } }
   @media (max-width: 560px) {
     .step { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .num { flex-direction: row; align-items: baseline; gap: 10px; }
+    .desk-y { display: none; }
+    .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .mob-y { display: inline; font-size: 0.9rem; font-weight: 600; color: var(--muted); flex-shrink: 0; }
     .page1 { display: none; }
     .ds { grid-template-columns: minmax(0, 1fr); margin-left: 8px; }
   }

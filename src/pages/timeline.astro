@@ -49,7 +49,7 @@ const tracksPayload = Object.fromEntries(
         items: seq.map((it) =>
           it.kind === 'dataset'
             ? { kind: 'dataset', id: it.ds.id }
-            : { kind: 'paper', id: it.p.id, step: it.step, note: it.note },
+            : { kind: 'paper', id: it.p.id, note: it.note },
         ),
       },
     ];
@@ -103,7 +103,7 @@ const tracksPayload = Object.fromEntries(
           <li class="item paper" data-filter-item data-kind="paper" data-id={it.p.id} data-m={it.p.data.category} data-decade={dec}>
             <span class="y">{it.year}</span>
             <div class="body">
-              <span class="kind" data-kind-badge>Paper</span>
+              <span class="kind">Paper</span>
               <a href={url(`/p/${it.p.id}`)}><strong>{it.p.data.short}</strong></a>
               <p class="muted" data-one-liner>{it.p.data.one_liner}</p>
               <p class="track-note" data-track-note hidden></p>
@@ -125,7 +125,7 @@ const tracksPayload = Object.fromEntries(
 
 <script>
   type Mode = 'datasets' | 'papers' | 'both';
-  interface TrackItemRef { kind: 'dataset' | 'paper'; id: string; step?: number; note?: string }
+  interface TrackItemRef { kind: 'dataset' | 'paper'; id: string; note?: string }
   interface TrackData { id: string; title: string; one_liner: string; intro: string; color: string; pageUrl: string; items: TrackItemRef[] }
 
   const meta: { countsByMode: Record<Mode, Record<string, number>>; tracks: Record<string, TrackData> } = JSON.parse(
@@ -181,7 +181,6 @@ const tracksPayload = Object.fromEntries(
     for (const el of origOrder) tl.appendChild(el);
     for (const li of allItems) {
       if (li.dataset.kind === 'paper') {
-        li.querySelector<HTMLElement>('[data-kind-badge]')!.textContent = 'Paper';
         li.querySelector<HTMLElement>('[data-one-liner]')!.hidden = false;
         const note = li.querySelector<HTMLElement>('[data-track-note]')!;
         note.hidden = true;
@@ -222,7 +221,6 @@ const tracksPayload = Object.fromEntries(
         const kindOk = mode === 'both' || (mode === 'datasets' ? li.dataset.kind === 'dataset' : li.dataset.kind === 'paper');
         li.hidden = !(entry && kindOk);
         if (entry && li.dataset.kind === 'paper') {
-          li.querySelector<HTMLElement>('[data-kind-badge]')!.textContent = `Step ${entry.step}`;
           li.querySelector<HTMLElement>('[data-one-liner]')!.hidden = true;
           const note = li.querySelector<HTMLElement>('[data-track-note]')!;
           note.textContent = entry.note ?? '';
