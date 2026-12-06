@@ -1,0 +1,25 @@
+title: Universal Language Model Fine-tuning for Text Classification
+short: ULMFiT
+year: 2018
+venue: ACL 2018
+authors: Jeremy Howard, Sebastian Ruder
+category: llm
+arxiv: "1801.06146"
+one_liner: Pretrain one language model on Wikipedia, adapt it to the target domain, then fine-tune it for any text task.
+idea: >-
+  Pretrain a 3-layer AWD-LSTM to predict the next word on WikiText-103 (103 million words), then
+  continue language-model training on the unlabeled text of the target domain before adding a small
+  classification head. Three tricks keep fine-tuning from erasing what pretraining learned: smaller
+  learning rates for lower layers (discriminative fine-tuning), a slanted triangular learning-rate
+  schedule, and unfreezing one layer at a time from the top down.
+result: >-
+  Beat the state of the art on all six text-classification benchmarks tested, cutting error by
+  18–24% on most of them, including 4.6% error (95.4% accuracy) on IMDB. With only 100 labeled IMDB
+  reviews plus the 50,000 unlabeled ones, it matched a model trained from scratch on 100× more
+  labeled data.
+why: >-
+  ULMFiT brought ImageNet-style transfer learning to NLP: instead of training a bespoke model from
+  scratch for each task, you pretrain one general language model and fine-tune it everywhere. Its
+  autoregressive pretrain-then-fine-tune recipe directly inspired OpenAI's GPT-1 months later (which
+  swapped the LSTM for a Transformer decoder), making it an early blueprint for modern LLMs.
+datasets: [wikitext, imdb]

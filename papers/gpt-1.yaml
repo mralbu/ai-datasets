@@ -1,0 +1,26 @@
+title: Improving Language Understanding by Generative Pre-Training
+short: GPT-1
+year: 2018
+venue: OpenAI technical report 2018
+authors: Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever
+category: llm
+url: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+pdf: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+one_liner: Pretrain a Transformer decoder on 7,000 books to predict the next word, then fine-tune it on almost any language task.
+idea: >-
+  Take a 12-layer, 117M-parameter Transformer decoder and pretrain it to predict the next token on
+  BooksCorpus (over 7,000 unpublished books with long stretches of contiguous text). To fine-tune
+  on a downstream task without changing the architecture, linearize structured inputs such as
+  sentence pairs or multiple-choice options into one token sequence separated by special delimiters,
+  and add a single linear output layer while keeping an auxiliary language-modeling loss.
+result: >-
+  Improved the state of the art on 9 of 12 benchmarks tested, raising the overall GLUE score from
+  68.9 to 72.8 and reaching 89.9% accuracy on SNLI, with large gains on commonsense reasoning
+  (+8.9% on Story Cloze) and reading comprehension (+5.7% on RACE).
+why: >-
+  GPT-1 paired ULMFiT's autoregressive pretrain-then-fine-tune recipe with the Transformer decoder
+  and showed one task-agnostic backbone could beat specialized architectures across NLI,
+  classification and QA. Even though BERT beat its GLUE score four months later, GPT-1 established
+  the decoder-only architecture and the GPT lineage that scaled into GPT-2, GPT-3 and modern LLMs.
+datasets: [glue, snli]
+builds_on: [transformer, ulmfit]

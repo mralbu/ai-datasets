@@ -18,4 +18,4 @@ why: >-
   every leaderboard at once. That pushed benchmark makers to build harder tests such as SuperGLUE,
   and BERT-style encoders still power much of search, classification and retrieval.
 datasets: [glue, squad]
-builds_on: [transformer]
+builds_on: [transformer, gpt-1]

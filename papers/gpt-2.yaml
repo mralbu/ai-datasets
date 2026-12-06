@@ -22,4 +22,4 @@ why: >-
   for. That trend was the case for GPT-3. OpenAI also held back the full model for nine months over
   fears of misuse, which started the debate about how to release language models.
 datasets: [wikitext, cnn-dailymail, wmt14, natural-questions]
-builds_on: [transformer]
+builds_on: [gpt-1, transformer]
