@@ -1,0 +1,27 @@
+title: "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer"
+short: μP
+year: 2021
+venue: NeurIPS 2021
+authors: Greg Yang, Edward J. Hu, Igor Babuschkin, Szymon Sidor, Xiaodong Liu, David Farhi, Nick Ryder, Jakub Pachocki, Weizhu Chen, Jianfeng Gao
+category: foundations
+arxiv: "2203.03466"
+one_liner: Scales per-layer initializations and learning rates with width so hyperparameters tuned on a tiny model transfer zero-shot to billion-parameter networks.
+idea: >-
+  Under standard parametrization, wider networks shift their optimal learning rate and can diverge
+  or underperform because hidden activations and updates grow unevenly with width. Maximal Update
+  Parametrization (μP) rescales each layer's initial weights, learning rate and output multiplier with
+  width so every layer's feature updates stay the same order at any size. You tune a narrow proxy
+  model and copy the winning hyperparameters directly to the full-width target (μTransfer).
+result: >-
+  Tuning a 13M-parameter proxy beat the published Megatron BERT-large (350M) baseline (test loss
+  1.683 vs 1.731; MNLI 87.0/86.5 vs 86.3/86.2) for the cost of pretraining BERT-large once. On
+  GPT-3 6.7B, transferring from a 40M proxy cost 7% of pretraining compute and beat the published
+  6.7B model across evaluations (HellaSwag zero-shot 72.0% vs 67.4%, WikiText-103 perplexity 8.56
+  vs 9.13 on the baseline re-run), approaching the 13B model. On WMT14 En–De, transferring from 15M
+  to 211M matched the tuned fairseq baseline (26.42 vs 26.40 BLEU).
+why: >-
+  Scaling laws said how large to make a model, not how to pick its learning rate without burning
+  millions of dollars on trial runs. μP turned hyperparameter tuning at scale from guesswork into a
+  cheap small-model sweep and became a standard tool for frontier pretraining runs.
+datasets: [cifar10, imagenet, wikitext, wmt14, hellaswag]
+builds_on: []

@@ -1,0 +1,27 @@
+title: Deep Learning Scaling is Predictable, Empirically
+short: Predictable Scaling
+year: 2017
+venue: arXiv December 2017
+authors: Joel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun, Hassan Kianinejad, Md. Mostofa Ali Patwary, Yang Yang, Yanqi Zhou
+category: foundations
+arxiv: "1712.00409"
+one_liner: Shows across vision, speech, translation and language modeling that test error drops as a smooth power law of training set size.
+idea: >-
+  Hold the task fixed, train models of growing size on progressively larger shards of the same
+  dataset, and plot the best achievable validation error against training set size on log–log axes.
+  Every domain passes through three regimes: a tiny-data region near random guessing, a long
+  power-law region where error falls as m^β, and an eventual floor set by irreducible noise.
+result: >-
+  Across six architectures and four domains, empirical exponents β settled between −0.07 and −0.35:
+  about −0.07 for word language models on LM1B, −0.13 for WMT16 German–English translation, −0.30
+  for speech character error rate, and −0.31 for ImageNet top-1 error (−0.35 for cross-entropy).
+  Stronger architectures lowered the curve's intercept without changing its slope, and best-fit
+  model size grew sublinearly with dataset size.
+why: >-
+  Before this paper, scaling up data and models was folklore backed by a few one-off wins. Showing
+  that error curves are straight lines on log–log plots across four very different modalities turned
+  scaling into something engineers could measure and extrapolate, laying the empirical foundation
+  for modern neural scaling laws.
+datasets: [imagenet]
+tested_on: WMT16 German–English translation, the One Billion Word language-modeling benchmark (LM1B), and an 11,940-hour English speech corpus.
+builds_on: []

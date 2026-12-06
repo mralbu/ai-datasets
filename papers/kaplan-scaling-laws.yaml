@@ -1,0 +1,27 @@
+title: Scaling Laws for Neural Language Models
+short: Kaplan Scaling Laws
+year: 2020
+venue: arXiv January 2020
+authors: Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei
+category: foundations
+arxiv: "2001.08361"
+one_liner: Measures smooth power laws for Transformer language models across parameters, data and compute, concluding that extra compute should go mostly into model size.
+idea: >-
+  Train decoder-only Transformers spanning six orders of magnitude in non-embedding parameters (768
+  to 1.5B) and three in data (22M to 23B tokens of WebText2), and fit cross-entropy loss as a
+  function of parameters N, tokens D and compute C. Within wide bounds, depth, width and attention
+  head shape barely affect loss compared to total scale, and larger models reach a given loss in
+  fewer samples.
+result: >-
+  When not bottlenecked by the other two factors, test loss followed clean power laws across more
+  than six orders of magnitude: L(N) ∝ N^−0.076, L(D) ∝ D^−0.095 and L(C) ∝ C^−0.050. Under a fixed
+  compute budget, the fits put optimal allocation at N ∝ C^0.73 and D ∝ C^0.27 (batch size B ∝
+  C^0.24, steps S ∝ C^0.03), meaning an 8× larger model needed only about 5× more data.
+why: >-
+  It made language-model loss predictable across orders of magnitude and gave OpenAI the quantitative
+  blueprint behind GPT-3. Because its allocation rule favored huge models trained far short of
+  convergence, the field spent the next two years scaling parameters aggressively on fixed ~300B-token
+  corpora until Chinchilla revised the exponents.
+datasets: []
+tested_on: WebText2 (22.9B tokens of Reddit-linked web text), with transfer evaluated on BooksCorpus, English Wikipedia, Common Crawl and Internet Books.
+builds_on: [hestness-2017]

@@ -21,4 +21,4 @@ why: >-
   data and smaller models that are cheaper to run, and "Chinchilla-optimal" became the reference
   point later models deliberately trained past.
 datasets: [mmlu, wikitext, hellaswag, truthfulqa, natural-questions, c4]
-builds_on: [gpt-3]
+builds_on: [gpt-3, kaplan-scaling-laws]

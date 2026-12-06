@@ -1,0 +1,26 @@
+title: Scaling Data-Constrained Language Models
+short: Data-Constrained Scaling
+year: 2023
+venue: NeurIPS 2023
+authors: Niklas Muennighoff, Alexander M. Rush, Boaz Barak, Teven Le Scao, Aleksandra Piktus, Nouamane Tazi, Sampo Pyysalo, Thomas Wolf, Colin Raffel
+category: foundations
+arxiv: "2305.16264"
+one_liner: Extends Chinchilla scaling laws to finite datasets, showing that up to four epochs of repeated text match fresh data before returns decay sharply.
+idea: >-
+  Chinchilla assumed every training token is unique, which breaks once high-quality text runs short.
+  Train more than 400 language models from 10M to 9B parameters on fixed C4 subsets for up to 1,500
+  epochs, and generalize Chinchilla's loss equation by replacing raw tokens and parameters with
+  effective counts whose marginal value decays exponentially with repetition.
+result: >-
+  Repeating a fixed corpus for up to 4 epochs yielded negligible loss difference compared to unique
+  data at the same compute budget. Beyond that, repeated tokens lost value with a half-life around
+  15 repetitions (16 epochs), and by roughly 40 epochs extra compute yielded almost no further loss
+  reduction. Under data constraints, the fitted law beat naive Chinchilla by allocating extra compute
+  to smaller models trained for more epochs (e.g. 6.34B on 242B tokens beat 8.67B on 178B at 10^22
+  FLOPs), and adding code or relaxing filters helped mitigate scarcity.
+why: >-
+  As frontier runs approached the size of the public web, "never repeat data" stopped being viable.
+  This paper quantified how far multi-epoch training can stretch a finite corpus, released all 400
+  runs, and shaped modern pretraining schedules that intentionally repeat high-quality subsets.
+datasets: [c4, hellaswag, ai2-arc]
+builds_on: [chinchilla]

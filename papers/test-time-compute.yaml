@@ -1,0 +1,26 @@
+title: Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters
+short: Test-Time Compute
+year: 2024
+venue: ICLR 2025
+authors: Charlie Snell, Jaehoon Lee, Kelvin Xu, Aviral Kumar
+category: foundations
+arxiv: "2408.03314"
+one_liner: Shows that allocating inference compute adaptively by prompt difficulty beats uniform sampling by 4× and can outperform a 14× larger model.
+idea: >-
+  Treat inference as a compute-allocation problem analogous to pretraining scaling laws. Compare two
+  ways to spend extra test-time FLOPs on PaLM 2-S*: searching against a process reward model (PRM)
+  via best-of-N, beam search or lookahead search, and iteratively revising earlier drafts. Estimate
+  each prompt's difficulty from the base model's pass rate and pick the strategy and budget
+  accordingly—revisions for easier prompts, broader verifier-guided search for harder ones.
+result: >-
+  On the 500-problem MATH test split, compute-optimal allocation matched a best-of-N baseline while
+  using more than 4× less test-time compute for both search and revision. In a FLOPs-matched
+  comparison combining pretraining and inference, spending extra compute at test time beat a 14×
+  larger base model on easy and medium problems where the smaller model had non-trivial accuracy,
+  while scaling model parameters still won on the hardest problems and at very high inference loads.
+why: >-
+  It shifted the compute-optimal scaling question from pretraining alone to the joint budget of
+  training and inference. Released weeks before OpenAI's o1, it framed why adaptive test-time search
+  and revision became a second scaling axis alongside larger pretraining runs.
+datasets: [math]
+builds_on: [chinchilla, lets-verify]

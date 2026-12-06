@@ -159,14 +159,14 @@ changed its field **and** was trained or measured on at least one dataset on the
 lists those ids, and the build fails if one does not exist.
 
 `category` takes the dataset categories plus one for papers only, `foundations`: **a training
-technique that applies to any kind of data and any model** (optimizers, normalization,
-regularization, initialization, backpropagation). The test is "does it change how a model is
-trained, not what the model is?" Architectures and model families (Transformer, ResNet, GANs) are
-not foundations, even when they spread to every kind of data; they go in the category of the data
-they were introduced on. Foundations papers still list datasets when theirs are on the site; when
-none are, `tested_on` says in plain text what the paper was shown on (only this category may
-leave `datasets` empty). Keep `builds_on` to direct lineage: "Adam builds on backpropagation" is
-true of everything and says nothing.
+technique or empirical law that applies across models and data** (optimizers, normalization,
+regularization, initialization, scaling laws, backpropagation). The test is "is it about how
+models are trained or how they scale, not a specific architecture?" Architectures and model
+families (Transformer, ResNet, GANs) are not foundations, even when they spread to every kind of
+data; they go in the category of the data they were introduced on. Foundations papers still list
+datasets when theirs are on the site; when none are, `tested_on` says in plain text what the
+paper was shown on (only this category may leave `datasets` empty). Keep `builds_on` to direct
+lineage: "Adam builds on backpropagation" is true of everything and says nothing.
 
 ```yaml
 title: Deep Residual Learning for Image Recognition   # as published

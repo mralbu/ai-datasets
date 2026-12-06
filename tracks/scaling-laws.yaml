@@ -1,0 +1,23 @@
+title: Scaling laws
+categories: [foundations, llm]
+one_liner: From empirical power laws for dataset size to compute-optimal pretraining, zero-shot hyperparameter transfer, finite-data limits and test-time compute.
+intro: >-
+  Deep learning improved with scale long before anyone could predict how much. Each paper here made
+  another axis quantitative: how error falls with data, how compute splits between parameters and
+  tokens, how hyperparameters transfer across model widths, what happens when unique text runs out,
+  and when spending extra FLOPs at inference beats training a larger model.
+datasets: [cifar10, imagenet, wmt14, wikitext, c4, math]
+steps:
+  - paper: hestness-2017
+    note: Established that test error falls as a smooth power law of dataset size across four modalities, with better architectures shifting only the intercept.
+  - paper: kaplan-scaling-laws
+    note: Data curves alone did not split a fixed compute budget; fitting Transformers across parameters, tokens and FLOPs put most extra compute into model size.
+  - paper: chinchilla
+    note: Kaplan's rule left giant models under-trained; refitting compute-optimal runs showed parameters and tokens should scale equally, at roughly 20 tokens per parameter.
+  - paper: mup
+    standalone: true
+    note: Scaling laws set model size, not learning rates; rescaling per-layer updates let hyperparameters tuned on tiny models transfer zero-shot to huge widths.
+  - paper: data-constrained-scaling
+    note: Chinchilla assumed unlimited unique text; measuring multi-epoch runs showed up to four repetitions match fresh data before diminishing returns favor smaller models trained longer.
+  - paper: test-time-compute
+    note: Pretraining laws ignored inference budgets; allocating search and revision adaptively by prompt difficulty beat uniform sampling by 4× and outperformed a 14× larger model.
