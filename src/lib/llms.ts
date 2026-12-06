@@ -174,6 +174,7 @@ export function trackMarkdown(t: Track, site: URL | undefined, datasets: Dataset
     `Page: ${abs(site, `/t/${t.id}`)}`,
     `Timeline: ${abs(site, `/timeline?track=${t.id}`)}`,
     ...(d.pwc ? [`Papers with Code: ${d.pwc}`] : []),
+    ...d.links.map((l) => `${l.title}: ${l.url}`),
     ...(cats ? [`Categories: ${cats}`] : []),
     '',
     oneLine(d.intro),

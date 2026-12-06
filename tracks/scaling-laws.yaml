@@ -6,6 +6,10 @@ intro: >-
   another axis quantitative: how error falls with data, how compute splits between parameters and
   tokens, how hyperparameters transfer across model widths, what happens when unique text runs out,
   and when spending extra FLOPs at inference beats training a larger model.
+pwc: https://paperswithcode.co/methods/scaling-laws
+links:
+  - title: "Lil'Log: Scaling Laws, Carefully"
+    url: https://lilianweng.github.io/posts/2026-06-24-scaling-laws/
 datasets: [cifar10, imagenet, wmt14, wikitext, c4, math]
 steps:
   - paper: hestness-2017

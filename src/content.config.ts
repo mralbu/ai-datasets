@@ -276,7 +276,8 @@ const tracks = defineCollection({
     order: z.number().int().optional(),
     one_liner: z.string(),
     intro: z.string(),
-    pwc: z.url().optional(), // Papers with Code task/SOTA page
+    pwc: z.url().optional(), // Papers with Code task/SOTA or method page
+    links: z.array(link).default([]), // further reading shown in the track's Elsewhere box
     datasets: z.array(reference('datasets')).default([]),
     steps: z
       .array(

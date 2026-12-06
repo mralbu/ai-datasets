@@ -30,10 +30,11 @@ const page1 = (id: string) =>
 // For the side list: which papers in the track use each dataset.
 const trackDs = items.flatMap((it) => (it.kind === 'dataset' ? [it.ds] : []));
 const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.p.data.short);
-const pwcSlug = d.pwc?.match(/\/tasks\/([^/?#]+)/)?.[1];
-const pwcTip = pwcSlug
-  ? `${pwcSlug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())} on paperswithcode.co`
+const pwcMatch = d.pwc?.match(/\/(tasks|methods)\/([^/?#]+)/);
+const pwcTip = pwcMatch
+  ? `${pwcMatch[2].replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())} on paperswithcode.co`
   : 'paperswithcode.co';
+const pwcLabel = pwcMatch?.[1] === 'methods' ? 'Papers with Code ↗' : 'SOTA on Papers with Code ↗';
 ---
 <Base title={`${d.title} · Tracks · AI Datasets`} description={d.one_liner} markdown={url(`/t/${t.id}.md`)}>
   <p class="crumb"><a href={url('/tracks')}>Tracks</a> / {d.categories.map((c, i) => <>{i > 0 && ' '}<span class="tag" data-m={c}>{MODALITIES[c]}</span></>)}</p>
@@ -107,7 +108,8 @@ const pwcTip = pwcSlug
       <section class="card box">
         <h3>Elsewhere</h3>
         <ul>
-          {d.pwc && <li><a class="pwc-link tip tip-end" href={d.pwc} data-tip={pwcTip}><Fragment set:html={pwcLogo} />SOTA on Papers with Code ↗</a></li>}
+          {d.pwc && <li><a class="pwc-link tip tip-end" href={d.pwc} data-tip={pwcTip}><Fragment set:html={pwcLogo} />{pwcLabel}</a></li>}
+          {d.links.map((l) => <li><a href={l.url}>{l.title} ↗</a></li>)}
           <li><a href={url(`/timeline?track=${t.id}`)}>On the timeline</a></li>
           <li><a href={url(`/t/${t.id}.md`)}>As Markdown</a></li>
         </ul>
