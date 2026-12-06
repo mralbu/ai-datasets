@@ -66,8 +66,8 @@ const facts: [string, string][] = [
       <Download ds={ds} />
     </section>
     <dl class="facts card">
-      {d.paper && (<><dt>Paper</dt><dd><a href={d.paper.url}>{d.paper.title}</a>{ourByKey.get(paperKey(d.paper.url)) && <> · <a href={url(`/p/${ourByKey.get(paperKey(d.paper.url))!.id}`)}>on this site</a></>}</dd></>)}
       {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      {d.paper && (<><dt>Paper</dt><dd><a href={d.paper.url}>{d.paper.title}</a>{ourByKey.get(paperKey(d.paper.url)) && <> · <a href={url(`/p/${ourByKey.get(paperKey(d.paper.url))!.id}`)}>on this site</a></>}</dd></>)}
     </dl>
   </div>
 
