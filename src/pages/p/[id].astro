@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import DatasetCard from '../../components/DatasetCard.astro';
 import PaperFigure from '../../components/figures/PaperFigure.astro';
+import Researchers from '../../components/Researchers.astro';
 import { getDatasets, getPapers, ledTo, MODALITIES, paperLinks, trackCategory, tracksFor, url } from '../../lib/data';
 
 export async function getStaticPaths() {
@@ -69,7 +70,7 @@ const facts: [string, string][] = [
     </section>
     <div class="side">
       <dl class="facts card">
-        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'Authors' ? <Researchers text={v} /> : v}</dd></>))}
         <dt>Data</dt>
         <dd>{data.length > 0 ? data.map((x, i) => <>{i > 0 && ', '}<a href={url(`/d/${x.id}`)}>{x.data.name}</a></>) : 'None on this site'}</dd>
       </dl>

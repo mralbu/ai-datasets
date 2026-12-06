@@ -3,6 +3,8 @@
     uv run scripts/papers.py pages [ids…]    first page of each paper -> public/papers/<id>.webp
     uv run scripts/papers.py figures         data for the figures drawn from site datasets
                                              -> src/paper-figures/<name>.json
+    uv run scripts/papers.py researchers     verified alphaXiv handles from paper JSON-LD
+                                             -> src/researchers.json
 
 pages: downloads the PDF (arXiv for papers with an `arxiv` id, else the `pdf` field of
 papers/<id>.yaml), renders page 1 with poppler's pdftoppm and saves a small WebP. Papers that
@@ -13,6 +15,9 @@ shows (Fisher's discriminant on all 150 iris flowers, Yule's AR(2) fit on yearly
 Box and Jenkins' airline model, PatchTST's patches of an ETT series, Chronos' tokens of an
 electricity series).
 The figures themselves are Astro components in src/components/figures/.
+
+researchers: fetches each arXiv paper's alphaXiv page (from papers/*.yaml and datasets/*.yaml)
+and reads the Schema.org JSON-LD author list to build a verified name -> handle map.
 """
 
 from __future__ import annotations
@@ -20,8 +25,10 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import shutil
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 import subprocess
@@ -37,8 +44,10 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS = ROOT / "papers"
+DATASETS = ROOT / "datasets"
 PAGES_OUT = ROOT / "public" / "papers"
 FIGURES_OUT = ROOT / "src" / "paper-figures"
+RESEARCHERS_OUT = ROOT / "src" / "researchers.json"
 PAGE_WIDTH = 520  # px; shown at up to 260 px wide, so sharp on 2x screens
 VIEWER = "https://datasets-server.huggingface.co"
 
@@ -352,6 +361,108 @@ def cmd_figures(names: list[str]) -> int:
     return 0
 
 
+# ---- researchers ---------------------------------------------------------------------------
+
+ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})")
+LD_JSON_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+HANDLE_RE = re.compile(r"^https?://(?:www\.)?alphaxiv\.org/@([A-Za-z0-9._-]+)$")
+
+
+def _norm_name(s: str) -> str:
+    s = s.replace("Ł", "L").replace("ł", "l")
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower()
+
+
+def _site_arxiv_ids() -> list[str]:
+    ids: set[str] = set()
+    for f in sorted(PAPERS.glob("*.yaml")):
+        meta = yaml.safe_load(f.read_text())
+        if meta.get("arxiv"):
+            ids.add(str(meta["arxiv"]))
+    for f in sorted(DATASETS.glob("*.yaml")):
+        meta = yaml.safe_load(f.read_text())
+        u = (meta.get("paper") or {}).get("url", "")
+        if m := ARXIV_RE.search(u):
+            ids.add(m.group(1))
+    return sorted(ids)
+
+
+def _site_people_text() -> str:
+    chunks: list[str] = []
+    for f in sorted(PAPERS.glob("*.yaml")):
+        chunks.append(yaml.safe_load(f.read_text()).get("authors", ""))
+    for f in sorted(DATASETS.glob("*.yaml")):
+        chunks.append(yaml.safe_load(f.read_text()).get("creators", ""))
+    return "\n".join(chunks)
+
+
+def _fetch_alphaxiv_authors(client: httpx.Client, arxiv_id: str) -> tuple[str, list[tuple[str, str]]]:
+    r = client.get(f"https://www.alphaxiv.org/abs/{arxiv_id}")
+    r.raise_for_status()
+    out: list[tuple[str, str]] = []
+    for blk in LD_JSON_RE.findall(r.text):
+        try:
+            data = json.loads(blk)
+        except json.JSONDecodeError:
+            continue
+        items = data if isinstance(data, list) else [data]
+        for it in items:
+            if not isinstance(it, dict) or not isinstance(it.get("author"), list):
+                continue
+            for a in it["author"]:
+                if not isinstance(a, dict):
+                    continue
+                name = (a.get("name") or "").strip()
+                url = (a.get("url") or "").strip()
+                if name and (m := HANDLE_RE.match(url)):
+                    out.append((name, m.group(1)))
+    return arxiv_id, out
+
+
+def cmd_researchers() -> int:
+    arxiv_ids = _site_arxiv_ids()
+    haystack = _norm_name(_site_people_text())
+    by_norm: dict[str, set[str]] = {}
+    display_name: dict[str, str] = {}
+    failed = 0
+
+    with httpx.Client(follow_redirects=True, timeout=30, headers={"User-Agent": "ai-datasets-site/0.1"}) as client:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futs = [pool.submit(_fetch_alphaxiv_authors, client, aid) for aid in arxiv_ids]
+            for fut, aid in zip(futs, arxiv_ids):
+                try:
+                    _, pairs = fut.result()
+                except Exception as e:
+                    failed += 1
+                    print(f"- {aid}: FAILED ({e})", file=sys.stderr)
+                    continue
+                for name, handle in pairs:
+                    k = _norm_name(name)
+                    by_norm.setdefault(k, set()).add(handle)
+                    display_name.setdefault(k, name)
+
+    # Keep unambiguous handles for researchers who appear in at least one paper or dataset entry.
+    resolved: dict[str, str] = {}
+    conflicts: list[tuple[str, list[str]]] = []
+    for k, handles in sorted(by_norm.items()):
+        if not re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", haystack):
+            continue
+        if len(handles) > 1:
+            conflicts.append((display_name[k], sorted(handles)))
+            continue
+        resolved[display_name[k]] = next(iter(handles))
+
+    resolved = dict(sorted(resolved.items(), key=lambda kv: _norm_name(kv[0])))
+    RESEARCHERS_OUT.write_text(json.dumps(resolved, indent=2, ensure_ascii=False) + "\n")
+    print(f"checked {len(arxiv_ids)} arXiv papers ({failed} failed) -> {len(resolved)} verified researchers in {RESEARCHERS_OUT.relative_to(ROOT)}")
+    if conflicts:
+        print(f"skipped {len(conflicts)} ambiguous name(s):", file=sys.stderr)
+        for name, handles in conflicts:
+            print(f"  - {name}: {', '.join(handles)}", file=sys.stderr)
+    return 1 if failed else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -360,8 +471,13 @@ def main() -> int:
     p.add_argument("--force", action="store_true")
     f = sub.add_parser("figures")
     f.add_argument("names", nargs="*")
+    sub.add_parser("researchers")
     a = ap.parse_args()
-    return cmd_pages(a.ids, a.force) if a.cmd == "pages" else cmd_figures(a.names)
+    if a.cmd == "pages":
+        return cmd_pages(a.ids, a.force)
+    if a.cmd == "figures":
+        return cmd_figures(a.names)
+    return cmd_researchers()
 
 
 if __name__ == "__main__":

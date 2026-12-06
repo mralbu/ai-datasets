@@ -33,6 +33,10 @@ paper-pages *ids:
 paper-figures *names:
     uv run scripts/papers.py figures {{names}}
 
+# Refresh verified alphaXiv researcher handles from paper JSON-LD
+researchers:
+    uv run scripts/papers.py researchers
+
 # Dev server at http://localhost:4321
 dev:
     npm run dev

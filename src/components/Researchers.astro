@@ -1,0 +1,29 @@
+---
+// Renders an authors/creators string, linking verified researchers to their alphaXiv profiles.
+import { linkResearchers } from '../lib/researchers';
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = linkResearchers(text);
+---
+{parts.map((part) =>
+  part.href ? (
+    <a class="researcher" href={part.href} title={`@${part.handle} on alphaXiv`}>{part.text}</a>
+  ) : (
+    part.text
+  ),
+)}
+<style>
+  .researcher {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--text) 16%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.12s, text-decoration-color 0.12s;
+  }
+  .researcher:hover,
+  .researcher:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+</style>

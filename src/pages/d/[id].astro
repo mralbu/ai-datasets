@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Samples from '../../components/Samples.astro';
 import Chart from '../../components/Chart.astro';
 import Download from '../../components/Download.astro';
+import Researchers from '../../components/Researchers.astro';
 import hfLogo from '../../assets/hf-logo.svg?raw';
 import pwcLogo from '../../assets/pwc-logo.svg?raw';
 import { getDatasets, getSamples, MODALITIES, paperKey, paperLinks, papersFor, TAGS, url } from '../../lib/data';
@@ -66,7 +67,7 @@ const facts: [string, string][] = [
       <Download ds={ds} />
     </section>
     <dl class="facts card">
-      {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'Creators' ? <Researchers text={v} /> : v}</dd></>))}
       {d.paper && (<><dt>Paper</dt><dd><a href={d.paper.url}>{d.paper.title}</a>{ourByKey.get(paperKey(d.paper.url)) && <> · <a href={url(`/p/${ourByKey.get(paperKey(d.paper.url))!.id}`)}>on this site</a></>}</dd></>)}
     </dl>
   </div>
