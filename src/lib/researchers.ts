@@ -3,11 +3,13 @@ import researchersJson from '../researchers.json';
 
 export const RESEARCHERS: Record<string, string> = researchersJson;
 
-// Normalize diacritics (including Ł/ł, which NFD does not decompose) for matching.
+// Normalize diacritics (including Ł/ł and ı/İ, which NFD does not decompose) for matching.
 const norm = (s: string) =>
   s
     .replace(/Ł/g, 'L')
     .replace(/ł/g, 'l')
+    .replace(/İ/g, 'I')
+    .replace(/ı/g, 'i')
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();

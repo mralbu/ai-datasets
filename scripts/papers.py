@@ -368,24 +368,115 @@ LD_JSON_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</sc
 HANDLE_RE = re.compile(r"^https?://(?:www\.)?alphaxiv\.org/@([A-Za-z0-9._-]+)$")
 
 
+# Manually verified alphaXiv handles for researchers who cannot be discovered from arXiv paper
+# JSON-LD alone: authors of non-arXiv papers/datasets, name variants (middle initials, order,
+# nicknames), and arXiv papers where alphaXiv's paper JSON-LD omits the profile URL.
+EXTRA_RESEARCHERS: dict[str, str] = {
+    # Name variants of researchers already on arXiv papers in this repo
+    "C. V. Jawahar": "c-v-jawahar",
+    "Ed H. Chi": "ed-h-chi",
+    "Geoffrey E. Hinton": "geoffrey-hinton",
+    "Huy V. Vo": "huy-v-vo",
+    "Jeff Wu": "jeffrey-wu",
+    "Jimmy Ba": "jimmy-ba",
+    "Li Fei-Fei": "li-fei-fei",
+    "Md. Mostofa Ali Patwary": "mostofa-patwary",
+    "Samuel Bowman": "samuel-r-bowman",
+    "Wen-tau Yih": "scott-wen-tau-yih",
+    "Yura Burda": "yuri-burda",
+    # arXiv papers whose alphaXiv JSON-LD omits the author's profile URL
+    "Enamul Hoque": "enamul-hoque-prince",
+    "M. Emre Celebi": "m-emre-celebi-spie-fellow",
+    "Minesh Mathew": "minesh-mathew-mineess-maatyu",
+    "Soren Dunn": "soren-dunn",
+    "Szymon Sidor": "szymon-sidor",
+    "Tim Januschowski": "tim-januschowski",
+    "Wan-Yen Lo": "wan-yen-lo",
+    # Authors/creators of non-arXiv papers and datasets with verified alphaXiv profiles
+    "Alex Krizhevsky": "alex-krizhevsky",
+    "Alice Lai": "alice-lai",
+    "Andreas Geiger": "andreas-geiger",
+    "Andrew L. Maas": "andrew-l-maas",
+    "Andrew Y. Ng": "andrew-ng",
+    "Ankur Parikh": "ankur-p-parikh",
+    "Antonio Torralba": "antonio-torralba",
+    "Arjun Krishnakumar": "arjun-krishnakumar",
+    "Badrul Sarwar": "badrul-m-sarwar",
+    "Bolei Zhou": "bolei-zhou",
+    "Chris Alberti": "chris-alberti",
+    "Chris Williams": "chris-williams",
+    "Corinna Cortes": "corinna-cortes",
+    "Daniel P. W. Ellis": "daniel-p-w-ellis",
+    "Daniel Povey": "daniel-povey",
+    "David Luan": "david-luan",
+    "Derek Hoiem": "derek-hoiem",
+    "Elad Hazan": "elad-hazan",
+    "Evangelos Spiliotis": "evangelos-spiliotis",
+    "George Dahl": "george-e-dahl",
+    "George Karypis": "george-karypis",
+    "Guoguo Chen": "guoguo-chen",
+    "Hang Zhao": "hang-zhao",
+    "Ishaan Gulrajani": "ishaan-gulrajani",
+    "James Martens": "james-martens",
+    "Jennimaria Palomaki": "jennimaria-palomaki",
+    "Jia Deng": "jia-deng",
+    "John Duchi": "john-duchi",
+    "John Riedl": "john-riedl",
+    "John Winn": "john-winn",
+    "Jort F. Gemmeke": "jort-f-gemmeke",
+    "Joseph Konstan": "joseph-a-konstan",
+    "Julia Hockenmaier": "julia-hockenmaier",
+    "Kai Li": "kai-li",
+    "Luc Van Gool": "luc-van-gool",
+    "Michael Collins": "michael-collins",
+    "Nathan Silberman": "nathan-silberman",
+    "Nitish Srivastava": "nitish-srivastava",
+    "Ondřej Bojar": "ondrej-bojar",
+    "Philip Lenz": "philip-lenz",
+    "Pushmeet Kohli": "pushmeet-kohli",
+    "Raquel Urtasun": "raquel-urtasun",
+    "Rob Fergus": "rob-fergus",
+    "Robin Tibor Schirrmeister": "robin-tibor-schirrmeister",
+    "Rohan Taori": "rohan-taori",
+    "Sanja Fidler": "sanja-fidler",
+    "Sanjeev Khudanpur": "sanjeev-khudanpur",
+    "Shawn Newsam": "shawn-newsam",
+    "Shi Bin Hoo": "shi-bin-liam-hoo",
+    "Slav Petrov": "slav-petrov",
+    "Spyros Makridakis": "spyros-makridakis",
+    "Tatsunori B. Hashimoto": "tatsunori-hashimoto",
+    "Tianyi Zhang": "tianyi-zhang-2",
+    "Tim Salimans": "tim-salimans",
+    "Tom Kwiatkowski": "tom-kwiatkowski",
+    "Vinod Nair": "vinod-nair",
+    "Wei Dong": "wei-dong",
+    "Xavier Glorot": "xavier-glorot",
+    "Xavier Puig": "xavier-puig",
+    "Xuechen Li": "xuechen-li",
+    "Yann Dubois": "yann-dubois",
+    "Yann LeCun": "yann-lecun",
+}
+
+
 def _norm_name(s: str) -> str:
-    s = s.replace("Ł", "L").replace("ł", "l")
+    s = s.replace("Ł", "L").replace("ł", "l").replace("İ", "I").replace("ı", "i")
     s = unicodedata.normalize("NFD", s)
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower()
 
 
-def _site_arxiv_ids() -> list[str]:
-    ids: set[str] = set()
+def _site_arxiv_people() -> dict[str, str]:
+    """Map each referenced arXiv id to the normalized authors/creators text of entries citing it."""
+    by_id: dict[str, list[str]] = {}
     for f in sorted(PAPERS.glob("*.yaml")):
         meta = yaml.safe_load(f.read_text())
         if meta.get("arxiv"):
-            ids.add(str(meta["arxiv"]))
+            by_id.setdefault(str(meta["arxiv"]), []).append(meta.get("authors", ""))
     for f in sorted(DATASETS.glob("*.yaml")):
         meta = yaml.safe_load(f.read_text())
         u = (meta.get("paper") or {}).get("url", "")
         if m := ARXIV_RE.search(u):
-            ids.add(m.group(1))
-    return sorted(ids)
+            by_id.setdefault(m.group(1), []).append(meta.get("creators", ""))
+    return {aid: _norm_name("\n".join(chunks)) for aid, chunks in sorted(by_id.items())}
 
 
 def _site_people_text() -> str:
@@ -420,10 +511,16 @@ def _fetch_alphaxiv_authors(client: httpx.Client, arxiv_id: str) -> tuple[str, l
     return arxiv_id, out
 
 
+def _name_in_text(norm_name: str, text: str) -> bool:
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(norm_name)}(?![a-z0-9])", text))
+
+
 def cmd_researchers() -> int:
-    arxiv_ids = _site_arxiv_ids()
+    arxiv_people = _site_arxiv_people()
+    arxiv_ids = list(arxiv_people)
     haystack = _norm_name(_site_people_text())
-    by_norm: dict[str, set[str]] = {}
+    local_by_norm: dict[str, set[str]] = {}
+    all_by_norm: dict[str, set[str]] = {}
     display_name: dict[str, str] = {}
     failed = 0
 
@@ -437,21 +534,34 @@ def cmd_researchers() -> int:
                     failed += 1
                     print(f"- {aid}: FAILED ({e})", file=sys.stderr)
                     continue
+                paper_text = arxiv_people[aid]
                 for name, handle in pairs:
                     k = _norm_name(name)
-                    by_norm.setdefault(k, set()).add(handle)
+                    all_by_norm.setdefault(k, set()).add(handle)
+                    if _name_in_text(k, paper_text):
+                        local_by_norm.setdefault(k, set()).add(handle)
                     display_name.setdefault(k, name)
 
     # Keep unambiguous handles for researchers who appear in at least one paper or dataset entry.
+    # Prefer handles from entries that explicitly list the author so an unrelated namesake in a
+    # large consortium paper (e.g. DeepSeek-R1) does not shadow a cited author.
     resolved: dict[str, str] = {}
     conflicts: list[tuple[str, list[str]]] = []
-    for k, handles in sorted(by_norm.items()):
-        if not re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", haystack):
+    for k, all_handles in sorted(all_by_norm.items()):
+        if not _name_in_text(k, haystack):
             continue
+        handles = local_by_norm.get(k) or all_handles
         if len(handles) > 1:
             conflicts.append((display_name[k], sorted(handles)))
             continue
         resolved[display_name[k]] = next(iter(handles))
+
+    resolved_norms = {_norm_name(name) for name in resolved}
+    for name, handle in EXTRA_RESEARCHERS.items():
+        k = _norm_name(name)
+        if k not in resolved_norms and _name_in_text(k, haystack):
+            resolved[name] = handle
+            resolved_norms.add(k)
 
     resolved = dict(sorted(resolved.items(), key=lambda kv: _norm_name(kv[0])))
     RESEARCHERS_OUT.write_text(json.dumps(resolved, indent=2, ensure_ascii=False) + "\n")
