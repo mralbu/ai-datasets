@@ -1,0 +1,29 @@
+title: "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+short: Neural Tangent Kernel
+year: 2018
+venue: NeurIPS 2018
+authors: Arthur Jacot, Franck Gabriel, Clément Hongler
+category: foundations
+arxiv: "1806.07572"
+one_liner: Proves that in the infinite-width limit, gradient descent on a neural network reduces to linear kernel regression with a fixed deterministic kernel.
+idea: >-
+  Track how the network's output function—rather than its individual weights—evolves under gradient
+  descent. Its function-space updates follow the kernel gradient of the loss with respect to the
+  Neural Tangent Kernel (NTK), the inner product of output gradients across inputs. Prove that as
+  hidden layer widths tend to infinity, this kernel converges to a deterministic limit at
+  initialization and stays constant throughout training.
+result: >-
+  In the infinite-width limit under least-squares loss, training follows a linear differential
+  equation that converges exponentially along the NTK's principal components, fastest along the
+  largest eigenvalues. Numerically on a 4-layer network on the unit circle (widths 500 vs 10,000)
+  and on a 512-digit MNIST batch (widths 100, 1,000 and 10,000; top three eigenvalues 0.0457,
+  0.00108 and 0.00078), wider networks stayed progressively closer to the straight-line
+  infinite-width trajectory and fixed kernel limit.
+why: >-
+  NTK gave theorists their first exact analytical handle on gradient descent in deep networks,
+  explaining why very wide networks converge cleanly to zero training error without getting stuck.
+  Just as importantly, showing that infinite-width NTK networks keep their features frozen exposed
+  the lazy-versus-rich dichotomy, motivating feature-learning limits like μP.
+datasets: [mnist]
+tested_on: Synthetic least-squares regression on the unit circle.
+builds_on: []

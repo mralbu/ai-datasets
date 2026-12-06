@@ -1,0 +1,30 @@
+title: The Platonic Representation Hypothesis
+short: Platonic Representation
+year: 2024
+venue: ICML 2024
+authors: Minyoung Huh, Brian Cheung, Tongzhou Wang, Phillip Isola
+category: foundations
+arxiv: "2405.07987"
+one_liner: Shows that as vision and language models scale up, their internal representations converge toward the same shared geometry across architectures and modalities.
+idea: >-
+  Measure how similarly different neural networks organize data by comparing pairwise kernel
+  similarities (mutual k-nearest neighbors) across their hidden representations. Evaluate
+  alignment first across vision models of varying competence, then across separate vision models
+  and language models paired through image–caption data, tracking how alignment changes with model
+  scale and downstream accuracy.
+result: >-
+  Across 78 vision models evaluated on Places-365 and VTAB, models that solved more downstream
+  tasks clustered tightly in representation space while weaker models varied widely. Across
+  modalities on Wikipedia captions (WIT), alignment between standalone language models (from
+  BLOOM-560M to Llama 3 70B) and vision models (such as DINOv2) grew roughly linearly with
+  language-modeling performance on OpenWebText, and higher cross-modal alignment with DINOv2
+  strongly tracked downstream LLM scores on HellaSwag and GSM8K.
+why: >-
+  Different architectures, training objectives and modalities were long assumed to learn
+  idiosyncratic internal features. Demonstrating that stronger models converge toward a shared
+  statistical model of reality reframed representation learning around universality—suggesting
+  deep learning's internal geometry is increasingly dictated by the structure of the world rather
+  than model details.
+datasets: [hellaswag, gsm8k]
+tested_on: Places-365 and VTAB (78 vision models), Wikipedia captions (WIT), and OpenWebText.
+builds_on: []

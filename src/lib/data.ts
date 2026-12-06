@@ -207,7 +207,7 @@ export function url(path: string): string {
 
 // Display order of categories everywhere (catalog sections, filter chips).
 export const MODALITIES: Record<string, string> = {
-  foundations: 'Foundations', // papers only: training techniques and empirical laws across models and data
+  foundations: 'Foundations', // papers only: training techniques and empirical principles across models and data
   vision: 'Vision',
   text: 'Text',
   llm: 'LLMs', // benchmarks and training data (instructions, preferences) for language models

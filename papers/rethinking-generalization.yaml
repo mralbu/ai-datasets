@@ -1,0 +1,29 @@
+title: Understanding deep learning requires rethinking generalization
+short: Rethinking generalization
+year: 2016
+venue: ICLR 2017
+authors: Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, Oriol Vinyals
+category: foundations
+arxiv: "1611.03530"
+one_liner: Shows that standard vision networks easily memorize completely random labels and pixels, breaking classical capacity explanations of generalization.
+idea: >-
+  Replace the true labels of standard image benchmarks with uniformly random labels—or replace the
+  images themselves with shuffled pixels or Gaussian noise—and train the exact same architectures
+  with standard SGD. Compare convergence speed, training error and test accuracy with and without
+  explicit regularizers like weight decay, dropout and data augmentation.
+result: >-
+  On CIFAR-10, Inception (1.65M parameters), AlexNet and MLPs all reached 100% training accuracy on
+  completely random labels (9.78% test accuracy, chance = 10%) and on random Gaussian pixels,
+  converging only a small constant factor slower than on true labels. On 1,000-class ImageNet,
+  Inception v3 reached 95.20% top-1 (99.14% top-5) training accuracy on random labels without
+  regularization, and 91.18% top-1 even with dropout and weight decay enabled. On true ImageNet,
+  turning off data augmentation, dropout and weight decay still left 59.80% top-1 (80.38% top-5)
+  test accuracy versus 77.84% with all three.
+why: >-
+  Classical learning theory explained generalization through capacity bounds or explicit
+  regularization that prevents fitting noise. By forcing the generalization gap from small to
+  maximal using a label change alone—holding architecture, size and optimizer fixed—this paper
+  showed that neither capacity nor explicit regularizers explain why deep networks generalize,
+  launching modern empirical research into implicit bias and training dynamics.
+datasets: [cifar10, imagenet]
+builds_on: []

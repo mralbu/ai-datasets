@@ -1,0 +1,30 @@
+title: Prevalence of Neural Collapse during the terminal phase of deep learning training
+short: Neural Collapse
+year: 2020
+venue: PNAS 2020
+authors: Vardan Papyan, X. Y. Han, David L. Donoho
+category: foundations
+arxiv: "2008.08186"
+one_liner: Shows that training classifiers past zero training error universally collapses last-layer class features onto a symmetric regular simplex.
+idea: >-
+  Snapshot penultimate-layer activations and classifier weights during the Terminal Phase of
+  Training—the epochs after training error first hits zero while cross-entropy loss keeps falling.
+  Measure four geometric statistics across architectures and datasets: within-class variance,
+  angles and norms of class means, alignment between classifier weights and class means, and
+  agreement with a nearest-class-center rule.
+result: >-
+  Across 480 trained models spanning VGG, ResNet and DenseNet on seven benchmarks (MNIST,
+  Fashion-MNIST, SVHN, CIFAR-10, CIFAR-100, STL-10 and ImageNet), all four Neural Collapse
+  properties emerged consistently after training error vanished: within-class variability shrank
+  toward zero, class means formed an equiangular tight frame (regular simplex), classifier weights
+  aligned with class means, and decisions converged to nearest-class-center classification.
+  Continuing through this terminal phase also improved test accuracy (median +0.35%, mean +0.50%
+  across dataset–model pairs) and adversarial robustness.
+why: >-
+  Practitioners routinely keep training long after hitting 100% training accuracy, even though
+  classical theory treats extra epochs as pure overfitting. Neural Collapse revealed a clean,
+  universal geometric law governing what those extra epochs actually build inside the final layer
+  of real classification networks.
+datasets: [mnist, fashion-mnist, svhn, cifar10, imagenet]
+tested_on: CIFAR-100 and STL-10.
+builds_on: []

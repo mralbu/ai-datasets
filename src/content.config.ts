@@ -231,9 +231,9 @@ const category = z.enum(['foundations', 'vision', 'text', 'tabular', 'timeseries
 
 // One YAML file per classic paper in /papers. Every paper links to at least one dataset on the site:
 // the section is about the history of the field as told through its data, not a reading list.
-// The one exception is Foundations (papers only): training techniques and empirical laws that
+// The one exception is Foundations (papers only): training techniques and empirical principles that
 // apply across models and data (optimizers, normalization, regularization, initialization,
-// scaling laws, backprop). When none of their data is on the site, tested_on says in plain text
+// scaling laws, generalization and training dynamics, backprop). When none of their data is on the site, tested_on says in plain text
 // what they were shown on.
 const papers = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './papers' }),

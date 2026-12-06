@@ -1,0 +1,28 @@
+title: Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability
+short: Edge of Stability
+year: 2021
+venue: ICLR 2021
+authors: Jeremy M. Cohen, Simran Kaur, Yuanzhi Li, J. Zico Kolter, Ameet Talwalkar
+category: foundations
+arxiv: "2103.00065"
+one_liner: Shows that full-batch gradient descent drives loss-landscape sharpness up to 2/η and oscillates right at the edge of instability while loss keeps falling.
+idea: >-
+  Run exact full-batch gradient descent with fixed step size η across neural architectures and
+  losses while tracking the sharpness—the largest eigenvalue of the training loss Hessian—at every
+  step. Test whether training obeys textbook L-smoothness assumptions, where sharpness stays below
+  2/η and loss decreases monotonically.
+result: >-
+  Across fully connected networks, CNNs, VGG and ResNets on a 5,000-example CIFAR-10 subset, as
+  well as Transformers on WikiText-2 and deep linear networks, two empirical laws appeared
+  consistently: "progressive sharpening" pushed sharpness upward until it reached 2/η, and once
+  there, sharpness hovered at or just above 2/η for the rest of training. In this Edge of
+  Stability regime, training loss oscillated non-monotonically over short timescales yet still
+  decreased steadily over long timescales, rather than diverging as quadratic theory predicts.
+why: >-
+  Most optimization theory for neural networks assumed gradient descent stays in a smooth,
+  monotone descent regime where the step size is safely below 2/L. Demonstrating that real neural
+  networks routinely push themselves right onto the stability boundary overturned those textbook
+  assumptions and became a central benchmark for theories of optimization dynamics.
+datasets: [cifar10]
+tested_on: A 5,000-example CIFAR-10 subset (main experiments), WikiText-2, 1D synthetic regression, and Gaussian data.
+builds_on: []

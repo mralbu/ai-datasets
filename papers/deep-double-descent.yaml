@@ -1,0 +1,30 @@
+title: "Deep Double Descent: Where Bigger Models and More Data Hurt"
+short: Deep Double Descent
+year: 2019
+venue: ICLR 2020
+authors: Preetum Nakkiran, Gal Kaplun, Yamini Bansal, Tristan Yang, Boaz Barak, Ilya Sutskever
+category: foundations
+arxiv: "1912.02292"
+one_liner: Maps the double-descent curve in modern ResNets, CNNs and Transformers, showing test error peaks near interpolation before falling again with scale, epochs or data.
+idea: >-
+  Sweep model width, training epochs and training set size systematically across standard deep
+  architectures, unifying all three under Effective Model Complexity—the largest training set a
+  procedure can fit to near-zero error. Track how test error behaves as complexity crosses the
+  interpolation threshold where the training set is just barely memorized.
+result: >-
+  Across ResNet-18 and 5-layer CNNs on CIFAR-10 and CIFAR-100 (especially with 10–20% label noise)
+  and Transformers on IWSLT'14 German–English and WMT'14 English–French, test error followed a
+  clear double descent: falling, spiking sharply right at the interpolation threshold, and then
+  falling again into the overparameterized regime. The same curve appeared across training epochs
+  (on CIFAR-10 with 15–20% label noise over 4,000 Adam epochs) and even across dataset size, where
+  increasing IWSLT'14 training data from 4k to 18k sentences shifted the interpolation peak right
+  and hurt test perplexity for intermediate Transformer widths.
+why: >-
+  Classical bias–variance theory predicted a single U-shaped curve where larger models eventually
+  only overfit. Building on Belkin et al.'s double-descent picture and Zhang et al.'s
+  interpolation puzzle, this paper showed the phenomenon happens in standard deep architectures
+  across width, time and data—explaining both why huge models generalize and why intermediate
+  scale or extra data can temporarily make things worse.
+datasets: [cifar10]
+tested_on: CIFAR-100, IWSLT'14 German–English, and WMT'14 English–French (subsampled to 200k sentences).
+builds_on: [rethinking-generalization]

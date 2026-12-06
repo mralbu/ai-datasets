@@ -1,0 +1,28 @@
+title: "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks"
+short: Lottery Ticket Hypothesis
+year: 2018
+venue: ICLR 2019
+authors: Jonathan Frankle, Michael Carbin
+category: foundations
+arxiv: "1803.03635"
+one_liner: Dense randomly initialized networks contain tiny sparse subnetworks that, from the same starting weights, train to match the full model.
+idea: >-
+  Train a dense network, prune the lowest-magnitude weights, and reset the surviving weights back
+  to their exact original random initial values—repeating over several rounds (iterative magnitude
+  pruning). Compare training that sparse subnetwork from its original initialization against
+  training the same sparse topology with fresh random weights.
+result: >-
+  Across LeNet on MNIST and Conv-2/4/6, ResNet-18 and VGG-19 on CIFAR-10, iterative pruning
+  consistently found "winning tickets" at 10–20% or less of the original parameter count that
+  matched or beat the full network's test accuracy in at most the same number of iterations. On
+  MNIST LeNet, tickets pruned to 21% of weights reached early-stopping 38% faster, tickets at
+  13.5% improved test accuracy by over 0.3 percentage points, and tickets still matched the dense
+  model down to 3.6% of weights; reinitializing the same sparse masks randomly caused accuracy to
+  drop sharply.
+why: >-
+  Pruned networks were known to work for inference but rarely trained well from scratch. Showing
+  that the original initialization is what makes a sparse subnetwork trainable reframed
+  overparameterization as a search over many overlapping subnetworks at initialization, where wider
+  models simply buy more tickets in the initialization lottery.
+datasets: [mnist, cifar10]
+builds_on: []

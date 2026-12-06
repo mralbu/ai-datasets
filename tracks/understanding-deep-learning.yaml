@@ -1,0 +1,33 @@
+title: Understanding deep learning
+categories: [foundations, vision]
+one_liner: From memorizing random labels to double descent, Neural Collapse, the Edge of Stability and convergent representations across modalities.
+intro: >-
+  Deep networks worked long before theory could explain why. Each paper here overturned a piece of
+  classical intuition with controlled experiments or exact limits: memorizing random labels,
+  trainable sparse subnetworks, linearized infinite-width kernels, double descent past
+  interpolation, symmetric collapse in final layers, optimization hovering at instability, and
+  vision and language models converging on the same geometry.
+links:
+  - title: "There Will Be a Scientific Theory of Deep Learning (Simon et al., 2026)"
+    url: https://arxiv.org/abs/2604.21691
+datasets: [mnist, cifar10, imagenet, hellaswag, gsm8k]
+steps:
+  - paper: rethinking-generalization
+    note: Broke classical generalization bounds by showing standard vision networks easily memorize random labels and pixels without changing architecture or optimizer.
+  - paper: lottery-ticket
+    standalone: true
+    note: Overparameterization looked wasteful; iterative pruning revealed dense networks hide sparse subnetworks whose initial weights alone let them train to full accuracy.
+  - paper: ntk
+    standalone: true
+    note: Empirical puzzles still lacked a tractable theory; taking width to infinity turned gradient descent into fixed-kernel regression, exposing the lazy-versus-feature-learning divide.
+  - paper: deep-double-descent
+    note: Classical bias–variance missed the overparameterized regime; sweeping width, epochs and data mapped a second descent in test error past interpolation.
+  - paper: neural-collapse
+    standalone: true
+    note: Generalization curves did not say what extra epochs build inside; training past zero error universally collapses last-layer class features into a regular simplex.
+  - paper: edge-of-stability
+    standalone: true
+    note: Turning the same experimental lens to optimization showed gradient descent leaves smooth convex assumptions behind, climbing to sharpness 2/η and hovering there.
+  - paper: platonic-representation
+    standalone: true
+    note: Beyond single-model dynamics, scaling across architectures and modalities revealed convergence toward a shared representation geometry linking vision models and large language models.
