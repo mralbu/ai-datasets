@@ -3,6 +3,7 @@
 // datasets woven in by year (trackTimeline), and the step notes saying what each paper fixed.
 import Base from '../../layouts/Base.astro';
 import Preview from '../../components/Preview.astro';
+import pwcLogo from '../../assets/pwc-logo.svg?raw';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
@@ -29,6 +30,10 @@ const page1 = (id: string) =>
 // For the side list: which papers in the track use each dataset.
 const trackDs = items.flatMap((it) => (it.kind === 'dataset' ? [it.ds] : []));
 const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) => r.id === dsId)).map((s) => s.p.data.short);
+const pwcSlug = d.pwc?.match(/\/tasks\/([^/?#]+)/)?.[1];
+const pwcTip = pwcSlug
+  ? `${pwcSlug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())} on paperswithcode.co`
+  : 'paperswithcode.co';
 ---
 <Base title={`${d.title} · Tracks · AI Datasets`} description={d.one_liner} markdown={url(`/t/${t.id}.md`)}>
   <p class="crumb"><a href={url('/tracks')}>Tracks</a> / {d.categories.map((c, i) => <>{i > 0 && ' '}<span class="tag" data-m={c}>{MODALITIES[c]}</span></>)}</p>
@@ -102,6 +107,7 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
       <section class="card box">
         <h3>Elsewhere</h3>
         <ul>
+          {d.pwc && <li><a class="pwc-link tip tip-end" href={d.pwc} data-tip={pwcTip}><Fragment set:html={pwcLogo} />SOTA on Papers with Code ↗</a></li>}
           <li><a href={url(`/timeline?track=${t.id}`)}>On the timeline</a></li>
           <li><a href={url(`/t/${t.id}.md`)}>As Markdown</a></li>
         </ul>
@@ -191,6 +197,8 @@ const usedBy = (dsId: string) => steps.filter((s) => s.p.data.datasets.some((r) 
   .box { padding: 14px 18px; }
   .box h3 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+  .pwc-link { display: inline-flex; align-items: center; gap: 6px; }
+  .pwc-link :global(svg.pwc-logo) { width: 13px; height: 13px; flex: none; color: var(--text); }
 
   .pager { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.92rem; }
 </style>

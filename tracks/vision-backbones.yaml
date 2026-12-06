@@ -6,6 +6,7 @@ intro: >-
   segmentation. Backbones grew deeper with small filters, then far deeper with residual shortcuts;
   Transformers replaced convolutions once data was plentiful, regained locality and multiple
   scales with shifted windows, and a ConvNet rebuilt with their design choices caught up again.
+pwc: https://paperswithcode.co/tasks/image-classification
 datasets: [imagenet, pascal-voc, cifar10, coco, ade20k]
 steps:
   - paper: alexnet

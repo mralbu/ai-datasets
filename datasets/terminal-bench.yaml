@@ -13,6 +13,7 @@ paper:
   title: "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces"
   url: https://arxiv.org/abs/2601.11868
 homepage: https://www.tbench.ai/
+pwc: https://paperswithcode.co/benchmark/terminal-bench
 why: >-
   Coding agents do much more than write patches: they install packages, read
   logs, build software and fix broken systems. Terminal-Bench gives an agent a

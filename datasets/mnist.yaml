@@ -13,6 +13,7 @@ paper:
   title: Gradient-Based Learning Applied to Document Recognition
   url: http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf
 homepage: http://yann.lecun.com/exdb/mnist/
+pwc: https://paperswithcode.co/benchmark/mnist
 why: >-
   The "hello world" of machine learning. A remix of NIST handwriting data,
   small enough to train on a laptop in seconds, it was the standard yardstick

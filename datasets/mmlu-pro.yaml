@@ -13,6 +13,7 @@ paper:
   title: "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark"
   url: https://arxiv.org/abs/2406.01574
 homepage: https://github.com/TIGER-AI-Lab/MMLU-Pro
+pwc: https://paperswithcode.co/benchmark/mmlu-pro
 why: >-
   By 2024 frontier models were bunched together near 90% on MMLU, and some of
   the remaining errors were mistakes in the answer key. MMLU-Pro removed the

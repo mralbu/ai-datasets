@@ -7,6 +7,7 @@ intro: >-
   pulled proposals inside the network, split off real-time single-stage detectors, gained strong
   features at every scale, closed the accuracy gap with focal loss, and finally dropped anchors
   and non-maximum suppression with Transformers.
+pwc: https://paperswithcode.co/tasks/object-detection
 datasets: [pascal-voc, coco]
 steps:
   - paper: rcnn

@@ -13,6 +13,7 @@ paper:
   title: On the Measure of Intelligence
   url: https://arxiv.org/abs/1911.01547
 homepage: https://arcprize.org/
+pwc: https://paperswithcode.co/benchmark/arc-agi
 why: >-
   Designed to measure skill acquisition rather than memorized knowledge: every
   task is a new puzzle, and humans solve most of them easily. Deep learning made

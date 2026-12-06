@@ -13,6 +13,7 @@ paper:
   title: Reading Digits in Natural Images with Unsupervised Feature Learning
   url: http://ufldl.stanford.edu/housenumbers/nips2011_housenumbers.pdf
 homepage: http://ufldl.stanford.edu/housenumbers/
+pwc: https://paperswithcode.co/benchmark/svhn
 why: >-
   MNIST's task with real photos: digits on house fronts, in any font and color,
   blurred, tilted, badly lit and often with other digits squeezed in at the

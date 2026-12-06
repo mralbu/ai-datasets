@@ -13,6 +13,7 @@ paper:
   title: "MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI"
   url: https://arxiv.org/abs/2311.16502
 homepage: https://mmmu-benchmark.github.io/
+pwc: https://paperswithcode.co/benchmark/mmmu
 why: >-
   MMLU for models that can see. Questions come from college exams and
   textbooks, and the image is needed to answer: a circuit diagram, a

@@ -13,6 +13,7 @@ paper:
   title: Training Verifiers to Solve Math Word Problems
   url: https://arxiv.org/abs/2110.14168
 homepage: https://github.com/openai/grade-school-math
+pwc: https://paperswithcode.co/benchmark/gsm8k
 why: >-
   The benchmark that made "can LLMs reason?" measurable. Problems take 2–8
   steps of basic arithmetic, so failures come from multi-step reasoning, not

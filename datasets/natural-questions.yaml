@@ -14,6 +14,7 @@ paper:
   title: "Natural Questions: A Benchmark for Question Answering Research"
   url: https://aclanthology.org/Q19-1026/
 homepage: https://ai.google.com/research/NaturalQuestions
+pwc: https://paperswithcode.co/benchmark/natural-questions
 why: >-
   Questions written by people who already see the answer, as in SQuAD, share
   its words. Natural Questions used what people actually asked Google, and

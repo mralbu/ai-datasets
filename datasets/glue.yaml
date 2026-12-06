@@ -13,6 +13,7 @@ paper:
   title: "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding"
   url: https://arxiv.org/abs/1804.07461
 homepage: https://gluebenchmark.com/
+pwc: https://paperswithcode.co/benchmark/glue-dev
 why: >-
   GLUE turned "general language understanding" into one leaderboard number
   just as pretrained models arrived. ELMo, GPT and then BERT climbed it, and

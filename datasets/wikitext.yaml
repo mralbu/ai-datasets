@@ -12,6 +12,7 @@ license: CC BY-SA 3.0
 paper:
   title: Pointer Sentinel Mixture Models
   url: https://arxiv.org/abs/1609.07843
+pwc: https://paperswithcode.co/benchmark/wikitext-103
 why: >-
   Before it, the standard language-modeling benchmark was Penn Treebank:
   about a million words, all lower case, with numbers replaced by N and a

@@ -6,6 +6,7 @@ intro: >-
   models until one end-to-end network matched people on read speech. Encoders then combined
   attention with convolution, self-supervised pretraining cut the need for transcripts to minutes,
   and weak supervision at web scale traded LibriSpeech records for robustness everywhere else.
+pwc: https://paperswithcode.co/tasks/automatic-speech-recognition
 datasets: [librispeech]
 steps:
   - paper: deep-speech-2

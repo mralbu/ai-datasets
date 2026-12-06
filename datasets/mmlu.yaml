@@ -13,6 +13,7 @@ paper:
   title: Measuring Massive Multitask Language Understanding
   url: https://arxiv.org/abs/2009.03300
 homepage: https://github.com/hendrycks/test
+pwc: https://paperswithcode.co/benchmark/mmlu
 why: >-
   For years the headline number on every LLM release. It tested broad,
   exam-style knowledge at a time when GPT-3 scored 43.9% (random is 25%).

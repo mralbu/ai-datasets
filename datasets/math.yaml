@@ -13,6 +13,7 @@ paper:
   title: Measuring Mathematical Problem Solving With the MATH Dataset
   url: https://arxiv.org/abs/2103.03874
 homepage: https://github.com/hendrycks/math
+pwc: https://paperswithcode.co/benchmark/math
 why: >-
   GSM8K tests arithmetic word problems; MATH tests the kind of problem solving
   needed in high-school competitions. At release, large models solved only a

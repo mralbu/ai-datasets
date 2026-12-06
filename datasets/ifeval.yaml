@@ -13,6 +13,7 @@ paper:
   title: Instruction-Following Evaluation for Large Language Models
   url: https://arxiv.org/abs/2311.07911
 homepage: https://github.com/google-research/google-research/tree/master/instruction_following_eval
+pwc: https://paperswithcode.co/benchmark/ifeval
 why: >-
   Whether a model follows instructions is usually judged by people, which is
   slow, or by another model, which is biased. IFEval only uses instructions a

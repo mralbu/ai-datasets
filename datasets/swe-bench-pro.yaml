@@ -13,6 +13,7 @@ paper:
   title: "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?"
   url: https://arxiv.org/abs/2509.16941
 homepage: https://labs.scale.com/papers/swe-bench-pro
+pwc: https://paperswithcode.co/benchmark/swe-bench-pro
 why: >-
   By 2025 SWE-bench Verified was close to saturated and suspected of leaking
   into training data: its 12 Python projects have been public for years. SWE-bench

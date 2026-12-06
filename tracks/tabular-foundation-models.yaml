@@ -6,6 +6,7 @@ intro: >-
   trees set the bar; tabular networks tried attention and Transformers and kept falling short of
   tuned trees; then models pretrained on millions of synthetic tables learned to fit a new table in
   one forward pass, and now lead on small and mid-sized tables.
+pwc: https://paperswithcode.co/tasks/tabular-learning
 datasets: [tabular-benchmark, openml-cc18, tabarena]
 steps:
   - paper: xgboost

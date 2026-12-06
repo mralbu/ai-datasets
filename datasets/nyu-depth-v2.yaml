@@ -13,6 +13,7 @@ paper:
   title: Indoor Segmentation and Support Inference from RGBD Images
   url: https://cs.nyu.edu/~fergus/datasets/indoor_seg_support.pdf
 homepage: https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html
+pwc: https://paperswithcode.co/benchmark/nyuv2-relative-depth-aligned
 why: >-
   The Microsoft Kinect (2010) made depth sensing cheap, and NYU Depth V2 used
   it to record homes, offices and stores in three US cities. It became the benchmark for predicting depth from a single photo:

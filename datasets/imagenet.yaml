@@ -13,6 +13,7 @@ paper:
   title: "ImageNet: A Large-Scale Hierarchical Image Database"
   url: https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf
 homepage: https://www.image-net.org/
+pwc: https://paperswithcode.co/benchmark/imagenet-1k
 why: >-
   In 2012 AlexNet, a GPU-trained convolutional network, cut the ImageNet
   challenge's top-5 error from 26% to 15%, and the field switched to deep

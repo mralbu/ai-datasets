@@ -7,6 +7,7 @@ intro: >-
   that idea from single functions to whole systems. Models learned to act as well as answer,
   benchmarks moved from toy problems to real GitHub issues and terminals, and the agents
   went from prompted loops to models trained by reinforcement learning on real software.
+pwc: https://paperswithcode.co/tasks/coding-agents
 datasets: [humaneval, hotpotqa, swe-bench, swe-bench-pro, terminal-bench]
 steps:
   - paper: codex

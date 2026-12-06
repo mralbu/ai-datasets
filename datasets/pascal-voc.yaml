@@ -13,6 +13,7 @@ paper:
   title: The PASCAL Visual Object Classes (VOC) Challenge
   url: https://doi.org/10.1007/s11263-009-0275-4
 homepage: http://host.robots.ox.ac.uk/pascal/VOC/
+pwc: https://paperswithcode.co/benchmark/pascal-voc-2012
 why: >-
   Before COCO, "detection" meant VOC. Its evaluation, a box counts if it
   overlaps the truth by at least 50% (IoU ≥ 0.5) and classes are scored by

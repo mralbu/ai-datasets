@@ -13,6 +13,7 @@ paper:
   title: "Librispeech: An ASR Corpus Based on Public Domain Audio Books"
   url: https://www.danielpovey.com/files/2015_icassp_librispeech.pdf
 homepage: https://www.openslr.org/12
+pwc: https://paperswithcode.co/benchmark/librispeech-clean
 why: >-
   The default speech recognition benchmark for a decade. Free, large and
   clean, it let deep learning ASR (Deep Speech 2, wav2vec 2.0, Conformer) be

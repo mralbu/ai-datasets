@@ -13,6 +13,7 @@ paper:
   title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
   url: https://arxiv.org/abs/2310.06770
 homepage: https://www.swebench.com/
+pwc: https://paperswithcode.co/benchmark/swe-bench-verified
 why: >-
   HumanEval asks for one self-contained function. SWE-bench puts the model in
   a real codebase (Django, sympy, scikit-learn, matplotlib and others) and

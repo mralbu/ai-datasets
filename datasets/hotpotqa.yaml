@@ -14,6 +14,7 @@ paper:
   title: "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering"
   url: https://arxiv.org/abs/1809.09600
 homepage: https://hotpotqa.github.io/
+pwc: https://paperswithcode.co/benchmark/hotpotqa
 why: >-
   SQuAD questions can be answered from one paragraph, often from one
   sentence. HotpotQA's annotators were shown two linked Wikipedia paragraphs

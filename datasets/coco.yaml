@@ -13,6 +13,7 @@ paper:
   title: "Microsoft COCO: Common Objects in Context"
   url: https://arxiv.org/abs/1405.0312
 homepage: https://cocodataset.org/
+pwc: https://paperswithcode.co/benchmark/coco-val2017
 why: >-
   ImageNet asks "what is in this photo?"; COCO asks "where is every object?".
   Its cluttered, non-iconic scenes and its box AP metric became the yardstick

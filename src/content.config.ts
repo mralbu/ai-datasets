@@ -175,6 +175,7 @@ const datasets = defineCollection({
     license: z.string(),
     paper: link.optional(),
     homepage: z.url().optional(),
+    pwc: z.url().optional(), // Papers with Code benchmark/leaderboard page
     why: z.string(),
     trivia: z.array(z.string()).default([]),
     config_notes: z.record(z.string(), z.string()).default({}),
@@ -274,6 +275,7 @@ const tracks = defineCollection({
     order: z.number().int().optional(),
     one_liner: z.string(),
     intro: z.string(),
+    pwc: z.url().optional(), // Papers with Code task/SOTA page
     datasets: z.array(reference('datasets')).default([]),
     steps: z
       .array(

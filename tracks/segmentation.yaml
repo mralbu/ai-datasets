@@ -6,6 +6,7 @@ intro: >-
   to trace crisp edges. Fully convolutional networks made it end to end; dilated convolutions and
   pyramid pooling added context; a mask branch separated individual objects; Transformers
   simplified the models and unified the tasks; and a billion masks made segmentation promptable.
+pwc: https://paperswithcode.co/tasks/image-segmentation
 datasets: [pascal-voc, nyu-depth-v2, cityscapes, coco, ade20k]
 steps:
   - paper: fcn

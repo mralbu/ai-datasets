@@ -12,6 +12,7 @@ license: Research use (articles © CNN and the Daily Mail)
 paper:
   title: Teaching Machines to Read and Comprehend
   url: https://arxiv.org/abs/1506.03340
+pwc: https://paperswithcode.co/benchmark/cnn-dailymail
 why: >-
   Built first as a reading-comprehension test, it became the main benchmark
   for abstractive summarization: pointer-generator networks, BERTSum, BART,

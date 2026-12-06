@@ -14,6 +14,7 @@ paper:
   title: "What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams"
   url: https://arxiv.org/abs/2009.13081
 homepage: https://github.com/jind11/MedQA
+pwc: https://paperswithcode.co/benchmark/medqa
 why: >-
   "Passes the medical licensing exam" was the headline that made medical LLMs
   news. The US exam (USMLE) needs about 60% to pass. In December 2022,

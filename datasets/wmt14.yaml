@@ -13,6 +13,7 @@ paper:
   title: Findings of the 2014 Workshop on Statistical Machine Translation
   url: https://aclanthology.org/W14-3302/
 homepage: https://www.statmt.org/wmt14/
+pwc: https://paperswithcode.co/benchmark/wmt-2014-english-german-newstest2014
 why: >-
   WMT runs a news-translation shared task every year, but the 2014
   English→German and English→French sets stuck as the fixed yardstick for

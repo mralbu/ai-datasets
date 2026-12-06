@@ -13,6 +13,7 @@ paper:
   title: "TabArena: A Living Benchmark for Machine Learning on Tabular Data"
   url: https://arxiv.org/abs/2506.16791
 homepage: https://tabarena.ai
+pwc: https://paperswithcode.co/benchmark/tabarena-v0-1
 why: >-
   Earlier tabular benchmarks were frozen at publication, kept datasets later
   found to be leaky, synthetic or images in disguise, and compared models that

@@ -13,6 +13,7 @@ paper:
   title: "TruthfulQA: Measuring How Models Mimic Human Falsehoods"
   url: https://arxiv.org/abs/2109.07958
 homepage: https://github.com/sylinrl/TruthfulQA
+pwc: https://paperswithcode.co/benchmark/truthfulqa
 why: >-
   A model trained to imitate internet text also learns its misconceptions.
   TruthfulQA showed that larger models were often less truthful: the best

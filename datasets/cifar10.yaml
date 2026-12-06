@@ -13,6 +13,7 @@ paper:
   title: Learning Multiple Layers of Features from Tiny Images
   url: https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf
 homepage: https://www.cs.toronto.edu/~kriz/cifar.html
+pwc: https://paperswithcode.co/benchmark/cifar-10
 why: >-
   The step up from MNIST: real photos, in color, but still tiny enough to train
   on in minutes. It became the standard testbed for new architectures and

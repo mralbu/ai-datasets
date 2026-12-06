@@ -13,6 +13,7 @@ paper:
   title: "DocVQA: A Dataset for VQA on Document Images"
   url: https://arxiv.org/abs/2007.00398
 homepage: https://www.docvqa.org/
+pwc: https://paperswithcode.co/benchmark/docvqa
 why: >-
   Natural-photo VQA rarely tests whether a model can read dense typography,
   follow a two-column table or link a checkbox to its label. DocVQA turned real

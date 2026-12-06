@@ -14,6 +14,7 @@ paper:
   title: "From image descriptions to visual denotations: New similarity metrics for semantic inference over event descriptions"
   url: https://aclanthology.org/Q14-1006/
 homepage: https://shannon.cs.illinois.edu/DenotationGraph/
+pwc: https://paperswithcode.co/benchmark/flickr30k-image-to-text
 why: >-
   With COCO Captions, the benchmark that turned "describe this picture" into a
   deep-learning problem: CNN-plus-RNN captioners (Show and Tell, Karpathy's

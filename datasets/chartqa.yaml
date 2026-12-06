@@ -13,6 +13,7 @@ paper:
   title: "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning"
   url: https://arxiv.org/abs/2203.10244
 homepage: https://github.com/vis-nlp/ChartQA
+pwc: https://paperswithcode.co/benchmark/chartqa
 why: >-
   Earlier chart datasets used synthetic matplotlib plots and template questions.
   ChartQA scraped real published charts from Statista, Pew Research, Our World

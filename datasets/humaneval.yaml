@@ -13,6 +13,7 @@ paper:
   title: Evaluating Large Language Models Trained on Code
   url: https://arxiv.org/abs/2107.03374
 homepage: https://github.com/openai/human-eval
+pwc: https://paperswithcode.co/benchmark/humaneval
 why: >-
   Introduced with Codex, it made "can the model write working code?" a single,
   automatically checked number. The fine-tuned 12B Codex solved 28.8% on the

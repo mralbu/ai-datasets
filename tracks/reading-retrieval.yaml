@@ -7,6 +7,7 @@ intro: >-
   beat them all. Answering without a given paragraph needed search: learned dense retrieval beat
   keyword search, and a generator that retrieves passages before writing gave the approach its
   name.
+pwc: https://paperswithcode.co/tasks/retrieval
 datasets: [squad, cnn-dailymail, natural-questions, ms-marco]
 steps:
   - paper: bidaf

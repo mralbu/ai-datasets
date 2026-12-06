@@ -13,6 +13,7 @@ paper:
   title: "Audio Set: An ontology and human-labeled dataset for audio events"
   url: https://research.google.com/pubs/archive/45857.pdf
 homepage: https://research.google.com/audioset/
+pwc: https://paperswithcode.co/benchmark/audioset
 why: >-
   AudioSet did for sound what ImageNet did for images: a large, labeled,
   general-purpose dataset, from barking dogs and sirens to music genres and

@@ -13,6 +13,7 @@ paper:
   title: "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering"
   url: https://arxiv.org/abs/1612.00837
 homepage: https://visualqa.org/
+pwc: https://paperswithcode.co/benchmark/vqav2
 why: >-
   The first VQA dataset (2015) asked people to write questions about a photo
   that a smart robot could not answer without seeing it. Models soon did well

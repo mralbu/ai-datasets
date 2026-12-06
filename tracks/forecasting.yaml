@@ -6,6 +6,7 @@ intro: >-
   ARIMA turned it into a recipe; neural models learned across thousands of series and then beat the
   M4 competition outright; Transformers stretched the horizon and were briefly beaten by linear
   models; and pretraining on many datasets made zero-shot forecasting work.
+pwc: https://paperswithcode.co/tasks/time-series-forecasting
 datasets: [sunspots, airline-passengers, electricity, m4, ett]
 steps:
   - paper: yule-1927

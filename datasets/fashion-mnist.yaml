@@ -13,6 +13,7 @@ paper:
   title: "Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms"
   url: https://arxiv.org/abs/1708.07747
 homepage: https://github.com/zalandoresearch/fashion-mnist
+pwc: https://paperswithcode.co/benchmark/fashion-mnist
 why: >-
   Built as a drop-in replacement for MNIST: same image size, same format, same
   60k/10k split, so any MNIST code runs unchanged. The authors' case was that

@@ -7,6 +7,7 @@ intro: >-
   adversarial training made samples sharp; convolutions made it scale; denoising diffusion
   matched GANs without an adversary; and moving diffusion into a compressed latent space made
   high-resolution text-to-image generation affordable.
+pwc: https://paperswithcode.co/tasks/image-generation
 datasets: [mnist, cifar10, svhn, celeba, imagenet, coco]
 steps:
   - paper: vae

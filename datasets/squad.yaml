@@ -13,6 +13,7 @@ paper:
   title: "SQuAD: 100,000+ Questions for Machine Comprehension of Text"
   url: https://arxiv.org/abs/1606.05250
 homepage: https://rajpurkar.github.io/SQuAD-explorer/
+pwc: https://paperswithcode.co/benchmark/squad-1-1
 why: >-
   The benchmark of the "reading comprehension" era. Its public leaderboard
   drove a fast run of attention models (BiDAF and others) and then BERT, whose

@@ -13,6 +13,7 @@ paper:
   title: "Towards VQA Models That Can Read"
   url: https://arxiv.org/abs/1904.08920
 homepage: https://textvqa.org/
+pwc: https://paperswithcode.co/benchmark/textvqa
 why: >-
   Models trained on VQA v2 could recognize objects and scenes, yet went blind
   the moment an answer depended on a street sign, a jersey number or a price tag.

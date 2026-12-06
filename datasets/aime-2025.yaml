@@ -13,6 +13,7 @@ paper:
   title: "MathArena: Evaluating LLMs on Uncontaminated Math Competitions"
   url: https://arxiv.org/abs/2505.23281
 homepage: https://matharena.ai/
+pwc: https://paperswithcode.co/benchmark/aime-2025
 why: >-
   Once models solved most of MATH, labs needed harder problems with answers
   that can be checked automatically. AIME, the exam between the AMC and the

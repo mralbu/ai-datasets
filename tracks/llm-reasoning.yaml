@@ -7,6 +7,7 @@ intro: >-
   steps was the first fix. Then came sampling many chains and voting, verifiers that check every
   step, and finally reinforcement learning that rewards only correct final answers and lets long
   reasoning emerge on its own.
+pwc: https://paperswithcode.co/tasks/reasoning
 datasets: [gsm8k, ai2-arc, math, mmlu-pro]
 steps:
   - paper: gpt-3

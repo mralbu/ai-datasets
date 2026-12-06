@@ -13,6 +13,7 @@ paper:
   title: Scene Parsing through ADE20K Dataset
   url: https://openaccess.thecvf.com/content_cvpr_2017/papers/Zhou_Scene_Parsing_Through_CVPR_2017_paper.pdf
 homepage: https://groups.csail.mit.edu/vision/datasets/ADE20K/
+pwc: https://paperswithcode.co/benchmark/ade20k
 why: >-
   Classification says what is in a photo and detection draws boxes;
   segmentation labels every pixel. ADE20K's 150-class "SceneParsing"

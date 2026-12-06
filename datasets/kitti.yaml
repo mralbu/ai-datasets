@@ -14,6 +14,7 @@ paper:
   title: "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
   url: https://www.cvlibs.net/publications/Geiger2012CVPR.pdf
 homepage: https://www.cvlibs.net/datasets/kitti/
+pwc: https://paperswithcode.co/benchmark/kitti-3d-object-detection
 why: >-
   Before KITTI, self-driving research was tested on small or private data.
   Geiger, Lenz and Urtasun put two stereo camera pairs, a 64-beam laser

@@ -13,6 +13,7 @@ paper:
   title: "SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems"
   url: https://arxiv.org/abs/1905.00537
 homepage: https://super.gluebenchmark.com/
+pwc: https://paperswithcode.co/benchmark/superglue
 why: >-
   Models passed the human baseline on GLUE about a year after it launched, so
   the same group picked harder tasks with more reasoning and less
