@@ -8,6 +8,9 @@ intro: >-
   keyword search, and a generator that retrieves passages before writing gave the approach its
   name.
 pwc: https://paperswithcode.co/tasks/retrieval
+links:
+  - title: "Lil'Log: How to Build an Open-Domain Question Answering System?"
+    url: https://lilianweng.github.io/posts/2020-10-29-odqa/
 datasets: [squad, cnn-dailymail, natural-questions, ms-marco]
 steps:
   - paper: bidaf

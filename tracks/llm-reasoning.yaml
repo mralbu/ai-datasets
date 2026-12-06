@@ -8,6 +8,9 @@ intro: >-
   step, and finally reinforcement learning that rewards only correct final answers and lets long
   reasoning emerge on its own.
 pwc: https://paperswithcode.co/tasks/reasoning
+links:
+  - title: "Lil'Log: Why We Think"
+    url: https://lilianweng.github.io/posts/2025-05-01-thinking/
 datasets: [gsm8k, ai2-arc, math, mmlu-pro]
 steps:
   - paper: gpt-3

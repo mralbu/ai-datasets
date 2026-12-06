@@ -8,6 +8,11 @@ intro: >-
   features at every scale, closed the accuracy gap with focal loss, and finally dropped anchors
   and non-maximum suppression with Transformers.
 pwc: https://paperswithcode.co/tasks/object-detection
+links:
+  - title: "Lil'Log: Object Detection for Dummies Part 3: R-CNN Family"
+    url: https://lilianweng.github.io/posts/2017-12-31-object-recognition-part-3/
+  - title: "Lil'Log: Object Detection Part 4: Fast Detection Models"
+    url: https://lilianweng.github.io/posts/2018-12-27-object-recognition-part-4/
 datasets: [pascal-voc, coco]
 steps:
   - paper: rcnn

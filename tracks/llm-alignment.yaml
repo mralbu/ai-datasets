@@ -7,6 +7,13 @@ intro: >-
   what it should not. Closing that gap took human feedback: demonstrations and rankings optimized
   with reinforcement learning, public preference data showing that helpfulness and harmlessness
   can conflict, and finally one simple loss that does the job without a reward model.
+links:
+  - title: "Lil'Log: Reward Hacking in Reinforcement Learning"
+    url: https://lilianweng.github.io/posts/2024-11-28-reward-hacking/
+  - title: "Lil'Log: Adversarial Attacks on LLMs"
+    url: https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/
+  - title: "Lil'Log: Thinking about High-Quality Human Data"
+    url: https://lilianweng.github.io/posts/2024-02-05-human-data-quality/
 datasets: [superglue, truthfulqa, hh-rlhf, imdb]
 steps:
   - paper: gpt-3

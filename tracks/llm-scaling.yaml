@@ -7,6 +7,11 @@ intro: >-
   next word, and scale it. GPT-2 found tasks emerging from web text, GPT-3 that examples in the
   prompt could replace fine-tuning, Chinchilla that data matters as much as parameters, and LLaMA
   that smaller models trained longer on public data could match the giants.
+links:
+  - title: "Lil'Log: The Transformer Family Version 2.0"
+    url: https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/
+  - title: "Lil'Log: How to Train Really Large Models on Many GPUs?"
+    url: https://lilianweng.github.io/posts/2021-09-25-train-large/
 datasets: [wmt14, wikitext, cnn-dailymail, superglue, hellaswag, mmlu, gsm8k, humaneval]
 steps:
   - paper: transformer

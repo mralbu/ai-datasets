@@ -8,6 +8,9 @@ intro: >-
   a sigmoid loss made sharper encoders; unfreezing and dynamic resolution made small VLMs read documents; and fully open human data
   rivaled proprietary models.
 pwc: https://paperswithcode.co/tasks/image-understanding
+links:
+  - title: "Lil'Log: Generalized Visual Language Models"
+    url: https://lilianweng.github.io/posts/2022-06-09-vlm/
 datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
 steps:
   - paper: clip

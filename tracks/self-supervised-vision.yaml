@@ -7,6 +7,9 @@ intro: >-
   many negatives; self-distillation then dropped negatives and found object structure in ViTs;
   masked autoencoders brought BERT-style reconstruction to images; and DINOv2 combined both on
   curated data.
+links:
+  - title: "Lil'Log: Contrastive Representation Learning"
+    url: https://lilianweng.github.io/posts/2021-05-31-contrastive/
 datasets: [pascal-voc, imagenet, coco, ade20k]
 steps:
   - paper: moco

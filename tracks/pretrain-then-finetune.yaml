@@ -6,6 +6,11 @@ intro: >-
   Attention removed the bottleneck, the Transformer removed recurrence, and ULMFiT showed
   language-model pretraining could transfer across tasks. GPT-1 moved that recipe onto a
   Transformer, BERT made it bidirectional, and T5 cast every task as text-to-text.
+links:
+  - title: "Lil'Log: Attention? Attention!"
+    url: https://lilianweng.github.io/posts/2018-06-24-attention/
+  - title: "Lil'Log: Generalized Language Models"
+    url: https://lilianweng.github.io/posts/2019-01-31-lm/
 datasets: [imdb, wmt14, snli, wikitext, squad, glue, superglue, c4, cnn-dailymail]
 steps:
   - paper: seq2seq

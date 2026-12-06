@@ -8,6 +8,11 @@ intro: >-
   benchmarks moved from toy problems to real GitHub issues and terminals, and the agents
   went from prompted loops to models trained by reinforcement learning on real software.
 pwc: https://paperswithcode.co/tasks/coding-agents
+links:
+  - title: "Lil'Log: LLM Powered Autonomous Agents"
+    url: https://lilianweng.github.io/posts/2023-06-23-agent/
+  - title: "Lil'Log: Harness Engineering for Self-Improvement"
+    url: https://lilianweng.github.io/posts/2026-07-04-harness/
 datasets: [humaneval, hotpotqa, swe-bench, swe-bench-pro, terminal-bench]
 steps:
   - paper: codex

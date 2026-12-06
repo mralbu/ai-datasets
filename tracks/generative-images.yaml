@@ -8,6 +8,13 @@ intro: >-
   matched GANs without an adversary; and moving diffusion into a compressed latent space made
   high-resolution text-to-image generation affordable.
 pwc: https://paperswithcode.co/tasks/image-generation
+links:
+  - title: "Lil'Log: What are Diffusion Models?"
+    url: https://lilianweng.github.io/posts/2021-07-11-diffusion-models/
+  - title: "Lil'Log: From Autoencoder to Beta-VAE"
+    url: https://lilianweng.github.io/posts/2018-08-12-vae/
+  - title: "Lil'Log: From GAN to WGAN"
+    url: https://lilianweng.github.io/posts/2017-08-20-gan/
 datasets: [mnist, cifar10, svhn, celeba, imagenet, coco]
 steps:
   - paper: vae
