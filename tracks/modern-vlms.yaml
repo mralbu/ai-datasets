@@ -11,6 +11,10 @@ pwc: https://paperswithcode.co/tasks/image-understanding
 links:
   - title: "Lil'Log: Generalized Visual Language Models"
     url: https://lilianweng.github.io/posts/2022-06-09-vlm/
+  - title: "Hugging Face: Vision Language Models Explained"
+    url: https://huggingface.co/blog/vlms
+  - title: "Hugging Face: Vision Language Models (Better, faster, stronger)"
+    url: https://huggingface.co/blog/vlms-2025
 datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
 steps:
   - paper: clip

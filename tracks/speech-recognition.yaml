@@ -7,6 +7,9 @@ intro: >-
   attention with convolution, self-supervised pretraining cut the need for transcripts to minutes,
   and weak supervision at web scale traded LibriSpeech records for robustness everywhere else.
 pwc: https://paperswithcode.co/tasks/automatic-speech-recognition
+links:
+  - title: "Distill: Sequence Modeling with CTC"
+    url: https://distill.pub/2017/ctc/
 datasets: [librispeech]
 steps:
   - paper: deep-speech-2

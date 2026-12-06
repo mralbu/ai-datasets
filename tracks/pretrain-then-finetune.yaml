@@ -11,6 +11,12 @@ links:
     url: https://lilianweng.github.io/posts/2018-06-24-attention/
   - title: "Lil'Log: Generalized Language Models"
     url: https://lilianweng.github.io/posts/2019-01-31-lm/
+  - title: "Jay Alammar: The Illustrated Transformer"
+    url: https://jalammar.github.io/illustrated-transformer/
+  - title: "Harvard NLP: The Annotated Transformer"
+    url: https://nlp.seas.harvard.edu/annotated-transformer/
+  - title: "Sebastian Ruder: NLP's ImageNet moment has arrived"
+    url: https://www.ruder.io/nlp-imagenet/
 datasets: [imdb, wmt14, snli, wikitext, squad, glue, superglue, c4, cnn-dailymail]
 steps:
   - paper: seq2seq

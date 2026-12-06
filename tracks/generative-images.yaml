@@ -15,6 +15,10 @@ links:
     url: https://lilianweng.github.io/posts/2018-08-12-vae/
   - title: "Lil'Log: From GAN to WGAN"
     url: https://lilianweng.github.io/posts/2017-08-20-gan/
+  - title: "Jay Alammar: The Illustrated Stable Diffusion"
+    url: https://jalammar.github.io/illustrated-stable-diffusion/
+  - title: "Sander Dieleman: Perspectives on diffusion"
+    url: https://sander.ai/2023/07/20/perspectives.html
 datasets: [mnist, cifar10, svhn, celeba, imagenet, coco]
 steps:
   - paper: vae

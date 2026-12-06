@@ -10,6 +10,8 @@ intro: >-
 links:
   - title: "Lil'Log: Contrastive Representation Learning"
     url: https://lilianweng.github.io/posts/2021-05-31-contrastive/
+  - title: "Meta AI: Self-supervised learning: The dark matter of intelligence"
+    url: https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/
 datasets: [pascal-voc, imagenet, coco, ade20k]
 steps:
   - paper: moco

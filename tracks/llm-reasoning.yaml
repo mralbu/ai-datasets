@@ -11,6 +11,8 @@ pwc: https://paperswithcode.co/tasks/reasoning
 links:
   - title: "Lil'Log: Why We Think"
     url: https://lilianweng.github.io/posts/2025-05-01-thinking/
+  - title: "Sebastian Raschka: Understanding Reasoning LLMs"
+    url: https://magazine.sebastianraschka.com/p/understanding-reasoning-llms
 datasets: [gsm8k, ai2-arc, math, mmlu-pro]
 steps:
   - paper: gpt-3

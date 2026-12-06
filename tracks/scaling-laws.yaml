@@ -10,6 +10,10 @@ pwc: https://paperswithcode.co/methods/scaling-laws
 links:
   - title: "Lil'Log: Scaling Laws, Carefully"
     url: https://lilianweng.github.io/posts/2026-06-24-scaling-laws/
+  - title: "Gwern: The Scaling Hypothesis"
+    url: https://gwern.net/scaling-hypothesis
+  - title: "Google DeepMind / JAX: How To Scale Your Model"
+    url: https://jax-ml.github.io/scaling-book/
 datasets: [cifar10, imagenet, wmt14, wikitext, c4, math]
 steps:
   - paper: hestness-2017

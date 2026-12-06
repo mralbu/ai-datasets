@@ -7,6 +7,9 @@ intro: >-
   tuned trees; then models pretrained on millions of synthetic tables learned to fit a new table in
   one forward pass, and now lead on small and mid-sized tables.
 pwc: https://paperswithcode.co/tasks/tabular-learning
+links:
+  - title: "Mindful Modeler: The state of Tabular Foundation Models (2026)"
+    url: https://mindfulmodeler.substack.com/p/the-state-of-tabular-foundation-models
 datasets: [tabular-benchmark, openml-cc18, tabarena]
 steps:
   - paper: xgboost

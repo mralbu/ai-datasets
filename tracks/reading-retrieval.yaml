@@ -11,6 +11,8 @@ pwc: https://paperswithcode.co/tasks/retrieval
 links:
   - title: "Lil'Log: How to Build an Open-Domain Question Answering System?"
     url: https://lilianweng.github.io/posts/2020-10-29-odqa/
+  - title: "Jay Alammar: The Illustrated Retrieval Transformer"
+    url: https://jalammar.github.io/illustrated-retrieval-transformer/
 datasets: [squad, cnn-dailymail, natural-questions, ms-marco]
 steps:
   - paper: bidaf

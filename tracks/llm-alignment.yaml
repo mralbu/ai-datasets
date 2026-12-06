@@ -14,6 +14,10 @@ links:
     url: https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/
   - title: "Lil'Log: Thinking about High-Quality Human Data"
     url: https://lilianweng.github.io/posts/2024-02-05-human-data-quality/
+  - title: "Nathan Lambert: RLHF Book"
+    url: https://rlhfbook.com/
+  - title: "Hugging Face: Illustrating Reinforcement Learning from Human Feedback (RLHF)"
+    url: https://huggingface.co/blog/rlhf
 datasets: [superglue, truthfulqa, hh-rlhf, imdb]
 steps:
   - paper: gpt-3

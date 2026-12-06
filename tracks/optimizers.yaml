@@ -6,6 +6,15 @@ intro: >-
   answer: adaptive methods gave each weight its own step size, momentum carried speed through flat
   directions, decoupled decay fixed adaptive regularization, learning-rate rules let batches grow, and
   matrix-aware updates finally treated layers as matrices rather than lists of numbers.
+links:
+  - title: "Sebastian Ruder: An overview of gradient descent optimization algorithms"
+    url: https://www.ruder.io/optimizing-gradient-descent/
+  - title: "Distill: Why Momentum Really Works"
+    url: https://distill.pub/2017/momentum/
+  - title: "Keller Jordan: Muon: An optimizer for hidden layers in neural networks"
+    url: https://kellerjordan.github.io/posts/muon/
+  - title: "Jeremy Bernstein: Deriving Muon"
+    url: https://jeremybernste.in/writing/deriving-muon
 datasets: [mnist, cifar10, imagenet, coco, mmlu, gsm8k, humaneval]
 steps:
   - paper: adagrad

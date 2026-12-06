@@ -12,6 +12,8 @@ links:
     url: https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/
   - title: "Lil'Log: How to Train Really Large Models on Many GPUs?"
     url: https://lilianweng.github.io/posts/2021-09-25-train-large/
+  - title: "Google DeepMind / JAX: How To Scale Your Model"
+    url: https://jax-ml.github.io/scaling-book/
 datasets: [wmt14, wikitext, cnn-dailymail, superglue, hellaswag, mmlu, gsm8k, humaneval]
 steps:
   - paper: transformer

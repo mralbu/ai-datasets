@@ -6,6 +6,9 @@ intro: >-
   trained badly. Each step here removed one obstacle: signals that faded at the wrong initial scale,
   too little data and compute, overfitting, learning rates tuned by hand, activations whose
   scale drifted in training, and finally depth itself.
+links:
+  - title: "Karpathy: A Recipe for Training Neural Networks"
+    url: https://karpathy.github.io/2019/04/25/recipe/
 datasets: [mnist, cifar10, imagenet]
 steps:
   - paper: backprop
