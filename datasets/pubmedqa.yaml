@@ -40,3 +40,4 @@ source: { hf: qiaojin/PubMedQA, config: pqa_labeled, split: train, n: 12, seed: 
 display: { kind: qa, question: question, input: context, answer: long_answer, verdict: final_decision, answer_label: Show answer }
 download:
   config: pqa_labeled
+  include: "pqa_labeled/*"

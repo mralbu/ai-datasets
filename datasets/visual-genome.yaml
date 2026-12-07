@@ -50,5 +50,4 @@ source:
   drop: [url, coco_id, flickr_id]
 display: { kind: scene_graph, image: image, objects: objects, relationships: relationships, regions: region_phrases, qa: vqa }
 download:
-  hf: ranjaykrishna/visual_genome
-  note: "The samples come from a Parquet copy (ljnlonoljpiljm/visual_genome) with images, objects, relationships, regions and Q&A in one table; the official repository uses a loading script."
+  note: "Parquet copy (ljnlonoljpiljm/visual_genome) with images, objects, relationships, regions and Q&A in one table; the original ranjaykrishna/visual_genome repo only contains a legacy loading script."

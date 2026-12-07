@@ -34,8 +34,7 @@ landmark_papers:
   - { title: "Massively Multilingual Speech (MMS)", year: 2023, url: "https://arxiv.org/abs/2305.13516" }
 source: { hf: fixie-ai/common_voice_17_0, config: en, split: test, n: 10, seed: 42, drop: [continuation, path] }
 download:
-  hf: mozilla-foundation/common_voice_17_0
   config: en
-  gated: true
-  note: "The official mozilla-foundation/common_voice_17_0 repo is gated and uses a loading script; samples here come from the Parquet mirror fixie-ai/common_voice_17_0 (English test split)."
+  include: "en/*"
+  note: "Mozilla moved Common Voice off Hugging Face to Mozilla Data Collective in October 2025. These snippets use the Parquet mirror fixie-ai/common_voice_17_0 (English)."
 display: { kind: audio, audio: audio, text: sentence, label: accent }

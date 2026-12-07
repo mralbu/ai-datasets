@@ -45,3 +45,4 @@ source:
   n: 9
   seed: 4
 display: { kind: retrieval, query: query, passages: passages, url: url, answers: answers, type: query_type }
+download: { include: "v2.1/*" }

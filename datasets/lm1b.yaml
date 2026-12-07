@@ -37,5 +37,8 @@ landmark_papers:
 source: { hf: dvruette/lm1b, config: default, split: test, n: 16, seed: 42, min_length: { text: 40 } }
 download:
   hf: billion-word-benchmark/lm1b
-  note: "The official billion-word-benchmark/lm1b repo uses a loading script; samples here come from the Parquet copy dvruette/lm1b."
+  config: plain_text
+  revision: refs/convert/parquet
+  parquet: true
+  note: "The official billion-word-benchmark/lm1b repo uses a loading script, so the snippets use the Hub's Parquet conversion; samples here come from the Parquet copy dvruette/lm1b."
 display: { kind: text, text: text }

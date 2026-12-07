@@ -44,4 +44,5 @@ source:
 display: { kind: series, value: target, time: timestamp, title: id, tags: [cat_id, store_id] }
 download:
   config: m5
+  include: "m5/*"
   note: "The Chronos copy: one row per item-store series, with its ids. The calendar and price files are on Kaggle."

@@ -36,4 +36,7 @@ landmark_papers:
   - { title: "Deep Visual-Semantic Alignments for Generating Image Descriptions", year: 2015, url: "https://arxiv.org/abs/1412.2306" }
   - { title: "Learning Transferable Visual Models From Natural Language Supervision (CLIP)", year: 2021, url: "https://arxiv.org/abs/2103.00020" }
 source: { hf: nlphuji/flickr30k, config: TEST, split: test, n: 12, seed: 32 }
+download:
+  revision: refs/convert/parquet
+  note: "This copy uses a loading script, so the snippets use the Hub's Parquet conversion."
 display: { kind: annotated, image: image, captions: caption, thumb: 220 }

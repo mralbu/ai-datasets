@@ -39,4 +39,5 @@ source:
 display: { kind: series, value: consumption_kW, time: timestamp, title: id, unit: kW }
 download:
   config: electricity_15min
+  include: "electricity_15min/*"
   note: "The Chronos copy: one row per client, 2012–2014 (a full row is about 105,000 readings). The hourly 321-client version is the monash_electricity_hourly config; the original file, with 2011, is on UCI."

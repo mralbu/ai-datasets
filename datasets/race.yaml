@@ -34,3 +34,4 @@ landmark_papers:
   - { title: "RoBERTa: A Robustly Optimized BERT Pretraining Approach", year: 2019, url: "https://arxiv.org/abs/1907.11692" }
 source: { hf: ehovy/race, config: all, split: test, n: 10, seed: 42 }
 display: { kind: mcq, context: article, question: question, choices: options, answer: answer }
+download: { include: "all/*" }

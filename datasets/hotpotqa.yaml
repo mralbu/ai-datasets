@@ -43,3 +43,4 @@ source: { hf: hotpotqa/hotpot_qa, config: distractor, split: validation, n: 8, s
 display: { kind: multihop, question: question, answer: answer, context: context, supporting: supporting_facts, tags: [type, level] }
 download:
   config: distractor
+  include: "distractor/*"

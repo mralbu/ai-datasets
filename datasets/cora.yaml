@@ -43,7 +43,8 @@ source:
     min_subgraph_nodes: 12
     max_subgraph_nodes: 32
 download:
-  note: Community Hugging Face mirror (gcaillaut/cora) with nodes and edges configs. Most GNN code loads Cora via PyTorch Geometric (`Planetoid(root, name="Cora")`).
+  revision: refs/convert/parquet
+  note: Community Hugging Face mirror (gcaillaut/cora) with nodes and edges configs (via the Hub's Parquet conversion). Most GNN code loads Cora via PyTorch Geometric (`Planetoid(root, name="Cora")`).
 display:
   kind: graph
   variant: ego

@@ -43,5 +43,6 @@ source: { hf: cjlovering/natural-questions-short, config: default, split: valida
 display: { kind: extractive, context: contexts, question: questions, answers: answers, title: name }
 download:
   hf: google-research-datasets/natural_questions
+  include: "default/*"
   parquet: true
   note: "The full dataset includes each Wikipedia page as HTML and tokens (about 40 GB). The samples come from cjlovering/natural-questions-short, which keeps the answer paragraph and span; the open-domain version is google-research-datasets/nq_open."

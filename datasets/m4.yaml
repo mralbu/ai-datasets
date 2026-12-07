@@ -52,4 +52,5 @@ source:
   trim: end
 display: { kind: series, value: target, time: timestamp, title: id, tags: [category] }
 download:
+  include: "m4_*/*"
   note: "The Chronos collection of forecasting datasets, one config per M4 frequency. The official CSVs, split into train and test, are in the M4 repository."
