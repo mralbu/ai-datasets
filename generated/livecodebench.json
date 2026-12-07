@@ -1,0 +1,334 @@
+{
+ "features": [
+  {
+   "name": "question_title",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "question_content",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "question_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "contest_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "test_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  },
+  {
+   "name": "contest_date",
+   "type": {
+    "_type": "Value",
+    "dtype": "timestamp[ns]"
+   }
+  },
+  {
+   "name": "starter_code",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "function_name",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "difficulty",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "test",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:52+00:00",
+ "id": "livecodebench",
+ "num_rows_total": 442,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "question_title",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "question_content",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "question_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "contest_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "test_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "contest_date",
+     "type": {
+      "_type": "Value",
+      "dtype": "timestamp[ns]"
+     }
+    },
+    {
+     "name": "starter_code",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "function_name",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "difficulty",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "test",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 442,
+   "split": "test"
+  }
+ ],
+ "revision": "6f3ac40bbecf81eba15899139d279b077f2816fd",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-07-30T00:00:00",
+    "contest_id": "weekly-contest-356",
+    "difficulty": "medium",
+    "function_name": "minimumString",
+    "question_content": "Given three strings a, b, and c, your task is to find a string that has the minimum length and contains all three strings as substrings.\nIf there are multiple such strings, return the lexicographically smallest one.\nReturn a string denoting the answer to the problem.\nNotes\n\nA string a is lexicographically smaller than a string b (of the same length) if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\nA substring is a contiguous sequence of characters within a string.\n\n \n",
+    "question_id": "2877",
+    "question_title": "shortest-string-that-contains-three-strings",
+    "starter_code": "def minimumString(self, a: str, b: str, c: str) -> str:\n    pass",
+    "test": "[{\"input\": \"\\\"ab\\\"\\n\\\"ba\\\"\\n\\\"aba\\\"\", \"output\": \"\\\"aba\\\"\", \"testtype\": \"functional\"}]",
+    "test_id": 1
+   },
+   "row_idx": 116,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-10-08T00:00:00",
+    "contest_id": "weekly-contest-366",
+    "difficulty": "easy",
+    "function_name": "differenceOfSums",
+    "question_content": "You are given positive integers n and m.\nDefine two integers, num1 and num2, as follows:\n\nnum1: The sum of all integers in the range [1, n] that are not divisible by m.\nnum2: The sum of all integers in the range [1, n] that are divisible by m.\n\nReturn the integer num1 - num2.\n \n",
+    "question_id": "3172",
+    "question_title": "divisible-and-non-divisible-sums-difference",
+    "starter_code": "def differenceOfSums(self, n: int, m: int) -> int:\n    pass",
+    "test": "[{\"input\": \"5\\n1\", \"output\": \"-15\", \"testtype\": \"functional\"}]",
+    "test_id": 2
+   },
+   "row_idx": 266,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-08-20T00:00:00",
+    "contest_id": "weekly-contest-359",
+    "difficulty": "easy",
+    "function_name": "isAcronym",
+    "question_content": "Given an array of strings words and a string s, determine if s is an acronym of words.\nThe string s is considered an acronym of words if it can be formed by concatenating the first character of each string in words in order. For example, \"ab\" can be formed from [\"apple\", \"banana\"], but it can't be formed from [\"bear\", \"aardvark\"].\nReturn true if s is an acronym of words, and false otherwise. \n \n",
+    "question_id": "2977",
+    "question_title": "check-if-a-string-is-an-acronym-of-words",
+    "starter_code": "def isAcronym(self, words: List[str], s: str) -> bool:\n    pass",
+    "test": "[{\"input\": \"[\\\"never\\\", \\\"gonna\\\", \\\"give\\\", \\\"up\\\", \\\"on\\\", \\\"you\\\"]\\n\\\"ngguoy\\\"\", \"output\": \"true\", \"testtype\": \"functional\"}]",
+    "test_id": 2
+   },
+   "row_idx": 175,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-07-02T00:00:00",
+    "contest_id": "weekly-contest-352",
+    "difficulty": "medium",
+    "function_name": "findPrimePairs",
+    "question_content": "You are given an integer n. We say that two integers x and y form a prime number pair if:\n\n1 <= x <= y <= n\nx + y == n\nx and y are prime numbers\n\nReturn the 2D sorted list of prime number pairs [x_i, y_i]. The list should be sorted in increasing order of x_i. If there are no prime number pairs at all, return an empty array.\nNote: A prime number is a natural number greater than 1 with only two factors, itself and 1.\n \n",
+    "question_id": "2873",
+    "question_title": "prime-pairs-with-target-sum",
+    "starter_code": "def findPrimePairs(self, n: int) -> List[List[int]]:\n    pass",
+    "test": "[{\"input\": \"2\", \"output\": \"[]\", \"testtype\": \"functional\"}]",
+    "test_id": 1
+   },
+   "row_idx": 112,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-12-09T00:00:00",
+    "contest_id": "weekly-contest-375",
+    "difficulty": "hard",
+    "function_name": "numberOfGoodPartitions",
+    "question_content": "You are given a 0-indexed array nums consisting of positive integers.\nA partition of an array into one or more contiguous subarrays is called good if no two subarrays contain the same number.\nReturn the total number of good partitions of nums.\nSince the answer may be large, return it modulo 10^9 + 7.\n \n",
+    "question_id": "3212",
+    "question_title": "count-the-number-of-good-partitions",
+    "starter_code": "def numberOfGoodPartitions(self, nums: List[int]) -> int:\n    pass",
+    "test": "[{\"input\": \"[1, 1, 1, 1]\", \"output\": \"1\", \"testtype\": \"functional\"}]",
+    "test_id": 1
+   },
+   "row_idx": 318,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-12-09T00:00:00",
+    "contest_id": "biweekly-contest-119",
+    "difficulty": "medium",
+    "function_name": "maxSubarrayLength",
+    "question_content": "You are given an integer array nums and an integer k.\nThe frequency of an element x is the number of times it occurs in an array.\nAn array is called good if the frequency of each element in this array is less than or equal to k.\nReturn the length of the longest good subarray of nums.\nA subarray is a contiguous non-empty sequence of elements within an array.\n \n",
+    "question_id": "3225",
+    "question_title": "length-of-longest-subarray-with-at-most-k-frequency",
+    "starter_code": "def maxSubarrayLength(self, nums: List[int], k: int) -> int:\n    pass",
+    "test": "[{\"input\": \"[5, 5, 5, 5, 5, 5, 5]\\n4\", \"output\": \"4\", \"testtype\": \"functional\"}]",
+    "test_id": 2
+   },
+   "row_idx": 335,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-10-29T00:00:00",
+    "contest_id": "weekly-contest-369",
+    "difficulty": "medium",
+    "function_name": "minSum",
+    "question_content": "You are given two arrays nums1 and nums2 consisting of positive integers.\nYou have to replace all the 0's in both arrays with strictly positive integers such that the sum of elements of both arrays becomes equal.\nReturn the minimum equal sum you can obtain, or -1 if it is impossible.\n \n",
+    "question_id": "3171",
+    "question_title": "minimum-equal-sum-of-two-arrays-after-replacing-zeros",
+    "starter_code": "def minSum(self, nums1: List[int], nums2: List[int]) -> int:\n    pass",
+    "test": "[{\"input\": \"[3, 2, 0, 1, 0]\\n[6, 5, 0]\", \"output\": \"12\", \"testtype\": \"functional\"}]",
+    "test_id": 0
+   },
+   "row_idx": 262,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-06-18T00:00:00",
+    "contest_id": "weekly-contest-350",
+    "difficulty": "easy",
+    "function_name": "distanceTraveled",
+    "question_content": "A truck has two fuel tanks. You are given two integers, mainTank representing the fuel present in the main tank in liters and additionalTank representing the fuel present in the additional tank in liters.\nThe truck has a mileage of 10 km per liter. Whenever 5 liters of fuel get used up in the main tank, if the additional tank has at least 1 liters of fuel, 1 liters of fuel will be transferred from the additional tank to the main tank.\nReturn the maximum distance which can be traveled.\nNote: Injection from the additional tank is not continuous. It happens suddenly and immediately for every 5 liters consumed.\n \n",
+    "question_id": "2857",
+    "question_title": "total-distance-traveled",
+    "starter_code": "def distanceTraveled(self, mainTank: int, additionalTank: int) -> int:\n    pass",
+    "test": "[{\"input\": \"5\\n10\", \"output\": \"60\", \"testtype\": \"functional\"}]",
+    "test_id": 0
+   },
+   "row_idx": 95,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-12-16T00:00:00",
+    "contest_id": "weekly-contest-376",
+    "difficulty": "medium",
+    "function_name": "minimumCost",
+    "question_content": "You are given a 0-indexed integer array nums having length n.\nYou are allowed to perform a special move any number of times (including zero) on nums. In one special move you perform the following steps in order:\n\nChoose an index i in the range [0, n - 1], and a positive integer x.\nAdd |nums[i] - x| to the total cost.\nChange the value of nums[i] to x.\n\nA palindromic number is a positive integer that remains the same when its digits are reversed. For example, 121, 2552 and 65756 are palindromic numbers whereas 24, 46, 235 are not palindromic numbers.\nAn array is considered equalindromic if all the elements in the array are equal to an integer y, where y is a palindromic number less than 10^9.\nReturn an integer denoting the minimum possible total cost to make nums equalindromic by performing any number of special moves.\n \n",
+    "question_id": "3229",
+    "question_title": "minimum-cost-to-make-array-equalindromic",
+    "starter_code": "def minimumCost(self, nums: List[int]) -> int:\n    pass",
+    "test": "[{\"input\": \"[1, 2, 3, 4, 5]\", \"output\": \"6\", \"testtype\": \"functional\"}]",
+    "test_id": 0
+   },
+   "row_idx": 343,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "contest_date": "2023-07-02T00:00:00",
+    "contest_id": "weekly-contest-352",
+    "difficulty": "hard",
+    "function_name": "sumImbalanceNumbers",
+    "question_content": "The imbalance number of a 0-indexed integer array arr of length n is defined as the number of indices in sarr = sorted(arr) such that:\n\n0 <= i < n - 1, and\nsarr[i+1] - sarr[i] > 1\n\nHere, sorted(arr) is the function that returns the sorted version of arr.\nGiven a 0-indexed integer array nums, return the sum of imbalance numbers of all its subarrays.\nA subarray is a contiguous non-empty sequence of elements within an array.\n \n",
+    "question_id": "2849",
+    "question_title": "sum-of-imbalance-numbers-of-all-subarrays",
+    "starter_code": "def sumImbalanceNumbers(self, nums: List[int]) -> int:\n    pass",
+    "test": "[{\"input\": \"[1, 3, 3, 3, 5]\", \"output\": \"8\", \"testtype\": \"functional\"}]",
+    "test_id": 1
+   },
+   "row_idx": 84,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "livecodebench/test_generation",
+  "split": "test"
+ }
+}

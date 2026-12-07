@@ -1,0 +1,180 @@
+{
+ "features": [
+  {
+   "name": "image",
+   "type": {
+    "_type": "Image"
+   }
+  },
+  {
+   "name": "caption",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:05:01+00:00",
+ "id": "pixmo-cap",
+ "num_rows_total": 707647,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "image",
+     "type": {
+      "_type": "Image"
+     }
+    },
+    {
+     "name": "caption",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 707647,
+   "split": "train"
+  }
+ ],
+ "revision": "3e42775eea79dd4874c41379230c7f871b10218e",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "caption": "A close-up photograph captures a serene outdoor scene. A fair-skinned hand, prominently featuring its index finger extended forward, is centered in the image. Resting delicately atop the index finger is a yellow and black bee, showcasing its intricate details, including two long antennae. The hand’s fingerprints are discernible, adding a touch of human texture to the image. In the background, patches of green grass intermingle with areas of brown, silver, and grey, hinting at a perhaps transitioning season or mixed terrain. The overall composition is rectangular, emphasizing the simple yet captivating interaction between nature and human touch.",
+    "image": {
+     "height": 1000,
+     "src": "samples/pixmo-cap/335278-image.jpg",
+     "width": 750
+    }
+   },
+   "row_idx": 335278,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This photograph captures a vibrant city skyline from an elevated vantage point, likely the perspective from another skyscraper. The image looks down upon an array of buildings, most standing at least ten stories tall. Dominating the key area in the right half of the photograph is a cluster of six towering skyscrapers with exteriors ranging from sleek, shiny black metal and glass to reddish brick. The sky above is a gradient, transitioning from bright blue at the top to white near the horizon. To the upper left of the image, there is a visible contrail from a passing airplane as well as some light, wispy clouds. In the lower section of the photograph, streets with cars and tree-lined sidewalks weave through the shorter buildings. Noteworthy among these structures is a prominent cube-shaped, reflective silver building located in the lower right corner. Additionally, two construction cranes can be seen in the distance on the left side of the horizon, adding to the dynamic and evolving nature of the city's landscape.",
+    "image": {
+     "height": 3736,
+     "src": "samples/pixmo-cap/470867-image.jpg",
+     "width": 5764
+    }
+   },
+   "row_idx": 470867,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This image consists of a series of three interconnected photos showcasing different aspects of an urban environment. The largest photo on the left provides an aerial view of a bustling metropolitan area, characterized by numerous white, blue, and black skyscrapers. A teal-colored river runs through the center, dotted with a boat and crossed by a bridge. Patches of grass and greenery can also be spotted amidst the built-up area. A thin, white curved line separates this image from the two photos on the right.\n\nThe upper right photo captures a city intersection featuring a bike lane, partially green with white stripes and yellow markings at the far end. A bicyclist rides along the bike lane, flanked by three gray cars lined up on the right side of the intersection. \n\nThe bottom right photo depicts the interior of a subway station. A metallic silver subway train, accented with red lights, is stopped as a man wearing a green shirt, black hat, and brown backpack boards one of the cars. These three photos collectively offer a dynamic and detailed portrait of urban life.",
+    "image": {
+     "height": 674,
+     "src": "samples/pixmo-cap/335337-image.jpg",
+     "width": 1024
+    }
+   },
+   "row_idx": 335337,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This is a color photograph featuring a detailed 3D carved sculpture, primarily composed of a metallic or steel material that exhibits a subtle beige sheen in some areas, though the overall color palette remains monochromatic with predominant shades of grey and black. The background of the image is almost entirely black, with some blurry, lighter grey shadows adding depth to the scene.\n\nAt the center of the photograph is a meticulously carved, round, greyish object that appears to resemble an intricate beetle. Its body has a smooth, almost helmet-like dome on top. To the left-hand side, two roundish platforms extend outward, with a tongue-like structure protruding between them. The front of the beetle features two rounded legs with teeth-like edges, which do not converge in the middle. Additional smaller legs are discernible on the right side of its body.\n\nDelicate lines are etched across the top of the beetle's body, contributing to the high level of detail in the sculpture. It rests on a round, diagonally tilted platform, supported by a stand emerging from beneath both the left and right sides, giving the impression that the entire piece is carved from a single block of metal or steel.",
+    "image": {
+     "height": 576,
+     "src": "samples/pixmo-cap/335274-image.jpg",
+     "width": 1024
+    }
+   },
+   "row_idx": 335274,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This image portrays a front-facing view of a cartoon character, resembling a lizard or a dragon. The character is set against a dynamic background filled with various shades of blue and gray circles. On the left side, these circles range from dark blue to light blue and gray, creating a gradient effect. Towards the top right, the circles transition into darker blue hues, eventually leading into a pinpoint black area at the corner of the image. The bottom right corner is predominantly shaded, featuring more circular details in dark and medium blue tones.\n\nThe dragon's face, which appears to be somewhat outlined, is the focal point of the image. Glowing white eyes pierce through the composition, giving the creature an eerie, mystical aura. Additionally, a portion of the snout, presumably the nose, also emits a glowing light. A faint outline suggests the presence of a closed mouth, completing the enigmatic depiction of this dragon-like figure.",
+    "image": {
+     "height": 431,
+     "src": "samples/pixmo-cap/470919-image.jpg",
+     "width": 640
+    }
+   },
+   "row_idx": 470919,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "In this cinematic image, a captivating female figure emerges as the centerpiece against a blurred backdrop that hints at an enigmatic setting. The background, though indistinct, reveals elements of a room with a window slightly off-center, emitting a soft, glowing light. On the right side, an off-white wall, possibly part of an ajar door, further adds to the muted ambiance.\n\nThe woman stands on the left, leaned against a pristine white door frame. She has long, slightly curly brown hair cascading past her shoulders, partially obscuring her right eye. Her dark eyes and full pink lips create a striking visage. Draped in a men's white button-up shirt, casually worn with the sleeves rolled up just below her elbows, she exudes a relaxed yet evocative presence. The shirt appears slightly wrinkled, hinting at prior wear. With a poised, deliberate motion, her hands are positioned towards the upper buttons, seemingly in the midst of unbuttoning the shirt, having already undone the top two buttons and now focusing on the third. This image, rich in detail and emotion, captures a moment of intimate anticipation within a narrative context.",
+    "image": {
+     "height": 2048,
+     "src": "samples/pixmo-cap/470936-image.jpg",
+     "width": 1369
+    }
+   },
+   "row_idx": 470936,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This photograph captures an aged, grungy schoolhouse-style clock mounted on a white wall inside a room. The clock is circular with an additional pendulum bottom, reminiscent of a sword with straight lines culminating in a triangular point and a small window for the pendulum. The clock's face, originally white, is now very dirty and features black numbers and hands indicating the time is 9:25. \n\nIn the lower left corner of the image, there is a partially opened window with a black frame, allowing a glimpse of a light sky with some sun, patches of blue, and green trees outside. Also noticeable along the upper left edge of the wall is a large, unlit fluorescent light. Below the clock, a worn, yellowish piece of wood about a foot wide leans against the white wall, further accentuating the room's overall old and neglected appearance.",
+    "image": {
+     "height": 480,
+     "src": "samples/pixmo-cap/470863-image.jpg",
+     "width": 640
+    }
+   },
+   "row_idx": 470863,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This is a detailed flyer for an upcoming live music festival. The background is white, and prominently in the upper left corner, there is an image of a wooden guitar, partially visible and featuring shades of light and dark green. Written in green, it says \"Live Music\" beside the guitar. Adjacent to this, there's a dark circle containing a white capital \"G.\" The text reads \"Live music continues with the following artists:\" followed by an exclamation point. Presented in a large, easy-to-read green font, the schedule lists the performances: \"March 7: Mitch and Alan,\" \"March 14: Sully and Sisson,\" \"March 21: Mark Galloway,\" and \"March 28: Chris Sullivan.\" Each date and artist name is underlined, ensuring the event details are clear and visually organized.",
+    "image": {
+     "height": 1214,
+     "src": "samples/pixmo-cap/335257-image.jpg",
+     "width": 1600
+    }
+   },
+   "row_idx": 335257,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "A silver grill rack, featuring crisscrossed lines forming square patterns, is positioned atop a dark black or gray tray. Between the rack and the tray, a layer of silver tinfoil is visible. Resting on the grill rack are numerous small, yellow-brown cylindrical items, likely either taquitos or egg rolls, which appear to have been toasted in the oven. Each piece is approximately two inches long and about the diameter of a nickel. On the right side of the grill rack, a pair of silver tongs is leaning against the cooking setup. In front of the arrangement, there is a semi-transparent white plastic pitcher or measuring cup containing a yellow liquid. All of these items are placed on a white Formica countertop with gray streaks. There are additional objects on the counter, including a clear container with a handle, which is situated on a dark brown surface, though their details are not entirely visible.",
+    "image": {
+     "height": 1936,
+     "src": "samples/pixmo-cap/470944-image.jpg",
+     "width": 2592
+    }
+   },
+   "row_idx": 470944,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "caption": "This photograph captures a meticulously maintained garden showcasing vertically-oriented shrubs surrounded by neatly trimmed short grass. Among the shrubs, there are also ornamental low-growing perennial plants, creating a varied yet harmonious landscape. The garden features strategically pruned small trees, contributing to its semi-open layout. Between each plant, there are patches of well-mowed grass, adding to the garden's tidy appearance.\n\nOn the right edge of the image, there is a dense hedge composed of shrubs and trees, forming a natural boundary. The central part of the garden is more open, featuring expansive grass areas with minimal floral presence, primarily highlighting the greenery of the trees and shrubs.\n\nIn the background, the photograph reveals a vibrant blue sky dotted with fluffy clouds, and further off in the distance, a large mountain can be seen, slightly hazy in the center of the frame. The surrounding landscape appears lush and green, with an abundance of trees and slightly rolling fields, enhancing the serene and picturesque quality of the scene.",
+    "image": {
+     "height": 768,
+     "src": "samples/pixmo-cap/335246-image.jpg",
+     "width": 1024
+    }
+   },
+   "row_idx": 335246,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "anthracite-org/pixmo-cap-images",
+  "split": "train"
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "features": [
+  {
+   "name": "client_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "audio",
+   "type": {
+    "_type": "Audio",
+    "sampling_rate": 48000
+   }
+  },
+  {
+   "name": "sentence",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "up_votes",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  },
+  {
+   "name": "down_votes",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  },
+  {
+   "name": "age",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "gender",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "accent",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "locale",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "segment",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "variant",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:49+00:00",
+ "id": "common-voice",
+ "num_rows_total": 16393,
+ "parts": [
+  {
+   "config": "en",
+   "features": [
+    {
+     "name": "client_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "audio",
+     "type": {
+      "_type": "Audio",
+      "sampling_rate": 48000
+     }
+    },
+    {
+     "name": "sentence",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "up_votes",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "down_votes",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "age",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "gender",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "accent",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "locale",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "segment",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "variant",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 16393,
+   "split": "test"
+  }
+ ],
+ "revision": "34f78a43893414e7b6e271ba94c1d5e05f18b239",
+ "rows": [
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/5273-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "e37d69f27fabc4eb71095e71dc9ca29737a9f4c777404f947a45b7adadaa1f383ac18804ac5867886545fde1c8271e16c62be7022e36484fe2078d3409877ea7",
+    "down_votes": 0,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "Twelve of the Greenlanders returned to West camp.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 5273,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "twenties",
+    "audio": {
+     "src": "samples/common-voice/10041-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "5e98b4c19cda306c82c4cd09f28d0f207ec72d761e0e5eb1c72bb7bd7600b3194b74f24e6a3bd05b0a654f0d2a5e68de0ff6608941f0ac0034c2f6a83821cae5",
+    "down_votes": 0,
+    "gender": "male_masculine",
+    "locale": "en",
+    "segment": "",
+    "sentence": "The executive producer across the series was bill Locke.",
+    "up_votes": 3,
+    "variant": ""
+   },
+   "row_idx": 10041,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "twenties",
+    "audio": {
+     "src": "samples/common-voice/5332-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "e5d9ab4330ef4f22235ef674269d51c0c06c7ddfbca9ef039eb4ad86a8be2b9088e4c8ed8890aa28a691211fc4b41726a248044c40a53b5dbf004d5dd370b239",
+    "down_votes": 0,
+    "gender": "female_feminine",
+    "locale": "en",
+    "segment": "",
+    "sentence": "Each student is trained to develop confidence and teamwork skills.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 5332,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/5269-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "e35326f08b970c950888073321030042819b9f5c2d1d3f2138ad87b3b557c5b15fc8c1238ba38c5c8315a2b9bc8f515a32783ff41e9817aead1dfa48bb2a9216",
+    "down_votes": 0,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "It is owned by Wegener.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 5269,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/10093-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "5f9110397c71aaccc30618377e1ba00cb88cfa4a721cafb36a65e187f3c453ceff0fb883d6c28a2472651bc9552c115ebb76a5eff3e748e7940917699885852a",
+    "down_votes": 1,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "Compiling the Linux kernel can be time consuming.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 10093,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/10110-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "5fe7e25e6549cf60dc33a695678d1cdab60dbfc36fcb55e216b6bc9becc2d9bc43b726d680eb33ff17002680681b8cd5f485b7c97235f459b8b5e716977dd2f5",
+    "down_votes": 0,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "The old runway near to Mountbatten road is now called old airport road.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 10110,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/10037-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "5e79846e91dd0f4529e91d3610b1c1cbe035eddc53c816d7c5dc7023ed91aeb1c9c6f29d6b71182b3fa814d0ecfb7258e8d71a1d7b90fa5a380b611b579bd509",
+    "down_votes": 1,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "The game was played between Zona Norte and Zona sur.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 10037,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "Chinese English,British English",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/5252-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "e286f71daf7a52e6b6917c2b759016379aacd38988aba8d76ed3fff1b59fa281fa3c4f3aebe81aefe9845008ef576ee8c977de5ae7c99bfc237f3960b282b17a",
+    "down_votes": 0,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "Their divorce also led to a back and forth feud between Armstrong and Homme.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 5252,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/10118-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "600d97474e2dcab0e7e658283199bca36c4debaa8390e5e9f2cc7486f58955eb63fea4ac700a6d82d200b6907b00f04bdba201c5b5eb7ff6a88b8f58567de3dc",
+    "down_votes": 0,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "It is also absent from Mediterranean Islands.",
+    "up_votes": 2,
+    "variant": ""
+   },
+   "row_idx": 10118,
+   "truncated": []
+  },
+  {
+   "config": "en",
+   "row": {
+    "accent": "",
+    "age": "",
+    "audio": {
+     "src": "samples/common-voice/5241-audio.wav",
+     "type": "audio/wav"
+    },
+    "client_id": "e1cfc974c712fe0775de9445730ce481003154d818640d7358a64f1a8d244b3a8e9fbb41460b4e742db7bed0632190bbb79ae83cdb1840e16f208baeabfbb7f8",
+    "down_votes": 2,
+    "gender": "",
+    "locale": "en",
+    "segment": "",
+    "sentence": "We didn ’ t really involve him in the game.",
+    "up_votes": 3,
+    "variant": ""
+   },
+   "row_idx": 5241,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "en",
+  "hf": "fixie-ai/common_voice_17_0",
+  "split": "test"
+ }
+}

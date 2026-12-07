@@ -1,0 +1,644 @@
+{
+ "features": [
+  {
+   "name": "img",
+   "type": {
+    "_type": "Image"
+   }
+  },
+  {
+   "name": "fine_label",
+   "type": {
+    "_type": "ClassLabel",
+    "names": [
+     "apple",
+     "aquarium_fish",
+     "baby",
+     "bear",
+     "beaver",
+     "bed",
+     "bee",
+     "beetle",
+     "bicycle",
+     "bottle",
+     "bowl",
+     "boy",
+     "bridge",
+     "bus",
+     "butterfly",
+     "camel",
+     "can",
+     "castle",
+     "caterpillar",
+     "cattle",
+     "chair",
+     "chimpanzee",
+     "clock",
+     "cloud",
+     "cockroach",
+     "couch",
+     "cra",
+     "crocodile",
+     "cup",
+     "dinosaur",
+     "dolphin",
+     "elephant",
+     "flatfish",
+     "forest",
+     "fox",
+     "girl",
+     "hamster",
+     "house",
+     "kangaroo",
+     "keyboard",
+     "lamp",
+     "lawn_mower",
+     "leopard",
+     "lion",
+     "lizard",
+     "lobster",
+     "man",
+     "maple_tree",
+     "motorcycle",
+     "mountain",
+     "mouse",
+     "mushroom",
+     "oak_tree",
+     "orange",
+     "orchid",
+     "otter",
+     "palm_tree",
+     "pear",
+     "pickup_truck",
+     "pine_tree",
+     "plain",
+     "plate",
+     "poppy",
+     "porcupine",
+     "possum",
+     "rabbit",
+     "raccoon",
+     "ray",
+     "road",
+     "rocket",
+     "rose",
+     "sea",
+     "seal",
+     "shark",
+     "shrew",
+     "skunk",
+     "skyscraper",
+     "snail",
+     "snake",
+     "spider",
+     "squirrel",
+     "streetcar",
+     "sunflower",
+     "sweet_pepper",
+     "table",
+     "tank",
+     "telephone",
+     "television",
+     "tiger",
+     "tractor",
+     "train",
+     "trout",
+     "tulip",
+     "turtle",
+     "wardrobe",
+     "whale",
+     "willow_tree",
+     "wolf",
+     "woman",
+     "worm"
+    ]
+   }
+  },
+  {
+   "name": "coarse_label",
+   "type": {
+    "_type": "ClassLabel",
+    "names": [
+     "aquatic_mammals",
+     "fish",
+     "flowers",
+     "food_containers",
+     "fruit_and_vegetables",
+     "household_electrical_devices",
+     "household_furniture",
+     "insects",
+     "large_carnivores",
+     "large_man-made_outdoor_things",
+     "large_natural_outdoor_scenes",
+     "large_omnivores_and_herbivores",
+     "medium_mammals",
+     "non-insect_invertebrates",
+     "people",
+     "reptiles",
+     "small_mammals",
+     "trees",
+     "vehicles_1",
+     "vehicles_2"
+    ]
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:44+00:00",
+ "id": "cifar100",
+ "num_rows_total": 10000,
+ "parts": [
+  {
+   "config": "cifar100",
+   "features": [
+    {
+     "name": "img",
+     "type": {
+      "_type": "Image"
+     }
+    },
+    {
+     "name": "fine_label",
+     "type": {
+      "_type": "ClassLabel",
+      "names": [
+       "apple",
+       "aquarium_fish",
+       "baby",
+       "bear",
+       "beaver",
+       "bed",
+       "bee",
+       "beetle",
+       "bicycle",
+       "bottle",
+       "bowl",
+       "boy",
+       "bridge",
+       "bus",
+       "butterfly",
+       "camel",
+       "can",
+       "castle",
+       "caterpillar",
+       "cattle",
+       "chair",
+       "chimpanzee",
+       "clock",
+       "cloud",
+       "cockroach",
+       "couch",
+       "cra",
+       "crocodile",
+       "cup",
+       "dinosaur",
+       "dolphin",
+       "elephant",
+       "flatfish",
+       "forest",
+       "fox",
+       "girl",
+       "hamster",
+       "house",
+       "kangaroo",
+       "keyboard",
+       "lamp",
+       "lawn_mower",
+       "leopard",
+       "lion",
+       "lizard",
+       "lobster",
+       "man",
+       "maple_tree",
+       "motorcycle",
+       "mountain",
+       "mouse",
+       "mushroom",
+       "oak_tree",
+       "orange",
+       "orchid",
+       "otter",
+       "palm_tree",
+       "pear",
+       "pickup_truck",
+       "pine_tree",
+       "plain",
+       "plate",
+       "poppy",
+       "porcupine",
+       "possum",
+       "rabbit",
+       "raccoon",
+       "ray",
+       "road",
+       "rocket",
+       "rose",
+       "sea",
+       "seal",
+       "shark",
+       "shrew",
+       "skunk",
+       "skyscraper",
+       "snail",
+       "snake",
+       "spider",
+       "squirrel",
+       "streetcar",
+       "sunflower",
+       "sweet_pepper",
+       "table",
+       "tank",
+       "telephone",
+       "television",
+       "tiger",
+       "tractor",
+       "train",
+       "trout",
+       "tulip",
+       "turtle",
+       "wardrobe",
+       "whale",
+       "willow_tree",
+       "wolf",
+       "woman",
+       "worm"
+      ]
+     }
+    },
+    {
+     "name": "coarse_label",
+     "type": {
+      "_type": "ClassLabel",
+      "names": [
+       "aquatic_mammals",
+       "fish",
+       "flowers",
+       "food_containers",
+       "fruit_and_vegetables",
+       "household_electrical_devices",
+       "household_furniture",
+       "insects",
+       "large_carnivores",
+       "large_man-made_outdoor_things",
+       "large_natural_outdoor_scenes",
+       "large_omnivores_and_herbivores",
+       "medium_mammals",
+       "non-insect_invertebrates",
+       "people",
+       "reptiles",
+       "small_mammals",
+       "trees",
+       "vehicles_1",
+       "vehicles_2"
+      ]
+     }
+    }
+   ],
+   "num_rows_total": 10000,
+   "split": "test"
+  }
+ ],
+ "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5",
+ "rows": [
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 10,
+    "fine_label": 49,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6179-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6179,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 6,
+    "fine_label": 5,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7690-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7690,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 13,
+    "fine_label": 77,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7710-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7710,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 5,
+    "fine_label": 39,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6131-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6131,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 12,
+    "fine_label": 63,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6115-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6115,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 1,
+    "fine_label": 32,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6158-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6158,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 16,
+    "fine_label": 74,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7708-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7708,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 19,
+    "fine_label": 81,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2636-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2636,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 3,
+    "fine_label": 28,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6173-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6173,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 15,
+    "fine_label": 29,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2622-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2622,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 4,
+    "fine_label": 83,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7644-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7644,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 17,
+    "fine_label": 47,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2654-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2654,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 14,
+    "fine_label": 2,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2713-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2713,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 5,
+    "fine_label": 39,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2650-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2650,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 2,
+    "fine_label": 82,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7683-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7683,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 12,
+    "fine_label": 63,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7702-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7702,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 8,
+    "fine_label": 42,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2647-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2647,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 16,
+    "fine_label": 36,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2633-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2633,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 13,
+    "fine_label": 99,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6198-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6198,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 6,
+    "fine_label": 5,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7622-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7622,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 10,
+    "fine_label": 23,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6107-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6107,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 3,
+    "fine_label": 16,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/2632-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 2632,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 10,
+    "fine_label": 71,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/6108-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 6108,
+   "truncated": []
+  },
+  {
+   "config": "cifar100",
+   "row": {
+    "coarse_label": 1,
+    "fine_label": 67,
+    "img": {
+     "height": 32,
+     "src": "samples/cifar100/7696-img.jpg",
+     "width": 32
+    }
+   },
+   "row_idx": 7696,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "cifar100",
+  "hf": "uoft-cs/cifar100",
+  "split": "test"
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "features": [
+  {
+   "name": "example_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "article",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "answer",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "question",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "options",
+   "type": {
+    "_type": "List",
+    "feature": {
+     "_type": "Value",
+     "dtype": "string"
+    }
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:05:12+00:00",
+ "id": "race",
+ "num_rows_total": 4934,
+ "parts": [
+  {
+   "config": "all",
+   "features": [
+    {
+     "name": "example_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "article",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "answer",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "question",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "options",
+     "type": {
+      "_type": "List",
+      "feature": {
+       "_type": "Value",
+       "dtype": "string"
+      }
+     }
+    }
+   ],
+   "num_rows_total": 4934,
+   "split": "test"
+  }
+ ],
+ "revision": "2fec9fd81f1dc971569a9b729c43f2f0e6436637",
+ "rows": [
+  {
+   "config": "all",
+   "row": {
+    "answer": "B",
+    "article": "Lying within, the inner London Borough of Southwark, this hugely improved non-selective Secondary Academy School is looking to recruit   and appoint a talented Science Teacher in April 2016 or sooner.\nPOSITION:Science Teacher | KS3 --5| All Science specialists welcome\nDEPARTMENT:Popular & Ambitious Science Department\nLOCATION:Borough of Southwark -- Zone 2 -- Inner London\nPERSON:Qualified Science Teacher required -- experience in UK or overseas trained\nSTART DATE:April 2016 or sooner -- full time & permanent contract on offer\nSALARY:Inner London Pay Scale -- PS29,270 ~PS37,862 a year\nPERSON REQUIREMENT:\nAll applicants will need to be suitably skilled, trained and qualified to be considered for this Science Teacher position. Applicants should feel confident across Key Stage 3, 4 and 5, in addition to having a real desire to make a difference and provide pupils under their care with a first class education .\nSCHOOL & TRAVEL INFORMATION:\nThis is a typically diverse inner city school, suitable for a broad range of pupils aged 11 to 18 years old. The school has made huge steps and progressed from a satisfactory to a good school. Results are constantly improving, thanks to the staff in place, who are responsible for creating and delivering a broad curriculum. The school site is a short walk away from the nearest underground and rail stations, positioned within inner London, Zone 2. Those living in South and Central London are perfectly positioned for this position.\nIf you are a hardworking Science Teacher, hoping to become part of an improving Inner London Secondary, get in touch today. Please apply and submit your up-to-date CV using the form . One of the Clarus Education Team will be in touch within 48 hours if shortlisted  .",
+    "example_id": "high13460.txt",
+    "options": [
+     "Being trained in England.",
+     "Experience in UK.",
+     "Diploma of Higher Education.",
+     "Being qualified for all grades."
+    ],
+    "question": "What is a must for the recruited teacher?"
+   },
+   "row_idx": 487,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "B",
+    "article": "I still remember my first day at school in London and I was half-excited and half-frightened. On my way to school I wondered what sort of questions the other boys would ask me and practiced all the answers: \"I am nine years old. I was born here but I haven't lived here since I was two. I was living in Farley. It's about thirty miles away. I came back to London two months ago.\" I also wondered if it was the custom for boys to fight strangers like me, but I was tall for my age. I hoped they would decide not to risk it.\nNo one took any notice of me before school. I stood in the center of the playground, expecting someone to say \"hello\", but no one spoke to me. When a teacher called my name and told me where my classroom was, one or two boys looked at me but that was all.\nMy teacher was called Mr. Jones. There were 42 boys in the class, so _ , either, until the first lesson of the afternoon. Mr. Jones was very fond of Charles Dickens and he had decided to read aloud to us from David Copperfield, but first he asked several boys if they knew Dickens' birthplace, but no one guessed right. A boy called Brian, the biggest in the class, said: \"Timbuktu\", and Mr. Jones went red in the face. Then he asked me. I said: \"Portsmouth\", and everyone stared at me because Mr. Jones said I was right. This didn't make me very popular, of course.\n\"He thinks he's clever,\" I heard Brian say.\nAfter that, we went out to the playground to play football. I was in Brian's team, and he obviously had Dickens in mind because he told me to go in goal. No one ever wanted to be the goalkeeper.\n\"He's big enough and useless enough.\" Brian said when someone asked him why he had chosen me.\nI suppose Mr. Jones, who served as the judge, remembered Dickens, too, because when the game was nearly over, Brian pushed one of the players on the other team, and he gave them a penalty  . As the boy kicked the ball to my right, I threw myself down instinctively   and saved it. All my team crowded round me. My bare knees were injured and bleeding. Brian took out a handkerchief and offered it to me.\n\"Do you want to join my gang  ?\" he said.\nAt the end of the day, I was no longer a stranger.",
+    "example_id": "high874.txt",
+    "options": [
+     "boys were usually unfriendly to new students",
+     "the writer was not greeted as he expected",
+     "Brian praised the writer for his cleverness",
+     "the writer was glad to be a goalkeeper"
+    ],
+    "question": "We can learn from the passage that  _  ."
+   },
+   "row_idx": 3132,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "D",
+    "article": "WILD WEATHERMAN\nName: Sam Champion\nHot job: TV Weatherman\nWhere: ABC-TV, New York City\nWhen you were a child, did you plan to forecast wind, rain, and snow on TV?\nI wanted to be a foreign journalist. I took courses in weather science at Eastern Kentucky University, but I majored in broadcasting news.\nHow did you finally become a weatherman?\nMy first job in the early 1980s was at the local TV station in Paducah, Kentucky. I did everything from turning on the lights in the morning to writing and delivering morning news. I put together weather forecasts, and became interested in them.\nBack then, how did you forecast weather?\nIndependent companies collected computer information that showed, for example, how a single weather system might split into snow or snow mixed with rain. The information was often opposite and the job of a weatherman was to study the information and make the best educated guess about the storm.\nHas weather forecasting changed much with new technology?\nAdvanced computers, satellites, and Doppler radar (sound waves used to track storms) have made forecasting more exact. But we still know very little about how weather is shaped. So far, we just have theories.\nAny advice for children who'd like to become weather scientists?\nTo me, weather is the most exciting field in the world. There are still so many more questions about weather than answers. After all, if we can't foresee floods or hurricanes, how safe a society are we? Weather forecasting is wide open for scientists who love to solve puzzling problems. The next generation of meteorologists (weather scientists) will unlock many of Earth's weather secrets. So get a general knowledge of Earth science, and study meteorology in college.\nThanks, Sam.",
+    "example_id": "high15955.txt",
+    "options": [
+     "has made weather report more exact than ever",
+     "is still not perfect",
+     "hasn't changed much in the last 50 years",
+     "both A and B"
+    ],
+    "question": "Present weather forecasting technology   _   ."
+   },
+   "row_idx": 491,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "C",
+    "article": "I recently turned fifty, which is young for a tree, midlife for an elephant, and ancient for a sportsman. Fifty is a nice number for the states in the US or for a national speed limit but it is not a number that I was prepared to have hung on me. Fifty is supposed to be my father's age, but now I am stuck with this number and everything it means.\nA few days ago, a friend tried to cheer me up by saying, \" Fifty is what forty used to be.\" He had made an inspirational point, Am I over the hill?People keep telling me that the hill has been moved, and I keep telling them that he high-jump bar has dropped from the six feet I once easily cleared to the four feet that is impossible for me now.\n\" Your are not getting older, you are getting better.\" says Dr. Joyce Brothers. This, however, is the kind of doctor who inspires a second opinion.\nAnd so. as I approach the day when I cannot even jump over the tennis net. I am moves to share some thoughts on aging with you. I am moved to show how aging feels to me physically and mentally. Getting older. of course, is obviously a better change than the one that brings you eulogies . In fact, a poet named Robert Browning considered it the best change of all:\nGrow old along with me!\nThe best is yet to me.\nWhether or not Browning was right, most of my first fifty years have been golden ones, so I will settle for what is ahead being as good as what has gone by. I find myself moving toward what is ahead with a curious blend   of both fighting and accepting my aging, hoping that the philosopher   was right when he said.\" Old is always fifteen years from now.\"",
+    "example_id": "high16165.txt",
+    "options": [
+     "the old should led a simple life",
+     "the old should face the fact of aging",
+     "the old should take more exercise",
+     "the old should fill themselves with curiosity"
+    ],
+    "question": "We can infer from the passage that"
+   },
+   "row_idx": 484,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "A",
+    "article": "Elena Kagan has reached a lifelong goal:becoming a Justice on the United States Supreme Court.The U.S. Senate confirmed Kagan on Thursday by a vote of 6337.She replaces Justice John Paul Stevens,who retired in June.\nKagan will take a sacred oath  to uphold the Constitution of the United States on Saturday at a swearingin ceremony.The new Justice will bring the number of women sitting on the nation's highest court to three.Kagan joins Justices Ruth Bader Ginsburg and Sonia Sotomayor--all three New Yorkers.\nKagan is the fourth woman in history to sit on the Supreme Court.Justice Sandra Day O'Connor was the first female Justice.She was appointed by President Ronald Reagan and served from 1981 to 2006.\nKagan,who is 50 years old,is the second Justice appointed by President Barack Obama.(He appointed Justice Sotomayor in 2009.) Obama told reporters on Thursday that Kagan will make an \"outstanding Justice who understands that her rulings affect people.\" He also noted that the addition of another woman to the Supreme Court marks a sign of progress for the country.Obama and Kagan will celebrate her confirmation with a ceremony at the White House today.\nKagan has spent most of her adult life working with the law.She served in President Clinton's administration as a legal adviser,was the head of Harvard Law School,and until her confirmation Thursday,was the U.S. Solicitor General--one of the most powerful lawyers in the federal government.Kagan was born in New York City.She grew up in an apartment on the Upper West side of Manhattan,the strongwilled,independent middle sister sandwiched between two brothers.\nKagan's mother was a public school teacher who taught fifth and sixth grades.Her father was a lawyer.\nThe new Justice once wore a judge's robe in a picture for her highschool yearbook.Now she'll be wearing real ones as she and the other eight Justices decide some of the most important legal cases.",
+    "example_id": "high6188.txt",
+    "options": [
+     "To take the place of an old Justice,a Justice was elected by the Senate.",
+     "There will be four women working in the United States Supreme Court.",
+     "Kagan will take a sacred oath before taking part in the election.",
+     "No one but a New Yorker can be a Justice of the Supreme Court."
+    ],
+    "question": "Which of the following is TRUE according to the text?"
+   },
+   "row_idx": 550,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "A",
+    "article": "When I was 18, I had a motorbike accident that put me in a coma for three months. The doctors said there was little chance of my coming out of it, but my identical twin, Marcus, didn't believe them and carried on talking to me. My first words when I came to myself were, \"Hello, Marcus. \"Even though I had no memory of my own name, or that the woman crying at my bedside was my mother, I knew Marcus immediately; it was like a genetic memory. just felt close to him.\nAs weeks went by, I still could remember nothing before the accident. Marcus was the only person I could relate to.\nI had to relearn everything, and Marcus helped me. Because of my twin I wasn't scared of having lost my memory; I believed everything he said. He became my memory, telling me about my school, friends, previous girlfriends and holidays, showing me family photographs, and telling me how perfect I was.\nWith his encouragement I slowly recovered and tried to become the person everyone around me loved. Then years later, when my memories flooded back, I learned that I was anything but perfect--I was troublesome, selfish, and now very angry with Marcus for having lied to me.\nBut finally I understood. Out of love, Marcus had chosen not to tell me about my dark side. He wanted me to have a fresh start--and in fact I had one. Thanks to him, I was able to get married and have kids. I'm 46 now, and feel as if I'm in the third stage of my life. I know all there is to know, and wouldn't want it any other way.",
+    "example_id": "high15413.txt",
+    "options": [
+     "My Twin Rewrote My Childhood",
+     "An Accident Destroyed My Life",
+     "Family Will Always Be with You",
+     "Friends Share Everything"
+    ],
+    "question": "Which of the following would be the best title for the text?"
+   },
+   "row_idx": 3107,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "D",
+    "article": "In the last 500 years nothing about people--not their clothes, ideas, or languages has changed as much as what they eat. Chocolate   drink was first made from the seeds of the cacao   tree by South American Indians. The Spanish introduced it to the rest of the world during the 1500s. And although it was very expensive, it quickly became popular, In London, shops where chocolate drinks were served became important places. Some still exist today. The potato is also from the New World. Around 1600, the Spanish brought it from Peru to Europe, where it soon was widely grown. Ireland became so dependent   on it that thousands of Irish people starved   when the crop failed during the years of 1845--1846, and thousands more were forced to go to live in America.\nThere are many other foods that have traveled from South America to the Old World. But some others went in the opposite direction. Brazil is now the world's largest grower of coffee, and coffee is an important crop in other South American countries. But it is native to Ethiopia. It was first made into a drink by Arabs during the 1400s. According to an Arabic story, coffee was discovered when a goat keeper named Lakdi noticed that his goats were eating red fruits on a coffee tree. He tried one and experienced the \"wide-awake  \" feeling that one third of the world's population now starts the day with.",
+    "example_id": "high21191.txt",
+    "options": [
+     "Clothes.",
+     "Ideas.",
+     "Languages.",
+     "Foods."
+    ],
+    "question": "According to the passage, which of the following changed more than others?"
+   },
+   "row_idx": 3124,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "D",
+    "article": "High school announcements\nDo you have a high school announcement to make? Are you hosting a high school sports event or tournament? Are you looking for a coach? Let us know, and we'll share it with \"Tribune\" readers.\nAugust 21---- Sacred Heart is looking for two assistant baseball coaches immediately. Practices and games are held after school at 3:30 pm. Some experience in playing or coaching is preferred. If interested, e-mail Ron Schwartz at ramsad1@aol.com.\nAugust 7 ----- Loyola Academy will host its 12th Rambler Baseball Winter Workshop for students in fourth through eighth grades on Aug. 26. the early registration  fee is $70 and registration at the door is $85. contact  Loyola coach Bill San Hamel at 847-920-2523 to register early.\nJuly 17 ----- St. Patrick will host a Youth Holiday Baseball Camp for boys in grades three through eight Aug. 26 through Aug. 28 from 6:30 pm to 9 pm in St. Pat's gym. The registration fee is $90. for more information, visit www. stpatrick.orgor contact Coach Kusinski at (773) 282-8844 ext. 242 or dkusinski@stpatrick.org.\nJune 12 ----- The Marist Girls' basketball team is looking for a game for the new season. The team can play all levels. If interested, please contact Mary Pat Connolly at (773) 881-5318, or e-mail\nconnolly.marypat@marist.net.\nJune 1 ----- Bartlett is hosing a high school football camp June 13-30 and July 11-28 from 8-11 am. The registration fee is $180. to register go to www.athletic2000.com/bartlett. Contact coach Tom Meaney with questions at 630-372-4700 ext. 8105.\nMay 27 ----Hinsdale is hosting youth wrestling camps June 20-23 and June 27-30. There is no minimum age required. Even wrestlers in kindergarten are eligible to participate. The cost of registration is $80 per person. Contact head wrestling coach Jason Hayes at 815-762-1568 or e-mail jhayes@hinsdale86.org for more information.",
+    "example_id": "high8075.txt",
+    "options": [
+     "Ron Schwartz",
+     "Mary Pat Connolly",
+     "Kusinski",
+     "Bill San Hamel"
+    ],
+    "question": "If a fourth-grade girl wants to learn baseball, she may contact  _  ."
+   },
+   "row_idx": 459,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "A",
+    "article": "One warm September night, Mira had come down to the beach to enjoy the night air. She closed her eyes and listened to the waves. Suddenly, she could hear another sound, so she opened her eyes and looked down at the sand. It was moving! All of a sudden she could see a tiny head coming out. Then a turtle  appeared! One by one they struggled out of their underground nests. Mira looked in surprise at the baby turtles.\nMira knew the turtles should head towards the waves and swim away, so she was puzzled when they began to pull themselves towards the dunes . Suddenly, she remembered something her grandmother had told her.\n\"Sea turtles bury their eggs on the beach every year in April and in September. Those baby turtles hatch  and head back down to the sea. But some of them never make it. Sometimes they die going across the dunes, trying to find those bright lights on the houses. Every day there are more houses being built on the dunes. That means more and more lights to confuse the sea turtles.\"\nMira looked out across the dunes at her house. Mira saw her mother and father, sitting on the porch . She could see them because her house had two bright lights that lit up the porch.\nMira began to run to her house and shouted, \"The turtles are hatching! We have to help the turtles!\" With these words, Mira ran into the house and turned off the bright porch lights.\nIn a rush she was off running down the dunes with her whole family following her. They reached the beach just in time to see the tiny turtles slipping silently into the waves. Mira watched as the last turtle entered the water. As the turtle swam away, it looked back at Mira. In the moonlight, Mira thought she saw it smile.",
+    "example_id": "high144.txt",
+    "options": [
+     "On a beach at night",
+     "In a house near the dunes.",
+     "On a front porch in the evening.",
+     "In the shallow water of the ocean."
+    ],
+    "question": "Where did the story happen?"
+   },
+   "row_idx": 3051,
+   "truncated": []
+  },
+  {
+   "config": "all",
+   "row": {
+    "answer": "B",
+    "article": "Schoolgirls have been wearing such short skirts at Paget High School in Branston that they've been ordered to wear trousers instead. All skirts will be banned from September. Tight-fitting trousers will also be forbidden and Muslim head-dresses will have to be \"school blue'' color.\nHead teacher Don Smith said, \"One of the big problems for us at the school has been the number of girls who have been wearing inappropriately short skirts. This has been an area of particular concern at a time when there has been a lot of material nationally about the sexualisation of young people.\"\nHe also said, \" It will be impractical to police the length of girls' skirts. A blanket ban will be easier for staff to put into practice. We did not want to arrive at a situation where we were telling girls their skirts could only be a certain number of centimeters above or below the knee. Pupils', parents' and other teachers' opinions were sought before the uniform rules were changed.,,\nThe new clothing policy has been explained in a letter sent to parents of the school's 1,000 pupils and will come into force after the summer holiday. Support will be given to parents unable to afford the new tie. The school also wants pupils to wear clip-on ties instead of traditional neckties.\nBut the new uniform rules have not been well received by everyone. One parent, whose teenage daughter attends the school, said, \"I completely agree some girls were wearing skirts that were too short. However, I think girls should be allowed to be feminine .Other schools manage to let girls wear skirts while making sure they are not inappropriately dressed. I don't see why Paget can't do the same.\"",
+    "example_id": "high132.txt",
+    "options": [
+     "Disagreeable.",
+     "Supportive.",
+     "Anxious.",
+     "Curious."
+    ],
+    "question": "What's the attitude of Mr. Smith towards the new uniform rules?"
+   },
+   "row_idx": 3049,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "all",
+  "hf": "ehovy/race",
+  "split": "test"
+ }
+}

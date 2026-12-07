@@ -1,0 +1,368 @@
+{
+ "features": [
+  {
+   "name": "text",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "dump",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "url",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "file_path",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "language",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "language_score",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "token_count",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  },
+  {
+   "name": "score",
+   "type": {
+    "_type": "Value",
+    "dtype": "float64"
+   }
+  },
+  {
+   "name": "int_score",
+   "type": {
+    "_type": "Value",
+    "dtype": "int64"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:51+00:00",
+ "id": "fineweb-edu",
+ "num_rows_total": 9672101,
+ "parts": [
+  {
+   "config": "sample-10BT",
+   "features": [
+    {
+     "name": "text",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "dump",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "url",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "file_path",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "language",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "language_score",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "token_count",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    },
+    {
+     "name": "score",
+     "type": {
+      "_type": "Value",
+      "dtype": "float64"
+     }
+    },
+    {
+     "name": "int_score",
+     "type": {
+      "_type": "Value",
+      "dtype": "int64"
+     }
+    }
+   ],
+   "num_rows_total": 9672101,
+   "split": "train"
+  }
+ ],
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "rows": [
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886104565.76/warc/CC-MAIN-20170818043915-20170818063915-00235.warc.gz",
+    "id": "<urn:uuid:219f9839-02b6-4859-90d6-34c22dd9f256>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.95200514793396,
+    "score": 3.0625,
+    "text": "Sample Essay on Advantages and Disadvantages Nonrenewable Energy\nConsidering the advantages and disadvantages nonrenewable energy is very important. It enables individuals, corporations and governments to determine the best type of energy to use. Nonrenewable energy refers to energy that comes from sources that get depleted with time. These sources include oil, gas, and coal. Today, there are many governments, individuals and organizations that are using nonrenewable energy.\nOne of the advantages of nonrenewable energy is the fact that it is easily available in abundance. There are many sources of nonrenewable energy including coal, gas and oil. Experts say that if nonrenewable energy is channeled correctly, supplies will remain safe for use by the future generations.\nMost non-renewable energy sources such as petroleum products and oil, diesel fuel, gasoline, natural gas, propane, coal as well as uranium that are used in the production of nuclear energy are capable of producing energy in high amounts.\nThere are environmentalists who include plant life and trees in the category of nonrenewable energy because when these die they become fossil fuels that produce this energy. Currently, nonrenewable energy is affordable and widely available unlike renewable energy. Diesel and oil are still being used in powering vehicles. Many people consider them as cost-effective energies whose production is cost-effective.\nAnother advantage of nonrenewable energy is its market value. Suppliers of this energy make money while paying workers which helps in economic development. Despite struggling with practices of fair trade, some countries use nonrenewable energy as a tool for bargaining in the international forum and benefiting their people.\nNevertheless, nonrenewable energy has its disadvantages as well. Since nonrenewable energy comes from sources that can be depleted once the sources are exhausted they cannot be revitalized or replaced. Thus, at some point nonrenewable energy will no longer be available from a source.\nNonrenewable energy is also expensive. This is because it is generated in countries that have sources only. The fact that, once depleted nonrenewable energy cannot be replaced has also contributed to its high prices in the market. Countries have also fought over possession and control of sources of nonrenewable energy because it is available in certain countries only.\nAnother disadvantage of nonrenewable energy is the side effects that it has on the environment. Nonrenewable energy produces byproducts at the point of exploitation and where it is used. These byproducts including carbon dioxide contribute to climate change or global warming.\nApart from affecting the environment, byproducts of nonrenewable energy can also affect human beings.\nWe can write an essay on advantages and disadvantages nonrenewable energy for you\nAre you seeking help of an expert to write an essay on advantages and disadvantages nonrenewable energy? Do you need assistance of a competent essay writer to beat the set submission deadline? Then place an order for your essay with highly competent essay writers at Bestessayservices.com.\nWe are highly qualified and experienced essay writers and our goal is to offer you the best essay help. Order your essay on advantages and disadvantages nonrenewable energy at Bestessayservices.com now and we will deliver a fully-customized, highest quality essay on time.",
+    "token_count": 685,
+    "url": "http://www.bestessayservices.com/blog/sample-essay-on-advantages-and-disadvantages-nonrenewable-energy/"
+   },
+   "row_idx": 933929,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039749054.66/warc/CC-MAIN-20181121153320-20181121174841-00039.warc.gz",
+    "id": "<urn:uuid:2c1d419f-c89e-4ac7-8627-6d3c2c7546da>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9321279525756836,
+    "score": 2.6875,
+    "text": "Python is a well-known general-purpose programming language, that is designed for the development of various apps, for example CGI scripts plus web software. The reason that makes it preferred by computer programmers is that it provides very clear syntax plus it works with modules - bits of program code that include some subroutines and execute specific things. The usage of modules will save you a lot of time and effort owing to the fact that you are able to simply \"call\" a module inside your script, instead of writing all of the program code for the very same attribute. Python is employed for a number of applications for instance online games, content management systems, database control systems, RSS readers, text and data processors and numerous others. Any Python-based script could be included in a site that's created in another programming language.\nPython in Shared Hosting\nYou will be able to employ any web application or script created in Python whatever the shared hosting package that you pick, since the language is supported on all of our servers - we have the Apache mod_python module which will enable our system to interpret and run Python scripts without a problem. You'll be able to use pre-made scripts or write the program code yourself if you're experienced enough. Of course, you can also mix custom program code with ready-made modules and increase the capabilities of your websites, supplying extra functionality to the website visitors. As Python is a general-use scripting language, you have lots of possibilities in terms of what such a script can do, which means that you'll be able to provide a custom-made solution on your site - one that satisfies your individual requirements.",
+    "token_count": 332,
+    "url": "https://pclifeline.net/definitions/python/"
+   },
+   "row_idx": 5695935,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886105297.38/warc/CC-MAIN-20170819031734-20170819051734-00595.warc.gz",
+    "id": "<urn:uuid:a31e19ea-6617-4f34-8f08-7713e79d7e63>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9674152731895447,
+    "score": 3.453125,
+    "text": "Developing our sense of who we are starts as soon as we make social interactions, between family friends, co-workers, teachers, even acquaintances we meet on a daily basis. It’s through social interactions that we are shaped and can even define who we are or what we might think of ourselves. It could be something as simple as a guy telling you you’re beautiful or a woman telling you you’re strong, which you then begin to believe that’s how others view you, defining yourself as a result of these assumptions. This reflects Charles Horton Cooley’s looking-glass self theory. In this theory, Cooley argued that our identity is based on how we think others see us, even though no one really knows what others are thinking.\nWhen you’re a teenager in high school you try to conform to the norms of being popular; you by the fancy clothes from stores in the mall like Hollister, Aeropostle and Abercrombie so that you “fit” in. You’ve never particularly liked the clothes before or even had the ability to afford them, but you eventually buy them anyway or save up to buy them. In my case, I had to wait till Christmas to buy the popular fashions.\nBecause I wasn’t always wearing name brand clothing, I felt that my peers were always critiquing me and giving me dirty looks. By assuming that they were always thinking negative things about me I then became shy and acted negatively.\nCooley’s Theory of the Looking-Glass Self includes three main components:\n1.) Self reflection study – We imagine how we must appear to others\n2.) Self-awareness manipulation – We imagine the judgment of that appearance\n3.) Individuation manipulation – We develop our self through the judgments of others.\nWe rely on feedback from others to see what their thoughts on us are or how we’re viewed by them and then proceed to act like such to help guide us with further interactions. The most important interactions are with our significant others.\nThe Looking-Glass Self involves a series of steps that we all do subconsciously which affects us every day. With socialization comes up and downs. Through our social interaction we learn from our conversations and experiences with others, whether they are positive or negative. Deciding our own attitudes and feelings by watching how we react to situations is called the self- perception theory.\nOur self is shaped from our interactions with others and forms a unique combination distinct from everyone else. The self comprises who we are as individuals and our concepts of what’s considered good, desirable and proper, or our values that we hold onto.\nWe try, we fail and we try again. This is our guess and check strategy at life and with people. It’s through our interaction that we learn and grow, which provides us with greater self confidence for future interactions with others. We are who we are for various reasons: how others view us, how we view ourselves and where we came from. It’s because of these reasons that we are unique.",
+    "token_count": 641,
+    "url": "https://socl120.wordpress.com/category/significant-other/"
+   },
+   "row_idx": 933947,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039743105.25/warc/CC-MAIN-20181116152954-20181116174954-00371.warc.gz",
+    "id": "<urn:uuid:6831afea-0a3d-4dc8-a364-aa7ad77dc01a>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.8911084532737732,
+    "score": 2.859375,
+    "text": "FranAois Bovon and Christopher Matthews utilize manuscript evidence gathered within the last half-century to provide a new translation of the apocryphal Acts of Philip . Discovered by Bovon in 1974 at the Xenophontos monastery in Greece, the manuscript is widely known as one of the most unabridged copies of the Acts yet discovered. Bovon and Matthews' new translation incorporates this witness to the Greek text, which sheds new light on the history of earliest Christianity.\nFranAois Bovon is Frothingham Professor of the History of Religion at Harvard Divinity School. Christopher R. Matthews is Research Professor in the School of Theology and Ministry at Boston College and editor of New Testament Abstracts .\nIntroduction to the Acts of Philip Translation of the Acts of Philip Bibliography",
+    "token_count": 161,
+    "url": "https://www.whsmith.co.uk/products/the-acts-of-philip-a-new-translation/9781602586550"
+   },
+   "row_idx": 5695852,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039743353.54/warc/CC-MAIN-20181117102757-20181117124757-00332.warc.gz",
+    "id": "<urn:uuid:5b6455a6-11ce-43f8-9fec-a8c5e8ba6cfa>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9455116987228394,
+    "score": 2.578125,
+    "text": "Managing emergencies: lessons from aviation\nThere is no need to be surprised by an eye emergency – preparation and practice make all the difference.\nMany will remember the remarkable pictures and story of the US Airways passenger jet that lost all power and landed on the Hudson river, in the middle of New York, without loss of life or serious injuries. Although emergencies are rare in the day to day routine of modern air transport, the aviation industry still devotes a great deal of time and money to learning how to avoid accidents and emergencies, and also how to handle them when they happen.\nMuch has been written and said about the parallels and differences between aviation and medicine. Although an eye clinic is very different from an aircraft, there are things we can learn from the air transport industry’s approach to managing emergencies.\nAirlines and aircraft manufacturers devote considerable time and resources to planning for emergencies. As flying in a commercial aircraft is now the safest way to travel per passenger mile, aviation emergencies are increasingly rare. Despite this, preparedness for emergencies continues to be a priority for the industry. Although the ophthalmic emergencies discussed in this issue of the journal are all, individually, relatively uncommon, all eye workers will at some point encounter patients in need of emergency treatment. The outcomes for these patients – whether or not they regain their sight – will depend on the time and effort that eye health workers put in preparing for such emergencies.\nThe aviation industry’s culture of preparedness is based on crew resource management (CRM).1 In summary, CRM is an approach that requires the whole team to be prepared, not just the pilot. If an emergency occurs, every member of the crew has a role in dealing with it, and each member of the crew carries that responsibility. In the setting of an eye clinic, this means that management of an emergency is not just the job of the ophthalmologist, but of the whole team working together. For example, if a patient attends with a severe corneal ulcer, the clinic receptionist should recognise that this is a serious problem, and ensure that they are seen promptly. The eye nurse identifies that this is probably a bad corneal ulcer, and ensures that the equipment needed to take a specimen is ready and available. The pharmacist can start to prepare high potency eye drops so that treatment can be started as soon as the diagnosis is confirmed. The ophthalmologist listens to the input of the nurses and other eye clinic workers, so that she or he is ready to take the specimens and start the treatment.\nStandard operating procedures\nAviation also relies on having standard operating procedures in place. These are written guidelines and protocols that give details about what action should be taken in the event of an emergency. Although you may think you know how to manage acute glaucoma, having it written down, and accessible, minimises the risk of making a mistake or forgetting something. All eye clinics should have written protocols for eye emergencies. These should be written for the clinic, and give specific instructions, e.g., a list of the equipment needed to take a specimen from an infected corneal ulcer, or a description of how to prepare the correct dose of antibiotics for intravitreal injection. All eye clinic personnel should have access to the protocols at all times.\nPreparation and practice\nAir crews practise and simulate emergencies. Pilots have access to complex and expensive simulators that allow them to experience what it is like to fly an aircraft after an engine failure. When the real event occurs, their training and experience help them to make the correct decisions. In ophthalmology we don’t need complicated simulators to prepare for emergencies. Teams can practise preparing intravitreal antibiotics with a few syringes. The theatre team can prepare for the management of vitreous loss by keeping a vitreous cutter aside as a practice instrument and carrying out regular drills to ensure that all the theatre nurses know how to assemble and connect it.\nEveryone needs to devote time and energy to planning and preparing for emergencies. The training and preparation has to extend to the whole eye care team so that everyone understands their responsibilities, and, with the aid of standard guidelines, knows exactly what they need to do when confronted by a patient with an ophthalmic emergency.\n1 Crew resource management (CRM) online tutorial and resources www.crewresourcemanagement.net",
+    "token_count": 897,
+    "url": "https://www.cehjournal.org/article/managing-emergencies-lessons-from-aviation/"
+   },
+   "row_idx": 5695916,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039746205.96/warc/CC-MAIN-20181122101520-20181122123520-00532.warc.gz",
+    "id": "<urn:uuid:c7f108be-9177-4e18-a011-5743cee62251>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9455761313438416,
+    "score": 2.578125,
+    "text": "Discovering a block is basically done by solving a problem that is hard to solve, but easy to check (think a really hard sudoku). There are still a myriad of problems that fit this description but that are not used in cryptocurrency hashing.\nSo here's the thought. Why not use the proof-of-work calculations to solve a problem in machine learning? Many problems in machine learning are hard to solve but easy to check. One such problem is training a machine, e.g. a big neural network. Discovering a block would be mean producing a set of weights that allow the network to validate a test data set correctly. (I'm leaving out many practical details here, such as how to treat hashes.)\nAnother approach may be to treat the entire network of crypto miners as the machine itself, and use it e.g. to detect interesting instances, such as in SETI, though that example may be too esoteric.\n[Update 2014/07/29: I'll be pasting some remarks here that have appeared on other social networks in an effort to centralize ideas.]\nSpecific properties of the computations in typical proof-of-work:\n- Solution is hard to obtain but easy to verify;\n- Input data for the computation depends on the block / transaction data;\n- A small change in the input data triggers a big change in the solution.\n\"Block-finding is like winning the lottery and mining throughput is proportional to the number of tickets bought.\"\nSo how about formulating a problem that rewards intelligence instead of computational power, possibly maintaining some of the properties listed above?",
+    "token_count": 329,
+    "url": "http://squobble.blogspot.com/2014/03/machine-learning-and-cryptocurrencies.html"
+   },
+   "row_idx": 5695927,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886118195.43/warc/CC-MAIN-20170823094122-20170823114122-00715.warc.gz",
+    "id": "<urn:uuid:299c7225-a65e-498c-81f9-fc264266cecf>",
+    "int_score": 4,
+    "language": "en",
+    "language_score": 0.9436284899711609,
+    "score": 3.5625,
+    "text": "According to studies, researchers claim to have uncovered the basis of genetic variations vital to the formation of blood cells, which can have a significant impact on common human diseases.\nBlood measurements, including the number and volume of cells in the blood, are routinely used to diagnose a wide range of disorders, including anemia, infection and blood cell cancers.\nIn the new study involving 14,000 individuals, researchers from UK and Germany measured the hemoglobin concentration, the count and volume of red and white cells and the sticky cells that prevent bleeding - platelets.\nThey found 22 regions of the human genome implicated in the development of these blood cells, of which 15 were previously unknown.\n\"This unique collaboration has allowed us to discover novel genetic determinants of blood cell parameters, providing important insights into novel biological mechanisms underlying the formation of blood cells by the blood stem cells and their role in disease,\" Nature Genetics quoted Dr Nicole Soranzo, group leader at the Wellcome Trust Sanger Institute and co-lead of the HaemGen consortium as saying.\nThe researchers further compared the regions of human genome implicated in blood cell development with regions associated with risk of heart disease.\nThey found that one of the genetic variants associated with platelet counts causes an increased risk of heart disease.\nThe new variant was found in a region of the genome already known to influence the risk of hypertension, coeliac disease and diabetes in children and young adults, or so-called type 1 diabetes.\n\"Further characterization of the regions uncovered in this study has the potential to improve our understanding of how blood cell development is linked with human diseases, including blood cell cancers,\" said Soranzo.",
+    "token_count": 337,
+    "url": "http://www.medindia.net/news/Study-Links-Blood-Cell-Development-To-Human-Diseases-59351-1.htm"
+   },
+   "row_idx": 933940,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039741324.15/warc/CC-MAIN-20181113153141-20181113175141-00412.warc.gz",
+    "id": "<urn:uuid:1b6052a8-2805-4f42-9d57-b6a9274f1c36>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9341835379600525,
+    "score": 3.09375,
+    "text": "'Indigenous gardening is no longer a trend, it's becoming the norm,' says Joburg specialist horticulturist Andrew Hankey. 'It's now taking on a new shape in the form of wildlife gardening.'\nAndrew explains that the first step to attracting insects and birds is to provide as much natural food as possible throughout the year – 'that means a garden that provides nectar, fruit, insects and seeds.'\nEqually important is the creation of habitats to sustain wildlife. 'On the highveld, for instance, no garden should be without stalwarts such as the tree fuchsia, bladdernut or African dogwood. These trees produce masses of fruit for birds and create crucial habitats. Thorn trees are well known safe havens too whereas indigenous grasses and plants with fluffy seed heads provide nesting material,' he says.\nAndrew encourages gardeners not to cart organic material to the dump. 'Shrikes and robins love to scratch through dense leaf litter for food – without that habitat you won't have these birds in your garden. Also, we need to acknowledge our water scarcity. Established indigenous gardens need substantially less irrigation. We cannot afford the alternative, which is gardening with masses of clean drinking water.'\nTo attract an abundance of wildlife Andrew advocates planting with diversity in mind. 'Many commercial developments use monocultures, such as vast areas of agapanthus. While this is a strong landscaping principle it provides very little habitat support,' says Andrew. 'Planting 20 species in the same space has the potential to attract countless pollinators. It may look more fruit salady but it’s exactly what we need! Most importantly we’ve got to stop being so destructive and that means avoiding chemical sprays at all costs.'",
+    "token_count": 357,
+    "url": "https://www.houseandleisure.co.za/garden/wildlife-gardening/"
+   },
+   "row_idx": 5695910,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886104612.83/warc/CC-MAIN-20170818063421-20170818083421-00515.warc.gz",
+    "id": "<urn:uuid:2b5dad49-8b8b-4a98-9960-f676abadd803>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9841970205307007,
+    "score": 2.765625,
+    "text": "Madurodam is a miniature city located in Scheveningen, The Hague, in the Netherlands. It is a model of a Dutch town on a 1:25 scale, composed of typical Dutch buildings and landmarks, as are found at various locations in the country. This major Dutch tourist attraction was built in 1952 and has been visited by tens of millions of visitors ever since. The miniature city was named after George Maduro, a law student from Curaçao who fought the Nazi occupation forces as a member of the Dutch resistance and died at Dachau concentration camp in 1945. In 1946 Maduro was posthumously awarded the medal of Knight 4th-class of the Military Order of William, the highest and oldest military decoration in the Kingdom of the Netherlands, for the valor he had demonstrated in the Battle of the Netherlands against German troops. His parents donated the capital to start the Madurodam project. On July 2, 1952, the then teenaged princess Beatrix was appointed mayor of Madurodam, after which she was given a tour of her town. When Beatrix became queen of the Netherlands, she relinquished this function. Today, the mayor of Madurodam is elected by a youth municipal council consisting of 25 pupils from schools in the region. This park was the inspiration for Storybook Land, attraction which was opened in 1955. In addition, a visit to Madurodam inspired Fernando de Ercilla to start the project of Catalunya en Miniatura, one of the largest miniature parks in the world, which was opened in 1983 in Catalonia, Spain.",
+    "token_count": 315,
+    "url": "http://openbuildings.com/buildings/madurodam-profile-35385"
+   },
+   "row_idx": 933943,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886102757.45/warc/CC-MAIN-20170816231829-20170817011829-00036.warc.gz",
+    "id": "<urn:uuid:6b7a87ba-e1e8-40b6-b948-2f93badaaf87>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9781320095062256,
+    "score": 2.796875,
+    "text": "Monday, July 13, 2009\nFrom July 11, 2009 By Cathy Majtenyi Meru, Kenya Female genital cutting, or circumcision, is rampant in parts of Kenya. The procedure involves removing part or all of the external female genitalia and is typically performed on girls as a rite of passage into womanhood. Critics describe it as female genital mutilation, or FGM. In the town of Meru, Eastern province, the Catholic Church has come up with an alternative rite of passage for girls and young women. A group of grandmothers demonstrate how to serve food and which herbs to use to cure specific ailments. They are teaching the next generation the secrets of womanhood, like their mothers and grandmothers before them. These girls and young women in the Meru area of Kenya are going through traditional training of how to be a good wife, mother and woman, but with a difference: at the end of the process they have a graduation ceremony and receive a certificate rather than undergo a procedure in which part of their genitalia is removed. The modified traditional training, called the Alternative Rite of Passage, is a project of the Catholic Diocese of Meru and Catholic Relief Services. Coordinator Martin Koome says the project aims to eradicate the harmful practice of female circumcision while preserving local culture. \"Today is the graduation ceremony for the girls,\" he said. \"There will be songs and dance. The rhythm, the dance, the way it is done is like the way it was done in the past, but the messages have been changed to reflect what we would like the girls to learn currently.\" Girls and young women in several locations across the Meru Diocese spend one week away from their families in what is called \"seclusion.\" They are taught lessons on anatomy, human rights, the dangers of drug and alcohol abuse, HIV/AIDS transmission and infection, how to relate to their peers and parents, and other life skills. Marion Mworia is a retired banker who is one of the volunteer teachers in the Alternative Rite of Passage, which is usually held two or three times a year. \"And we teach them, the taboos which Mameru used to have, that they are told, when you are not circumcised, you cannot be married. When you are uncircumcised you cannot get pregnant. When you are uncircumcised, you are not a grown-up woman,\" she said. \"But we tell them these are just myths.\" Justa Mwenda, 16, wants to be a lawyer. She says the teaching given during the one-week seclusion has given her skills on how to express herself without fear and to stand up for human rights. She says she also learned a lot about the dangers of female circumcision. Justa Mwenda says the teaching given during the one-week seclusion has given her skills on how to express herself without fear and to stand up for human rights \"I will try my best to see that my children or our children are not circumcised,\" she said. \"I will even help those uneducated parents and tell them about these dangers of FCR so that my age mates or my friends will not be circumcised. I would like to have seminars, I will be organizing with others so that we can teach others how to behave, how to respect elder peoples, how to work hard so that we will be good children and parents in our future.\" Female circumcision is illegal in Kenya. In communities that continue the practice, school dropouts, marriages of girls as young as 12 years old and early childbirth can be consequences of female circumcision. Bernard Gituma is a member of the Meru Council of Elders, a body concerned with maintaining Meru culture. \"Most of our daughters who did not go through the circumcision, most of them have gone through schools and even to universities,\" he said. \"They are happily married. But those who went to the circumcision very early, they got married very young and their lives have not being improved.\" Justa Mwenda, her peers, and her family say the alternative rite of passage is a ticket to an empowered life.",
+    "token_count": 829,
+    "url": "http://fgcdailynews.blogspot.com/2009/07/catholic-church-in-kenya-promotes.html"
+   },
+   "row_idx": 934006,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2018-47",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2018-47/segments/1542039746847.97/warc/CC-MAIN-20181120231755-20181121013755-00492.warc.gz",
+    "id": "<urn:uuid:5e327f58-3c51-43c3-a0d4-628bb35927cb>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.8891409039497375,
+    "score": 2.53125,
+    "text": "By Eliot, Thomas Stearns; Mallarmé, Stéphane; Yosano, Akiko; Takeda, Noriko; Mallarmé, Mallarmé Stéphane; Eliot, Eliot Thomas Stearns.; Yosano, Akiko\nIn its overseas and cross-cultural evolution, the modernist stream introduced the main striking achievements within the poetry style. via their fragmented mode through semantic scrambling, the modernist poems search to include an indestructible harmony of language and artwork. for you to elucidate the importance of that «essential» shape in capitalistic occasions, A Flowering Word applies C. S. Peirce’s semiotic thought to the imperative works of 3 modern writers: Stéphane Mallarmé’s overdue sonnets, T. S. Eliot’s Four Quartets, and the japanese prefeminist poet, Yosano Akiko’s Tangled Hair.\nRead Online or Download A flowering word : the modernist expression in Stephane Mallarme, T.S. Eliot, and Yosano Akiko PDF\nSimilar gothic & romance books\nDevelopment on a revival of scholarly curiosity within the cultural results of early 19th-century periodicals, the essays during this assortment deal with periodical writing as intrinsically beneficial of realization no longer a trifling backdrop to the emergence of British Romanticism yet a website during which Romantic beliefs have been challenged, converted, and constructed.\nGreater than the other interval of British literature, Romanticism is strongly pointed out with a unmarried style. Romantic poetry has been essentially the most enduring, most sensible enjoyed, most generally learn and most often studied genres for 2 centuries and is still no much less so this present day. This spouse deals a accomplished evaluate and interpretation of the poetry of the interval in its literary and ancient contexts.\nImperfect Histories places \"imperfection\" on the center of a concept of old illustration. Ann Rigney exhibits how historic writing consists of facing intractable topics that face up to our efforts to grasp and to form them. those that write historical past, she says, have interaction in an ongoing fight to compare up what they locate suitable some time past with the knowledge and interpretive types at their disposal.\nThe interval in British poetry among the loss of life of Pope and the Lyrical Ballads (1798) is a wealthy one, but it has continually proved tricky to return to phrases with this 'Age of Transition'. This assortment increases the full query of this distinctively eighteenth-century romanticism and demonstrates that the poetry is daring and demanding in its personal correct.\n- Majestic indolence: English romantic poetry and the work of art\n- Dostoevsky's The Brothers Karamazov\n- The presence of Pessoa : English, American, and Southern African literary responses\n- Dante and Italy in British Romanticism (Nineteenth-Century Major Lives and Letters)\n- The Scots and Medieval Arthurian Legend (Arthurian Studies)\n- Historical dictionary of romanticism in literature\nAdditional resources for A flowering word : the modernist expression in Stephane Mallarme, T.S. Eliot, and Yosano Akiko\nThe only way to break the mechanism of the entire work, whose theme is everlasting production, is to be silent, though the echo remains. In a tendency toward aestheticism, the following poem adds delicate illumination to Yosano Akiko’s powerful world, indicating the multifarious fertility of her collection. The poet-speaker catches a flash of Japanese subtle beauty, called “Iki”: Slipping From these two feet of silk gauze Along my kimono sleeve, The firefly, swept away On the blue wind of evening.\nWith my heart throbbing I will offer you a night’s dream; May God not forsake The Wanderer in the field of passion Waved with the spring flames! 32 The Japanese Reformation of Poetic Language Lo, that girl of twenty springs; How beautiful, Her black hair streaming through her comb, In all the brightness Of her vanity season! The female speaker’s pride, which is evidently conveyed by the above example, does not exhaust nor reject the reader with its imposing egoism.\nIn some pieces a “schizophrenic” tendency can be seen (Itsumi 325), causing explosions between groups of terms for ecstatic blindness. The text’s “picturesque-ness” involves the superimposition of a Haiku work of 17 syllables on a Tanka piece, which intensifies the ambiguous density of the latter 31-syllable text. ” The doubled textualization is actualized by the poet’s keen eyesight to gather the visual imagery of her poem: eyesight that can be compared to sunlight, similarly to Milton’s “Lycidas” or T.\nA flowering word : the modernist expression in Stephane Mallarme, T.S. Eliot, and Yosano Akiko by Eliot, Thomas Stearns; Mallarmé, Stéphane; Yosano, Akiko; Takeda, Noriko; Mallarmé, Mallarmé Stéphane; Eliot, Eliot Thomas Stearns.; Yosano, Akiko",
+    "token_count": 1101,
+    "url": "http://shop.natuerlich-frische-kosmetik.de/library/a-flowering-word-the-modernist-expression-in-stephane-mallarme-t-s-eliot"
+   },
+   "row_idx": 5695895,
+   "truncated": []
+  },
+  {
+   "config": "sample-10BT",
+   "row": {
+    "dump": "CC-MAIN-2017-34",
+    "file_path": "s3://commoncrawl/crawl-data/CC-MAIN-2017-34/segments/1502886106754.4/warc/CC-MAIN-20170820131332-20170820151332-00635.warc.gz",
+    "id": "<urn:uuid:3f10a0f9-00fe-4ac3-bc2e-cb457a1878f4>",
+    "int_score": 3,
+    "language": "en",
+    "language_score": 0.9520642757415771,
+    "score": 3.453125,
+    "text": "Rising oil prices have spurred companies to turn to unconventional sources of crude oil previously viewed as too costly or destructive to consider. A case in point: the tar sands in Alberta, Canada. Located beneath the boreal forests that Cree, Dené and Metis First Nations call home, tar sands (also called ‘oil sands’) development has been dubbed the most destructive energy project in the world. To get a single barrel of tar sands crude from surface mining, the forest is chopped down, about four tons of earth is removed, several barrels of water are used and giant tailings ponds are left behind. Another method, in-situ-leach mining, requires burning large amounts of natural gas to heat subsurface deposits and allow them to be sucked to the surface, where further upgrading is required before the crude can be sent via pipeline to refineries where it is made into fuels like gasoline.\nThe land, water, animals and people in Alberta are already feeling the brunt of this epic proportioned energy project. The downstream Indigenous community of Ft. Chipewyan has unheard of rates of rare cancers. The fish are not safe to eat, and the land is littered with toxic ponds and craters. Honor the Earth will continue supporting Native communities that are working to fight off expansion of the most destructive energy project in the world.",
+    "token_count": 271,
+    "url": "http://www.honorearth.org/stop_the_tar_sands"
+   },
+   "row_idx": 933915,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "sample-10BT",
+  "hf": "HuggingFaceFW/fineweb-edu",
+  "split": "train"
+ }
+}

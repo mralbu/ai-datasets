@@ -15,6 +15,13 @@
    "fetched_at": "2026-11-07T22:45:30+00:00",
    "rows": 12
   },
+  "ag-news": {
+   "fingerprint": "5a08a51a3ae9cc4c",
+   "hf": "fancyzhx/ag_news",
+   "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+   "fetched_at": "2026-12-07T02:04:36+00:00",
+   "rows": 20
+  },
   "ai2-arc": {
    "fingerprint": "b5642bdca83aad20",
    "hf": "allenai/ai2_arc",
@@ -92,6 +99,13 @@
    "fetched_at": "2026-11-07T15:45:52+00:00",
    "rows": 60
   },
+  "cifar100": {
+   "fingerprint": "e65be252638c906e",
+   "hf": "uoft-cs/cifar100",
+   "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5",
+   "fetched_at": "2026-12-07T02:04:44+00:00",
+   "rows": 24
+  },
   "cityscapes": {
    "fingerprint": "bb41a0ebe5ba0c3c",
    "hf": "Antreas/Cityscapes",
@@ -112,6 +126,13 @@
    "revision": "7d5136d6952da2df12d99106e2cce2a65324617d",
    "fetched_at": "2026-11-07T15:46:00+00:00",
    "rows": 18
+  },
+  "common-voice": {
+   "fingerprint": "22101d7f2cf17732",
+   "hf": "fixie-ai/common_voice_17_0",
+   "revision": "34f78a43893414e7b6e271ba94c1d5e05f18b239",
+   "fetched_at": "2026-12-07T02:04:49+00:00",
+   "rows": 10
   },
   "docvqa": {
    "fingerprint": "3c4655d2d62489fb",
@@ -147,6 +168,13 @@
    "revision": "531be5e2ccc9dba0c201ad3ae567a4f3d16ecdd2",
    "fetched_at": "2026-11-07T21:34:13+00:00",
    "rows": 60
+  },
+  "fineweb-edu": {
+   "fingerprint": "ee602aa2443d17e5",
+   "hf": "HuggingFaceFW/fineweb-edu",
+   "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+   "fetched_at": "2026-12-07T02:04:51+00:00",
+   "rows": 12
   },
   "flickr30k": {
    "fingerprint": "0d182165f1468559",
@@ -253,12 +281,26 @@
    "fetched_at": "2026-11-07T15:47:49+00:00",
    "rows": 10
   },
+  "livecodebench": {
+   "fingerprint": "8d2833e7c91b65bc",
+   "hf": "livecodebench/test_generation",
+   "revision": "6f3ac40bbecf81eba15899139d279b077f2816fd",
+   "fetched_at": "2026-12-07T02:04:52+00:00",
+   "rows": 10
+  },
   "ljspeech": {
    "fingerprint": "e102a8e0fb79cfa4",
    "hf": "MikhailT/lj-speech",
    "revision": "f04bb20ddce4b1dbcfb95b10e5573121d871bf5f",
    "fetched_at": "2026-11-07T22:24:07+00:00",
    "rows": 8
+  },
+  "lm1b": {
+   "fingerprint": "5b712e5a7d5e34d9",
+   "hf": "dvruette/lm1b",
+   "revision": "a2e183a11fda6f8234b135f308b53ad41132fb38",
+   "fetched_at": "2026-12-07T02:04:53+00:00",
+   "rows": 16
   },
   "m4": {
    "fingerprint": "07005181feffcb1a",
@@ -351,6 +393,13 @@
    "fetched_at": "2026-12-02T04:59:20+00:00",
    "rows": 18
   },
+  "openwebtext": {
+   "fingerprint": "faf97e5b6b9e409a",
+   "hf": "Skylion007/openwebtext",
+   "revision": "79d93d786212f7344586290adb811d4ae6a1762c",
+   "fetched_at": "2026-12-07T02:04:55+00:00",
+   "rows": 12
+  },
   "palmer-penguins": {
    "fingerprint": "efd2e9e6e790d4f4",
    "hf": "SIH/palmer-penguins",
@@ -365,12 +414,40 @@
    "fetched_at": "2026-11-07T21:34:29+00:00",
    "rows": 18
   },
+  "pixmo-cap": {
+   "fingerprint": "5e4df9df871d46e9",
+   "hf": "anthracite-org/pixmo-cap-images",
+   "revision": "3e42775eea79dd4874c41379230c7f871b10218e",
+   "fetched_at": "2026-12-07T02:05:01+00:00",
+   "rows": 10
+  },
+  "places365": {
+   "fingerprint": "20ff0ddc3aff180f",
+   "hf": "ljnlonoljpiljm/places365-256px",
+   "revision": "2bcb4953a4cd2081ace0c81c97081891551128a2",
+   "fetched_at": "2026-12-07T02:05:09+00:00",
+   "rows": 16
+  },
+  "prm800k": {
+   "fingerprint": "9bca5117bf5823dd",
+   "hf": "HuggingFaceH4/prm800k-trl-dedup",
+   "revision": "fd8cba17d8214bfbabf6e7e10f29da4e6614dd6c",
+   "fetched_at": "2026-12-07T02:05:10+00:00",
+   "rows": 10
+  },
   "pubmedqa": {
    "fingerprint": "ef511168194e854d",
    "hf": "qiaojin/PubMedQA",
    "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
    "fetched_at": "2026-11-08T04:22:10+00:00",
    "rows": 12
+  },
+  "race": {
+   "fingerprint": "92eaa5016633aa54",
+   "hf": "ehovy/race",
+   "revision": "2fec9fd81f1dc971569a9b729c43f2f0e6436637",
+   "fetched_at": "2026-12-07T02:05:12+00:00",
+   "rows": 10
   },
   "simpleqa-verified": {
    "fingerprint": "eaeb75bb77ce2cee",
@@ -490,6 +567,13 @@
    "revision": "6551f7eec4f6488b390556e78cb3be42f0924c02",
    "fetched_at": "2026-11-14T02:38:34+00:00",
    "rows": 24
+  },
+  "ultrafeedback": {
+   "fingerprint": "286204095694c568",
+   "hf": "HuggingFaceH4/ultrafeedback_binarized",
+   "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85",
+   "fetched_at": "2026-12-07T02:05:13+00:00",
+   "rows": 10
   },
   "visual-genome": {
    "fingerprint": "b43d29dd9ae7883c",

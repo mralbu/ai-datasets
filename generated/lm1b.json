@@ -1,0 +1,166 @@
+{
+ "features": [
+  {
+   "name": "text",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:53+00:00",
+ "id": "lm1b",
+ "num_rows_total": 306688,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "text",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 306688,
+   "split": "test"
+  }
+ ],
+ "revision": "a2e183a11fda6f8234b135f308b53ad41132fb38",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "text": "David Cauchi-Lechmere was found with torso wounds after a disturbance at Henry Addlington Close in Beckton early on Saturday morning ."
+   },
+   "row_idx": 176188,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "Is this a good idea or does it depend on my parents ' health ?"
+   },
+   "row_idx": 176145,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "He went to Harvard business and law schools , raised his family there , worked at Boston- based Bain Capital and was governor of the state for one term ."
+   },
+   "row_idx": 29200,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "A successful vote at the student AGM will see pressure put on the university to end its involvement with the firm ."
+   },
+   "row_idx": 29224,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "We strive to get that deal , but we tend to devalue the object after we purchase it ."
+   },
+   "row_idx": 176198,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "A £ 135 million action plan to boost financial inclusion has been unveiled by the government ."
+   },
+   "row_idx": 29220,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "Pipi , from Stanmore Bay , north of Auckland in New Zealand , opened an internet browser and found the TradeMe auction site her mother had logged on to the day before to look for toy excavators ."
+   },
+   "row_idx": 29205,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "Such risks and uncertainties include , among others , the actual results of current exploration activities , conclusions of economic evaluations , changes in project parameters as plans continue to be refined , availability of equipment , materials and fuel , possible variations in grade and ore densities or recovery rates , failure of plant , equipment or processes to operate as anticipated , accidents , labour disputes or other risks of the mining industry , delays in obtaining government approvals or financing or in completion of development or construction activities , risks relating to the integration of acquisitions , to international operations , to prices of uranium and gold , to price of electrical power and sulphuric acid ."
+   },
+   "row_idx": 29261,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "The write-downs compare with about £ 2.8 billion at HBOS , Britain 's biggest mortgage lender , and $ 2.6 billion at HSBC Holdings ."
+   },
+   "row_idx": 176161,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "In the run up to the summit disagreements have emerged on the need for further fiscal stimulus , so the leaders will be looking for areas of agreement that will ensure the success of the summit ."
+   },
+   "row_idx": 29278,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "In a way , when it comes to Iraq , the main difference between the Sarkozy-Merkel duo and the Chirac-Schroeder pair is that the former were trying to mobilize European diplomatic power first to prevent the U.S. from invading Iraq and then to press Washington to get out of there ; the latter are adopting a benign-neglect approach while the Americans continue to invest more of their overstretched military and economic power in the quagmire ."
+   },
+   "row_idx": 176163,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "Shortly after her divorce , Simmons married Richard Brooks , who directed her in Elmer Gantry and in The Happy Ending ."
+   },
+   "row_idx": 176138,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "Human rights activists , banned inside the country , say Turkmenistan has made only small gestures towards political reform and that key opposition figures remain jailed ."
+   },
+   "row_idx": 176137,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "The terrace restaurant of the El Minzah Hotel ( details above ) -- a perfect setting for a Moroccan salad or a lamb tagine ."
+   },
+   "row_idx": 29216,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "We still pay almost twice what every other industrial country pays for health care with worse outcomes ."
+   },
+   "row_idx": 176209,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "text": "The delay could work in A.M.D. ' s favor , particularly if it can cut into Intel 's notebook sales during the busy back-to-school shopping season ."
+   },
+   "row_idx": 29188,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "dvruette/lm1b",
+  "split": "test"
+ }
+}

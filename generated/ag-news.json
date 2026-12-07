@@ -1,0 +1,242 @@
+{
+ "features": [
+  {
+   "name": "text",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "label",
+   "type": {
+    "_type": "ClassLabel",
+    "names": [
+     "World",
+     "Sports",
+     "Business",
+     "Sci/Tech"
+    ]
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:04:36+00:00",
+ "id": "ag-news",
+ "num_rows_total": 7600,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "text",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "label",
+     "type": {
+      "_type": "ClassLabel",
+      "names": [
+       "World",
+       "Sports",
+       "Business",
+       "Sci/Tech"
+      ]
+     }
+    }
+   ],
+   "num_rows_total": 7600,
+   "split": "test"
+  }
+ ],
+ "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "label": 0,
+    "text": "At least seven police injured in second bomb in Thai south Police say the blast occurred less than 90 minutes after a previous explosion at the same site injured seven other people. The police had been conducting forensic research at the site of a bomb blast in the "
+   },
+   "row_idx": 4820,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "Dollar Keeps Gains as Market Awaits Data  TOKYO (Reuters) - The dollar idled on Tuesday after gaining  the previous day, as many investors held off building positions  ahead of economic data from the United States."
+   },
+   "row_idx": 487,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 1,
+    "text": "Cavs Pick Up Option on Drew Gooden  CLEVELAND (Sports Network) - The Cleveland Cavaliers  Thursday picked up the team's 2005-06 contract option on  forward Drew Gooden."
+   },
+   "row_idx": 4770,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 3,
+    "text": "NASA Space Station Status Report 10 December 2004 International Space Station crewmembers this week continued research and maintenance activities and prepared for arrival of the next Progress cargo craft."
+   },
+   "row_idx": 7139,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 3,
+    "text": "Sony #39;s game war advances to next level Rival Sony began its worldwide assault yesterday by launching a new handheld console, PlayStation Portable, in game-crazy Japan. Sony aims to seek and destroy GameBoy and its maker Nintendo #39;s \\$5billion hold "
+   },
+   "row_idx": 7207,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 0,
+    "text": "Poes condition worsens--doctors (2nd UPDATE) MOVIE actor Fernando Poe Jr. #39;s condition has deteriorated, according to a bulletin his doctors issued on Monday. He is still in a coma and has multiple organ system involvement."
+   },
+   "row_idx": 7219,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 0,
+    "text": "Second Prisoner Abuse Report Expected WASHINGTON - Inattention to prisoner issues by senior U.S. military leaders in Iraq and at the Pentagon was a key factor in the abuse scandal at Abu Ghraib prison, but there is no evidence they ordered any mistreatment, an independent panel concluded..."
+   },
+   "row_idx": 550,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "Oil Price Steadies After 5 Percent Slide  LONDON (Reuters) - Oil steadied on Thursday after  Wednesday's 5 percent retreat from record highs, as traders  concluded that China's surprise interest rate rise would not do  much to dampen fuel demand growth."
+   },
+   "row_idx": 4769,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "SAS Braathens to cut Gatwick, Geneva flights blackhawk writes  quot;SAS Braathens, the Norwegian unit of Scandinavian airline SAS, will cut Oslo routes to Geneva and London Gatwick in the first step of a plan to eliminate 10 routes."
+   },
+   "row_idx": 484,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "New Overtime Rules Take Effect New Bush administration rules that scale back overtime eligibility for white-collar workers took effect on Monday over protests that they would slash paychecks at a time of economic uncertainty."
+   },
+   "row_idx": 473,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 1,
+    "text": "Marathon meltdown THE winner smiled and then vomited. The roaring favourite collapsed and couldn #39;t finish. The Australian contemplated surrender, staggered on and didn #39;t regret it."
+   },
+   "row_idx": 469,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 3,
+    "text": "Marathoning mice could have Olympian effects on obesity A molecular switch known to regulate fat metabolism appears to prevent obesity and turns laboratory mice into marathon runners, a Salk Institute study has found."
+   },
+   "row_idx": 491,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "Philippine President Says Country Faces Fiscal Crisis Philippine president Gloria Arroyo warned that her country is in the midst of a fiscal crisis. A report by economists at the University of the Philippines said the country faces economic collapse "
+   },
+   "row_idx": 459,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "Econ Edge: The Economic Week President Bush #39;s White House conference on the economy is sure to attract some of the nation #39;s political and economic superstars to Washington this week."
+   },
+   "row_idx": 7227,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 3,
+    "text": "EMC unveils 'Storage Router' EMC has unveiled long-awaited storage virtualization technology that the company said will allow users to manage its arrays -- and high-end boxes from major competitors -- through a single interface."
+   },
+   "row_idx": 4793,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 0,
+    "text": "Sudan Govt rejects call to separate religion, state Sudanese rebel leaders #39; demand that Islam be kept out of government in the war-torn region of Darfur, has been rejected by government negotiators."
+   },
+   "row_idx": 4841,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 1,
+    "text": "Arsenal only manage draw LONDON - Arsenal manager Arsene Wenger has praised Thierry Henry #39;s speed of thought after the striker stroked home a quick free-kick that helped champions Arsenal to a 2-2 draw against Premiership leaders Chelsea at Highbury last night."
+   },
+   "row_idx": 7213,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 1,
+    "text": "Boston Red Sox outperform their owner #39;s funds Boston Red Sox owner John Henry #39;s bet on baseball has paid off big with the team #39;s first World Series championship since 1918, but his calls in financial markets have been less blessed this year."
+   },
+   "row_idx": 4777,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 2,
+    "text": "Update 1: UAL Posts \\$274M Loss, Capping Bad Quarter Record fuel costs and low air fares contributed to a \\$274 million third-quarter loss for United Airlines #39; parent company, which warned again that labor costs must be slashed again soon in order for it to emerge from bankruptcy."
+   },
+   "row_idx": 4795,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "label": 1,
+    "text": "Bayern rallies to draw with Stuttgart, keep Bundesliga lead Paolo Guerrero scored the equalizer and set up another goal to allow Bayern Munich to spend the winter break in first place in the Bundesliga with a 2-2 draw against Stuttgart on Saturday."
+   },
+   "row_idx": 7161,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "fancyzhx/ag_news",
+  "split": "test"
+ }
+}
