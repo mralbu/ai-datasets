@@ -20,4 +20,4 @@ why: >-
   augmentations, the throwaway MLP head, and bigger batches—and its recipe immediately boosted
   both SimCLR and MoCo v2.
 datasets: [imagenet, cifar10, pascal-voc]
-builds_on: [moco, resnet]
+builds_on: [cpc, moco, resnet]

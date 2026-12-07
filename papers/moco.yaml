@@ -8,9 +8,9 @@ arxiv: "1911.05722"
 one_liner: Built a large, consistent queue of negative keys with a slowly moving momentum encoder so unsupervised pretraining beat supervised ImageNet on transfer.
 idea: >-
   Frame contrastive learning as matching two crops of the same image against a large dictionary of
-  other images. Keep the dictionary as a rolling queue of 65,536 past embeddings—decoupling its
-  size from the GPU batch size—and encode the keys with an exponential moving average of the query
-  network so old keys stay consistent with new ones.
+  other images with CPC's InfoNCE loss. Keep the dictionary as a rolling queue of 65,536 past
+  embeddings—decoupling its size from the GPU batch size—and encode the keys with an exponential
+  moving average of the query network so old keys stay consistent with new ones.
 result: >-
   60.6% linear top-1 on ImageNet with ResNet-50 (68.6% with ResNet-50 4×) and stronger transfer
   than supervised ImageNet pretraining on seven detection and segmentation benchmarks across
@@ -21,4 +21,4 @@ why: >-
   pretraining on unlabeled photos could surpass supervised pretraining on detection and
   segmentation, and its momentum encoder became a fixture across later SSL methods.
 datasets: [imagenet, pascal-voc, coco, cityscapes]
-builds_on: [resnet]
+builds_on: [cpc, resnet]

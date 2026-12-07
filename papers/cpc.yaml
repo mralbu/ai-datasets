@@ -1,0 +1,24 @@
+title: Representation Learning with Contrastive Predictive Coding
+short: CPC
+year: 2018
+venue: arXiv July 2018
+authors: Aaron van den Oord, Yazhe Li, Oriol Vinyals
+category: foundations
+arxiv: "1807.03748"
+one_liner: Introduced the InfoNCE contrastive loss, showing that predicting future latent representations instead of raw inputs learns strong features across speech, images, text and RL.
+idea: >-
+  Encode high-dimensional inputs into compact latent vectors, summarize the past with an
+  autoregressive context network, and train it to pick the true future latent vector out of
+  negative samples using a noise-contrastive objective called InfoNCE. Predicting in latent space
+  rather than reconstructing raw pixels or waveforms forces the encoder to keep slow, high-level
+  structure and discard local noise.
+result: >-
+  Reached 64.6% linear phone classification accuracy on LibriSpeech (versus 39.7% for MFCCs) and
+  48.7% linear top-1 on ImageNet—a 9-point jump over prior unsupervised ResNet methods—while also
+  improving sentence classification and 3D reinforcement learning.
+why: >-
+  CPC formalized the InfoNCE loss as a lower bound on mutual information and demonstrated one
+  self-supervised recipe working across four modalities. Its contrastive objective became the
+  mathematical backbone of MoCo, SimCLR, CLIP and wav2vec 2.0, and its latent-space prediction
+  idea shaped modern joint-embedding methods.
+datasets: [imagenet, librispeech]

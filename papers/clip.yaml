@@ -19,4 +19,4 @@ why: >-
   and for image search. The paper also reported where zero-shot CLIP is weak, for example on
   satellite images such as EuroSAT.
 datasets: [imagenet, flickr30k, eurosat]
-builds_on: [vit, transformer]
+builds_on: [cpc, vit, transformer]

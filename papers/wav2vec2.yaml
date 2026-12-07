@@ -18,4 +18,4 @@ why: >-
   BERT-style pretraining works on audio, cutting the need for labels by orders of magnitude, and
   its encoders became the starting point for speech models in many languages.
 datasets: [librispeech]
-builds_on: [transformer, bert]
+builds_on: [cpc, transformer, bert]
