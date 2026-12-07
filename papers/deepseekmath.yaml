@@ -1,0 +1,24 @@
+title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+short: DeepSeekMath (GRPO)
+year: 2024
+venue: arXiv February 2024
+authors: Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y.K. Li, Y. Wu, Daya Guo
+category: foundations
+arxiv: "2402.03300"
+one_liner: Introduced Group Relative Policy Optimization (GRPO), cutting PPO's memory in half by dropping the learned value network.
+idea: >-
+  In LLM RL, PPO requires a separate value (critic) model as large as the policy itself to estimate
+  baselines, doubling memory and compute—and assigning token-level values is hard when only the
+  final answer is scored. GRPO samples a group of completions for each prompt, scores them, and
+  uses the group's normalized mean reward as the baseline, keeping PPO's clipped objective and KL
+  penalty with no critic model at all.
+result: >-
+  DeepSeekMath-RL 7B reached 51.7% on competition-level MATH and 88.2% on GSM8K without external
+  tools or voting (60.9% on MATH with 64-sample majority voting), approaching GPT-4 and Gemini
+  Ultra at a fraction of their size while slashing RL memory requirements.
+why: >-
+  GRPO removed the biggest systems bottleneck in large-scale LLM reinforcement learning. By turning
+  REINFORCE's baseline idea into a critic-free group comparison inside PPO's clipped update, it
+  became the exact algorithm behind DeepSeek-R1 and the open wave of reasoning-model RL.
+datasets: [gsm8k, math]
+builds_on: [ppo, reinforce]

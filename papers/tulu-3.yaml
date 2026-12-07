@@ -1,0 +1,24 @@
+title: "Tülu 3: Pushing Frontiers in Open Language Model Post-Training"
+short: Tülu 3
+year: 2024
+venue: arXiv November 2024
+authors: Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V. Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, et al.
+category: llm
+arxiv: "2411.15124"
+one_liner: Published a complete open post-training recipe—data, code, and weights—combining SFT, DPO, and reinforcement learning with verifiable rewards (RLVR).
+idea: >-
+  Open-weight models like Llama 3 released weights but kept their post-training data and recipes
+  closed. Tülu 3 builds a transparent three-stage pipeline on top of Llama 3.1 base models: curated
+  and synthetic supervised fine-tuning (SFT), on-policy preference tuning with length-normalized
+  DPO, and a final stage of Reinforcement Learning with Verifiable Rewards (RLVR) using PPO on math
+  and checkable instruction-following tasks.
+result: >-
+  Tülu 3 8B and 70B matched or outperformed Llama 3.1 Instruct, Qwen 2.5, and closed models like
+  GPT-4o-mini on a 10-benchmark suite, with RLVR lifting 8B GSM8K from 84.3 to 87.6 and improving
+  MATH and IFEval while releasing all datasets, decontamination tools, and training code.
+why: >-
+  Tülu 3 turned modern multi-stage post-training from a proprietary trade secret into a reproducible
+  public playbook—and coined "RLVR" for reinforcement learning against deterministic verifiers like
+  math answers and IFEval constraints, alongside candid notes on what did not work.
+datasets: [ifeval, gsm8k, math, mmlu, truthfulqa, humaneval]
+builds_on: [dpo, ppo, llama]

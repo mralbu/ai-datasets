@@ -1,0 +1,32 @@
+title: Reinforcement learning
+categories: [foundations, llm]
+one_liner: From policy gradients on toy tasks to clipped updates, learned human rewards, and critic-free RL at language-model scale.
+intro: >-
+  Supervised learning needs a target for every output; reinforcement learning learns from a single
+  score after the fact. This track traces the algorithms behind modern LLM RL: policy gradients,
+  deep networks on raw pixels, trust regions and clipped updates, reward models trained on human
+  comparisons, and group baselines that drop the critic.
+links:
+  - title: "OpenAI: Spinning Up in Deep RL"
+    url: https://spinningup.openai.com/
+  - title: "Lil'Log: Policy Gradient Algorithms"
+    url: https://lilianweng.github.io/posts/2018-04-08-policy-gradient/
+  - title: "Sutton & Barto: Reinforcement Learning: An Introduction"
+    url: http://incompleteideas.net/book/the-book-2nd.html
+  - title: "Nathan Lambert: RLHF Book"
+    url: https://rlhfbook.com/
+datasets: [gsm8k, math]
+steps:
+  - paper: reinforce
+    note: Showed a stochastic network can follow the reward gradient directly from scalar scores, with a baseline to cut variance.
+  - paper: dqn
+    standalone: true
+    note: Policy gradients struggled on high-dimensional inputs; experience replay let a deep convnet learn Atari control straight from raw pixels.
+  - paper: trpo
+    note: Naive policy gradients collapsed after one bad update; bounding the KL divergence per step kept deep policies improving reliably.
+  - paper: ppo
+    note: TRPO's second-order step was costly and complex; clipping the policy ratio matched it with plain SGD and became RLHF's default.
+  - paper: rlhf-preferences
+    note: Games have built-in scores, real tasks do not; fitting a reward model to human trajectory comparisons trained agents without true rewards.
+  - paper: deepseekmath
+    note: PPO needed a second full-sized value network for LLMs; scoring groups of rollouts against each other (GRPO) dropped the critic.

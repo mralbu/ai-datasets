@@ -1,0 +1,25 @@
+title: Deep Reinforcement Learning from Human Preferences
+short: RL from Human Preferences
+year: 2017
+venue: NeurIPS 2017
+authors: Paul F. Christiano, Jan Leike, Tom B. Brown, Miljan Martic, Shane Legg, Dario Amodei
+category: foundations
+arxiv: "1706.03741"
+one_liner: Replaced hand-coded reward functions with a reward model learned from pairwise human comparisons—the blueprint for RLHF.
+idea: >-
+  Most real-world goals are too subtle to write down as a formula. Instead of hand-crafting a
+  reward function, show a human annotator short pairs of trajectory clips, ask which one looks
+  better, fit a neural reward model to predict those preferences, and train the RL policy against
+  the learned reward model—alternating feedback collection and policy updates.
+result: >-
+  Solved Atari games and simulated MuJoCo robotics tasks using human comparisons on less than 1% of
+  the agent's interactions (around 700–1,400 labels), matching RL trained on the true game reward
+  on several tasks and teaching novel behaviors like a simulated robot backflip in under an hour of
+  human time.
+why: >-
+  This paper introduced the exact two-stage loop—collect pairwise human rankings, train a reward
+  model, then optimize the policy with RL—that was later scaled up to text in InstructGPT as RLHF.
+  It proved that human preferences alone can steer deep RL agents without access to a ground-truth
+  reward.
+tested_on: Eight MuJoCo simulated robotics tasks (including novel behaviors like backflips) and seven Atari 2600 games.
+builds_on: [dqn, trpo]

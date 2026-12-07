@@ -1,0 +1,25 @@
+title: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning
+short: REINFORCE
+year: 1992
+venue: Machine Learning
+authors: Ronald J. Williams
+category: foundations
+url: https://doi.org/10.1007/BF00992696
+pdf: https://www-anw.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf
+one_liner: Derived the policy-gradient rule that updates a stochastic neural network directly from scalar rewards.
+idea: >-
+  When a network outputs probabilities over actions and receives only a scalar reward, you cannot
+  backpropagate through the environment. Williams showed that multiplying the score function
+  (gradient of the log-probability of the chosen action) by the reward minus a baseline gives an
+  unbiased estimate of the gradient of expected reward—raising the odds of actions that beat the
+  baseline and lowering the rest.
+result: >-
+  Proved that any REINFORCE rule updates weights in expectation along the true gradient of expected
+  reward, and demonstrated learning on associative bandit and delayed-reward connectionist tasks
+  without a differentiable environment model.
+why: >-
+  Every policy-gradient algorithm in deep reinforcement learning—TRPO, PPO, and GRPO—is a variance-reduced
+  or constrained descendant of REINFORCE. Subtracting a baseline to cut gradient variance without
+  adding bias became the core trick behind actor-critic methods and group-relative baselines in LLM RL.
+tested_on: Associative reinforcement learning benchmarks and delayed-reward binary stochastic network tasks.
+builds_on: [backprop]

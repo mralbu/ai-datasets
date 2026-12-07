@@ -20,4 +20,4 @@ why: >-
   smaller distilled models that run on one GPU. Reinforcement learning on checkable tasks became the
   main way frontier models are improved.
 datasets: [math, mmlu, mmlu-pro, swe-bench, livecodebench]
-builds_on: [chain-of-thought, instructgpt]
+builds_on: [chain-of-thought, instructgpt, deepseekmath]

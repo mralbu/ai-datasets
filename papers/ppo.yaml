@@ -1,0 +1,24 @@
+title: Proximal Policy Optimization Algorithms
+short: PPO
+year: 2017
+venue: arXiv July 2017
+authors: John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov
+category: foundations
+arxiv: "1707.06347"
+one_liner: Replaced TRPO's costly second-order constraint with a clipped first-order objective that became the default RL algorithm.
+idea: >-
+  TRPO's conjugate-gradient step is complicated to implement and incompatible with architectures
+  that share parameters between policy and value networks. PPO keeps the same intuition—do not move
+  the policy too far in one update—by simply clipping the probability ratio between the new and old
+  policies outside a narrow band [1−ε, 1+ε], allowing several epochs of ordinary SGD or Adam on
+  each batch of rollouts.
+result: >-
+  Outperformed TRPO, A2C, and CEM on MuJoCo continuous control benchmarks (winning or tying on 6 of
+  7 tasks), beat A2C across 49 Atari games on sample efficiency, and trained complex 3D humanoid
+  running and steering policies with far simpler code.
+why: >-
+  PPO hit the sweet spot of stability, sample efficiency, and implementation simplicity. It became
+  OpenAI's default reinforcement learning algorithm and, five years later, the optimization loop at
+  the heart of InstructGPT and early RLHF pipelines for large language models.
+tested_on: Seven MuJoCo simulated robotics tasks, 49 Atari 2600 games, and 3D humanoid locomotion in Roboschool.
+builds_on: [trpo]

@@ -1,0 +1,25 @@
+title: Trust Region Policy Optimization
+short: TRPO
+year: 2015
+venue: ICML 2015
+authors: John Schulman, Sergey Levine, Philipp Moritz, Michael I. Jordan, Pieter Abbeel
+category: foundations
+arxiv: "1502.05477"
+one_liner: Kept policy-gradient updates inside a KL-divergence trust region so one bad step cannot wreck a learned policy.
+idea: >-
+  Plain policy gradients are brittle: one oversized step changes the policy so much that the next
+  batch of rollouts collects garbage data and training never recovers. TRPO maximizes a surrogate
+  advantage objective subject to a hard constraint on the KL divergence between the old and new
+  policies, solved approximately with conjugate gradients and a line search so each update stays
+  close to the old policy.
+result: >-
+  Learned complex simulated robotic locomotion gaits (swimming, hopping, and walking) from scratch
+  in MuJoCo where standard policy gradients failed, and trained convolutional policies on seven
+  Atari games from raw pixels with minimal tuning (scoring 534.6 on Enduro vs. 470 for DQN).
+why: >-
+  TRPO showed that bounding how far a policy can move in a single update makes policy-gradient
+  methods reliable on high-dimensional continuous control and deep networks. Its KL-constrained
+  framing directly shaped PPO and the KL penalty used in RLHF to keep language models close to
+  their pretrained reference.
+tested_on: Simulated robotic locomotion tasks (swimmer, hopper, walker) in MuJoCo and seven Atari 2600 games from raw pixels.
+builds_on: [reinforce, dqn]

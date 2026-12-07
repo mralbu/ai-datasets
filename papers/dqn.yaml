@@ -1,0 +1,24 @@
+title: Playing Atari with Deep Reinforcement Learning
+short: DQN
+year: 2013
+venue: NeurIPS 2013 Deep Learning Workshop
+authors: Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis Antonoglou, Daan Wierstra, Martin Riedmiller
+category: foundations
+arxiv: "1312.5602"
+one_liner: The first deep neural network to learn control policies directly from raw pixels using reinforcement learning.
+idea: >-
+  Train a convolutional network to estimate action values (Q-values) directly from stacked Atari
+  screen frames. Naive Q-learning with deep networks diverges because consecutive frames are
+  strongly correlated and the policy keeps shifting its own targets; storing transitions in a
+  replay buffer and sampling random minibatches breaks the correlation and stabilizes training.
+result: >-
+  Using one network architecture and one set of hyperparameters across seven Atari 2600 games, DQN
+  outperformed all previous reinforcement learning methods on six games and surpassed a human expert
+  on three (Breakout, Enduro, and Pong).
+why: >-
+  Before DQN, reinforcement learning needed hand-crafted state features and rarely worked with deep
+  neural networks. Showing that a single convnet could learn from raw pixels launched modern deep
+  RL, and experience replay (together with the target network added in the 2015 Nature follow-up)
+  became standard infrastructure.
+tested_on: Seven Atari 2600 games from the Arcade Learning Environment (Beam Rider, Breakout, Enduro, Pong, Q*bert, Seaquest, Space Invaders).
+builds_on: [alexnet]

@@ -1,12 +1,12 @@
-title: Aligning language models
+title: Post-training and alignment
 categories: [llm, text]
 order: 2
-one_liner: From a model that completes text to assistants tuned on human preferences, with and without reinforcement learning.
+one_liner: From a model that completes text to assistants shaped by instruction tuning, human and AI preferences, and open post-training recipes.
 intro: >-
-  A pretrained language model continues text; an assistant answers what was asked and declines
-  what it should not. Closing that gap took human feedback: demonstrations and rankings optimized
-  with reinforcement learning, public preference data showing that helpfulness and harmlessness
-  can conflict, and finally one simple loss that does the job without a reward model.
+  A pretrained model continues text; an assistant follows instructions and refuses harmful requests.
+  Closing that gap grew into multi-stage post-training: instruction fine-tuning, RLHF and public
+  preference data, AI-generated feedback from written rules, a single supervised preference loss,
+  and finally open recipes combining SFT, DPO, and verifiable rewards.
 links:
   - title: "Lil'Log: Reward Hacking in Reinforcement Learning"
     url: https://lilianweng.github.io/posts/2024-11-28-reward-hacking/
@@ -18,14 +18,20 @@ links:
     url: https://rlhfbook.com/
   - title: "Hugging Face: Illustrating Reinforcement Learning from Human Feedback (RLHF)"
     url: https://huggingface.co/blog/rlhf
-datasets: [superglue, truthfulqa, hh-rlhf, ultrafeedback, imdb]
+datasets: [superglue, truthfulqa, hh-rlhf, alpaca, ifeval, ultrafeedback, imdb, gsm8k, math]
 steps:
   - paper: gpt-3
     note: Showed a large enough language model could learn tasks from a few examples in its prompt, though it completed text rather than following requests.
+  - paper: flan
+    note: Prompted models still needed examples to infer the task; fine-tuning on 60 instruction-formatted datasets unlocked zero-shot generalization to unseen tasks.
   - paper: instructgpt
-    note: Prompted completions were often unhelpful or untruthful; human demonstrations and rankings, optimized with reinforcement learning, turned GPT-3 into an assistant.
+    note: Instruction templates alone did not match open-ended user requests; human demonstrations and rankings, optimized with PPO, turned GPT-3 into an assistant.
   - paper: helpful-harmless
     standalone: true
     note: InstructGPT's feedback data stayed private and mostly measured helpfulness; Anthropic released separate helpfulness and harmlessness comparisons and showed the two pull against each other.
+  - paper: constitutional-ai
+    note: Human red-teaming labels were costly to scale; self-critique and AI preference ranking guided by written principles trained a harmless assistant without them.
   - paper: dpo
     note: RLHF still needed a separate reward model and fragile PPO tuning; DPO turned preference pairs like HH-RLHF's into one supervised loss.
+  - paper: tulu-3
+    note: Frontier post-training recipes stayed closed; an open pipeline combining curated SFT, DPO, and reinforcement learning with verifiable rewards matched proprietary chat models.

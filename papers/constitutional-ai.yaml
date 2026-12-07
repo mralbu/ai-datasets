@@ -1,0 +1,24 @@
+title: "Constitutional AI: Harmlessness from AI Feedback"
+short: Constitutional AI
+year: 2022
+venue: arXiv December 2022
+authors: Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, et al.
+category: llm
+arxiv: "2212.08073"
+one_liner: Replaced human harmlessness labels with AI self-critique and AI preference ranking guided by a written list of principles (RLAIF).
+idea: >-
+  Collecting human comparisons on harmful prompts is slow, expensive, and hard to audit.
+  Constitutional AI replaces those labels with a small written "constitution" of principles: first
+  a model critiques and revises its own responses for supervised fine-tuning, then an AI model
+  picks the better of two candidate replies according to the principles to train a preference model
+  for RL (RL from AI Feedback, RLAIF).
+result: >-
+  Trained a 52B assistant with zero human harmlessness labels that Pareto-dominated human-feedback
+  RLHF on harmlessness and helpfulness evaluations, while being far less evasive—explaining its
+  objections to harmful requests rather than issuing canned refusals.
+why: >-
+  Constitutional AI showed that models can supervise other models at scale using explicit written
+  rules instead of opaque crowdworker judgments. RLAIF and synthetic preference generation quickly
+  became standard tools in both proprietary and open post-training pipelines.
+datasets: [hh-rlhf]
+builds_on: [helpful-harmless, chain-of-thought]
