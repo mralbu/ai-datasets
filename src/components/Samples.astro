@@ -175,7 +175,7 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
 
     // Long texts are clamped; offer "Show all" only when something is cut off.
     for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-more]')) {
-      const card = btn.closest('article')!;
+      const card = btn.closest('[data-item]')!;
       const p = card.querySelector<HTMLElement>('.clamp')!;
       const check = () => { btn.hidden = !card.classList.contains('open') && p.scrollHeight <= p.clientHeight + 2; };
       new ResizeObserver(check).observe(p);
