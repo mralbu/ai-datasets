@@ -1,0 +1,58 @@
+name: Cell Tracking Challenge (U373 & HeLa)
+year: 2014
+modality: vision
+tags: [medical]
+task: Cell segmentation and tracking in time-lapse microscopy
+one_liner: Time-lapse phase-contrast and DIC microscopy of live cells, with manual outlines used to benchmark U-Net.
+creators: Martin Maška, Vladimír Ulman, Carlos Ortiz-de-Solórzano and others (Cell Tracking Challenge); microscopy data by Sanjay Kumar (UC Berkeley) and Gert van Cappellen (Erasmus MC)
+size: 398 frames across two 2D benchmarks — 230 PhC-C2DH-U373 (34 gold-truth masks) and 168 DIC-C2DH-HeLa (18 gold-truth masks)
+splits: { train_u373: 34, silver_u373: 230, train_hela: 18, silver_hela: 168 }
+input: 8-bit grayscale microscopy frame (696×520 phase contrast for U373; 512×512 DIC for HeLa)
+labels: Per-cell instance masks (16-bit IDs) and binary cell foreground masks
+license: CC BY 4.0
+paper:
+  title: A benchmark for comparison of cell tracking algorithms
+  url: https://academic.oup.com/bioinformatics/article/30/11/1609/284020
+homepage: https://celltrackingchallenge.net/
+why: >-
+  Biomedical imaging rarely has thousands of labeled scenes: experts outline a few
+  dozen frames at best, and touching cells of the same type must still be separated.
+  The ISBI Cell Tracking Challenge gathered standardized live-cell microscopy videos
+  across imaging modalities and scored both segmentation (SEG) and tracking (TRA).
+  Its two transmitted-light benchmarks, PhC-C2DH-U373 and DIC-C2DH-HeLa, became the
+  proving ground where U-Net beat every prior method by a wide margin—jumping from
+  46% to 77.6% IoU on touching HeLa cells.
+trivia:
+  - U-Net was trained on just 35 partially annotated frames of PhC-U373 and 20 of DIC-HeLa, relying on elastic deformations to synthesize tissue variation.
+  - DIC-C2DH-HeLa's tightly packed, touching cells directly motivated U-Net's border-weighted loss, which heavily penalizes merging two adjacent cells.
+  - Gold-truth masks (GT) are manual expert outlines on a subset of frames; silver-truth masks (ST) cover every frame via a consensus of top-performing algorithms.
+  - Toggle between Photo and Cell outline above to inspect the manual masks against the raw phase-contrast and DIC frames.
+lineage:
+  - { name: ISIC 2018 (skin lesions), note: "2018, dermoscopy photos with lesion outlines, another standard U-Net test", hf: MedOtter/ISIC2018, id: isic }
+  - { name: ChestX-ray14, note: "2017, the other big public medical image benchmark", hf: timm/nih-chest-xray-14, id: chestx-ray14 }
+landmark_papers:
+  - { title: "U-Net: Convolutional Networks for Biomedical Image Segmentation", year: 2015, url: "https://arxiv.org/abs/1505.04597" }
+  - { title: "An objective comparison of cell-tracking algorithms", year: 2017, url: "https://www.nature.com/articles/nmeth.4473" }
+  - { title: "The Cell Tracking Challenge: 10 years of objective benchmarking", year: 2023, url: "https://www.nature.com/articles/s41592-023-01879-y" }
+source:
+  hf: mralbu/cell-tracking-challenge-2d
+  configs: [PhC-C2DH-U373, DIC-C2DH-HeLa]
+  split: train
+  n: 6
+  seed: 4
+  rows_per_page: 2
+  drop: [instances]
+  dense: { mask: mask }
+display:
+  kind: dense
+  image: image
+  layers:
+    - field: mask
+      type: labels
+      name: Cell outline
+      outline: true
+      classes:
+        - { id: 0, name: background }
+        - { id: 1, name: cell, color: "#39ff88" }
+download:
+  note: "A CC BY 4.0 Parquet mirror of the official Zenodo releases for PhC-C2DH-U373 (10.5281/zenodo.15608252) and DIC-C2DH-HeLa (10.5281/zenodo.15608194). The full 2D and 3D Cell Tracking Challenge repository is at celltrackingchallenge.net."

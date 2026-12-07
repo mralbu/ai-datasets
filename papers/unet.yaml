@@ -1,0 +1,25 @@
+title: "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+short: U-Net
+year: 2015
+venue: MICCAI 2015
+authors: Olaf Ronneberger, Philipp Fischer, Thomas Brox
+category: vision
+arxiv: "1505.04597"
+one_liner: A symmetric encoder–decoder with skip connections that segments sharp boundaries from just a few dozen labeled images.
+idea: >-
+  Pair a contracting convolutional encoder with a symmetric expanding decoder, concatenating
+  high-resolution feature maps from each encoder stage directly onto the matching decoder stage so
+  localization survives downsampling. Train on tiny biomedical datasets with heavy elastic
+  deformations, overlap-tile inference for arbitrary image sizes, and a pixel-weighted loss that
+  heavily penalizes merging touching cells.
+result: >-
+  Won the ISBI 2015 Cell Tracking Challenge by a wide margin—92.0% IoU on PhC-U373 (vs. 83%
+  second best) and 77.6% on DIC-HeLa (vs. 46%), trained on 35 and 20 partially annotated images—and
+  set a new best warping error (0.000353) on the ISBI 2012 EM segmentation challenge.
+why: >-
+  U-Net became the default architecture for medical and scientific segmentation, where datasets are
+  small and crisp boundaries matter more than ImageNet pretraining. Its symmetric U-shaped
+  encoder–decoder with skip connections later escaped segmentation altogether, serving as the
+  standard denoiser backbone in early diffusion models such as DDPM and Stable Diffusion.
+datasets: [cell-tracking-challenge]
+builds_on: [fcn]

@@ -34,6 +34,7 @@ lineage:
   - { name: SIIM-ISIC Melanoma (ISIC 2020), note: "2020, 33,126 images from 2,056 patients, a Kaggle competition", url: "https://challenge.isic-archive.com/landing/2020/" }
   - { name: Fitzpatrick 17k, note: "2021, clinical photos labeled with skin type", url: "https://github.com/mattgroh/fitzpatrick17k" }
   - { name: ChestX-ray14, note: "2017, the other big public medical image benchmark", hf: timm/nih-chest-xray-14, id: chestx-ray14 }
+  - { name: Cell Tracking Challenge (U373 & HeLa), note: "2014, live-cell microscopy sequences where U-Net was benchmarked", hf: mralbu/cell-tracking-challenge-2d, id: cell-tracking-challenge }
 landmark_papers:
   - { title: "U-Net: Convolutional Networks for Biomedical Image Segmentation", year: 2015, url: "https://arxiv.org/abs/1505.04597" }
   - { title: "Dermatologist-level classification of skin cancer with deep neural networks", year: 2017, url: "https://www.nature.com/articles/nature21056" }

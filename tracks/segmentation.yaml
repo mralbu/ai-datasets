@@ -3,17 +3,20 @@ categories: [vision]
 one_liner: From turning classifiers into dense pixel labelers on PASCAL VOC to one model that cuts out anything you point at.
 intro: >-
   Labeling every pixel pits wide context, to know what is in the scene, against high resolution,
-  to trace crisp edges. Fully convolutional networks made it end to end; dilated convolutions and
-  pyramid pooling added context; a mask branch separated individual objects; Transformers
-  simplified the models and unified the tasks; and a billion masks made segmentation promptable.
+  to trace crisp edges. FCN made it end to end; U-Net's symmetric decoder sharpened boundaries on
+  tiny medical sets; dilated convolutions and pyramid pooling added context; a mask branch
+  separated objects; Transformers unified the tasks; and a billion masks made segmentation
+  promptable.
 pwc: https://paperswithcode.co/tasks/image-segmentation
 links:
   - title: "Jeremy Jordan: An overview of semantic image segmentation"
     url: https://www.jeremyjordan.me/semantic-segmentation/
-datasets: [pascal-voc, nyu-depth-v2, cityscapes, coco, ade20k]
+datasets: [pascal-voc, nyu-depth-v2, cell-tracking-challenge, cityscapes, coco, ade20k]
 steps:
   - paper: fcn
     note: Classifiers threw away spatial layout to output one label; turning their fully connected layers into convolutions, with skip connections, made end-to-end pixel labeling possible.
+  - paper: unet
+    note: FCN's coarse upsampling blurred fine edges and needed many labels; a symmetric encoder–decoder with skip connections and elastic augmentation worked from dozens of masks.
   - paper: deeplab
     note: FCN's deepest features were 32 times coarser than the image; atrous convolution kept them 4× denser, and a CRF snapped labels to object edges.
   - paper: pspnet
