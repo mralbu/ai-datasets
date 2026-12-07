@@ -15,7 +15,7 @@ links:
     url: https://huggingface.co/blog/vlms
   - title: "Hugging Face: Vision Language Models (Better, faster, stronger)"
     url: https://huggingface.co/blog/vlms-2025
-datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu]
+datasets: [imagenet, coco, flickr30k, vqa-v2, textvqa, docvqa, chartqa, mmmu, pixmo-cap]
 steps:
   - paper: clip
     note: Replaced fixed class labels with 400 million web captions to learn open-vocabulary vision encoders, though it could only score similarity, not generate text.

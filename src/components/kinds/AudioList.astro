@@ -6,14 +6,14 @@ const { s, d, rows, k } = Astro.props;
 const labels = (r: SampleRow): string[] => {
   if (!d.label) return [];
   const v = r.row[d.label];
-  return Array.isArray(v) ? v.map(String) : [labelOf(s, d.label, v, r)];
+  return (Array.isArray(v) ? v.map(String) : v != null && v !== '' ? [labelOf(s, d.label, v, r)] : []).filter(Boolean);
 };
 ---
 <div class="list">
   {rows.map((r, i) => (
     <article class="card" data-item hidden={i >= k}>
       <audio controls preload="none" src={url(r.row[d.audio].src)}></audio>
-      {d.label && <p class="tags">{labels(r).map((l) => <span class="tag">{l}</span>)}</p>}
+      {d.label && labels(r).length > 0 && <p class="tags">{labels(r).map((l) => <span class="tag">{l}</span>)}</p>}
       {d.text && <p class="transcript">{r.row[d.text]}</p>}
       {d.speaker && <p class="muted small">speaker {r.row[d.speaker]}</p>}
     </article>

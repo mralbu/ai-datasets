@@ -1,0 +1,36 @@
+name: RACE
+year: 2017
+modality: text
+task: Reading comprehension (multiple-choice English exams)
+one_liner: Nearly 100,000 multiple-choice questions from Chinese middle- and high-school English exams, requiring inference beyond span lookup.
+creators: Guokun Lai, Qizhe Xie, Hanxiao Liu, Yiming Yang, Eduard Hovy (CMU)
+size: 97,687 questions across 27,933 passages (RACE-M middle school + RACE-H high school)
+splits: { train: 87866, validation: 4887, test: 4934 }
+input: A reading passage (story, essay, news article or ad) and a question with four options
+labels: The correct option letter (A–D)
+license: Non-commercial research use (CMU)
+paper:
+  title: "RACE: Large-scale ReAding Comprehension Dataset From Examinations"
+  url: https://arxiv.org/abs/1704.04683
+homepage: https://www.cs.cmu.edu/~glai1/data/race/
+pwc: https://paperswithcode.co/benchmark/race
+why: >-
+  SQuAD could often be solved by matching words and copying a span. RACE took
+  questions written by human teachers to test students' comprehension—asking
+  for the main idea, author's tone, implied meaning or multi-sentence
+  synthesis—making it one of the toughest reading benchmarks of the
+  pretrain-then-fine-tune era, where GPT-1, RoBERTa and ALBERT posted
+  headline gains.
+trivia:
+  - Split into RACE-M (middle school, ~28k questions) and RACE-H (high school, ~70k questions); high-school passages are longer and heavier on inference.
+  - Because exam writers craft plausible distractors deliberately, human ceiling is about 94.5% (and Amazon Mechanical Turk crowdworkers scored only ~73.3%).
+  - GPT-1 jumped +5.7 points over the previous best on RACE in 2018, one of the clearest early signs that generative pretraining helped on reasoning-heavy reading.
+lineage:
+  - { name: SQuAD, note: "2016, extractive span-copying QA on Wikipedia", hf: rajpurkar/squad, id: squad }
+  - { name: AI2 ARC, note: "2018, grade-school science exam multiple-choice questions", hf: allenai/ai2_arc, id: ai2-arc }
+  - { name: MMLU, note: "2020, 57-subject multiple-choice knowledge exams without passages", hf: cais/mmlu, id: mmlu }
+landmark_papers:
+  - { title: "Improving Language Understanding by Generative Pre-Training (GPT-1)", year: 2018, url: "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" }
+  - { title: "RoBERTa: A Robustly Optimized BERT Pretraining Approach", year: 2019, url: "https://arxiv.org/abs/1907.11692" }
+source: { hf: ehovy/race, config: all, split: test, n: 10, seed: 42 }
+display: { kind: mcq, context: article, question: question, choices: options, answer: answer }

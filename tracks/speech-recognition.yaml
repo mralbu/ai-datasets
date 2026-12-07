@@ -10,7 +10,7 @@ pwc: https://paperswithcode.co/tasks/automatic-speech-recognition
 links:
   - title: "Distill: Sequence Modeling with CTC"
     url: https://distill.pub/2017/ctc/
-datasets: [librispeech]
+datasets: [librispeech, common-voice]
 steps:
   - paper: deep-speech-2
     note: Replaced phonemes and pronunciation dictionaries with one network trained end to end on about 12,000 hours of transcribed English.

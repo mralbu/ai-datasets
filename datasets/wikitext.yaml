@@ -27,7 +27,9 @@ trivia:
   - Validation and test are only 60 articles each, so a test perplexity is computed over about 245k tokens.
 lineage:
   - { name: Penn Treebank (WSJ), note: "1993, the earlier ~1M-word benchmark", url: "https://catalog.ldc.upenn.edu/LDC99T42" }
+  - { name: One Billion Word Benchmark (LM1B), note: "2013, ~1B words of shuffled news sentences", hf: billion-word-benchmark/lm1b, id: lm1b }
   - { name: WikiText-2, note: "2016, a 2M-word subset for quick experiments", hf: Salesforce/wikitext }
+  - { name: OpenWebText, note: "2019, Reddit-curated web text reproducing GPT-2's WebText", hf: Skylion007/openwebtext, id: openwebtext }
   - { name: C4, note: "2019, web-scale pretraining corpus behind T5", hf: allenai/c4, id: c4 }
 landmark_papers:
   - { title: "Adaptive Input Representations for Neural Language Modeling", year: 2018, url: "https://arxiv.org/abs/1809.10853" }

@@ -3,12 +3,19 @@ import type { SampleRow } from '../../lib/data';
 interface Props { d: { chosen: string; rejected: string }; rows: SampleRow[]; k: number }
 const { d, rows, k } = Astro.props;
 type Turn = { who: string; text: string };
-// HH-RLHF transcripts: "\n\nHuman: …\n\nAssistant: …". Split into turns.
-const turns = (t: string): Turn[] =>
-  String(t).split(/\n\n(?=(?:Human|Assistant):)/).map((s) => s.trim()).filter(Boolean).map((s) => {
+// HH-RLHF transcripts ("\n\nHuman: …\n\nAssistant: …") or chat-message arrays ([{role, content}]).
+const turns = (t: unknown): Turn[] => {
+  if (Array.isArray(t)) {
+    return t.map((m: any) => ({
+      who: m?.role === 'user' ? 'Human' : m?.role === 'assistant' ? 'Assistant' : String(m?.role ?? ''),
+      text: String(m?.content ?? '').trim(),
+    })).filter((m) => m.text);
+  }
+  return String(t).split(/\n\n(?=(?:Human|Assistant):)/).map((s) => s.trim()).filter(Boolean).map((s) => {
     const m = s.match(/^(Human|Assistant):\s*([\s\S]*)$/);
     return m ? { who: m[1], text: m[2] } : { who: '', text: s };
   });
+};
 // The preferred answer is shown on the left or right depending on the row, so the order gives nothing away.
 // Both versions share the conversation up to the last turn; show that once.
 const split = (a: Turn[], b: Turn[]) => {

@@ -22,6 +22,6 @@ why: >-
   that error curves are straight lines on log–log plots across four very different modalities turned
   scaling into something engineers could measure and extrapolate, laying the empirical foundation
   for modern neural scaling laws.
-datasets: [imagenet]
-tested_on: WMT16 German–English translation, the One Billion Word language-modeling benchmark (LM1B), and an 11,940-hour English speech corpus.
+datasets: [imagenet, lm1b]
+tested_on: WMT16 German–English translation and an 11,940-hour English speech corpus.
 builds_on: []

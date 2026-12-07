@@ -22,5 +22,5 @@ why: >-
   and showed one task-agnostic backbone could beat specialized architectures across NLI,
   classification and QA. Even though BERT beat its GLUE score four months later, GPT-1 established
   the decoder-only architecture and the GPT lineage that scaled into GPT-2, GPT-3 and modern LLMs.
-datasets: [glue, snli]
+datasets: [glue, snli, race]
 builds_on: [transformer, ulmfit]

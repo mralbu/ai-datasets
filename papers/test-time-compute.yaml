@@ -22,5 +22,5 @@ why: >-
   It shifted the compute-optimal scaling question from pretraining alone to the joint budget of
   training and inference. Released weeks before OpenAI's o1, it framed why adaptive test-time search
   and revision became a second scaling axis alongside larger pretraining runs.
-datasets: [math]
+datasets: [math, prm800k]
 builds_on: [chinchilla, lets-verify]

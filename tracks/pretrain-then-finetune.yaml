@@ -17,7 +17,7 @@ links:
     url: https://nlp.seas.harvard.edu/annotated-transformer/
   - title: "Sebastian Ruder: NLP's ImageNet moment has arrived"
     url: https://www.ruder.io/nlp-imagenet/
-datasets: [imdb, wmt14, snli, wikitext, squad, glue, superglue, c4, cnn-dailymail]
+datasets: [imdb, wmt14, ag-news, snli, wikitext, squad, race, glue, superglue, c4, cnn-dailymail]
 steps:
   - paper: seq2seq
     note: Showed one network could read a sentence and write its translation, squeezing the source into a single fixed-length vector.

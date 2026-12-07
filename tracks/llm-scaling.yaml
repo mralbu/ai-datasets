@@ -14,7 +14,7 @@ links:
     url: https://lilianweng.github.io/posts/2021-09-25-train-large/
   - title: "Google DeepMind / JAX: How To Scale Your Model"
     url: https://jax-ml.github.io/scaling-book/
-datasets: [wmt14, wikitext, cnn-dailymail, superglue, hellaswag, mmlu, gsm8k, humaneval]
+datasets: [wmt14, wikitext, cnn-dailymail, openwebtext, superglue, hellaswag, mmlu, gsm8k, humaneval, fineweb-edu]
 steps:
   - paper: transformer
     note: Set the backbone, an attention-only architecture that trains in parallel across GPUs without the sequential bottleneck of recurrent networks.

@@ -13,7 +13,7 @@ links:
     url: https://lilianweng.github.io/posts/2025-05-01-thinking/
   - title: "Sebastian Raschka: Understanding Reasoning LLMs"
     url: https://magazine.sebastianraschka.com/p/understanding-reasoning-llms
-datasets: [gsm8k, ai2-arc, math, mmlu-pro]
+datasets: [gsm8k, ai2-arc, math, prm800k, mmlu-pro, livecodebench]
 steps:
   - paper: gpt-3
     note: Showed few-shot prompting could replace fine-tuning across many tasks, yet multi-step arithmetic and logic stayed out of reach.

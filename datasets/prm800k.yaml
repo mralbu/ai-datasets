@@ -1,0 +1,37 @@
+name: PRM800K
+year: 2023
+modality: llm
+task: Process supervision for mathematical reasoning (step-level verification)
+one_liner: 800,000 human correctness labels on individual steps of model-generated MATH solutions.
+creators: Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, Karl Cobbe (OpenAI)
+size: ~800,000 step labels across ~75,000 solutions to 12,000 MATH problems
+splits: { train: 369089, test: 10246 }
+input: A competition math problem from MATH and a partial or complete model-generated solution broken into steps
+labels: Human rating for each step (positive, neutral, or negative; binarized here as valid or wrong)
+license: MIT
+paper:
+  title: Let's Verify Step by Step
+  url: https://arxiv.org/abs/2305.20050
+homepage: https://github.com/openai/prm800k
+why: >-
+  The dataset that made process reward models concrete. Earlier verifiers
+  scored only whether a final answer was right; PRM800K had human raters grade
+  every intermediate step of GPT-4's attempts on MATH, showing that supervising
+  the reasoning process beats outcome-only supervision when searching over
+  many candidate solutions. It also gave the field MATH-500, the 500-problem
+  test split still used in reasoning and test-time compute papers.
+trivia:
+  - "Collection ran in two phases: Phase 1 used a large pool of human-labeled trajectories; Phase 2 used active learning to focus raters on steps where a reward model was confident but wrong."
+  - Because most MATH training problems were folded into PRM800K's training set, the authors held out 500 uniform test problems—now known as MATH-500.
+  - The step labels stop at the first clearly wrong step in a trajectory, which is why many samples end with a single red × after several valid steps.
+lineage:
+  - { name: MATH, note: "2021, the 12,500 competition problems PRM800K labels solutions for", hf: EleutherAI/hendrycks_math, id: math }
+  - { name: MATH-500, note: "2023, the 500-problem test split introduced alongside PRM800K", hf: HuggingFaceH4/MATH-500 }
+  - { name: GSM8K, note: "2021, grade-school math word problems where outcome verifiers were first tested", hf: openai/gsm8k, id: gsm8k }
+landmark_papers:
+  - { title: "Let's Verify Step by Step", year: 2023, url: "https://arxiv.org/abs/2305.20050" }
+  - { title: "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters", year: 2024, url: "https://arxiv.org/abs/2408.03314" }
+source: { hf: HuggingFaceH4/prm800k-trl-dedup, config: default, split: test, n: 10, seed: 42 }
+download:
+  note: "Deduplicated step-level Parquet copy prepared by Hugging Face H4 from OpenAI's github.com/openai/prm800k release (the original JSONL files also distinguish neutral steps from positive ones)."
+display: { kind: qa, question: prompt, answer: completions, step_labels: labels, math: true, answer_label: Show labeled steps }

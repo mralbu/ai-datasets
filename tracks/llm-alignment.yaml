@@ -18,7 +18,7 @@ links:
     url: https://rlhfbook.com/
   - title: "Hugging Face: Illustrating Reinforcement Learning from Human Feedback (RLHF)"
     url: https://huggingface.co/blog/rlhf
-datasets: [superglue, truthfulqa, hh-rlhf, imdb]
+datasets: [superglue, truthfulqa, hh-rlhf, ultrafeedback, imdb]
 steps:
   - paper: gpt-3
     note: Showed a large enough language model could learn tasks from a few examples in its prompt, though it completed text rather than following requests.

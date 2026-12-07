@@ -1,0 +1,39 @@
+name: UltraFeedback
+year: 2023
+modality: llm
+task: AI-rated preference data for RLHF and DPO
+one_liner: 64,000 prompts with four model responses each, scored by GPT-4 on helpfulness, honesty, truthfulness and instruction following.
+creators: Ganqu Cui, Lifan Yuan, Ning Ding, Guanming Yao, Wei Zhu, Yuan Ni, Guotong Xie, Zhiyuan Liu, Maosong Sun (Tsinghua / OpenBMB)
+size: 63,967 prompts (~256k rated completions; 61,135 train / 2,000 test binarized preference pairs)
+splits: { train_prefs: 61135, test_prefs: 2000 }
+input: A user prompt paired with two candidate assistant replies
+labels: Chosen and rejected replies (selected from GPT-4's 1–5 ratings across four aspects)
+license: MIT
+paper:
+  title: "UltraFeedback: Boosting Language Models with High-Quality Feedback"
+  url: https://arxiv.org/abs/2310.01377
+homepage: https://github.com/OpenBMB/UltraFeedback
+why: >-
+  Showed that synthetic AI feedback could rival expensive human preference
+  labeling at scale. Where Anthropic HH-RLHF relied on crowdworkers choosing
+  between two replies, UltraFeedback sampled diverse open and closed models
+  (LLaMA, Falcon, WizardLM, GPT-3.5, GPT-4 and more) and had GPT-4 write
+  fine-grained critiques and scores. Its binarized split became the standard
+  recipe for open DPO models starting with Zephyr-7B.
+trivia:
+  - Each prompt was answered by four models chosen at random from a pool of 17, deliberately mixing strong and weak models so preference pairs span a wide quality gap.
+  - Hugging Face H4's binarized version picks the highest-scoring reply as chosen and a random lower-scoring reply as rejected, turning multi-aspect ratings into clean DPO pairs.
+  - Prompts come from six existing sources including UltraChat, ShareGPT, Evol-Instruct, TruthfulQA and FLAN.
+lineage:
+  - { name: Anthropic HH-RLHF, note: "2022, human-labeled helpful and harmless preference pairs", hf: Anthropic/hh-rlhf, id: hh-rlhf }
+  - { name: Alpaca, note: "2023, 52k synthetic instruction-following examples for SFT", hf: tatsu-lab/alpaca, id: alpaca }
+  - { name: Chatbot Arena Conversations, note: "2023, real user votes between two models (gated)", hf: lmsys/chatbot_arena_conversations }
+landmark_papers:
+  - { title: "Zephyr: Direct Distillation of LM Alignment", year: 2023, url: "https://arxiv.org/abs/2310.16944" }
+  - { title: "Direct Preference Optimization (DPO)", year: 2023, url: "https://arxiv.org/abs/2305.18290" }
+source: { hf: HuggingFaceH4/ultrafeedback_binarized, config: default, split: test_prefs, n: 10, seed: 42 }
+download:
+  hf: openbmb/UltraFeedback
+  parquet: true
+  note: "The official openbmb/UltraFeedback repo contains all four completions and GPT-4 aspect critiques per prompt; samples here come from HuggingFaceH4/ultrafeedback_binarized (the DPO preference pairs)."
+display: { kind: preference, chosen: chosen, rejected: rejected }

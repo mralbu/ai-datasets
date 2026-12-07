@@ -25,6 +25,6 @@ why: >-
   classical theory treats extra epochs as pure overfitting. Neural Collapse revealed a clean,
   universal geometric law governing what those extra epochs actually build inside the final layer
   of real classification networks.
-datasets: [mnist, fashion-mnist, svhn, cifar10, imagenet]
-tested_on: CIFAR-100 and STL-10.
+datasets: [mnist, fashion-mnist, svhn, cifar10, cifar100, imagenet]
+tested_on: STL-10.
 builds_on: []

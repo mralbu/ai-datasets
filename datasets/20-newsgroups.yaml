@@ -22,7 +22,7 @@ trivia:
   - In the "by date" split, test posts were written after the training posts.
 lineage:
   - { name: Reuters-21578, note: "1987 newswire, the other classic", url: "https://archive.ics.uci.edu/dataset/137/reuters+21578+text+categorization+collection" }
-  - { name: AG News, note: "2015, 120k news articles in 4 topics", hf: fancyzhx/ag_news }
+  - { name: AG News, note: "2015, 120k news articles in 4 topics", hf: fancyzhx/ag_news, id: ag-news }
   - { name: IMDB, note: "2011, sentiment instead of topic", hf: stanfordnlp/imdb, id: imdb }
 landmark_papers:
   - { title: "A Comparison of Event Models for Naive Bayes Text Classification", year: 1998, url: "https://www.cs.cmu.edu/~knigam/papers/multinomial-aaaiws98.pdf" }

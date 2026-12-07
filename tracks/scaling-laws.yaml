@@ -14,7 +14,7 @@ links:
     url: https://gwern.net/scaling-hypothesis
   - title: "Google DeepMind / JAX: How To Scale Your Model"
     url: https://jax-ml.github.io/scaling-book/
-datasets: [cifar10, imagenet, wmt14, wikitext, c4, math]
+datasets: [cifar10, imagenet, lm1b, wmt14, wikitext, openwebtext, c4, math, prm800k, fineweb-edu]
 steps:
   - paper: hestness-2017
     note: Established that test error falls as a smooth power law of dataset size across four modalities, with better architectures shifting only the intercept.

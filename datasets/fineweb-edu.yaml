@@ -1,0 +1,39 @@
+name: FineWeb-Edu
+year: 2024
+modality: text
+task: Pretraining corpus (classifier-filtered educational web text)
+one_liner: 1.3 trillion tokens of Common Crawl kept by an educational-quality classifier trained on synthetic annotations.
+creators: Guilherme Penedo, Hynek Kydlíček, Loubna Ben Allal, Anton Lozhkov, Margaret Mitchell, Colin Raffel, Leandro Von Werra, Thomas Wolf (Hugging Face)
+size: ~1.3T tokens (~1B documents) in full; 10B-token sample (~9.67M documents) sampled here
+splits: { train: 9672101 }
+input: The text of one English web page, plus its source URL and educational-quality score
+labels: None (self-supervised; filtered to pages scoring ≥ 3 out of 5 on educational value)
+license: ODC-BY
+paper:
+  title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale"
+  url: https://arxiv.org/abs/2406.17557
+homepage: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+why: >-
+  Marks the shift in LLM pretraining from hand-written cleanup rules (like C4)
+  to model-based data curation. Starting from the 15-trillion-token FineWeb
+  crawl, the authors prompted Llama 3 70B to grade 500,000 pages for
+  educational value, distilled those grades into a fast encoder classifier,
+  and kept the top ~9%. Models trained on FineWeb-Edu reached MMLU and ARC
+  scores of models trained on much larger raw web corpora.
+trivia:
+  - Scores run from 0 to 5, with 3 meaning "contains educational information even if mixed with other material" and 5 meaning textbook-like clarity.
+  - Because the classifier favors explanatory prose, FineWeb-Edu reads noticeably cleaner than C4—more articles, tutorials and reference pages, fewer product listings and forum fragments.
+  - Built across 96 Common Crawl snapshots from 2013 to 2024, with fuzzy deduplication per snapshot.
+lineage:
+  - { name: C4, note: "2019, earlier rule-filtered Common Crawl corpus for T5", hf: allenai/c4, id: c4 }
+  - { name: OpenWebText, note: "2019, Reddit-filtered web text reproducing GPT-2's WebText", hf: Skylion007/openwebtext, id: openwebtext }
+  - { name: FineWeb, note: "2024, the full 15T-token parent corpus before educational filtering", hf: HuggingFaceFW/fineweb }
+  - { name: WikiText-103, note: "2016, curated Wikipedia articles", hf: Salesforce/wikitext, id: wikitext }
+landmark_papers:
+  - { title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale", year: 2024, url: "https://arxiv.org/abs/2406.17557" }
+source: { hf: HuggingFaceFW/fineweb-edu, config: sample-10BT, split: train, n: 12, seed: 42, min_length: { text: 300 } }
+download:
+  config: sample-10BT
+  include: "sample/10BT/*"
+  note: "The command fetches the 10B-token sample (~28 GB of Parquet); the full 1.3T-token corpus is under data/ and runs to several terabytes."
+display: { kind: text, text: text, caption: url }

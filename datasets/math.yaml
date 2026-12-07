@@ -29,6 +29,7 @@ trivia:
 lineage:
   - { name: GSM8K, note: "2021, grade-school word problems", hf: openai/gsm8k, id: gsm8k }
   - { name: MATH-500, note: "2023, the subset used in most reports", hf: HuggingFaceH4/MATH-500 }
+  - { name: PRM800K, note: "2023, 800k step-level human correctness labels on MATH solutions", hf: HuggingFaceH4/prm800k-trl-dedup, id: prm800k }
   - { name: AIME 2025, note: "2025, fresh competition problems for reasoning models", hf: MathArena/aime_2025, id: aime-2025 }
 landmark_papers:
   - { title: "Solving Quantitative Reasoning Problems with Language Models (Minerva)", year: 2022, url: "https://arxiv.org/abs/2206.14858" }

@@ -1,0 +1,38 @@
+name: Places365
+year: 2017
+modality: vision
+task: Scene recognition (365 indoor and outdoor environments)
+one_liner: 1.8 million photographs labeled with 365 scene categories—the scene-centric counterpart to ImageNet.
+creators: Bolei Zhou, Agata Lapedriza, Aditya Khosla, Aude Oliva, Antonio Torralba (MIT)
+size: ~1.8M training images (Places365-Standard), 36,500 validation, 328,500 test
+splits: { train: 1803460, validation: 36500, test: 328500 }
+input: Color photograph (256×256 in the small version; full resolution in the challenge set)
+labels: One of 365 scene categories (e.g. airfield, bookstore, canyon, laundromat, operating room)
+license: CC BY (non-commercial research terms on the Places2 site)
+paper:
+  title: "Places: A 10 Million Image Database for Scene Recognition"
+  url: https://ieeexplore.ieee.org/document/7968387
+homepage: http://places2.csail.mit.edu/
+pwc: https://paperswithcode.co/benchmark/places365
+why: >-
+  ImageNet teaches networks to recognize centered objects, not the spaces
+  around them. Places365 built a million-scale taxonomy of environments—from
+  abbeys and bowling alleys to subway stations and waterfalls—showing that
+  object-trained and scene-trained networks learn different internal detectors,
+  and becoming a standard probe for visual representation transfer and
+  cross-model alignment (including the Platonic Representation Hypothesis).
+trivia:
+  - The full Places2 repository holds over 10 million images across 434 scene categories; Places365-Standard keeps the 365 classes with at least 4,000 images each (capped at 5,000 per class in train).
+  - Visualizing units in CNNs trained on Places365 revealed spontaneous object detectors—beds inside bedrooms, lamps inside living rooms—learned with no object boxes at all.
+  - Because many scenes are ambiguous (is a cafe counter a coffee shop, restaurant or bakery?), top-5 accuracy is reported alongside top-1.
+lineage:
+  - { name: ImageNet, note: "2009, 1,000 object categories at million scale", hf: ILSVRC/imagenet-1k, id: imagenet }
+  - { name: ADE20K, note: "2017, MIT's pixel-level scene parsing dataset with 150 stuff/thing classes", hf: 1aurent/ADE20K, id: ade20k }
+  - { name: SUN RGB-D, note: "2015, indoor scenes with depth sensors", url: "https://rgbd.cs.princeton.edu/" }
+landmark_papers:
+  - { title: "Network Dissection: Quantifying Interpretability of Deep Visual Representations", year: 2017, url: "https://arxiv.org/abs/1704.05796" }
+  - { title: "The Platonic Representation Hypothesis", year: 2024, url: "https://arxiv.org/abs/2405.07987" }
+source: { hf: ljnlonoljpiljm/places365-256px, config: default, split: train, n: 16, seed: 42, rows_per_page: 4 }
+download:
+  note: "Samples come from the community 256×256 Parquet copy ljnlonoljpiljm/places365-256px on the Hub; the full-resolution archives and challenge splits are hosted at places2.csail.mit.edu."
+display: { kind: image, image: image, label: label, thumb: 160 }

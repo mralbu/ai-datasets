@@ -25,6 +25,6 @@ why: >-
   interpolation puzzle, this paper showed the phenomenon happens in standard deep architectures
   across width, time and data—explaining both why huge models generalize and why intermediate
   scale or extra data can temporarily make things worse.
-datasets: [cifar10]
-tested_on: CIFAR-100, IWSLT'14 German–English, and WMT'14 English–French (subsampled to 200k sentences).
+datasets: [cifar10, cifar100]
+tested_on: IWSLT'14 German–English and WMT'14 English–French (subsampled to 200k sentences).
 builds_on: [rethinking-generalization]

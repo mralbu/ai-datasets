@@ -1,0 +1,35 @@
+name: AG News
+year: 2015
+modality: text
+task: Topic classification (4 news categories)
+one_liner: 127,600 English news headlines and short descriptions sorted into World, Sports, Business and Sci/Tech.
+creators: Antonio Gulli (original corpus, 2005); Xiang Zhang, Junbo Zhao, Yann LeCun (benchmark split, 2015)
+size: 127,600 articles (31,900 per class)
+splits: { train: 120000, test: 7600 }
+input: A news title concatenated with its short lead paragraph
+labels: World, Sports, Business, or Sci/Tech
+license: Non-commercial research use (original AG's Corpus terms)
+paper:
+  title: Character-level Convolutional Networks for Text Classification
+  url: https://arxiv.org/abs/1509.01626
+homepage: http://groups.di.unipi.it/~gulli/AG_corpus_of_news_articles.html
+pwc: https://paperswithcode.co/benchmark/ag-news
+why: >-
+  Standardized in Zhang, Zhao and LeCun's 2015 text-classification suite, AG
+  News became the clean, balanced companion to IMDB for benchmarking text
+  classifiers—from character-level CNNs and fastText to ULMFiT, which used it
+  to show that a pretrained language model fine-tuned on a tiny fraction of
+  labels could match models trained on tens of thousands of articles.
+trivia:
+  - Built from Antonio Gulli's 2005 crawl of over a million articles from more than 2,000 news sources by keeping the four largest categories.
+  - "Both splits are exactly balanced: 30,000 training and 1,900 test articles per class."
+  - 'Look closely at the text: headlines and body sentences are concatenated without a separator, and some early-2000s HTML entities or wire-service tags ("Reuters -") remain.'
+lineage:
+  - { name: 20 Newsgroups, note: "1995, 20-topic Usenet posts", hf: SetFit/20_newsgroups, id: 20-newsgroups }
+  - { name: IMDB Large Movie Review, note: "2011, binary sentiment classification", hf: stanfordnlp/imdb, id: imdb }
+  - { name: Reuters-21578, note: "1987, earlier newswire topic benchmark", url: "https://archive.ics.uci.edu/dataset/137/reuters+21578+text+categorization+collection" }
+landmark_papers:
+  - { title: "Character-level Convolutional Networks for Text Classification", year: 2015, url: "https://arxiv.org/abs/1509.01626" }
+  - { title: "Universal Language Model Fine-tuning for Text Classification (ULMFiT)", year: 2018, url: "https://arxiv.org/abs/1801.06146" }
+source: { hf: fancyzhx/ag_news, config: default, split: test, n: 20, seed: 42 }
+display: { kind: text, text: text, label: label }

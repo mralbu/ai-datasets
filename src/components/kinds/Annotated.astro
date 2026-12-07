@@ -17,7 +17,12 @@ const pretty = (n: string) => n.replaceAll('_', ' ');
       <figure class="card" data-item hidden={i >= k}>
         <img src={url(img.src)} width={img.width} height={img.height} style={`--h:${d.thumb}px`} alt="" loading="lazy" />
         <figcaption>
-          {d.captions && <ol class="caps">{(r.row[d.captions] as string[]).map((c) => <li>{c}</li>)}</ol>}
+          {d.captions && (Array.isArray(r.row[d.captions])
+            ? <ol class="caps">{(r.row[d.captions] as string[]).map((c) => <li>{c}</li>)}</ol>
+            : <>
+                <p class="clamp cap-text">{String(r.row[d.captions])}</p>
+                <button type="button" class="more" data-more>Show all</button>
+              </>)}
           {d.labels && (
             <p class="attrs findings">
               {(r.row[d.labels] as string[]).length

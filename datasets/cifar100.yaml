@@ -1,0 +1,37 @@
+name: CIFAR-100
+year: 2009
+modality: vision
+task: Fine-grained image classification (100 classes in 20 superclasses)
+one_liner: 60,000 tiny 32×32 color images split into 100 fine classes (600 per class) grouped into 20 superclasses.
+creators: Alex Krizhevsky, Vinod Nair, Geoffrey Hinton
+size: 60,000 images (500 train + 100 test per class)
+splits: { train: 50000, test: 10000 }
+input: 32×32 RGB image
+labels: 100 fine labels (e.g. beaver, dolphin, maple_tree, streetcar) grouped into 20 coarse superclasses
+license: No formal license (free for research)
+paper:
+  title: Learning Multiple Layers of Features from Tiny Images
+  url: https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf
+homepage: https://www.cs.toronto.edu/~kriz/cifar.html
+pwc: https://paperswithcode.co/benchmark/cifar-100
+why: >-
+  CIFAR-10's harder sibling, released in the same 2009 technical report. With
+  ten times as many classes and ten times fewer training images per class, it
+  exposes overfitting, label-noise sensitivity and optimization differences
+  that CIFAR-10 hides—which is why papers on deep double descent, neural
+  collapse and second-order optimizers like Shampoo pair CIFAR-10 with
+  CIFAR-100.
+trivia:
+  - 'Every image carries two labels: a fine class (e.g. "otter") and a coarse superclass (e.g. "aquatic mammals", which groups beaver, dolphin, otter, seal and whale).'
+  - The 100 classes are strictly disjoint from CIFAR-10's 10 classes.
+  - Because each class has only 500 training images at 32×32 pixels, regularization, data augmentation and pretraining matter far more here than on CIFAR-10.
+lineage:
+  - { name: CIFAR-10, note: "2009, the 10-class sibling (6,000 images per class)", hf: uoft-cs/cifar10, id: cifar10 }
+  - { name: ImageNet, note: "2009, 1,000 classes at full photo resolution", hf: ILSVRC/imagenet-1k, id: imagenet }
+  - { name: SVHN, note: "2011, real-world house-number digits at the same 32×32 size", hf: ufldl-stanford/svhn, id: svhn }
+landmark_papers:
+  - { title: "Deep Double Descent: Where Bigger Models and More Data Hurt", year: 2019, url: "https://arxiv.org/abs/1912.02292" }
+  - { title: "Prevalence of Neural Collapse during the terminal phase of deep learning training", year: 2020, url: "https://arxiv.org/abs/2008.08186" }
+  - { title: "Shampoo: Preconditioned Stochastic Tensor Optimization", year: 2018, url: "https://arxiv.org/abs/1802.09568" }
+source: { hf: uoft-cs/cifar100, config: cifar100, split: test, n: 24, seed: 42 }
+display: { kind: image, image: img, label: fine_label, scale: 3 }

@@ -3,7 +3,7 @@ import { Code } from 'astro:components';
 import type { SampleRow } from '../../lib/data';
 interface Props {
   d: {
-    prompt: string; solution: string; tests?: string; title?: string;
+    prompt: string; solution?: string; tests?: string; title?: string;
     prompt_lang: string; solution_lang: string; tests_lang: string;
     prompt_label: string; solution_label: string; tests_label: string;
   };
@@ -26,10 +26,12 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
       ) : (
         <Code code={String(r.row[d.prompt]).replace(/^\s*\n/, '').trimEnd()} lang={d.prompt_lang as any} themes={themes} />
       )}
-      <details>
-        <summary>{d.solution_label}</summary>
-        <Code code={String(r.row[d.solution]).replace(/\s+$/, '')} lang={d.solution_lang as any} themes={themes} />
-      </details>
+      {d.solution && r.row[d.solution] && (
+        <details>
+          <summary>{d.solution_label}</summary>
+          <Code code={String(r.row[d.solution]).replace(/\s+$/, '')} lang={d.solution_lang as any} themes={themes} />
+        </details>
+      )}
       {d.tests && (
         <details>
           <summary>{d.tests_label}</summary>

@@ -103,11 +103,11 @@ the first fetch fills it, which takes 10 minutes or more for the whole catalog.
    | `extractive` | `context`, `question` (a string or a list of `{input_text}`), `answers` (SQuAD's `{text, answer_start}` or a list of `{span_text, span_start}`), `title` | SQuAD, Natural Questions |
    | `multihop` | `question`, `answer`, `context` (`{title, sentences}`), `supporting` (`{title, sent_id}`), `tags` | HotpotQA |
    | `translation` | `translation` (a Translation feature), `source`, `target` (language codes) | WMT14 |
-   | `qa` | `question`, `answer` (a list renders as items), `tags` (fields shown as tags; lists become one tag each), `math` (LaTeX via KaTeX), `input` (text, or `{contexts, labels}` sections), `verdict` (a short final answer as a badge), `wrong` (list of false answers), `answer_label` | GSM8K, MATH, TruthfulQA, Alpaca, AIME 2025, IFEval, SimpleQA Verified, PubMedQA |
-   | `mcq` | `question`, `choices` (a list, `{text, label}`, or `{A: text, …}`), `answer` (index or key), `subject` | MMLU, MMLU-Pro, HellaSwag, AI2 ARC, MedQA |
+   | `qa` | `question`, `answer` (a list renders as items), `tags` (fields shown as tags; lists become one tag each), `math` (LaTeX via KaTeX), `input` (text, or `{contexts, labels}` sections), `verdict` (a short final answer as a badge), `wrong` (list of false answers), `step_labels` (per-step true/false ratings), `answer_label` | GSM8K, MATH, PRM800K, TruthfulQA, Alpaca, AIME 2025, IFEval, SimpleQA Verified, PubMedQA |
+   | `mcq` | `question`, `choices` (a list, `{text, label}`, or `{A: text, …}`), `answer` (index or key), `subject`, `context` (reading passage) | MMLU, MMLU-Pro, HellaSwag, AI2 ARC, MedQA, RACE |
    | `image_mcq` | `images` (list of image columns), `question`, `options`, `answer` (letter), `subject` | MMMU |
-   | `code` | `prompt`, `solution`, `tests`, `title`; `*_lang` (Shiki language, `text` for prose) and `*_label` | HumanEval, SWE-bench, SWE-bench Pro, Terminal-Bench |
-   | `preference` | `chosen`, `rejected` (Human:/Assistant: transcripts) | Anthropic HH-RLHF |
+   | `code` | `prompt`, `solution` (optional), `tests`, `title`; `*_lang` (Shiki language, `text` for prose) and `*_label` | HumanEval, LiveCodeBench, SWE-bench, SWE-bench Pro, Terminal-Bench |
+   | `preference` | `chosen`, `rejected` (Human:/Assistant: transcripts or `[{role, content}]` message lists) | Anthropic HH-RLHF, UltraFeedback |
    | `grid` | `train`, `test` (ARC-style pairs of integer grids) | ARC-AGI |
    | `audio` | `audio`, `text` and/or `label` (a class or a list of classes), `speaker` | LibriSpeech, AudioSet, Speech Commands, LJSpeech |
    | `table` | `columns` (default: all); `chart: {type: scatter \| rate, x, y, color}` | Iris, Titanic, Palmer Penguins, MovieLens |

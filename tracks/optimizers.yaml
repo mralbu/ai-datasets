@@ -15,7 +15,7 @@ links:
     url: https://kellerjordan.github.io/posts/muon/
   - title: "Jeremy Bernstein: Deriving Muon"
     url: https://jeremybernste.in/writing/deriving-muon
-datasets: [mnist, cifar10, imagenet, coco, mmlu, gsm8k, humaneval]
+datasets: [mnist, cifar10, cifar100, imagenet, lm1b, coco, mmlu, gsm8k, humaneval]
 steps:
   - paper: adagrad
     note: One learning rate moved every weight alike; scaling each weight's step by its past gradients let rare, informative features learn fast.

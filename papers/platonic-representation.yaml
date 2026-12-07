@@ -25,6 +25,6 @@ why: >-
   statistical model of reality reframed representation learning around universality—suggesting
   deep learning's internal geometry is increasingly dictated by the structure of the world rather
   than model details.
-datasets: [hellaswag, gsm8k]
-tested_on: Places-365 and VTAB (78 vision models), Wikipedia captions (WIT), and OpenWebText.
+datasets: [places365, openwebtext, hellaswag, gsm8k]
+tested_on: VTAB (78 vision models) and Wikipedia captions (WIT).
 builds_on: []

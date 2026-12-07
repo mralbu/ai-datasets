@@ -1,0 +1,40 @@
+name: PixMo-Cap
+year: 2024
+modality: vision
+task: Dense image captioning for vision–language pretraining
+one_liner: 712,000 images paired with detailed, ~200-word human descriptions collected by voice rather than typing.
+creators: Matt Deitke et al. (Allen Institute for AI)
+size: ~712,000 images with dense captions (707,647 in this mirror)
+splits: { train: 707647 }
+input: A natural photo, illustration, screenshot or document image
+labels: A multi-sentence dense description (~196 words on average) synthesized from 60–90 seconds of spoken human narration
+license: ODC-BY
+paper:
+  title: "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models"
+  url: https://arxiv.org/abs/2409.17146
+homepage: https://huggingface.co/datasets/allenai/pixmo-cap
+why: >-
+  Most open vision–language models after LLaVA relied on synthetic captions
+  distilled from proprietary models like GPT-4V. PixMo-Cap proved that high-signal
+  open VLM training data could be collected directly from people without
+  distilling a closed model: asking annotators to speak about an image for a
+  minute produced far richer descriptions—counting, layout, small text and
+  background details—than typing ever did, powering Molmo to match much larger
+  models.
+trivia:
+  - Spoken descriptions averaged nearly 200 words per image, roughly 15× longer than classic COCO or Flickr30k captions.
+  - Because annotators talked instead of typing, they naturally described spatial layout, lighting, clothing and background objects that short captions skip.
+  - Part of the broader PixMo suite, which also includes PixMo-Points (2.3M pointing annotations for counting and grounding) and PixMo-AskModelAnything.
+lineage:
+  - { name: Flickr30k, note: "2014, five short one-sentence captions per photo", hf: nlphuji/flickr30k, id: flickr30k }
+  - { name: Visual Genome, note: "2016, dense region descriptions and scene graphs", hf: ranJay/visual_genome, id: visual-genome }
+  - { name: COCO, note: "2014, classic five-caption image benchmark", hf: detection-datasets/coco, id: coco }
+  - { name: PixMo-Points, note: "2024, sibling dataset of 2.3M human pointing coordinates", hf: allenai/pixmo-points }
+landmark_papers:
+  - { title: "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models", year: 2024, url: "https://arxiv.org/abs/2409.17146" }
+source: { hf: anthracite-org/pixmo-cap-images, config: default, split: train, n: 10, seed: 42, max_image_px: 800, drop: [transcripts, image_url] }
+download:
+  hf: allenai/pixmo-cap
+  parquet: true
+  note: "The official allenai/pixmo-cap repo distributes image URLs with captions and audio transcripts; samples here come from anthracite-org/pixmo-cap-images, which bundles the downloaded images."
+display: { kind: annotated, image: image, captions: caption, thumb: 240 }

@@ -26,7 +26,7 @@ trivia:
   - Preference labels are noisy; the two replies are often both fine, or both bad.
 lineage:
   - { name: Alpaca, note: "2023, instruction data for the step before RLHF", hf: tatsu-lab/alpaca, id: alpaca }
-  - { name: UltraFeedback, note: "2023, preferences rated by GPT-4 instead of people", hf: openbmb/UltraFeedback }
+  - { name: UltraFeedback, note: "2023, preferences rated by GPT-4 instead of people", hf: openbmb/UltraFeedback, id: ultrafeedback }
   - { name: Chatbot Arena Conversations, note: "2023, real user votes between two models (gated)", hf: lmsys/chatbot_arena_conversations }
 landmark_papers:
   - { title: "Constitutional AI: Harmlessness from AI Feedback", year: 2022, url: "https://arxiv.org/abs/2212.08073" }

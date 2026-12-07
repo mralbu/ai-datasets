@@ -55,6 +55,7 @@ const display = z.discriminatedUnion('kind', [
     input: z.string().optional(), // extra input under the question (Alpaca), or {contexts, labels} sections (PubMedQA)
     verdict: z.string().optional(), // a short final answer shown as a badge above the answer (PubMedQA's yes/no/maybe)
     wrong: z.string().optional(), // list of incorrect answers, shown with the solution (TruthfulQA)
+    step_labels: z.string().optional(), // parallel list of step ratings (e.g. PRM800K true/false per step)
     answer_label: z.string().default('Show solution'),
     math: z.boolean().default(false), // render $…$ LaTeX with KaTeX
   }),
@@ -66,11 +67,11 @@ const display = z.discriminatedUnion('kind', [
     kind: z.literal('multihop'), question: z.string(), answer: z.string(), context: z.string(), supporting: z.string(),
     tags: z.array(z.string()).default([]),
   }),
-  z.object({ kind: z.literal('mcq'), question: z.string(), choices: z.string(), answer: z.string(), subject: z.string().optional() }),
+  z.object({ kind: z.literal('mcq'), question: z.string(), choices: z.string(), answer: z.string(), subject: z.string().optional(), context: z.string().optional() }),
   z.object({
     kind: z.literal('code'),
     prompt: z.string(),
-    solution: z.string(),
+    solution: z.string().optional(),
     tests: z.string().optional(),
     title: z.string().optional(),
     // Shiki language per field; 'text' renders the prompt as prose (a GitHub issue, say).

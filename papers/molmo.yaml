@@ -21,5 +21,5 @@ why: >-
   and GPT-4o. Molmo proved that careful, fully public human-collected datasets—especially dense
   spoken descriptions and grounded pointing—can rival proprietary systems on a straightforward
   ViT+LLM architecture.
-datasets: [mmmu, vqa-v2, docvqa, chartqa, textvqa]
+datasets: [pixmo-cap, mmmu, vqa-v2, docvqa, chartqa, textvqa]
 builds_on: [clip, llava]

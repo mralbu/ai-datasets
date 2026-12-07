@@ -21,6 +21,5 @@ why: >-
   It made a structured second-order optimizer practical for deep networks. A distributed version
   won the external-tuning track of the AlgoPerf training-speed benchmark in 2024, and Muon can be
   read as Shampoo with the accumulation removed, which leaves an orthogonalized update.
-datasets: [cifar10]
-tested_on: CIFAR-100 and the One Billion Word language-modeling benchmark (LM1B).
+datasets: [cifar10, cifar100, lm1b]
 builds_on: [adagrad]

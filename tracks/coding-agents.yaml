@@ -15,7 +15,7 @@ links:
     url: https://lilianweng.github.io/posts/2026-07-04-harness/
   - title: "Anthropic: Building effective agents"
     url: https://www.anthropic.com/research/building-effective-agents
-datasets: [humaneval, hotpotqa, swe-bench, swe-bench-pro, terminal-bench]
+datasets: [humaneval, hotpotqa, swe-bench, livecodebench, swe-bench-pro, terminal-bench]
 steps:
   - paper: codex
     note: Fine-tuning GPT-3-style models on GitHub code, and grading programs by running unit tests, took HumanEval from 0% to 28.8% solved on the first try.

@@ -18,5 +18,5 @@ why: >-
   Models fine-tuned on LibriSpeech looked superhuman on its test set and broke on accents, noise and
   phone calls. Whisper made the gap between benchmark and real-world accuracy the point, and its open
   weights became the default way to transcribe speech.
-datasets: [librispeech]
+datasets: [librispeech, common-voice]
 builds_on: [transformer]

@@ -24,7 +24,8 @@ trivia:
   - It was built from the April 2019 Common Crawl snapshot.
 lineage:
   - { name: FineWeb, note: "2024, 15T tokens of filtered, deduplicated Common Crawl", hf: HuggingFaceFW/fineweb }
-  - { name: FineWeb-Edu, note: "2024, the 1.3T tokens of FineWeb an educational-quality classifier kept", hf: HuggingFaceFW/fineweb-edu }
+  - { name: FineWeb-Edu, note: "2024, the 1.3T tokens of FineWeb an educational-quality classifier kept", hf: HuggingFaceFW/fineweb-edu, id: fineweb-edu }
+  - { name: OpenWebText, note: "2019, Reddit-curated English web text reproducing GPT-2's WebText", hf: Skylion007/openwebtext, id: openwebtext }
   - { name: The Pile, note: "2020, 825 GB from 22 curated sources", url: "https://pile.eleuther.ai/" }
   - { name: WikiText-103, note: "2016, curated Wikipedia articles", hf: Salesforce/wikitext, id: wikitext }
 landmark_papers:

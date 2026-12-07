@@ -10,7 +10,7 @@ intro: >-
 links:
   - title: "There Will Be a Scientific Theory of Deep Learning (Simon et al., 2026)"
     url: https://arxiv.org/abs/2604.21691
-datasets: [mnist, cifar10, imagenet, hellaswag, gsm8k]
+datasets: [mnist, cifar10, cifar100, imagenet, places365, openwebtext, hellaswag, gsm8k]
 steps:
   - paper: rethinking-generalization
     note: Broke classical generalization bounds by showing standard vision networks easily memorize random labels and pixels without changing architecture or optimizer.

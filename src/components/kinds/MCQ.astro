@@ -1,6 +1,6 @@
 ---
 import type { SampleRow } from '../../lib/data';
-interface Props { d: { question: string; choices: string; answer: string; subject?: string }; rows: SampleRow[]; k: number }
+interface Props { d: { question: string; choices: string; answer: string; subject?: string; context?: string }; rows: SampleRow[]; k: number }
 const { d, rows, k } = Astro.props;
 const letters = 'ABCDEFGHIJ';
 ---
@@ -20,6 +20,12 @@ const letters = 'ABCDEFGHIJ';
     return (
       <article class="card reveal-box" data-item hidden={i >= k}>
         {d.subject && <span class="tag">{String(r.row[d.subject]).replaceAll('_', ' ')}</span>}
+        {d.context && r.row[d.context] && (
+          <div class="passage">
+            <p class="clamp">{String(r.row[d.context]).trim()}</p>
+            <button type="button" class="more" data-more>Show all</button>
+          </div>
+        )}
         <p class="q pre">{r.row[d.question]}</p>
         <ol class="choices">
           {choices.map((c, j) => (
@@ -33,6 +39,8 @@ const letters = 'ABCDEFGHIJ';
 </div>
 <style>
   .tag { margin-bottom: 8px; text-transform: capitalize; }
+  .passage { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  .passage p { margin: 0; }
   .choices { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
   .choices li { display: flex; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.93rem; }
   .letter { font-weight: 700; color: var(--muted); min-width: 1ch; }

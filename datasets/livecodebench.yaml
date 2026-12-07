@@ -1,0 +1,46 @@
+name: LiveCodeBench
+year: 2024
+modality: llm
+task: Contamination-free competitive programming benchmark
+one_liner: Continuously updated coding contest problems from LeetCode, AtCoder and Codeforces, tagged by release date.
+creators: Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, Ion Stoica (UC Berkeley, MIT, Cornell)
+size: 1,055 problems in release v6 (growing over time from May 2023 onward)
+splits: { test: 1055 }
+input: A competitive programming problem statement (plus starter code for LeetCode tasks)
+labels: Public and hidden input/output test cases, difficulty tier, platform and contest date
+license: MIT
+paper:
+  title: "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code"
+  url: https://arxiv.org/abs/2403.07974
+homepage: https://livecodebench.github.io/
+why: >-
+  Static coding benchmarks like HumanEval saturate quickly and leak into web
+  pretraining corpora. LiveCodeBench collects new contest problems as they are
+  published and stamps every problem with its contest date, so any model can
+  be scored strictly on problems written after its training cutoff. It became
+  the standard competitive-coding benchmark for reasoning models like o1 and
+  DeepSeek-R1.
+trivia:
+  - "Filtering by contest date exposed sharp contamination drops: several models scored much higher on problems published before their cutoff than on fresh problems of the same difficulty."
+  - Beyond code generation, the benchmark suite also evaluates self-repair, code execution prediction and test-output prediction.
+  - Unlike HumanEval's self-contained functions, Codeforces and AtCoder problems read from stdin and write to stdout, and must pass tight time and memory limits.
+lineage:
+  - { name: HumanEval, note: "2021, 164 hand-written Python function problems", hf: openai/openai_humaneval, id: humaneval }
+  - { name: SWE-bench, note: "2023, real GitHub issues in real Python repositories", hf: princeton-nlp/SWE-bench, id: swe-bench }
+  - { name: AIME 2025, note: "2025, fresh competition math problems for contamination-free eval", hf: MathArena/aime_2025, id: aime-2025 }
+landmark_papers:
+  - { title: "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code", year: 2024, url: "https://arxiv.org/abs/2403.07974" }
+  - { title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", year: 2025, url: "https://arxiv.org/abs/2501.12948" }
+source: { hf: livecodebench/test_generation, config: default, split: test, n: 10, seed: 42 }
+download:
+  hf: livecodebench/code_generation_lite
+  note: "The main livecodebench/code_generation_lite repo uses a loading script; samples here come from the official Parquet companion livecodebench/test_generation."
+display:
+  kind: code
+  title: question_title
+  prompt: question_content
+  prompt_lang: text
+  prompt_label: "Problem statement:"
+  tests: test
+  tests_lang: python
+  tests_label: "Sample test"

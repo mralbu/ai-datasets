@@ -1,0 +1,41 @@
+name: Common Voice
+year: 2017
+modality: audio
+task: Multilingual automatic speech recognition (crowd-sourced speech)
+one_liner: Tens of thousands of hours of volunteer-recorded speech across over 100 languages, with real accents and room noise.
+creators: Rosana Ardila, Megan Branson, Kelly Davis, Michael Henretty, Michael Kohler, Josh Meyer, Reuben Morais, Lindsay Saunders, Francis M. Tyers, Gregor Weber (Mozilla)
+size: ~31,000+ hours across 124 languages in v17.0 (~3,400 hours in English)
+splits: { train: 1101170, validation: 16393, test: 16393 }
+input: Short spoken clip (typically 2–10 s) recorded on a volunteer's microphone
+labels: Original punctuated transcript, plus optional self-reported accent, age and gender
+license: CC0 1.0
+paper:
+  title: "Common Voice: A Massively-Multilingual Speech Corpus"
+  url: https://arxiv.org/abs/1912.06670
+homepage: https://commonvoice.mozilla.org/
+pwc: https://paperswithcode.co/benchmark/common-voice
+why: >-
+  The real-world counterpart to LibriSpeech. Where LibriSpeech is clean,
+  American-accented audiobook prose, Common Voice is recorded by volunteers
+  worldwide on laptop and phone microphones across more than 100 languages.
+  Models fine-tuned only on LibriSpeech often stumbled badly on Common Voice,
+  making it a central robustness benchmark for self-supervised and weakly
+  supervised ASR systems like Whisper.
+trivia:
+  - Every clip is validated by at least two other volunteers voting thumbs-up or thumbs-down before it enters the validated splits.
+  - Because recordings come from everyday rooms and varied accents, Common Voice word error rates stay well above LibriSpeech's even for frontier ASR models.
+  - Released under CC0 (public domain), making it one of the largest legally unencumbered multilingual speech corpora.
+lineage:
+  - { name: LibriSpeech, note: "2015, ~1,000 hours of clean read English audiobooks", hf: openslr/librispeech_asr, id: librispeech }
+  - { name: FLEURS, note: "2022, parallel read speech across 102 languages for multilingual eval", hf: google/fleurs }
+  - { name: TIMIT, note: "1993, classic phonetically labeled English speech corpus", hf: timit-asr/timit_asr }
+landmark_papers:
+  - { title: "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)", year: 2022, url: "https://arxiv.org/abs/2212.04356" }
+  - { title: "Massively Multilingual Speech (MMS)", year: 2023, url: "https://arxiv.org/abs/2305.13516" }
+source: { hf: fixie-ai/common_voice_17_0, config: en, split: test, n: 10, seed: 42, drop: [continuation, path] }
+download:
+  hf: mozilla-foundation/common_voice_17_0
+  config: en
+  gated: true
+  note: "The official mozilla-foundation/common_voice_17_0 repo is gated and uses a loading script; samples here come from the Parquet mirror fixie-ai/common_voice_17_0 (English test split)."
+display: { kind: audio, audio: audio, text: sentence, label: accent }

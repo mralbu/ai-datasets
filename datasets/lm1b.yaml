@@ -1,0 +1,41 @@
+name: One Billion Word Benchmark (LM1B)
+year: 2013
+modality: text
+task: Word-level language modeling (perplexity)
+one_liner: Nearly one billion words of shuffled English news sentences—the bridge between Penn Treebank and modern web-scale pretraining.
+creators: Ciprian Chelba, Tomas Mikolov, Mike Schuster, Qi Ge, Thorsten Brants, Phillipp Koehn, Tony Robinson (Google / Cantab Research)
+size: ~829M words (~30.3M training sentences, ~307k test sentences)
+splits: { train: 30301028, test: 306688 }
+input: One tokenized English news sentence (shuffled out of document order)
+labels: None (next-token prediction; vocabulary of ~793,471 words)
+license: Apache 2.0 (built from WMT11 News Crawl)
+paper:
+  title: One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling
+  url: https://arxiv.org/abs/1312.3005
+homepage: https://www.statmt.org/lm-benchmark/
+pwc: https://paperswithcode.co/benchmark/one-billion-word
+why: >-
+  For two decades language models were judged on Penn Treebank's single million
+  words. LM1B jumped three orders of magnitude to nearly a billion words,
+  driving the era of large LSTM language models, adaptive softmax, early
+  scaling-law curves (Hestness et al., 2017) and second-order optimizer tests
+  (Shampoo) before document-level corpora like WikiText-103 and WebText took
+  over.
+trivia:
+  - Sentences were randomly shuffled across articles, which intentionally eliminated cross-sentence context—a limitation WikiText-103 was later built to fix.
+  - Perplexity dropped from 67.6 for a 5-gram Kneser-Ney model down to ~23–28 for large neural language models and Mixtures of Experts.
+  - Notice the Penn Treebank–style whitespace around punctuation (" , ", " . ") left over from the original WMT11 tokenization.
+lineage:
+  - { name: Penn Treebank (WSJ), note: "1993, the ~1M-word predecessor", url: "https://catalog.ldc.upenn.edu/LDC99T42" }
+  - { name: WikiText-103, note: "2016, full Wikipedia articles preserving long-range context", hf: Salesforce/wikitext, id: wikitext }
+  - { name: OpenWebText, note: "2019, ~9B tokens of full web documents", hf: Skylion007/openwebtext, id: openwebtext }
+  - { name: C4, note: "2019, ~156B tokens of cleaned Common Crawl", hf: allenai/c4, id: c4 }
+landmark_papers:
+  - { title: "Exploring the Limits of Language Modeling", year: 2016, url: "https://arxiv.org/abs/1602.02410" }
+  - { title: "Deep Learning Scaling is Predictable, Empirically", year: 2017, url: "https://arxiv.org/abs/1712.00409" }
+  - { title: "Shampoo: Preconditioned Stochastic Tensor Optimization", year: 2018, url: "https://arxiv.org/abs/1802.09568" }
+source: { hf: dvruette/lm1b, config: default, split: test, n: 16, seed: 42, min_length: { text: 40 } }
+download:
+  hf: billion-word-benchmark/lm1b
+  note: "The official billion-word-benchmark/lm1b repo uses a loading script; samples here come from the Parquet copy dvruette/lm1b."
+display: { kind: text, text: text }

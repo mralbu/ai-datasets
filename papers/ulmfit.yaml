@@ -22,4 +22,4 @@ why: >-
   scratch for each task, you pretrain one general language model and fine-tune it everywhere. Its
   autoregressive pretrain-then-fine-tune recipe directly inspired OpenAI's GPT-1 months later (which
   swapped the LSTM for a Transformer decoder), making it an early blueprint for modern LLMs.
-datasets: [wikitext, imdb]
+datasets: [wikitext, imdb, ag-news]

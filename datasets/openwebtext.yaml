@@ -1,0 +1,36 @@
+name: OpenWebText
+year: 2019
+modality: text
+task: Pretraining corpus (Reddit-curated English web text)
+one_liner: 8 million web pages scraped from outbound Reddit links—the open recreation of GPT-2's WebText.
+creators: Aaron Gokaslan, Vanya Cohen (Brown University)
+size: ~8.01M documents, ~38 GB of uncompressed English text (~9B tokens)
+splits: { train: 8013769 }
+input: The extracted plain text of one web page
+labels: None (self-supervised)
+license: Public domain (CC0 1.0 for the collection; underlying pages keep their own rights)
+homepage: https://skylion007.github.io/OpenWebTextCorpus/
+why: >-
+  OpenAI never released WebText, the 40 GB corpus of Reddit-upvoted links that
+  trained GPT-2 and later anchored the Kaplan scaling laws (as WebText2).
+  OpenWebText rebuilt it from scratch using the same recipe—any outbound URL
+  with at least three karma on Reddit—and became the default open pretraining
+  and perplexity corpus for early open-source GPT-2 reproductions, RoBERTa
+  and representation-alignment studies.
+trivia:
+  - The recipe used human upvotes on Reddit as a cheap, crowd-sourced quality filter before classifier-based filtering existed.
+  - Wikipedia links were explicitly excluded so the corpus would not leak standard evaluation benchmarks.
+  - RoBERTa (2019) trained on OpenWebText alongside BookCorpus, CC-News and Stories, showing that BERT had been badly undertrained.
+lineage:
+  - { name: WikiText-103, note: "2016, curated Wikipedia articles", hf: Salesforce/wikitext, id: wikitext }
+  - { name: C4, note: "2019, rule-filtered Common Crawl (~305 GB)", hf: allenai/c4, id: c4 }
+  - { name: FineWeb-Edu, note: "2024, 1.3T tokens of classifier-filtered educational web text", hf: HuggingFaceFW/fineweb-edu, id: fineweb-edu }
+  - { name: The Pile, note: "2020, 825 GB from 22 curated sources including OpenWebText2", url: "https://pile.eleuther.ai/" }
+landmark_papers:
+  - { title: "Language Models are Unsupervised Multitask Learners (GPT-2)", year: 2019, url: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" }
+  - { title: "RoBERTa: A Robustly Optimized BERT Pretraining Approach", year: 2019, url: "https://arxiv.org/abs/1907.11692" }
+  - { title: "The Platonic Representation Hypothesis", year: 2024, url: "https://arxiv.org/abs/2405.07987" }
+source: { hf: Skylion007/openwebtext, config: plain_text, split: train, n: 12, seed: 42, min_length: { text: 300 } }
+download:
+  note: "The full dataset is about 13 GB compressed (~38 GB uncompressed plain text)."
+display: { kind: text, text: text }

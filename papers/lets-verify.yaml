@@ -19,5 +19,5 @@ why: >-
   It showed that checking reasoning step by step beats checking only answers, and released the
   labels to prove it. Process reward models became a main line of work on reasoning; DeepSeek-R1
   later reported trying them and preferring plain answer checks for reinforcement learning.
-datasets: [math]
+datasets: [math, prm800k]
 builds_on: [self-consistency]
