@@ -11,7 +11,7 @@ why each one mattered, the key facts, real samples, and a copy-paste snippet to 
 [![The MNIST page: why it matters, link buttons, the download box, key facts, and a digit at its real 28×28 size next to an 8× enlargement](docs/screenshot.png)](https://mralbu.github.io/ai-datasets/d/mnist)
 
 Not a catalog; Hugging Face already does that. The goal is a few dozen historically important
-datasets across vision, LLMs, text, tabular data, time series and audio, each shown well enough that you come
+datasets across vision, LLMs, text, tabular data, time series, audio and graphs, each shown well enough that you come
 away knowing the data.
 
 ## How it works
@@ -78,7 +78,7 @@ the first fetch fills it, which takes 10 minutes or more for the whole catalog.
 ## Add a dataset
 
 1. `just new <id> <similar-id>` and fill it in. `modality` is the category (`vision`, `text`,
-   `llm` (shown as "LLMs"), `tabular`, `timeseries`, `audio`, `other`). **LLMs or Text?** `llm` is
+   `llm` (shown as "LLMs"), `tabular`, `timeseries`, `audio`, `graphs`, `other`). **LLMs or Text?** `llm` is
    for data used today mainly to test or train general-purpose language models: knowledge, reasoning,
    math and code evals, and instruction or preference data (MMLU, GSM8K, HumanEval, Alpaca,
    HH-RLHF). `text` is for NLP task datasets and corpora: classify, extract, translate, summarize,
@@ -112,6 +112,7 @@ the first fetch fills it, which takes 10 minutes or more for the whole catalog.
    | `audio` | `audio`, `text` and/or `label` (a class or a list of classes), `speaker` | LibriSpeech, AudioSet, Speech Commands, LJSpeech |
    | `table` | `columns` (default: all); `chart: {type: scatter \| rate, x, y, color}` | Iris, Titanic, Palmer Penguins, MovieLens |
    | `series` | `value` (a list column, one series per row; or scalar columns of a `source.window`), `time`, `start`, `future` and `future_start` (the forecast target, drawn dashed), `title`, `label` (a class), `tags`, `unit`, `names` (`{column: readable name}`) | Air Passengers, Sunspot Number, ETT, Electricity, M4, M5, UCR, GIFT-Eval |
+   | `graph` | `variant` (`molecule` \| `ego` \| `kg`), `label_names`, `positive_label`; needs `source.graph` (pure-NumPy 2D layout, ego-subgraph or KG neighborhood extraction) | Zachary's Karate Club, MUTAG, Cora, ZINC, FB15k-237, OGB-MolHIV |
 
    Useful `source` options:
    - `n` (rows to sample) and `seed`.

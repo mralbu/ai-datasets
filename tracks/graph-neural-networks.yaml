@@ -1,0 +1,22 @@
+title: Graph neural networks
+categories: [graphs]
+one_liner: From random-walk node embeddings to message-passing GNNs and global Graph Transformers.
+intro: >-
+  Deep learning on graphs started by turning random walks into word2vec sentences.
+  GCN replaced lookup tables with local neighborhood averaging; GAT made those neighbor
+  weights learned; GIN pinned down what message passing can distinguish; and Graph
+  Transformers added global attention and structural encodings to see across the whole graph.
+datasets: [karate-club, mutag, cora, zinc, ogbg-molhiv]
+steps:
+  - paper: deepwalk
+    note: Turned short random walks on a graph into sequences for Skip-gram, learning dense node embeddings from topology alone.
+  - paper: gcn
+    note: Random-walk embeddings ignored node features and could not train end-to-end; local neighborhood averaging with shared weights fixed both.
+  - paper: gat
+    note: GCN weighted neighbors by fixed degree ratios; multi-head attention let nodes learn which neighbors matter most.
+  - paper: gin
+    note: Mean and max pooling blurred neighborhood counts; sum aggregation plus an MLP hit the 1-WL expressivity ceiling.
+  - paper: graphormer
+    note: Local message passing struggled with long-range dependencies; global Transformer attention with shortest-path and degree biases broke through on molecules.
+  - paper: gps
+    note: Pure global attention was heavy and lost local bias; running local MPNN and global attention in parallel with positional encodings combined both strengths.

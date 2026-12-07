@@ -1,0 +1,21 @@
+title: How Powerful are Graph Neural Networks?
+short: GIN
+year: 2018
+venue: ICLR 2019
+authors: Keyulu Xu, Weihua Hu, Jure Leskovec, Stefanie Jegelka
+category: graphs
+arxiv: "1810.00826"
+one_liner: Proves message-passing GNNs are bounded by the 1-WL isomorphism test and introduces sum-MLP aggregation to hit that ceiling.
+idea: >-
+  Mean and max pooling lose multiset cardinality — a node cannot tell two identical neighbors apart
+  from four. By replacing mean/max with an injective sum over neighbors plus a learnable self-weight
+  passed through an MLP, GIN matches the full discriminative power of the Weisfeiler-Lehman (1-WL) test.
+result: >-
+  Reached 89.4% accuracy on MUTAG (and fit 100% of training graphs across TUDataset benchmarks),
+  consistently outperforming GCN and GraphSAGE on graph-level classification.
+why: >-
+  GIN gave graph deep learning its theoretical backbone: it explained what standard message-passing
+  GNNs can and cannot distinguish, and set up the entire subsequent wave of expressive GNNs,
+  positional encodings, and Graph Transformers.
+datasets: [mutag]
+builds_on: [gcn]

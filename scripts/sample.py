@@ -249,6 +249,10 @@ def sample_part(client: httpx.Client, src: dict, n: int, rng: random.Random) -> 
     """Sample one (config, split) of a dataset."""
     if src.get("window"):
         return sample_window(client, src, rng)
+    gcfg = src.get("graph")
+    if gcfg and gcfg.get("mode") == "triples":
+        from graph_sampler import sample_kg_neighborhoods
+        return sample_kg_neighborhoods(client, get, fetch_rows, src, gcfg, n, rng)
     head = fetch_rows(client, src, 0, 1)  # cheap: schema + total row count
     total = head["num_rows_total"]
     features = [{"name": f["name"], "type": f["type"]} for f in head["features"]]
@@ -259,6 +263,10 @@ def sample_part(client: httpx.Client, src: dict, n: int, rng: random.Random) -> 
         all_rows = []
         for off in range(0, total, PAGE):
             all_rows += unpack(fetch_rows(client, src, off, PAGE)["rows"], src)
+        if gcfg and gcfg.get("mode") == "ego":
+            from graph_sampler import sample_ego_subgraphs
+            rows, features = sample_ego_subgraphs(all_rows, features, gcfg, n, rng)
+            return {"total": total, "features": features, "rows": rows, "all_rows": None}
         pool = [r for r in all_rows if long_enough(r, src)] or all_rows
         rows = rng.sample(pool, min(n, len(pool)))
     else:
@@ -266,6 +274,19 @@ def sample_part(client: httpx.Client, src: dict, n: int, rng: random.Random) -> 
     # Fetched in index order; present in a seeded random order so the first
     # rows on the page are not, say, all from one class.
     rng.shuffle(rows)
+    if gcfg and gcfg.get("mode") == "graphs":
+        from graph_sampler import attach_graph_layouts, ensure_min_positives
+        if gcfg.get("min_positive"):
+            rows = ensure_min_positives(client, fetch_rows, src, total, rows, gcfg, rng)
+        max_n = gcfg.get("max_nodes")
+        if max_n:
+            filtered = [r for r in rows if int(r["row"].get("num_nodes") or 0) <= max_n]
+            if filtered:
+                rows = filtered
+        attach_graph_layouts(rows, gcfg, seed=int(src.get("seed", 0)))
+    elif gcfg and gcfg.get("mode") == "adjacency":
+        from graph_sampler import attach_adjacency_graph
+        attach_adjacency_graph(rows, gcfg, seed=int(src.get("seed", 0)))
     trim_lists(rows, src, rng)
     if src.get("max_points"):
         for r in rows:

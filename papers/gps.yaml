@@ -1,0 +1,21 @@
+title: "Recipe for a General, Powerful, Scalable Graph Transformer"
+short: GPS
+year: 2022
+venue: NeurIPS 2022
+authors: Ladislav Rampášek, Mikhail Galkin, Vijay Prakash Dwivedi, Anh Tuan Luu, Guy Wolf, Dominique Beaini
+category: graphs
+arxiv: "2205.12454"
+one_liner: A modular Graph Transformer layer that runs local message passing and global attention in parallel alongside positional encodings.
+idea: >-
+  Instead of choosing between local GNNs and global Transformers, run both in parallel inside every
+  layer and sum their outputs, backed by decoupled positional and structural encodings (such as
+  Laplacian eigenvectors and random-walk landing probabilities) so attention scales linearly when needed.
+result: >-
+  Achieved 0.070 MAE on ZINC-12k (nearly halving Graphormer's error under a 500k-parameter budget)
+  and strong results across OGB-MolHIV and long-range graph benchmarks.
+why: >-
+  GPS turned Graph Transformers from bespoke molecular architectures into a clean, general blueprint:
+  local message passing captures exact neighborhood topology while global attention carries
+  long-range signals across the graph.
+datasets: [zinc, ogbg-molhiv]
+builds_on: [graphormer, gcn]

@@ -214,6 +214,7 @@ export const MODALITIES: Record<string, string> = {
   tabular: 'Tabular',
   timeseries: 'Time series',
   audio: 'Audio',
+  graphs: 'Graphs',
   other: 'Other',
 };
 

@@ -23,18 +23,19 @@ import VQA from './kinds/VQA.astro';
 import SceneGraph from './kinds/SceneGraph.astro';
 import MultiHop from './kinds/MultiHop.astro';
 import Series from './kinds/Series.astro';
+import Graph from './kinds/Graph.astro';
 
 interface Props { ds: Dataset; samples: Samples }
 const { ds, samples: s } = Astro.props;
 const d = ds.data.display;
 const rows = s.rows;
 // How many samples to show at once, per kind.
-const SHOW: Record<string, number> = { image: 24, boxes: 6, text: 4, qa: 3, extractive: 3, mcq: 4, code: 2, audio: 4, grid: 2, record: 9, table: 8, translation: 6, annotated: 6, image_mcq: 3, preference: 3, segmentation: 4, dense: 4, retrieval: 2, vqa: 6, scene_graph: 2, multihop: 2, series: 12 };
+const SHOW: Record<string, number> = { image: 24, boxes: 6, text: 4, qa: 3, extractive: 3, mcq: 4, code: 2, audio: 4, grid: 2, record: 9, table: 8, translation: 6, annotated: 6, image_mcq: 3, preference: 3, segmentation: 4, dense: 4, retrieval: 2, vqa: 6, scene_graph: 2, multihop: 2, series: 12, graph: 6 };
 // A window of a long-format series is one chart per column, all shown.
 const windowCols = d.kind === 'series' && s.window ? [d.value].flat().length : 0;
 // A suite of tables lists its member tables, each opening to all of its sampled rows.
 const tableSuite = d.kind === 'table' && (s.parts?.length ?? 0) > 1;
-const k = windowCols || (tableSuite ? rows.length : d.kind === 'image' && d.thumb ? 12 : SHOW[d.kind]);
+const k = windowCols || (tableSuite ? rows.length : d.kind === 'image' && d.thumb ? 12 : d.kind === 'graph' && d.variant === 'kg' ? 4 : SHOW[d.kind]);
 const items = windowCols || rows.length;
 const first = rows[0];
 const splitInfo = s.parts && s.parts.length > 1
@@ -44,6 +45,7 @@ const splitInfo = s.parts && s.parts.length > 1
 // Time series: long lists (values, timestamps) go on one line, cut after 40 items.
 const flat: string[] = [];
 const compact = (_k: string, v: unknown) => {
+  if (_k === '_graph') return undefined;
   if (d.kind !== 'series' || !Array.isArray(v) || v.length <= 8 || v.some((x) => x !== null && typeof x === 'object')) return v;
   const shown = v.slice(0, 40).map((x) => JSON.stringify(x)).join(', ');
   flat.push(`[${shown}${v.length > 40 ? `, … ${(v.length - 40).toLocaleString('en-US')} more` : ''}]`);
@@ -69,7 +71,7 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
       </span>
     ) : (
       <span class="muted">
-        Showing <span data-count>{Math.min(k, rows.length)}</span> of {rows.length} sampled {d.kind === 'series' ? 'series' : 'rows'}
+        Showing <span data-count>{Math.min(k, rows.length)}</span> of {rows.length} sampled {d.kind === 'series' ? 'series' : d.kind === 'graph' ? 'graphs' : 'rows'}{' '}
         (from {s.num_rows_total.toLocaleString('en-US')} in {splitInfo})
       </span>
     )}
@@ -78,6 +80,7 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
       {d.kind === 'boxes' && <button type="button" data-toggle-class="no-boxes" aria-pressed="false">Hide boxes</button>}
       {d.kind === 'segmentation' && <button type="button" data-toggle-class="no-masks" aria-pressed="false">Hide masks</button>}
       {d.kind === 'segmentation' && <button type="button" data-toggle-class="solid" aria-pressed="false">Solid masks</button>}
+      {d.kind === 'graph' && d.variant === 'kg' && <button type="button" data-toggle-class="mask-tail" aria-pressed="false">Mask target</button>}
       {items > k && <button type="button" data-shuffle>Shuffle</button>}
     </span>
   </div>
@@ -106,6 +109,7 @@ const revUrl = s.revision ? `https://huggingface.co/datasets/${s.source.hf}/tree
   {d.kind === 'scene_graph' && <SceneGraph d={d} rows={rows} k={k} />}
   {d.kind === 'multihop' && <MultiHop d={d} rows={rows} k={k} />}
   {d.kind === 'series' && <Series s={s} d={d} rows={rows} k={k} notes={ds.data.config_notes} />}
+  {d.kind === 'graph' && <Graph d={d} rows={rows} k={k} />}
 
   {first && (
     <details class="raw">

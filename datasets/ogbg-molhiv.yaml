@@ -1,0 +1,52 @@
+name: OGB-MolHIV
+year: 2020
+modality: graphs
+task: Binary graph classification (molecular HIV inhibition)
+one_liner: 41,127 molecules represented as atom-bond graphs, labeled by whether they inhibit HIV replication.
+creators: Weihua Hu, Matthias Fey, Marinka Zitnik, Yuxiao Dong, Hongyu Ren, Bowen Liu, Michele Catasta, Jure Leskovec (Open Graph Benchmark; data from MoleculeNet / AIDS Antiviral Screen)
+size: 41,127 graphs (~25.5 atoms and ~27.5 bonds per molecule on average)
+splits: { train: 32901, validation: 4113, test: 4113 }
+input: Molecular graph — 9 integer features per atom (atomic number, chirality, degree, aromaticity, ring membership…) and 3 per bond (type, stereo, conjugation)
+labels: Binary — 1 if the molecule inhibits HIV replication (~3.5% positive), 0 otherwise (evaluated by ROC-AUC)
+license: MIT (OGB) / public domain screening data
+paper:
+  title: "Open Graph Benchmark: Datasets for Machine Learning on Graphs"
+  url: https://arxiv.org/abs/2005.00687
+homepage: https://ogb.stanford.edu/docs/graphprop/#ogbg-mol
+why: >-
+  The benchmark that forced graph deep learning to grow up. Earlier graph-classification
+  datasets like MUTAG had fewer than 200 molecules and random splits that leaked near-identical
+  scaffolds between train and test. OGB-MolHIV brought 41,000 molecules, standardized
+  scaffold splitting (testing generalization to unseen chemical backbones), and a clean
+  ROC-AUC metric that became a standard proving ground for GIN, PNA, and Graph Transformers.
+trivia:
+  - Only about 3.5% of molecules in the dataset are HIV-active, which is why ROC-AUC is used instead of accuracy.
+  - Scaffold splitting groups molecules by their two-dimensional Bemis-Murcko core structure, making the test set genuinely out-of-distribution.
+  - Because hydrogen atoms are implicit in RDKit molecular graphs, each node is a heavy atom (C, N, O, S, F, Cl, Br…).
+lineage:
+  - { name: MUTAG, note: "1991, early 188-molecule TUDataset benchmark", hf: graphs-datasets/MUTAG, id: mutag }
+  - { name: ZINC, note: "2012, molecular graph regression (penalized logP)", hf: graphs-datasets/ZINC, id: zinc }
+  - { name: Cora, note: "2000, the small citation graph OGB was built to move beyond", hf: gcaillaut/cora, id: cora }
+source:
+  hf: OGB/ogbg-molhiv
+  config: default
+  split: train
+  n: 24
+  seed: 42
+  graph:
+    mode: graphs
+    edge_index: edge_index
+    node_feat: node_feat
+    edge_attr: edge_attr
+    target: y
+    atom_encoding: ogb_atomic_num
+    bond_encoding: ogb_bond_type
+    max_nodes: 36
+    min_positive: 4
+download:
+  note: Official OGB Hugging Face mirror (`OGB/ogbg-molhiv`). Also available via `ogb.graphproppred.PygGraphPropPredDataset(name="ogbg-molhiv")`.
+display:
+  kind: graph
+  variant: molecule
+  label_names: [Inactive, HIV-active]
+  positive_label: 1

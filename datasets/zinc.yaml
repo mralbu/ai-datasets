@@ -1,0 +1,49 @@
+name: ZINC
+year: 2012
+modality: graphs
+task: Graph regression (constrained molecular solubility)
+one_liner: 250,000 drug-like molecules (and the standard 12k subset) for predicting constrained solubility from molecular structure.
+creators: John J. Irwin, Teague Sterling, Michael M. Mysinger, Erin S. Bolstad, Ryan G. Coleman (GNN benchmark subset by Dwivedi et al., 2020)
+size: 249,456 graphs (220,011 train / 24,445 val / 5,000 test; ~23.2 atoms per molecule)
+splits: { train: 220011, validation: 24445, test: 5000 }
+input: Molecular graph with 28 heavy-atom types and 3 bond types (single, double, triple)
+labels: Continuous scalar — penalized logP (water-octanol partition coefficient minus synthetic accessibility and ring penalty), evaluated by MAE
+license: Public / research use
+paper:
+  title: "ZINC: A Free Tool to Discover Chemistry for Biology"
+  url: https://doi.org/10.1021/ci3001277
+homepage: https://github.com/graphdeeplearning/benchmarking-gnns
+why: >-
+  The workhorse graph-regression benchmark of modern GNNs and Graph Transformers.
+  Introduced into graph deep learning by Dwivedi et al.'s Benchmarking GNNs (2020),
+  ZINC's 12k subset and full 250k set became the standard testbed for comparing
+  message-passing networks, positional encodings, and global Graph Transformers
+  like Graphormer and GPS, because predicting constrained solubility requires
+  counting rings and long-range substructures that simple 1-WL GNNs struggle to see.
+trivia:
+  - The target (penalized logP) is computed deterministically by RDKit, so a model with infinite expressivity could in principle reach 0.000 MAE — making it a pure test of architectural expressivity.
+  - Adding cycle/ring counts or Laplacian positional encodings cuts ZINC MAE dramatically compared to vanilla GCN or GAT.
+  - Most papers report results on the 12,000-molecule subset (`ZINC-12k`) under a strict 500k-parameter budget to ensure fair architectural comparisons.
+lineage:
+  - { name: MUTAG, note: "1991, earlier 188-molecule classification benchmark", hf: graphs-datasets/MUTAG, id: mutag }
+  - { name: OGB-MolHIV, note: "2020, binary HIV inhibition with scaffold splitting", hf: OGB/ogbg-molhiv, id: ogbg-molhiv }
+source:
+  hf: graphs-datasets/ZINC
+  config: default
+  split: test
+  n: 24
+  seed: 11
+  graph:
+    mode: graphs
+    edge_index: edge_index
+    node_feat: node_feat
+    edge_attr: edge_attr
+    target: y
+    atom_encoding: zinc_atom
+    bond_encoding: zinc_bond
+    max_nodes: 34
+download:
+  note: Community Parquet copy (`graphs-datasets/ZINC`). Also available in PyTorch Geometric via `ZINC(root, subset=True)`.
+display:
+  kind: graph
+  variant: molecule

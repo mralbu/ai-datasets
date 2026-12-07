@@ -1,0 +1,49 @@
+name: MUTAG
+year: 1991
+modality: graphs
+task: Binary graph classification (molecular mutagenicity)
+one_liner: 188 nitroaromatic chemical compounds labeled by whether they cause mutations in Salmonella typhimurium.
+creators: Asim Kumar Debnath, Rosa L. Lopez de Compadre, Gargi Debnath, Alan J. Shusterman, Corwin Hansch (TUDataset benchmark)
+size: 188 graphs (~17.9 atoms and ~19.8 bonds per molecule on average)
+splits: { all: 188 }
+input: Molecular graph with 7 one-hot atom types (C, N, O, F, I, Cl, Br) and 4 bond types (aromatic, single, double, triple)
+labels: Binary — 125 mutagenic (+1) vs. 63 non-mutagenic (0)
+license: Public / research use (TUDataset)
+paper:
+  title: Structure-activity relationship of mutagenic aromatic and heteroaromatic nitro compounds
+  url: https://doi.org/10.1021/jm00106a046
+homepage: https://chrsmrrs.github.io/datasets/docs/datasets/
+why: >-
+  The classic sanity-check benchmark for graph-level classification. For a decade,
+  graph kernels (Weisfeiler-Lehman subtree kernels) and early GNNs — including the
+  Graph Isomorphism Network (GIN) paper — measured graph-level expressivity on MUTAG
+  and its TUDataset siblings. With only 188 small molecules, 10-fold cross-validation
+  is noisy, which eventually drove the field toward ZINC and OGB-MolHIV.
+trivia:
+  - Nearly every molecule in MUTAG is built around fused aromatic carbon rings with nitro (NO2) groups attached — you can spot the nitro groups immediately in the samples below.
+  - Because 188 graphs is tiny, a single molecule flipping changes 10-fold CV accuracy by more than half a percentage point.
+  - Classic Weisfeiler-Lehman graph kernels already reached ~88-90% accuracy on MUTAG, giving early GNNs a surprisingly tough non-neural baseline to beat.
+lineage:
+  - { name: ZINC, note: "2012, much larger molecular graph regression benchmark", hf: graphs-datasets/ZINC, id: zinc }
+  - { name: OGB-MolHIV, note: "2020, 41k molecules with scaffold splitting", hf: OGB/ogbg-molhiv, id: ogbg-molhiv }
+source:
+  hf: graphs-datasets/MUTAG
+  config: default
+  split: train
+  n: 24
+  seed: 5
+  graph:
+    mode: graphs
+    edge_index: edge_index
+    node_feat: node_feat
+    edge_attr: edge_attr
+    target: y
+    atom_encoding: mutag_onehot
+    bond_encoding: mutag_onehot
+download:
+  note: Community Parquet copy (`graphs-datasets/MUTAG`). Also available in PyTorch Geometric via `TUDataset(root, name="MUTAG")`.
+display:
+  kind: graph
+  variant: molecule
+  label_names: [Non-mutagenic, Mutagenic]
+  positive_label: 1

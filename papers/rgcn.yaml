@@ -1,0 +1,20 @@
+title: Modeling Relational Data with Graph Convolutional Networks
+short: R-GCN
+year: 2017
+venue: ESWC 2018
+authors: Michael Schlichtkrull, Thomas N. Kipf, Peter Bloem, Rianne van den Berg, Ivan Titov, Max Welling
+category: graphs
+arxiv: "1703.06103"
+one_liner: Extends GCN to multi-relational knowledge graphs with relation-specific weight matrices.
+idea: >-
+  In a knowledge graph, edges are directed and typed, so a single shared weight matrix mixes unrelated
+  predicates. R-GCN assigns a separate linear transform to each relation type and regularizes the
+  parameter count by decomposing relation weights into a small shared basis.
+result: >-
+  Paired with a DistMult decoder, R-GCN improved link-prediction MRR on FB15k-237 over standalone
+  factorization baselines and set new marks on multi-relational entity classification benchmarks.
+why: >-
+  R-GCN bridged message-passing GNNs and knowledge-graph completion, showing how end-to-end graph
+  encoders could operate directly on heterogeneous, directed, multi-relational graphs like FB15k-237.
+datasets: [fb15k-237]
+builds_on: [gcn]

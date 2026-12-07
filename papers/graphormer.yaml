@@ -1,0 +1,22 @@
+title: Do Transformers Really Perform Badly for Graph Representation?
+short: Graphormer
+year: 2021
+venue: NeurIPS 2021
+authors: Chengxuan Ying, Tianle Cai, Shengjie Luo, Shuxin Zheng, Guolin Ke, Di He, Yanming Shen, Tie-Yan Liu
+category: graphs
+arxiv: "2106.05234"
+one_liner: Adapts the standard Transformer to graphs by encoding node degrees, shortest-path distances, and edge features into attention.
+idea: >-
+  Let every node attend to every other node globally, bypassing the local receptive-field and
+  over-squashing bottlenecks of message passing. Inject graph structure directly through three simple
+  biases: centrality (degree) embeddings, shortest-path distance biases in attention logits, and
+  edge features averaged along shortest paths.
+result: >-
+  Cut ZINC MAE to 0.122 (down from ~0.27–0.36 for standard GNNs), reached 80.5% ROC-AUC on OGB-MolHIV,
+  and won the OGB-LSC PCQM4M quantum chemistry track.
+why: >-
+  Graphormer broke the assumption that Transformers could not compete with specialized GNNs on
+  molecular graphs, proving that global self-attention with lightweight structural biases can
+  outperform deep message-passing stacks.
+datasets: [zinc, ogbg-molhiv]
+builds_on: [gin, transformer]

@@ -1,0 +1,21 @@
+title: Semi-Supervised Classification with Graph Convolutional Networks
+short: GCN
+year: 2016
+venue: ICLR 2017
+authors: Thomas N. Kipf, Max Welling
+category: graphs
+arxiv: "1609.02907"
+one_liner: A two-layer neighborhood-averaging network that became the default baseline for deep learning on graphs.
+idea: >-
+  Simplify spectral graph convolutions to a first-order local approximation: at each layer, every
+  node averages its own features with its immediate neighbors' (normalized by node degree), multiplies
+  by a learned weight matrix, and applies a ReLU.
+result: >-
+  Reached 81.5% accuracy on Cora (with only 140 labeled nodes), 70.3% on CiteSeer, and 79.0% on PubMed,
+  beating DeepWalk and Planetoid by 6–14 points while training in seconds.
+why: >-
+  GCN turned graph convolutions from an expensive spectral construction into a three-line matrix
+  multiplication. It launched the modern GNN era, proved that combining node features with message
+  passing beats pure topology embeddings, and established Cora as the field's standard proving ground.
+datasets: [cora, karate-club]
+builds_on: [deepwalk]

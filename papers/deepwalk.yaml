@@ -1,0 +1,21 @@
+title: "DeepWalk: Online Learning of Social Representations"
+short: DeepWalk
+year: 2014
+venue: KDD 2014
+authors: Bryan Perozzi, Rami Al-Rfou, Steven Skiena
+category: graphs
+arxiv: "1403.6652"
+one_liner: Treat short random walks on a graph like sentences and learn node embeddings with Skip-gram.
+idea: >-
+  Run truncated random walks starting from every node in a graph so that structurally close nodes
+  appear in the same short sequences. Feed those node sequences straight into word2vec's Skip-gram
+  objective to map every node to a dense vector.
+result: >-
+  Beat spectral clustering and modularity baselines by up to 10 points in Macro-F1 on BlogCatalog,
+  Flickr, and YouTube when only 1%–10% of nodes are labeled, and cleanly separated Zachary's Karate Club.
+why: >-
+  DeepWalk imported neural representation learning into graphs before graph neural networks took off.
+  It showed that graph topology alone could be turned into dense, transferable vectors — and set up the
+  exact limitation (transductive lookup tables that ignore node features) that GCN would solve two years later.
+datasets: [karate-club]
+builds_on: []

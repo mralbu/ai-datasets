@@ -1,0 +1,46 @@
+name: Zachary's Karate Club
+year: 1977
+modality: graphs
+task: Community detection & node classification (social network)
+one_liner: 34 members of a university karate club and their 78 friendships, right before the club split in two.
+creators: Wayne W. Zachary
+size: 1 graph (34 nodes, 78 undirected edges)
+splits: { all: 34 }
+input: Undirected friendship adjacency matrix (no raw node features in the original study)
+labels: 2 factions after the split — Mr. Hi's club (17 members, node 1) vs. Officer John A.'s club (17 members, node 34)
+license: Public / academic benchmark
+paper:
+  title: An Information Flow Model for Conflict and Fission in Small Groups
+  url: https://doi.org/10.1086/jar.33.4.3629752
+homepage: https://networkx.org/documentation/stable/auto_examples/graph/plot_karate_club.html
+why: >-
+  The Iris of network science and graph machine learning. Anthropologist Wayne Zachary
+  spent three years observing a university karate club whose instructor (Mr. Hi) and
+  administrator (Officer John A.) fell out over lesson prices, splitting the club into
+  two factions. Small enough to draw in full on one screen, it was used in DeepWalk and
+  Kipf & Welling's GCN paper to show that even an untrained GNN separates communities
+  from topology alone.
+trivia:
+  - "Zachary's original max-flow/min-cut model correctly predicted which faction 33 of the 34 members would join; only member #9 (who was close to earning a black belt under Mr. Hi) went the other way."
+  - Because the original dataset has no node features, GNN papers typically feed one-hot node identity vectors and label only a single node per faction (or none at all).
+  - The graph is bundled as a built-in toy dataset in NetworkX, PyTorch Geometric, and DGL.
+lineage:
+  - { name: Cora, note: "2000, the standard citation graph for node classification", hf: gcaillaut/cora, id: cora }
+source:
+  hf: manify/karate_club
+  config: default
+  split: train
+  n: 1
+  seed: 2
+  graph:
+    mode: adjacency
+    adj_col: adjacency
+    # Canonical 2-faction ground truth from Zachary (1977): 0 = Mr. Hi (node 1), 1 = Officer (node 34)
+    community_groups: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    community_names: ["Mr. Hi's faction", "Officer's faction"]
+    highlight_nodes: [0, 33]
+download:
+  note: Community Hugging Face copy (`manify/karate_club`) storing the 34×34 adjacency matrix. Also built into NetworkX (`nx.karate_club_graph()`) and PyTorch Geometric (`KarateClub()`).
+display:
+  kind: graph
+  variant: ego

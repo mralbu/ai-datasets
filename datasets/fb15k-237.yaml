@@ -1,0 +1,46 @@
+name: FB15k-237
+year: 2015
+modality: graphs
+task: Knowledge graph link prediction (directed typed triples)
+one_liner: 310,116 factual (head, relation, tail) triples over 14,541 Freebase entities and 237 relation types.
+creators: Kristina Toutanova, Danqi Chen (cleaning FB15k by Bordes et al., 2013)
+size: 14,541 entities, 237 relations, 310,116 directed triples
+splits: { train: 272115, validation: 17535, test: 20466 }
+input: Directed relational triples `(head, relation, tail)` — e.g. `(Jeremy Irons, acted_in, The Lion King)`
+labels: Held-out tail (or head) entity given `(head, relation, ?)` — evaluated by Mean Reciprocal Rank (MRR) and Hits@10
+license: Research use (Freebase CC BY 2.5 / MSR-LA)
+paper:
+  title: Observed versus Latent Features for Knowledge Base and Text Inference
+  url: https://aclanthology.org/W15-4007/
+homepage: https://www.microsoft.com/en-us/download/details.aspx?id=52312
+why: >-
+  The standard benchmark for multi-relational graph learning (TransE, DistMult, ComplEx,
+  RotatE, R-GCN). Unlike homogeneous graphs such as Cora, every edge here is directed
+  and carries one of 237 typed predicates. Toutanova and Chen created FB15k-237 after
+  discovering that 81% of test triples in the original FB15k could be solved trivially
+  by memorizing inverse relations from the training set.
+trivia:
+  - Raw files store opaque Freebase machine IDs like `/m/016ywr` instead of strings; a separate `FB15k_mid2name.txt` table maps them back to readable entity names.
+  - Removing inverse-relation leakage cut relation types from 1,345 in FB15k down to 237 and made simple baselines drop sharply.
+  - Toggle "Mask target" above to experience the actual link-prediction query a model must answer from the surrounding neighborhood.
+lineage:
+  - { name: Cora, note: "2000, homogeneous citation graph", hf: gcaillaut/cora, id: cora }
+  - { name: OGB-MolHIV, note: "2020, molecular graph classification", hf: OGB/ogbg-molhiv, id: ogbg-molhiv }
+source:
+  hf: KGraph/FB15k-237
+  config: default
+  split: train
+  n: 12
+  seed: 19
+  graph:
+    mode: triples
+    text_col: text
+    triples_file: data/train.txt
+    entity_names_file: data/FB15k_mid2name.txt
+    min_degree: 6
+    max_degree: 9
+download:
+  note: Community Hugging Face mirror (`KGraph/FB15k-237`) containing tab-separated triples and the `data/FB15k_mid2name.txt` lookup table.
+display:
+  kind: graph
+  variant: kg

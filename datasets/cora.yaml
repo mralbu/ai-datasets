@@ -1,0 +1,49 @@
+name: Cora
+year: 2000
+modality: graphs
+task: Semi-supervised node classification (citation network)
+one_liner: 2,708 machine learning papers linked by 5,429 citations across 7 research topics.
+creators: Andrew Kachites McCallum, Kamal Nigam, Jason Rennie, Kristie Seymore (Planetoid split by Yang et al., 2016)
+size: 1 graph (2,708 nodes, 5,429 directed citations, 1,433 bag-of-words features)
+splits: { train: 140, validation: 500, test: 1000 }
+input: Paper bag-of-words indicator vector (1,433 unique words) + citation adjacency graph
+labels: 7 ML subfields (Case Based, Genetic Algorithms, Neural Networks, Probabilistic Methods, Reinforcement Learning, Rule Learning, Theory)
+license: Public / research use (LINQS)
+paper:
+  title: Automating the Construction of Internet Portals with Machine Learning
+  url: https://doi.org/10.1023/A:1009953814988
+homepage: https://linqs.org/datasets/#cora
+why: >-
+  The MNIST of graph neural networks. Nearly every foundational GNN paper —
+  DeepWalk, Planetoid, GCN, GAT — measured itself on Cora's single citation
+  graph with just 20 labeled papers per class. Looking at any 2-hop neighborhood
+  immediately reveals why simple neighborhood averaging works so well here:
+  roughly 81% of citations connect papers in the exact same subfield (strong homophily).
+trivia:
+  - Standard Planetoid training labels only 140 of the 2,708 nodes (5.2%); the rest of the graph is visible transductively without labels.
+  - Because the graph is tiny and strongly homophilous, random split changes can swing accuracy by several points — a key motivation behind the Open Graph Benchmark (2020).
+  - "Each node's 1,433-dimensional binary vector is very sparse: a typical paper activates only ~18 words from the vocabulary."
+lineage:
+  - { name: OGB (ogbg-molhiv), note: "2020, larger realistic splits replacing Planetoid benchmarks", hf: OGB/ogbg-molhiv, id: ogbg-molhiv }
+  - { name: FB15k-237, note: "2015, multi-relational knowledge graph", hf: KGraph/FB15k-237, id: fb15k-237 }
+source:
+  hf: gcaillaut/cora
+  config: nodes
+  split: train
+  n: 14
+  seed: 7
+  fetch_all: true
+  graph:
+    mode: ego
+    id_col: node
+    neighbors_col: neighbors
+    label_col: label
+    feature_prefix: word
+    hops: 2
+    min_subgraph_nodes: 12
+    max_subgraph_nodes: 32
+download:
+  note: Community Hugging Face mirror (gcaillaut/cora) with nodes and edges configs. Most GNN code loads Cora via PyTorch Geometric (`Planetoid(root, name="Cora")`).
+display:
+  kind: graph
+  variant: ego

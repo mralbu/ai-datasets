@@ -51,6 +51,24 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
       <Grid g={r0[d.train][0].input} max={64} /><span>→</span><Grid g={r0[d.train][0].output} max={64} />
     </div>
   )}
+  {s && d.kind === 'graph' && r0._graph && (
+    <div class="graph-mini">
+      <svg viewBox="0 0 180 64" width="180" height="64" aria-hidden="true">
+        {(r0._graph.edges ?? []).map((e: any) => {
+          const a = r0._graph.nodes[e.s], b = r0._graph.nodes[e.t];
+          if (!a || !b) return null;
+          return <line x1={12 + a.x * 156} y1={8 + a.y * 48} x2={12 + b.x * 156} y2={8 + b.y * 48} class="gm-e" />;
+        })}
+        {(r0._graph.nodes ?? []).map((n: any, ni: number) => (
+          <circle cx={12 + n.x * 156} cy={8 + n.y * 48} r={ni === r0._graph.seed ? 3.8 : 2.6} class:list={['gm-n', { seed: ni === r0._graph.seed }]} />
+        ))}
+      </svg>
+      <span class="gm-meta">
+        {r0._graph.stats?.nodes} nodes · {r0._graph.stats?.edges} edges
+        {r0._graph.stats?.homophily !== undefined && ` · ${Math.round(r0._graph.stats.homophily * 100)}% homophily`}
+      </span>
+    </div>
+  )}
 </div>
 <style>
   .preview { min-height: 64px; font-size: 0.85rem; color: var(--muted); }
@@ -64,4 +82,10 @@ const stripMath = (t: unknown) => String(t ?? '').replace(/\$+/g, '');
   code { word-break: break-word; }
   .arc-mini { display: flex; align-items: center; gap: 6px; }
   .arc-mini :global(svg) { max-height: 64px; width: auto; }
+  .graph-mini { display: flex; align-items: center; gap: 10px; }
+  .graph-mini svg { flex: 0 0 auto; border-radius: 6px; background: color-mix(in srgb, var(--code-bg) 55%, var(--surface)); }
+  .gm-e { stroke: color-mix(in srgb, var(--c-graphs) 45%, var(--border)); stroke-width: 1; }
+  .gm-n { fill: var(--c-graphs); }
+  .gm-n.seed { stroke: var(--text); stroke-width: 1; }
+  .gm-meta { font-size: 0.78rem; font-style: normal; }
 </style>

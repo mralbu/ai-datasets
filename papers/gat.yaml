@@ -1,0 +1,20 @@
+title: Graph Attention Networks
+short: GAT
+year: 2017
+venue: ICLR 2018
+authors: Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, Yoshua Bengio
+category: graphs
+arxiv: "1710.10903"
+one_liner: Replaces GCN's fixed degree-normalized averaging with learned multi-head attention over neighbors.
+idea: >-
+  Instead of weighting every neighbor by a fixed structural coefficient 1/sqrt(d_i d_j), let each
+  node compute an attention score over its immediate neighbors from their feature vectors, normalized
+  with a softmax across the neighborhood and stabilized with multiple attention heads.
+result: >-
+  Improved Cora to 83.0% and CiteSeer to 72.5% transductively, and jumped from 76.8% to 97.3%
+  micro-F1 on inductive multi-graph protein-interaction (PPI) node classification.
+why: >-
+  GAT brought Transformer-style multi-head attention to graphs and showed that learned neighbor
+  weights generalize cleanly to unseen graphs at test time without knowing the full graph structure upfront.
+datasets: [cora]
+builds_on: [gcn, transformer]

@@ -156,6 +156,13 @@ const display = z.discriminatedUnion('kind', [
   }),
   // A Translation feature, e.g. {de: …, en: …}; source/target pick the order.
   z.object({ kind: z.literal('translation'), translation: z.string(), source: z.string(), target: z.string() }),
+  // Graphs: molecules (1 row = 1 graph), node ego-subgraphs (1 large graph), or knowledge-graph neighborhoods.
+  z.object({
+    kind: z.literal('graph'),
+    variant: z.enum(['molecule', 'ego', 'kg']).default('molecule'),
+    label_names: z.array(z.string()).optional(),
+    positive_label: z.number().int().optional(),
+  }),
 ]);
 
 // One YAML file per dataset in /datasets. scripts/sample.py reads the same files.
@@ -164,7 +171,7 @@ const datasets = defineCollection({
   schema: z.object({
     name: z.string(),
     year: z.number().int(),
-    modality: z.enum(['vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'other']),
+    modality: z.enum(['vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'graphs', 'other']),
     tags: z.array(z.enum(Object.keys(TAGS) as [Tag, ...Tag[]])).default([]), // see src/lib/tags.ts
     task: z.string(),
     one_liner: z.string(),
@@ -208,6 +215,39 @@ const datasets = defineCollection({
       window: z.object({ n: z.number().int(), start: z.number().int().optional(), within: z.tuple([z.number().int(), z.number().int()]).optional() }).optional(),
       max_points: z.number().int().optional(),
       trim: z.enum(['random', 'end']).optional(),
+      // Graphs: layout and subgraph extraction config read by scripts/sample.py.
+      graph: z.object({
+        mode: z.enum(['graphs', 'ego', 'triples', 'adjacency']),
+        // graphs mode (1 row = 1 graph)
+        edge_index: z.string().optional(),
+        node_feat: z.string().optional(),
+        edge_attr: z.string().optional(),
+        target: z.string().optional(),
+        atom_encoding: z.enum(['ogb_atomic_num', 'mutag_onehot', 'zinc_atom']).optional(),
+        bond_encoding: z.enum(['ogb_bond_type', 'mutag_onehot', 'zinc_bond']).optional(),
+        max_nodes: z.number().int().optional(),
+        min_positive: z.number().int().optional(),
+        // ego mode (1 large node table -> k-hop ego-subgraphs)
+        id_col: z.string().optional(),
+        neighbors_col: z.string().optional(),
+        label_col: z.string().optional(),
+        feature_prefix: z.string().optional(),
+        hops: z.number().int().optional(),
+        min_subgraph_nodes: z.number().int().optional(),
+        max_subgraph_nodes: z.number().int().optional(),
+        // triples mode (knowledge graph -> entity neighborhood subgraphs)
+        text_col: z.string().optional(),
+        triples_file: z.string().optional(),
+        entity_names_file: z.string().optional(),
+        pool_rows: z.number().int().optional(),
+        min_degree: z.number().int().optional(),
+        max_degree: z.number().int().optional(),
+        // adjacency mode (single small graph stored as an NxN matrix)
+        adj_col: z.string().optional(),
+        community_groups: z.array(z.number().int()).optional(),
+        community_names: z.array(z.string()).optional(),
+        highlight_nodes: z.array(z.number().int()).optional(),
+      }).optional(),
     }),
     // How to get the full dataset (the download box). Defaults to the sampled source repo.
     download: z
@@ -228,7 +268,7 @@ const datasets = defineCollection({
   }),
 });
 
-const category = z.enum(['foundations', 'vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'other']);
+const category = z.enum(['foundations', 'vision', 'text', 'tabular', 'timeseries', 'audio', 'llm', 'graphs', 'other']);
 
 // One YAML file per classic paper in /papers. Every paper links to at least one dataset on the site:
 // the section is about the history of the field as told through its data, not a reading list.
