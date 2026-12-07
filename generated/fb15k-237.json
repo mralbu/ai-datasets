@@ -1,0 +1,1973 @@
+{
+ "features": [
+  {
+   "name": "text",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T02:21:59+00:00",
+ "id": "fb15k-237",
+ "num_rows_total": 272115,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "text",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 272115,
+   "split": "train"
+  }
+ ],
+ "revision": "c7368ccc03358758270dbf9e475222444d19926b",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "people",
+       "raw_rel": "/people/cause_of_death/people",
+       "s": 2,
+       "t": 0
+      },
+      {
+       "label": "place lived: location",
+       "raw_rel": "/people/person/places_lived./people/place_lived/location",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "place of death",
+       "raw_rel": "/people/deceased_person/place_of_death",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "gender",
+       "raw_rel": "/people/person/gender",
+       "s": 0,
+       "t": 7
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/01hkg9",
+       "label": "Arthur Q. Bryan",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/018gz8",
+       "label": "Comedian",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0gk4g",
+       "label": "Myocardial infarction",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0cr3d",
+       "label": "Brooklyn",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02hrh1q",
+       "label": "Actor-GB",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0f2wj",
+       "label": "Hollywood",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0np9r",
+       "label": "Voice Actor",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05zppz",
+       "label": "Male",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 2,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 5
+     }
+    },
+    "entity": "Arthur Q. Bryan",
+    "mid": "/m/01hkg9",
+    "triples": [
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/person/profession",
+      "tail": "Comedian"
+     },
+     {
+      "head": "Myocardial infarction",
+      "relation": "/people/cause_of_death/people",
+      "tail": "Arthur Q. Bryan"
+     },
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/person/places_lived./people/place_lived/location",
+      "tail": "Brooklyn"
+     },
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/person/profession",
+      "tail": "Actor-GB"
+     },
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/deceased_person/place_of_death",
+      "tail": "Hollywood"
+     },
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/person/profession",
+      "tail": "Voice Actor"
+     },
+     {
+      "head": "Arthur Q. Bryan",
+      "relation": "/people/person/gender",
+      "tail": "Male"
+     }
+    ]
+   },
+   "row_idx": 35133,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 1,
+       "t": 0
+      },
+      {
+       "label": "school type",
+       "raw_rel": "/education/educational_institution/school_type",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "category",
+       "raw_rel": "/common/topic/webpage./common/webpage/category",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 4,
+       "t": 0
+      },
+      {
+       "label": "organization",
+       "raw_rel": "/organization/role/leaders./organization/leadership/organization",
+       "s": 5,
+       "t": 0
+      },
+      {
+       "label": "citytown",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/citytown",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "institution",
+       "raw_rel": "/education/educational_degree/people_with_this_degree./education/education/institution",
+       "s": 7,
+       "t": 0
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/06b7s9",
+       "label": "UCLA School of Law",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/01n7q",
+       "label": "California",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05jxkf",
+       "label": "Public university",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/08mbj5d",
+       "label": "Official Website",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05k17c",
+       "label": "Dean-GB",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/030qb3t",
+       "label": "Los Angeles",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/013zdg",
+       "label": "Juris Doctor",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 6
+     }
+    },
+    "entity": "UCLA School of Law",
+    "mid": "/m/06b7s9",
+    "triples": [
+     {
+      "head": "California",
+      "relation": "/location/location/contains",
+      "tail": "UCLA School of Law"
+     },
+     {
+      "head": "UCLA School of Law",
+      "relation": "/education/educational_institution/school_type",
+      "tail": "Public university"
+     },
+     {
+      "head": "UCLA School of Law",
+      "relation": "/common/topic/webpage./common/webpage/category",
+      "tail": "Official Website"
+     },
+     {
+      "head": "United States of America",
+      "relation": "/location/location/contains",
+      "tail": "UCLA School of Law"
+     },
+     {
+      "head": "Dean-GB",
+      "relation": "/organization/role/leaders./organization/leadership/organization",
+      "tail": "UCLA School of Law"
+     },
+     {
+      "head": "UCLA School of Law",
+      "relation": "/organization/organization/headquarters./location/mailing_address/citytown",
+      "tail": "Los Angeles"
+     },
+     {
+      "head": "Juris Doctor",
+      "relation": "/education/educational_degree/people_with_this_degree./education/education/institution",
+      "tail": "UCLA School of Law"
+     }
+    ]
+   },
+   "row_idx": 33084,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "adjoins",
+       "raw_rel": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "adjoins",
+       "raw_rel": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "adjoins",
+       "raw_rel": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+       "s": 3,
+       "t": 0
+      },
+      {
+       "label": "second level divisions",
+       "raw_rel": "/location/country/second_level_divisions",
+       "s": 4,
+       "t": 0
+      },
+      {
+       "label": "time zones",
+       "raw_rel": "/location/location/time_zones",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 6,
+       "t": 0
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 6,
+       "group": 0,
+       "id": "/m/0nv6n",
+       "label": "McHenry County",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0nvt9",
+       "label": "Cook County",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0nvd8",
+       "label": "Lake County",
+       "x": 0.8377,
+       "y": 0.305
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0nvg4",
+       "label": "Kane County",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.5,
+       "y": 0.89
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02fqwt",
+       "label": "Central Time Zone",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/03v0t",
+       "label": "Illinois",
+       "x": 0.1623,
+       "y": 0.305
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 6,
+      "nodes": 7,
+      "relations": 4
+     }
+    },
+    "entity": "McHenry County",
+    "mid": "/m/0nv6n",
+    "triples": [
+     {
+      "head": "McHenry County",
+      "relation": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+      "tail": "Cook County"
+     },
+     {
+      "head": "McHenry County",
+      "relation": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+      "tail": "Lake County"
+     },
+     {
+      "head": "Kane County",
+      "relation": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+      "tail": "McHenry County"
+     },
+     {
+      "head": "United States of America",
+      "relation": "/location/country/second_level_divisions",
+      "tail": "McHenry County"
+     },
+     {
+      "head": "McHenry County",
+      "relation": "/location/location/time_zones",
+      "tail": "Central Time Zone"
+     },
+     {
+      "head": "Illinois",
+      "relation": "/location/location/contains",
+      "tail": "McHenry County"
+     }
+    ]
+   },
+   "row_idx": 22455,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "place lived: location",
+       "raw_rel": "/people/person/places_lived./people/place_lived/location",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "nationality",
+       "raw_rel": "/people/person/nationality",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "gender",
+       "raw_rel": "/people/person/gender",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 7
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/08n9ng",
+       "label": "Ian James Corlett",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0cbd2",
+       "label": "Writer-GB",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09jwl",
+       "label": "Musician-GB",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0dxtg",
+       "label": "Screenwriter",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/080h2",
+       "label": "Vancouver",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0d060g",
+       "label": "Canada",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05zppz",
+       "label": "Male",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0np9r",
+       "label": "Voice Actor",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 4
+     }
+    },
+    "entity": "Ian James Corlett",
+    "mid": "/m/08n9ng",
+    "triples": [
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/profession",
+      "tail": "Writer-GB"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/profession",
+      "tail": "Musician-GB"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/profession",
+      "tail": "Screenwriter"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/places_lived./people/place_lived/location",
+      "tail": "Vancouver"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/nationality",
+      "tail": "Canada"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/gender",
+      "tail": "Male"
+     },
+     {
+      "head": "Ian James Corlett",
+      "relation": "/people/person/profession",
+      "tail": "Voice Actor"
+     }
+    ]
+   },
+   "row_idx": 2583,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "state province region",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "industry",
+       "raw_rel": "/business/business_operation/industry",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "state province region",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "currency",
+       "raw_rel": "/business/business_operation/revenue./measurement_unit/dated_money_value/currency",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "category",
+       "raw_rel": "/common/topic/webpage./common/webpage/category",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "citytown",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/citytown",
+       "s": 0,
+       "t": 6
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 6,
+       "group": 0,
+       "id": "/m/0d2fd7",
+       "label": "Majesco Entertainment",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05fjf",
+       "label": "New Jersey",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/020mfr",
+       "label": "Video game industry",
+       "x": 0.8377,
+       "y": 0.305
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/059rby",
+       "label": "New York",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09nqf",
+       "label": "United States Dollar",
+       "x": 0.5,
+       "y": 0.89
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/08mbj5d",
+       "label": "Official Website",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02_286",
+       "label": "New York City",
+       "x": 0.1623,
+       "y": 0.305
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 6,
+      "nodes": 7,
+      "relations": 5
+     }
+    },
+    "entity": "Majesco Entertainment",
+    "mid": "/m/0d2fd7",
+    "triples": [
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+      "tail": "New Jersey"
+     },
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/business/business_operation/industry",
+      "tail": "Video game industry"
+     },
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+      "tail": "New York"
+     },
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/business/business_operation/revenue./measurement_unit/dated_money_value/currency",
+      "tail": "United States Dollar"
+     },
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/common/topic/webpage./common/webpage/category",
+      "tail": "Official Website"
+     },
+     {
+      "head": "Majesco Entertainment",
+      "relation": "/organization/organization/headquarters./location/mailing_address/citytown",
+      "tail": "New York City"
+     }
+    ]
+   },
+   "row_idx": 13221,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "second level divisions",
+       "raw_rel": "/location/country/second_level_divisions",
+       "s": 1,
+       "t": 0
+      },
+      {
+       "label": "time zones",
+       "raw_rel": "/location/location/time_zones",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 3,
+       "t": 0
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 4,
+       "t": 0
+      },
+      {
+       "label": "adjoins",
+       "raw_rel": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "currency",
+       "raw_rel": "/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "adjoins",
+       "raw_rel": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+       "s": 7,
+       "t": 0
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/0njdm",
+       "label": "Macomb County",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02hcv8",
+       "label": "Eastern Time Zone",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02gt5s",
+       "label": "Metro Detroit",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/04rrx",
+       "label": "Michigan",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0nj7b",
+       "label": "Oakland County",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09nqf",
+       "label": "United States Dollar",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0nj07",
+       "label": "Wayne County",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 5
+     }
+    },
+    "entity": "Macomb County",
+    "mid": "/m/0njdm",
+    "triples": [
+     {
+      "head": "United States of America",
+      "relation": "/location/country/second_level_divisions",
+      "tail": "Macomb County"
+     },
+     {
+      "head": "Macomb County",
+      "relation": "/location/location/time_zones",
+      "tail": "Eastern Time Zone"
+     },
+     {
+      "head": "Metro Detroit",
+      "relation": "/location/location/contains",
+      "tail": "Macomb County"
+     },
+     {
+      "head": "Michigan",
+      "relation": "/location/location/contains",
+      "tail": "Macomb County"
+     },
+     {
+      "head": "Macomb County",
+      "relation": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+      "tail": "Oakland County"
+     },
+     {
+      "head": "Macomb County",
+      "relation": "/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency",
+      "tail": "United States Dollar"
+     },
+     {
+      "head": "Wayne County",
+      "relation": "/location/location/adjoin_s./location/adjoining_relationship/adjoins",
+      "tail": "Macomb County"
+     }
+    ]
+   },
+   "row_idx": 36899,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "type of union",
+       "raw_rel": "/people/person/spouse_s./people/marriage/type_of_union",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "place of death",
+       "raw_rel": "/people/deceased_person/place_of_death",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "nationality",
+       "raw_rel": "/people/person/nationality",
+       "s": 0,
+       "t": 7
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 8
+      },
+      {
+       "label": "gender",
+       "raw_rel": "/people/person/gender",
+       "s": 0,
+       "t": 9
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 9,
+       "group": 0,
+       "id": "/m/01c5d5",
+       "label": "Frank Tashlin",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0dxtg",
+       "label": "Screenwriter",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/04ztj",
+       "label": "Marriage",
+       "x": 0.7507,
+       "y": 0.2012
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/01d_h8",
+       "label": "Film Producer-GB",
+       "x": 0.8841,
+       "y": 0.4323
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02jknp",
+       "label": "Film Director",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/015h31",
+       "label": "Animator-GB",
+       "x": 0.6334,
+       "y": 0.8665
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/030qb3t",
+       "label": "Los Angeles",
+       "x": 0.3666,
+       "y": 0.8665
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0cbd2",
+       "label": "Writer-GB",
+       "x": 0.1159,
+       "y": 0.4323
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05zppz",
+       "label": "Male",
+       "x": 0.2493,
+       "y": 0.2012
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 9,
+      "nodes": 10,
+      "relations": 5
+     }
+    },
+    "entity": "Frank Tashlin",
+    "mid": "/m/01c5d5",
+    "triples": [
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/profession",
+      "tail": "Screenwriter"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/spouse_s./people/marriage/type_of_union",
+      "tail": "Marriage"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/profession",
+      "tail": "Film Producer-GB"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/profession",
+      "tail": "Film Director"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/profession",
+      "tail": "Animator-GB"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/deceased_person/place_of_death",
+      "tail": "Los Angeles"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/nationality",
+      "tail": "United States of America"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/profession",
+      "tail": "Writer-GB"
+     },
+     {
+      "head": "Frank Tashlin",
+      "relation": "/people/person/gender",
+      "tail": "Male"
+     }
+    ]
+   },
+   "row_idx": 50487,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "industry",
+       "raw_rel": "/business/business_operation/industry",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "company",
+       "raw_rel": "/business/job_title/people_with_this_title./business/employment_tenure/company",
+       "s": 2,
+       "t": 0
+      },
+      {
+       "label": "organization",
+       "raw_rel": "/organization/role/leaders./organization/leadership/organization",
+       "s": 3,
+       "t": 0
+      },
+      {
+       "label": "place founded",
+       "raw_rel": "/organization/organization/place_founded",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "state province region",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "industry",
+       "raw_rel": "/business/business_operation/industry",
+       "s": 0,
+       "t": 6
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 6,
+       "group": 0,
+       "id": "/m/02rfft",
+       "label": "Epic Games",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/01mw1",
+       "label": "Video game",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0dq3c",
+       "label": "Vice President-GB",
+       "x": 0.8377,
+       "y": 0.305
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0dq_5",
+       "label": "Managing Director-GB",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0bxbb",
+       "label": "Rockville",
+       "x": 0.5,
+       "y": 0.89
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/05fkf",
+       "label": "North Carolina",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/020mfr",
+       "label": "Video game industry",
+       "x": 0.1623,
+       "y": 0.305
+      }
+     ],
+     "query_edge": 3,
+     "seed": 0,
+     "stats": {
+      "edges": 6,
+      "nodes": 7,
+      "relations": 5
+     }
+    },
+    "entity": "Epic Games",
+    "mid": "/m/02rfft",
+    "triples": [
+     {
+      "head": "Epic Games",
+      "relation": "/business/business_operation/industry",
+      "tail": "Video game"
+     },
+     {
+      "head": "Vice President-GB",
+      "relation": "/business/job_title/people_with_this_title./business/employment_tenure/company",
+      "tail": "Epic Games"
+     },
+     {
+      "head": "Managing Director-GB",
+      "relation": "/organization/role/leaders./organization/leadership/organization",
+      "tail": "Epic Games"
+     },
+     {
+      "head": "Epic Games",
+      "relation": "/organization/organization/place_founded",
+      "tail": "Rockville"
+     },
+     {
+      "head": "Epic Games",
+      "relation": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+      "tail": "North Carolina"
+     },
+     {
+      "head": "Epic Games",
+      "relation": "/business/business_operation/industry",
+      "tail": "Video game industry"
+     }
+    ]
+   },
+   "row_idx": 30686,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "category",
+       "raw_rel": "/common/topic/webpage./common/webpage/category",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "service location",
+       "raw_rel": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "state province region",
+       "raw_rel": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "service language",
+       "raw_rel": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "currency",
+       "raw_rel": "/business/business_operation/assets./measurement_unit/dated_money_value/currency",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "contact category",
+       "raw_rel": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category",
+       "s": 0,
+       "t": 6
+      },
+      {
+       "label": "registering agency",
+       "raw_rel": "/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency",
+       "s": 0,
+       "t": 7
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/0hhjk",
+       "label": "Museum of Modern Art",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/08mbj5d",
+       "label": "Official Website",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/059rby",
+       "label": "New York",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02h40lc",
+       "label": "English Language",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09nqf",
+       "label": "United States Dollar",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/03w5xm",
+       "label": "Customer service",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/03z19",
+       "label": "Internal Revenue Service",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 7
+     }
+    },
+    "entity": "Museum of Modern Art",
+    "mid": "/m/0hhjk",
+    "triples": [
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/common/topic/webpage./common/webpage/category",
+      "tail": "Official Website"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location",
+      "tail": "United States of America"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/organization/organization/headquarters./location/mailing_address/state_province_region",
+      "tail": "New York"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language",
+      "tail": "English Language"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/business/business_operation/assets./measurement_unit/dated_money_value/currency",
+      "tail": "United States Dollar"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category",
+      "tail": "Customer service"
+     },
+     {
+      "head": "Museum of Modern Art",
+      "relation": "/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency",
+      "tail": "Internal Revenue Service"
+     }
+    ]
+   },
+   "row_idx": 51859,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "place lived: location",
+       "raw_rel": "/people/person/places_lived./people/place_lived/location",
+       "s": 1,
+       "t": 0
+      },
+      {
+       "label": "place of birth",
+       "raw_rel": "/people/person/place_of_birth",
+       "s": 2,
+       "t": 0
+      },
+      {
+       "label": "category",
+       "raw_rel": "/common/topic/webpage./common/webpage/category",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "time zones",
+       "raw_rel": "/location/location/time_zones",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "county",
+       "raw_rel": "/location/hud_county_place/county",
+       "s": 0,
+       "t": 5
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 6,
+       "t": 0
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 6,
+       "group": 0,
+       "id": "/m/0f2sq",
+       "label": "Galveston",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0flpy",
+       "label": "Barry White",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0htcn",
+       "label": "King Vidor",
+       "x": 0.8377,
+       "y": 0.305
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/08mbj5d",
+       "label": "Official Website",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02fqwt",
+       "label": "Central Time Zone",
+       "x": 0.5,
+       "y": 0.89
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0mrq3",
+       "label": "Galveston County",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/07b_l",
+       "label": "Texas",
+       "x": 0.1623,
+       "y": 0.305
+      }
+     ],
+     "query_edge": 2,
+     "seed": 0,
+     "stats": {
+      "edges": 6,
+      "nodes": 7,
+      "relations": 6
+     }
+    },
+    "entity": "Galveston",
+    "mid": "/m/0f2sq",
+    "triples": [
+     {
+      "head": "Barry White",
+      "relation": "/people/person/places_lived./people/place_lived/location",
+      "tail": "Galveston"
+     },
+     {
+      "head": "King Vidor",
+      "relation": "/people/person/place_of_birth",
+      "tail": "Galveston"
+     },
+     {
+      "head": "Galveston",
+      "relation": "/common/topic/webpage./common/webpage/category",
+      "tail": "Official Website"
+     },
+     {
+      "head": "Galveston",
+      "relation": "/location/location/time_zones",
+      "tail": "Central Time Zone"
+     },
+     {
+      "head": "Galveston",
+      "relation": "/location/hud_county_place/county",
+      "tail": "Galveston County"
+     },
+     {
+      "head": "Texas",
+      "relation": "/location/location/contains",
+      "tail": "Galveston"
+     }
+    ]
+   },
+   "row_idx": 29345,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 1
+      },
+      {
+       "label": "gender",
+       "raw_rel": "/people/person/gender",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 3
+      },
+      {
+       "label": "nationality",
+       "raw_rel": "/people/person/nationality",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "actor",
+       "raw_rel": "/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor",
+       "s": 5,
+       "t": 0
+      },
+      {
+       "label": "profession",
+       "raw_rel": "/people/person/profession",
+       "s": 0,
+       "t": 6
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 6,
+       "group": 0,
+       "id": "/m/067hq2",
+       "label": "Lori Alan",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02hrh1q",
+       "label": "Actor-GB",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/02zsn",
+       "label": "Female",
+       "x": 0.8377,
+       "y": 0.305
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0np9r",
+       "label": "Voice Actor",
+       "x": 0.8377,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/09c7w0",
+       "label": "United States of America",
+       "x": 0.5,
+       "y": 0.89
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/07vqnc",
+       "label": "SpongeBob SquarePants",
+       "x": 0.1623,
+       "y": 0.695
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/018gz8",
+       "label": "Comedian",
+       "x": 0.1623,
+       "y": 0.305
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 6,
+      "nodes": 7,
+      "relations": 4
+     }
+    },
+    "entity": "Lori Alan",
+    "mid": "/m/067hq2",
+    "triples": [
+     {
+      "head": "Lori Alan",
+      "relation": "/people/person/profession",
+      "tail": "Actor-GB"
+     },
+     {
+      "head": "Lori Alan",
+      "relation": "/people/person/gender",
+      "tail": "Female"
+     },
+     {
+      "head": "Lori Alan",
+      "relation": "/people/person/profession",
+      "tail": "Voice Actor"
+     },
+     {
+      "head": "Lori Alan",
+      "relation": "/people/person/nationality",
+      "tail": "United States of America"
+     },
+     {
+      "head": "SpongeBob SquarePants",
+      "relation": "/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor",
+      "tail": "Lori Alan"
+     },
+     {
+      "head": "Lori Alan",
+      "relation": "/people/person/profession",
+      "tail": "Comedian"
+     }
+    ]
+   },
+   "row_idx": 25435,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "_graph": {
+     "directed": true,
+     "edges": [
+      {
+       "label": "location of ceremony",
+       "raw_rel": "/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony",
+       "s": 1,
+       "t": 0
+      },
+      {
+       "label": "category",
+       "raw_rel": "/common/topic/webpage./common/webpage/category",
+       "s": 0,
+       "t": 2
+      },
+      {
+       "label": "place lived: location",
+       "raw_rel": "/people/person/places_lived./people/place_lived/location",
+       "s": 3,
+       "t": 0
+      },
+      {
+       "label": "time zones",
+       "raw_rel": "/location/location/time_zones",
+       "s": 0,
+       "t": 4
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 5,
+       "t": 0
+      },
+      {
+       "label": "place of birth",
+       "raw_rel": "/people/person/place_of_birth",
+       "s": 6,
+       "t": 0
+      },
+      {
+       "label": "contains",
+       "raw_rel": "/location/location/contains",
+       "s": 7,
+       "t": 0
+      }
+     ],
+     "nodes": [
+      {
+       "deg": 7,
+       "group": 0,
+       "id": "/m/074r0",
+       "label": "Saint John",
+       "x": 0.5,
+       "y": 0.5
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/04ztj",
+       "label": "Marriage",
+       "x": 0.5,
+       "y": 0.11
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/08mbj5d",
+       "label": "Official Website",
+       "x": 0.8049,
+       "y": 0.2568
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0ywqc",
+       "label": "Donald Sutherland",
+       "x": 0.8802,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/042g7t",
+       "label": "Atlantic Time Zone-US",
+       "x": 0.6692,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/0d060g",
+       "label": "Canada",
+       "x": 0.3308,
+       "y": 0.8514
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/012j8z",
+       "label": "Walter Pidgeon",
+       "x": 0.1198,
+       "y": 0.5868
+      },
+      {
+       "deg": 1,
+       "group": 1,
+       "id": "/m/059s8",
+       "label": "New Brunswick",
+       "x": 0.1951,
+       "y": 0.2568
+      }
+     ],
+     "query_edge": 1,
+     "seed": 0,
+     "stats": {
+      "edges": 7,
+      "nodes": 8,
+      "relations": 6
+     }
+    },
+    "entity": "Saint John",
+    "mid": "/m/074r0",
+    "triples": [
+     {
+      "head": "Marriage",
+      "relation": "/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony",
+      "tail": "Saint John"
+     },
+     {
+      "head": "Saint John",
+      "relation": "/common/topic/webpage./common/webpage/category",
+      "tail": "Official Website"
+     },
+     {
+      "head": "Donald Sutherland",
+      "relation": "/people/person/places_lived./people/place_lived/location",
+      "tail": "Saint John"
+     },
+     {
+      "head": "Saint John",
+      "relation": "/location/location/time_zones",
+      "tail": "Atlantic Time Zone-US"
+     },
+     {
+      "head": "Canada",
+      "relation": "/location/location/contains",
+      "tail": "Saint John"
+     },
+     {
+      "head": "Walter Pidgeon",
+      "relation": "/people/person/place_of_birth",
+      "tail": "Saint John"
+     },
+     {
+      "head": "New Brunswick",
+      "relation": "/location/location/contains",
+      "tail": "Saint John"
+     }
+    ]
+   },
+   "row_idx": 31327,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "KGraph/FB15k-237",
+  "split": "train"
+ }
+}

@@ -134,6 +134,13 @@
    "fetched_at": "2026-12-07T02:04:49+00:00",
    "rows": 10
   },
+  "cora": {
+   "fingerprint": "ebd5656f70fa88cb",
+   "hf": "gcaillaut/cora",
+   "revision": "b9e027e2f04c713476fec873ca8afeb4ab281589",
+   "fetched_at": "2026-12-07T02:21:56+00:00",
+   "rows": 14
+  },
   "docvqa": {
    "fingerprint": "3c4655d2d62489fb",
    "hf": "HuggingFaceM4/DocumentVQA",
@@ -168,6 +175,13 @@
    "revision": "531be5e2ccc9dba0c201ad3ae567a4f3d16ecdd2",
    "fetched_at": "2026-11-07T21:34:13+00:00",
    "rows": 60
+  },
+  "fb15k-237": {
+   "fingerprint": "63f6fe65d6b160f9",
+   "hf": "KGraph/FB15k-237",
+   "revision": "c7368ccc03358758270dbf9e475222444d19926b",
+   "fetched_at": "2026-12-07T02:21:59+00:00",
+   "rows": 12
   },
   "fineweb-edu": {
    "fingerprint": "ee602aa2443d17e5",
@@ -266,6 +280,13 @@
    "revision": "0217b654204bacba75c95d93e9ecbb1f4348e723",
    "fetched_at": "2026-11-08T03:53:56+00:00",
    "rows": 12
+  },
+  "karate-club": {
+   "fingerprint": "6f3584627cd0473a",
+   "hf": "manify/karate_club",
+   "revision": "700f7cf2947c8486406f67bf584e68683b2ca833",
+   "fetched_at": "2026-12-07T02:22:00+00:00",
+   "rows": 1
   },
   "kitti": {
    "fingerprint": "f9b4fab569c33f7f",
@@ -372,6 +393,13 @@
    "fetched_at": "2026-11-08T03:53:57+00:00",
    "rows": 9
   },
+  "mutag": {
+   "fingerprint": "df3e349728fa361b",
+   "hf": "graphs-datasets/MUTAG",
+   "revision": "d0d278691a40f1d671294d5f3690a18acf6e0270",
+   "fetched_at": "2026-12-07T02:22:01+00:00",
+   "rows": 24
+  },
   "natural-questions": {
    "fingerprint": "f7cb41fdb31d394d",
    "hf": "cjlovering/natural-questions-short",
@@ -385,6 +413,13 @@
    "revision": "b367b8b53c4dcefbcb4d9310b74976a63cc7f306",
    "fetched_at": "2026-11-08T03:10:19+00:00",
    "rows": 8
+  },
+  "ogbg-molhiv": {
+   "fingerprint": "4b4d14b7c79cd97e",
+   "hf": "OGB/ogbg-molhiv",
+   "revision": "2725c3ff834ab4c2fea3dbf681095bfc5126e47b",
+   "fetched_at": "2026-12-07T02:22:04+00:00",
+   "rows": 24
   },
   "openml-cc18": {
    "fingerprint": "64c4db39ec488292",
@@ -602,6 +637,13 @@
    "revision": "b199e406369ec1b7634206d3ded5ba45de2fe696",
    "fetched_at": "2026-11-07T21:35:47+00:00",
    "rows": 18
+  },
+  "zinc": {
+   "fingerprint": "8a32701cf809fb3b",
+   "hf": "graphs-datasets/ZINC",
+   "revision": "a2bc8d5de70f89d889c35302656743bd5a00d576",
+   "fetched_at": "2026-12-07T02:22:06+00:00",
+   "rows": 24
   }
  }
 }
