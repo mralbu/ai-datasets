@@ -1,0 +1,391 @@
+{
+ "features": [
+  {
+   "name": "image",
+   "type": {
+    "_type": "Image"
+   }
+  },
+  {
+   "name": "mask",
+   "type": {
+    "_type": "Dense",
+    "kind": "mask",
+    "was": "Image"
+   }
+  },
+  {
+   "name": "sequence",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "frame",
+   "type": {
+    "_type": "Value",
+    "dtype": "int32"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-07T03:25:58+00:00",
+ "id": "cell-tracking-challenge",
+ "num_rows_total": 52,
+ "parts": [
+  {
+   "config": "PhC-C2DH-U373",
+   "features": [
+    {
+     "name": "image",
+     "type": {
+      "_type": "Image"
+     }
+    },
+    {
+     "name": "mask",
+     "type": {
+      "_type": "Dense",
+      "kind": "mask",
+      "was": "Image"
+     }
+    },
+    {
+     "name": "sequence",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "frame",
+     "type": {
+      "_type": "Value",
+      "dtype": "int32"
+     }
+    }
+   ],
+   "num_rows_total": 34,
+   "split": "train"
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "features": [
+    {
+     "name": "image",
+     "type": {
+      "_type": "Image"
+     }
+    },
+    {
+     "name": "mask",
+     "type": {
+      "_type": "Dense",
+      "kind": "mask",
+      "was": "Image"
+     }
+    },
+    {
+     "name": "sequence",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "frame",
+     "type": {
+      "_type": "Value",
+      "dtype": "int32"
+     }
+    }
+   ],
+   "num_rows_total": 18,
+   "split": "train"
+  }
+ ],
+ "revision": "471f06d18c2d1cf6f12bddd5525fd0e5451e88c2",
+ "rows": [
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 21,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-4-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9228,
+      "1": 0.0772
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-4-mask.png",
+     "width": 696
+    },
+    "sequence": "01"
+   },
+   "row_idx": 4,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 27,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-12-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.4918,
+      "1": 0.5082
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-12-mask.png",
+     "width": 512
+    },
+    "sequence": "02"
+   },
+   "row_idx": 12,
+   "truncated": []
+  },
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 59,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-6-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9109,
+      "1": 0.0891
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-6-mask.png",
+     "width": 696
+    },
+    "sequence": "01"
+   },
+   "row_idx": 6,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 33,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-4-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.5781,
+      "1": 0.4219
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-4-mask.png",
+     "width": 512
+    },
+    "sequence": "01"
+   },
+   "row_idx": 4,
+   "truncated": []
+  },
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 51,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-25-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9554,
+      "1": 0.0446
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-25-mask.png",
+     "width": 696
+    },
+    "sequence": "02"
+   },
+   "row_idx": 25,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 21,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-2-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.567,
+      "1": 0.433
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-2-mask.png",
+     "width": 512
+    },
+    "sequence": "01"
+   },
+   "row_idx": 2,
+   "truncated": []
+  },
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 10,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-15-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9517,
+      "1": 0.0483
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-15-mask.png",
+     "width": 696
+    },
+    "sequence": "02"
+   },
+   "row_idx": 15,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 61,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-16-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.41,
+      "1": 0.59
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-16-mask.png",
+     "width": 512
+    },
+    "sequence": "02"
+   },
+   "row_idx": 16,
+   "truncated": []
+  },
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 6,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-2-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9243,
+      "1": 0.0757
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-2-mask.png",
+     "width": 696
+    },
+    "sequence": "01"
+   },
+   "row_idx": 2,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 14,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-11-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.5528,
+      "1": 0.4472
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-11-mask.png",
+     "width": 512
+    },
+    "sequence": "02"
+   },
+   "row_idx": 11,
+   "truncated": []
+  },
+  {
+   "config": "PhC-C2DH-U373",
+   "row": {
+    "frame": 22,
+    "image": {
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-19-image.jpg",
+     "width": 696
+    },
+    "mask": {
+     "classes": {
+      "0": 0.9545,
+      "1": 0.0455
+     },
+     "height": 520,
+     "src": "samples/cell-tracking-challenge/PhC-C2DH-U373-19-mask.png",
+     "width": 696
+    },
+    "sequence": "02"
+   },
+   "row_idx": 19,
+   "truncated": []
+  },
+  {
+   "config": "DIC-C2DH-HeLa",
+   "row": {
+    "frame": 54,
+    "image": {
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-7-image.jpg",
+     "width": 512
+    },
+    "mask": {
+     "classes": {
+      "0": 0.4703,
+      "1": 0.5297
+     },
+     "height": 512,
+     "src": "samples/cell-tracking-challenge/DIC-C2DH-HeLa-7-mask.png",
+     "width": 512
+    },
+    "sequence": "01"
+   },
+   "row_idx": 7,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "PhC-C2DH-U373",
+  "hf": "mralbu/cell-tracking-challenge-2d",
+  "split": "train"
+ }
+}
