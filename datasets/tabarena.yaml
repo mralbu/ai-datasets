@@ -53,4 +53,5 @@ source:
 display: { kind: table, targets: { diamonds: price } }
 download:
   config: houses
+  include: "houses/*"
   note: "One config per dataset; each folder also holds the target, task type and cross-validation splits as JSON. The exact 51 datasets of version 0.1 are OpenML suite 457 (alias tabarena-v0.1)."

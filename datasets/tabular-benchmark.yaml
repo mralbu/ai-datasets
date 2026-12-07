@@ -52,4 +52,5 @@ source:
 display: { kind: table }
 download:
   config: clf_num_Higgs
+  include: "clf_num/Higgs.csv"
   note: "One config per table, named task_features_dataset (clf_num_Higgs, reg_cat_diamonds…), each a single CSV with the target as the last column. The same tables are on OpenML as benchmark suites 297 to 300."

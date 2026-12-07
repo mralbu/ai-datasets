@@ -44,4 +44,5 @@ source:
   split: validation
   n: 9
   seed: 4
+download: { include: "v2.1/*" }
 display: { kind: retrieval, query: query, passages: passages, url: url, answers: answers, type: query_type }
