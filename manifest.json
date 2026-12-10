@@ -148,6 +148,13 @@
    "fetched_at": "2026-12-07T02:21:56+00:00",
    "rows": 14
   },
+  "cub-200": {
+   "fingerprint": "f608bc489c1b0ecd",
+   "hf": "Donghyun99/CUB-200-2011",
+   "revision": "e6d24c6a45fc1f8e28df63aabce3fd09f33036ea",
+   "fetched_at": "2026-12-10T19:14:51+00:00",
+   "rows": 24
+  },
   "docvqa": {
    "fingerprint": "3c4655d2d62489fb",
    "hf": "HuggingFaceM4/DocumentVQA",
@@ -301,6 +308,13 @@
    "revision": "f712f68c2aa0f008a69b38a9c63ddfa1fd79a90c",
    "fetched_at": "2026-11-08T03:17:49+00:00",
    "rows": 18
+  },
+  "lfw": {
+   "fingerprint": "856ec42a674abad8",
+   "hf": "logasja/lfw",
+   "revision": "0ee47979927a48dadf11083cb53b51439fa92dc9",
+   "fetched_at": "2026-12-10T19:14:59+00:00",
+   "rows": 16
   },
   "librispeech": {
    "fingerprint": "8e3a54f885561e62",
@@ -517,6 +531,20 @@
    "hf": "rajpurkar/squad",
    "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
    "fetched_at": "2026-11-07T15:49:12+00:00",
+   "rows": 16
+  },
+  "stanford-cars": {
+   "fingerprint": "523cc3aa94c9d025",
+   "hf": "tanganke/stanford_cars",
+   "revision": "9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40",
+   "fetched_at": "2026-12-10T19:16:14+00:00",
+   "rows": 16
+  },
+  "stanford-online-products": {
+   "fingerprint": "f498e81b70141a83",
+   "hf": "nyris/stanford-online-products-v1",
+   "revision": "24a1b9b8ec6c0b1fc4dd324f24b2d829413a6c69",
+   "fetched_at": "2026-12-10T19:16:27+00:00",
    "rows": 16
   },
   "sunspots": {

@@ -1,0 +1,318 @@
+{
+ "features": [
+  {
+   "name": "image",
+   "type": {
+    "_type": "Image"
+   }
+  },
+  {
+   "name": "image_path",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "item_id",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "category",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-10T19:16:27+00:00",
+ "id": "stanford-online-products",
+ "num_rows_total": 60502,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "image",
+     "type": {
+      "_type": "Image"
+     }
+    },
+    {
+     "name": "image_path",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "item_id",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "category",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 60502,
+   "split": "test"
+  }
+ ],
+ "revision": "24a1b9b8ec6c0b1fc4dd324f24b2d829413a6c69",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "category": "kettle",
+    "image": {
+     "height": 500,
+     "src": "samples/stanford-online-products/29007-image.jpg",
+     "width": 355
+    },
+    "image_path": "Stanford_Online_Products/kettle_final/381358985438_2.JPG",
+    "item_id": "381358985438"
+   },
+   "row_idx": 29007,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 225,
+     "src": "samples/stanford-online-products/46285-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/371404715603_7.JPG",
+    "item_id": "371404715603"
+   },
+   "row_idx": 46285,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 300,
+     "src": "samples/stanford-online-products/44102-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/270849603014_2.JPG",
+    "item_id": "270849603014"
+   },
+   "row_idx": 44102,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "kettle",
+    "image": {
+     "height": 500,
+     "src": "samples/stanford-online-products/28996-image.jpg",
+     "width": 373
+    },
+    "image_path": "Stanford_Online_Products/kettle_final/381357484274_1.JPG",
+    "item_id": "381357484274"
+   },
+   "row_idx": 28996,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 400,
+     "src": "samples/stanford-online-products/46239-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/371400838622_2.JPG",
+    "item_id": "371400838622"
+   },
+   "row_idx": 46239,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 400,
+     "src": "samples/stanford-online-products/46245-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/371400838622_8.JPG",
+    "item_id": "371400838622"
+   },
+   "row_idx": 46245,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "cabinet",
+    "image": {
+     "height": 267,
+     "src": "samples/stanford-online-products/10250-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/cabinet_final/400882278599_8.JPG",
+    "item_id": "400882278599"
+   },
+   "row_idx": 10250,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 225,
+     "src": "samples/stanford-online-products/46272-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/371404204787_3.JPG",
+    "item_id": "371404204787"
+   },
+   "row_idx": 46272,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 400,
+     "src": "samples/stanford-online-products/44050-image.jpg",
+     "width": 305
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/261991250013_6.JPG",
+    "item_id": "261991250013"
+   },
+   "row_idx": 44050,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "cabinet",
+    "image": {
+     "height": 267,
+     "src": "samples/stanford-online-products/10237-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/cabinet_final/400882274229_7.JPG",
+    "item_id": "400882274229"
+   },
+   "row_idx": 10237,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "cabinet",
+    "image": {
+     "height": 500,
+     "src": "samples/stanford-online-products/10293-image.jpg",
+     "width": 403
+    },
+    "image_path": "Stanford_Online_Products/cabinet_final/400964271041_0.JPG",
+    "item_id": "400964271041"
+   },
+   "row_idx": 10293,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 400,
+     "src": "samples/stanford-online-products/44118-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/271464443311_2.JPG",
+    "item_id": "271464443311"
+   },
+   "row_idx": 44118,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "cabinet",
+    "image": {
+     "height": 376,
+     "src": "samples/stanford-online-products/10299-image.jpg",
+     "width": 500
+    },
+    "image_path": "Stanford_Online_Products/cabinet_final/400964271041_4.JPG",
+    "item_id": "400964271041"
+   },
+   "row_idx": 10299,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "sofa",
+    "image": {
+     "height": 500,
+     "src": "samples/stanford-online-products/44078-image.jpg",
+     "width": 375
+    },
+    "image_path": "Stanford_Online_Products/sofa_final/261991622324_5.JPG",
+    "item_id": "261991622324"
+   },
+   "row_idx": 44078,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "kettle",
+    "image": {
+     "height": 373,
+     "src": "samples/stanford-online-products/28980-image.jpg",
+     "width": 500
+    },
+    "image_path": "Stanford_Online_Products/kettle_final/381348463661_9.JPG",
+    "item_id": "381348463661"
+   },
+   "row_idx": 28980,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "category": "kettle",
+    "image": {
+     "height": 300,
+     "src": "samples/stanford-online-products/28916-image.jpg",
+     "width": 400
+    },
+    "image_path": "Stanford_Online_Products/kettle_final/381210791795_2.JPG",
+    "item_id": "381210791795"
+   },
+   "row_idx": 28916,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "nyris/stanford-online-products-v1",
+  "split": "test"
+ }
+}
