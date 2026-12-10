@@ -1,0 +1,25 @@
+title: Supervised Contrastive Learning
+short: SupCon
+year: 2020
+venue: NeurIPS 2020
+authors: Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna, Yonglong Tian, Phillip Isola, Aaron Maschinot, Ce Liu, Dilip Krishnan
+category: vision
+arxiv: "2004.11362"
+one_liner: Extended SimCLR's batch contrastive loss to pull all same-class samples together, uniting supervised metric learning with self-supervised contrastive recipes.
+idea: >-
+  Self-supervised contrastive methods like SimCLR treat only augmented views of the same image as
+  positives, accidentally pushing away other images of the same class. SupCon generalizes the
+  temperature-scaled contrastive objective to leverage class labels—pulling every same-class sample
+  in a large augmented mini-batch together on the unit hypersphere while pushing all other classes
+  apart—followed by a simple linear classifier on the frozen embeddings.
+result: >-
+  Reached 78.8% top-1 on ImageNet with ResNet-50 and 81.4% with ResNet-200 (+0.8 points over
+  standard cross-entropy), with stronger robustness to image corruptions and far less sensitivity
+  to hyperparameters and optimizers.
+why: >-
+  SupCon closed the circle between fifteen years of supervised deep metric learning and the newer
+  wave of self-supervised vision. It showed that combining N-pair/InfoNCE geometry with SimCLR's
+  projection head, strong augmentations and large batches beats standard cross-entropy even on
+  ImageNet itself.
+datasets: [imagenet, cifar10, cifar100]
+builds_on: [facenet, n-pair-loss, simclr]

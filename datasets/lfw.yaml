@@ -1,0 +1,39 @@
+name: LFW (Labeled Faces in the Wild)
+year: 2007
+modality: vision
+tags: [retrieval]
+task: Unconstrained face verification (same-person vs. different-person pairs)
+one_liner: 13,233 news photographs of 5,749 public figures—the benchmark where deep metric learning first surpassed human face verification.
+creators: Gary B. Huang, Manu Ramesh, Tamara Berg, Erik Learned-Miller (UMass Amherst)
+size: 13,233 images of 5,749 people (1,680 people have two or more photos)
+splits: { all: 13233 }
+input: 250×250 color face crop centered by a Viola–Jones detector
+labels: Person identity (5,749 names); standard evaluation uses 6,000 fixed same/different image pairs
+license: Research use (UMass Amherst; images collected from Yahoo News)
+paper:
+  title: "Labeled Faces in the Wild: A Database for Studying Face Recognition in Unconstrained Environments"
+  url: https://vis-www.cs.umass.edu/lfw/lfw.pdf
+homepage: https://vis-www.cs.umass.edu/lfw/
+pwc: https://paperswithcode.co/dataset/lfw
+why: >-
+  Earlier face datasets were shot in labs under controlled lighting. LFW collected real press photos
+  with arbitrary pose, expression, glasses and lighting, and defined a clean open-set verification
+  protocol: given two photos of people never seen in training, are they the same person? It became
+  the headline benchmark of the deep face recognition era—FaceNet reached 99.63% in 2015 and ArcFace
+  hit 99.83% in 2019, saturating the test set and pushing the field to harder pose and age benchmarks.
+trivia:
+  - Human accuracy on LFW was measured at 97.53% on tightly cropped faces and 99.20% with full background context; deep metric learning crossed both marks in 2014–2015.
+  - "The identity distribution is heavily skewed: George W. Bush alone has 530 photos, while 4,069 people appear only once."
+  - Because photos came from Yahoo News in 2002–2003, the dataset skews heavily toward older male politicians and athletes—a widely cited early example of demographic bias in face benchmarks.
+lineage:
+  - { name: CelebA, note: "2015, 202k celebrity faces with 40 attributes, for generation and attributes", hf: tpremoli/CelebA-attrs, id: celeba }
+  - { name: CFP-FP, note: "2016, frontal-to-profile face verification after LFW saturated", url: "http://www.cfpw.io/" }
+  - { name: IJB-C, note: "2018, NIST unconstrained face recognition benchmark with video frames", url: "https://www.nist.gov/programs-projects/face-challenges" }
+landmark_papers:
+  - { title: "FaceNet: A Unified Embedding for Face Recognition and Clustering", year: 2015, url: "https://arxiv.org/abs/1503.03832" }
+  - { title: "Improved Deep Metric Learning with Multi-class N-pair Loss Objective", year: 2016, url: "https://proceedings.neurips.cc/paper/2016/hash/6b180037abbebea991d8b1232f8a8ca9-Abstract.html" }
+  - { title: "ArcFace: Additive Angular Margin Loss for Deep Face Recognition", year: 2019, url: "https://arxiv.org/abs/1801.07698" }
+source: { hf: logasja/lfw, config: default, split: train, n: 16, seed: 9, rows_per_page: 4 }
+display: { kind: image, image: image, label: label, thumb: 150 }
+download:
+  note: "Samples come from the community Parquet mirror logasja/lfw (which also includes a `pairs` config for verification). The canonical pair splits are on the UMass LFW homepage."

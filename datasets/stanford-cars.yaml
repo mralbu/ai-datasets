@@ -1,0 +1,39 @@
+name: Stanford Cars (Cars196)
+year: 2013
+modality: vision
+tags: [retrieval]
+task: Fine-grained vehicle recognition and zero-shot image retrieval (196 models)
+one_liner: 16,185 photos of 196 car models by make, model and year—CUB-200's constant companion in deep metric learning.
+creators: Jonathan Krause, Michael Stark, Jia Deng, Li Fei-Fei (Stanford University)
+size: 16,185 images across 196 car classes
+splits: { train: 8144, test: 8041 }
+input: Variable-size color photograph (typically 400–800 px wide)
+labels: Make, model, body style and year (e.g. "Tesla Model S Sedan 2012", "Audi S5 Coupe 2012")
+license: Non-commercial research use (Stanford Vision Lab)
+paper:
+  title: "3D Object Representations for Fine-Grained Categorization"
+  url: https://www.cv-foundation.org/openaccess/content_iccv_workshops_2013/W19/html/Krause_3D_Object_Representations_2013_ICCV_paper.html
+homepage: https://ai.stanford.edu/~jkrause/cars/car_dataset.html
+pwc: https://paperswithcode.co/dataset/stanford-cars
+why: >-
+  Introduced to test 3D viewpoint-aware recognition on rigid manufactured objects, Stanford Cars
+  quickly became the second pillar of the deep metric learning evaluation suite alongside CUB-200-2011.
+  Under its class-disjoint retrieval split (98 models for training, 98 unseen models for testing),
+  an embedding must group the front and rear views of the same 2012 coupe closer than two different
+  sedans photographed from the same angle.
+trivia:
+  - In deep metric learning (often written "Cars196"), classes 1–98 (8,054 images) form the training set and classes 99–196 (8,131 images) form the unseen retrieval test set.
+  - Because the same car model appears in many paint colors and viewpoints, color is a distractor—the opposite of bird species in CUB-200, where plumage color is often diagnostic.
+  - The original Stanford download link went offline in 2023, so modern benchmarks rely on community mirrors on Hugging Face and Kaggle.
+lineage:
+  - { name: CUB-200-2011, note: "2011, 200 bird species, paired with Cars196 in almost every metric learning paper", hf: Donghyun99/CUB-200-2011, id: cub-200 }
+  - { name: Stanford Online Products, note: "2016, 120k e-commerce photos across 22,634 product classes", hf: nyris/stanford-online-products-v1, id: stanford-online-products }
+  - { name: FGVC-Aircraft, note: "2013, 10,200 images of 102 aircraft variants", url: "https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/" }
+landmark_papers:
+  - { title: "Improved Deep Metric Learning with Multi-class N-pair Loss Objective", year: 2016, url: "https://proceedings.neurips.cc/paper/2016/hash/6b180037abbebea991d8b1232f8a8ca9-Abstract.html" }
+  - { title: "No Fuss Distance Metric Learning Using Proxies (Proxy-NCA)", year: 2017, url: "https://arxiv.org/abs/1703.07464" }
+  - { title: "A Metric Learning Reality Check", year: 2020, url: "https://arxiv.org/abs/2003.08505" }
+source: { hf: tanganke/stanford_cars, config: default, split: train, n: 16, seed: 11, rows_per_page: 4, max_image_px: 512 }
+display: { kind: image, image: image, label: label, thumb: 150 }
+download:
+  note: "Samples come from the community Parquet mirror tanganke/stanford_cars (the original Stanford URL is offline). The repo also includes corrupted test splits."

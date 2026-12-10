@@ -1,0 +1,22 @@
+title: "ArcFace: Additive Angular Margin Loss for Deep Face Recognition"
+short: ArcFace
+year: 2018
+venue: CVPR 2019
+authors: Jiankang Deng, Jia Guo, Niannan Xue, Stefanos Zafeiriou
+category: vision
+arxiv: "1801.07698"
+one_liner: Placed an explicit additive angular margin on a hyperspherical softmax classifier, creating tightly separated embeddings without pair or triplet mining.
+idea: >-
+  Normalize both the image embedding and every class weight vector onto a hypersphere of radius s
+  so logits depend only on the angle θ between them. Add a fixed angular margin penalty m directly
+  to the target class angle—cos(θ + m)—before the softmax, forcing same-identity embeddings to pack
+  tightly inside a smaller geodesic cone on the sphere while keeping different identities well separated.
+result: >-
+  Reached 99.83% accuracy on LFW and 98.02% on YouTube Faces DB, and set new records across harder
+  pose, age and million-scale benchmarks (CFP-FP, AgeDB-30, MegaFace and IJB-C).
+why: >-
+  ArcFace settled a long debate between pair-mining losses and classification-based embeddings. Its
+  simple geometric tweak to cross-entropy became the industry standard for face recognition and
+  spread widely to landmark retrieval, speaker verification and fine-grained metric learning.
+datasets: [lfw]
+builds_on: [facenet, proxy-nca]

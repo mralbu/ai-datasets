@@ -1,0 +1,25 @@
+title: A Metric Learning Reality Check
+short: Metric Learning Reality Check
+year: 2020
+venue: ECCV 2020
+authors: Kevin Musgrave, Serge Belongie, Ser-Nam Lim
+category: vision
+arxiv: "2003.08505"
+one_liner: Re-evaluated twelve years of metric learning losses under fair controls and found that tuned contrastive and ArcFace baselines matched most complex newer losses.
+idea: >-
+  Years of deep metric learning papers claimed large gains while quietly changing backbones,
+  image resolutions, optimizers and—worse—tuning hyperparameters directly on the test set. The
+  authors built a controlled benchmarking framework with identical backbones, cross-validated
+  hyperparameters and a new ranking metric (MAP@R) that fixes Recall@1's insensitivity to cluster
+  structure.
+result: >-
+  Across CUB-200-2011, Cars196 and Stanford Online Products under fair controls, classic Contrastive
+  loss, Multi-Similarity and ArcFace all clustered within a narrow band of MAP@R, wiping out most
+  of the claimed double-digit progress from 2006 to 2019.
+why: >-
+  The paper was a sobering turning point for the field, akin to benchmark audits in recommender
+  systems and neural architecture search. It exposed test-set overfitting as a systemic flaw,
+  popularized MAP@R, and shifted attention from inventing boutique losses toward better backbones,
+  data and training hygiene.
+datasets: [cub-200, stanford-cars, stanford-online-products]
+builds_on: [drlim, facenet, n-pair-loss, proxy-nca, arcface]

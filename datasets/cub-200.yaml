@@ -1,0 +1,40 @@
+name: CUB-200-2011
+year: 2011
+modality: vision
+tags: [retrieval]
+task: Fine-grained bird recognition and zero-shot image retrieval (200 species)
+one_liner: 11,788 photographs of 200 bird species—the standard benchmark for fine-grained vision and deep metric learning.
+creators: Catherine Wah, Steve Branson, Peter Welinder, Pietro Perona, Serge Belongie (Caltech & UCSD)
+size: 11,788 images across 200 North American bird species
+splits: { train: 5994, test: 5794 }
+input: Variable-size color photograph (typically 300–500 px on the long side)
+labels: One of 200 bird species (original release also includes bounding boxes, 15 part locations and 312 binary attributes)
+license: Research and non-commercial use (Caltech Vision Lab)
+paper:
+  title: "The Caltech-UCSD Birds-200-2011 Dataset"
+  url: https://authors.library.caltech.edu/records/cvm3y-5hh21
+homepage: https://www.vision.caltech.edu/datasets/cub_200_2011/
+pwc: https://paperswithcode.co/dataset/cub-200-2011
+why: >-
+  Object datasets like ImageNet ask whether a photo is a dog or a bicycle; CUB-200-2011 asks whether
+  a small brown bird is a Brewer's Sparrow or a Chipping Sparrow. In 2016, deep metric learning papers
+  repurposed it with a zero-shot split—train on the first 100 species, retrieve the other 100 unseen
+  species by nearest neighbor—turning it into the canonical scoreboard for embedding losses, and later
+  the centerpiece of the 2020 Metric Learning Reality Check.
+trivia:
+  - Deep metric learning uses a class-disjoint split (species 1–100 train, 101–200 test) rather than the standard 5,994 / 5,794 classification split, so every test query belongs to a species never seen during training.
+  - Built by expanding the 2010 CUB-200 release from 6,033 to 11,788 images, adding crowdsourced part keypoints and 312 visual attributes (bill shape, wing color, eye color).
+  - Because many species differ only by subtle markings on the head or wing, background context (branches, water, sky) is a well-known shortcut that metric learning models can overfit to.
+lineage:
+  - { name: Stanford Cars, note: "2013, 196 car models, almost always paired with CUB-200 in metric learning", hf: tanganke/stanford_cars, id: stanford-cars }
+  - { name: Stanford Online Products, note: "2016, 120k e-commerce photos across 22,634 product classes", hf: nyris/stanford-online-products-v1, id: stanford-online-products }
+  - { name: iNaturalist, note: "2017–2021, million-scale long-tailed biodiversity benchmark", url: "https://github.com/visipedia/inat_comp" }
+landmark_papers:
+  - { title: "Deep Metric Learning via Lifted Structured Feature Embedding", year: 2016, url: "https://arxiv.org/abs/1511.06452" }
+  - { title: "Improved Deep Metric Learning with Multi-class N-pair Loss Objective", year: 2016, url: "https://proceedings.neurips.cc/paper/2016/hash/6b180037abbebea991d8b1232f8a8ca9-Abstract.html" }
+  - { title: "No Fuss Distance Metric Learning Using Proxies (Proxy-NCA)", year: 2017, url: "https://arxiv.org/abs/1703.07464" }
+  - { title: "A Metric Learning Reality Check", year: 2020, url: "https://arxiv.org/abs/2003.08505" }
+source: { hf: Donghyun99/CUB-200-2011, config: default, split: test, n: 24, seed: 7, rows_per_page: 1, max_image_px: 512 }
+display: { kind: image, image: image, label: label, thumb: 160 }
+download:
+  note: "Samples come from the community Parquet mirror Donghyun99/CUB-200-2011 (images and species labels). Bounding boxes, part keypoints and 312 attributes are in the original Caltech archive."

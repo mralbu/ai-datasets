@@ -1,0 +1,24 @@
+title: "FaceNet: A Unified Embedding for Face Recognition and Clustering"
+short: FaceNet
+year: 2015
+venue: CVPR 2015
+authors: Florian Schroff, Dmitry Kalenichenko, James Philbin
+category: vision
+arxiv: "1503.03832"
+one_liner: Mapped face images directly onto a 128-dimensional unit hypersphere with triplet loss and semi-hard negative mining, surpassing human verification on LFW.
+idea: >-
+  Instead of training a classifier and extracting an intermediate bottleneck layer, train a deep
+  CNN to output L2-normalized 128-D embeddings where Euclidean distance directly measures face
+  similarity. Optimize a triplet loss over (anchor, positive, negative) tuples so the positive stays
+  closer to the anchor than the negative by a margin, and select "semi-hard" negatives inside each
+  mini-batch to avoid both wasted zero-loss triplets and collapsing gradients.
+result: >-
+  Achieved 99.63% verification accuracy on LFW (cutting error by ~30% over prior systems) and
+  95.12% on YouTube Faces DB using a compact 128-byte-per-face representation.
+why: >-
+  FaceNet proved that end-to-end metric learning could unify verification, identification and
+  clustering in one tiny vector space. It also exposed the central headache of the field for the
+  next five years: triplet loss works only as well as its negative-mining strategy, which is brittle
+  and expensive to scale.
+datasets: [lfw]
+builds_on: [drlim]

@@ -1,0 +1,22 @@
+title: No Fuss Distance Metric Learning Using Proxies
+short: Proxy-NCA
+year: 2017
+venue: ICCV 2017
+authors: Yair Movshovitz-Attias, Alexander Toshev, Thomas K. Leung, Sergey Ioffe, Saurabh Singh
+category: vision
+arxiv: "1703.07464"
+one_liner: Replaced combinatorial pair and triplet mining with learnable class proxies, training up to 3× faster and scaling cleanly to tens of thousands of classes.
+idea: >-
+  Sample-to-sample losses face O(N²) pairs or O(N³) triplets, and when a dataset has thousands of
+  classes a random mini-batch rarely even contains positive pairs. Proxy-NCA assigns each training
+  class a small learnable vector (a proxy) and applies a Neighborhood Component Analysis softmax
+  loss between each image embedding and the proxies—eliminating pair sampling heuristics altogether.
+result: >-
+  Achieved 49.2% Recall@1 on CUB-200-2011, 73.2% on Cars196 and 73.7% on Stanford Online Products
+  (a +11.6 point jump on SOP over prior pair-based methods) while converging roughly 3× faster.
+why: >-
+  Proxy-NCA bridged the divide between metric learning and standard classification: its proxies act
+  like class prototypes trained jointly with the backbone. On large-class benchmarks like SOP,
+  proxy-based losses became the practical default, inspiring SoftTriple, Proxy-Anchor and ProxyNCA++.
+datasets: [cub-200, stanford-cars, stanford-online-products]
+builds_on: [facenet, n-pair-loss]

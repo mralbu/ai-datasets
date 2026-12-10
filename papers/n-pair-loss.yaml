@@ -1,0 +1,25 @@
+title: Improved Deep Metric Learning with Multi-class N-pair Loss Objective
+short: N-Pair Loss
+year: 2016
+venue: NeurIPS 2016
+authors: Kihyuk Sohn
+category: vision
+url: https://proceedings.neurips.cc/paper/2016/hash/6b180037abbebea991d8b1232f8a8ca9-Abstract.html
+pdf: https://proceedings.neurips.cc/paper/2016/file/6b180037abbebea991d8b1232f8a8ca9-Paper.pdf
+one_liner: Replaced one-negative-at-a-time triplets with a softmax objective over N−1 in-batch negatives, accelerating convergence and foreshadowing InfoNCE.
+idea: >-
+  Triplet loss only pushes an anchor away from a single negative example per update, leaving the
+  other classes untouched and causing slow convergence without heavy mining. N-pair loss constructs
+  mini-batches of N positive pairs from N distinct classes and applies a cross-entropy loss over
+  dot-product similarities, pulling each anchor toward its positive while simultaneously pushing
+  against all N−1 other classes in the batch.
+result: >-
+  Reached 51.0% Recall@1 on CUB-200-2011 and 71.1% Recall@1 on Stanford Cars (Cars196), beating
+  triplet and lifted structured baselines, and 98.33% verification accuracy on LFW with N=320
+  negative classes.
+why: >-
+  Comparing one positive against all other negatives in a batch via softmax cross-entropy turned
+  out to be one of the most durable equations in deep learning. Two years later the same mathematical
+  form reappeared as InfoNCE in CPC and became the standard objective behind SimCLR, MoCo and CLIP.
+datasets: [cub-200, stanford-cars, lfw]
+builds_on: [facenet, drlim]

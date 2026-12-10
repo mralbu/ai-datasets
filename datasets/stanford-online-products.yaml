@@ -1,0 +1,39 @@
+name: Stanford Online Products (SOP)
+year: 2016
+modality: vision
+tags: [retrieval]
+task: Instance-level product retrieval across 22,634 unseen product classes
+one_liner: 120,053 eBay product photos across 22,634 product instances—the stress test that broke pair mining and motivated proxy losses.
+creators: Hyun Oh Song, Yu Xiang, Stefanie Jegelka, Silvio Savarese (Stanford University & MIT)
+size: 120,053 images of 22,634 products in 12 super-classes
+splits: { train: 59551, test: 60502 }
+input: Variable-size e-commerce color photograph (typically 250–500 px)
+labels: 22,634 product IDs (~5 photos per product) grouped into 12 categories (bicycle, cabinet, chair, coffee maker, fan, kettle, lamp, mug, sofa, stapler, table, toaster)
+license: Research use (Stanford Vision Lab; imagery sourced from eBay)
+paper:
+  title: "Deep Metric Learning via Lifted Structured Feature Embedding"
+  url: https://arxiv.org/abs/1511.06452
+homepage: https://cvgl.stanford.edu/projects/lifted_struct/
+pwc: https://paperswithcode.co/dataset/stanford-online-products
+why: >-
+  CUB-200 and Cars196 have only ~100 training classes, so almost any pair-mining trick looks good on
+  them. Stanford Online Products scaled metric learning to 11,318 training classes and 11,316 unseen
+  test classes with only ~5 photos per product. At that scale, random mini-batches rarely contain
+  positive pairs and mining hard triplets stalls—making SOP the benchmark where proxy-based methods
+  like Proxy-NCA first proved their advantage.
+trivia:
+  - Each product class is a single eBay listing photographed from ~5 different angles; the test split contains 11,316 completely unseen product listings.
+  - Because there are only ~5 photos per class, Recall@1 requires picking one of roughly four true matches out of 60,502 gallery images.
+  - Introduced in the Lifted Structured Embedding paper (CVPR 2016) specifically because existing fine-grained datasets were too small for modern deep retrieval.
+lineage:
+  - { name: CUB-200-2011, note: "2011, 200 bird species, the small-class fine-grained benchmark", hf: Donghyun99/CUB-200-2011, id: cub-200 }
+  - { name: Stanford Cars, note: "2013, 196 car models, the vehicle companion benchmark", hf: tanganke/stanford_cars, id: stanford-cars }
+  - { name: Google Landmarks v2, note: "2020, 5M images across 200k landmarks for web-scale visual retrieval", url: "https://github.com/cvdfoundation/google-landmark" }
+landmark_papers:
+  - { title: "Deep Metric Learning via Lifted Structured Feature Embedding", year: 2016, url: "https://arxiv.org/abs/1511.06452" }
+  - { title: "No Fuss Distance Metric Learning Using Proxies (Proxy-NCA)", year: 2017, url: "https://arxiv.org/abs/1703.07464" }
+  - { title: "A Metric Learning Reality Check", year: 2020, url: "https://arxiv.org/abs/2003.08505" }
+source: { hf: nyris/stanford-online-products-v1, config: default, split: test, n: 16, seed: 5, rows_per_page: 4, max_image_px: 512 }
+display: { kind: image, image: image, label: category, thumb: 150 }
+download:
+  note: "Samples come from the community Parquet mirror nyris/stanford-online-products-v1, which preserves both the 12 super-class categories (shown here) and the 22,634 product item_ids."

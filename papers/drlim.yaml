@@ -1,0 +1,25 @@
+title: Dimensionality Reduction by Learning an Invariant Mapping
+short: DrLIM (Contrastive Loss)
+year: 2006
+venue: CVPR 2006
+authors: Raia Hadsell, Sumit Chopra, Yann LeCun
+category: vision
+url: https://ieeexplore.ieee.org/document/1640964
+pdf: http://yann.lecun.com/exdb/publis/pdf/hadsell-chopra-lecun-06.pdf
+one_liner: Introduced the margin-based contrastive loss for Siamese neural networks, mapping similar images nearby and pushing dissimilar pairs past a fixed radius.
+idea: >-
+  Pass pairs of images through two weight-sharing convolutional networks (a Siamese architecture)
+  and optimize a spring-like contrastive loss: pull matching pairs toward zero Euclidean distance,
+  and push non-matching pairs apart only when they fall within a margin m. Unlike spectral methods
+  such as LLE or Isomap, the learned parametric network embeds new unseen images in a single forward pass.
+result: >-
+  Projected 28×28 MNIST digits and multi-viewpoint NORB objects into smooth 2D manifolds where
+  continuous shifts, rotations and lighting changes traced coherent trajectories, outperforming
+  classical non-parametric dimensionality reduction on out-of-sample generalization.
+why: >-
+  Hadsell, Chopra and LeCun gave deep metric learning its foundational objective. The idea that
+  you can train a neural network directly on pairwise similarity—rather than predicting a fixed set
+  of class logits—opened the door to open-set verification, visual retrieval, and eventually modern
+  contrastive self-supervised learning.
+datasets: [mnist]
+builds_on: []

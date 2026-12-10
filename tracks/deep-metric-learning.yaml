@@ -1,0 +1,31 @@
+title: Deep metric learning
+categories: [vision]
+one_liner: From Siamese contrastive pairs and face triplets to angular margins, a benchmark reality check, and supervised contrastive learning.
+intro: >-
+  Learning an embedding space where distance equals similarity began with Siamese pairs and triplet
+  mining for face verification. Multi-negative batches sped up convergence, class proxies and
+  angular margins removed mining altogether, a 2020 reality check showed fair tuning mattered more
+  than boutique losses, and supervised contrastive learning merged the field with self-supervised
+  vision.
+pwc: https://paperswithcode.co/task/metric-learning
+links:
+  - title: "Lil'Log: Contrastive Representation Learning"
+    url: https://lilianweng.github.io/posts/2021-05-31-contrastive/
+  - title: "PyTorch Metric Learning (Kevin Musgrave)"
+    url: https://kevinmusgrave.github.io/pytorch-metric-learning/
+datasets: [mnist, lfw, imagenet, cub-200, stanford-cars, stanford-online-products]
+steps:
+  - paper: drlim
+    note: Introduced Siamese networks with a margin contrastive loss, pulling matching pairs together and pushing dissimilar images past a fixed radius.
+  - paper: facenet
+    note: Pairwise margins forced one absolute distance on every class; triplet loss with semi-hard mining optimized relative rankings and unified face verification.
+  - paper: n-pair-loss
+    note: Triplets pushed against only one negative per step; comparing each positive against all N−1 in-batch negatives sped convergence and foreshadowed InfoNCE.
+  - paper: proxy-nca
+    note: Pair and triplet sampling broke down at thousands of classes; learnable class proxies eliminated mining heuristics and scaled cleanly to SOP.
+  - paper: arcface
+    note: Standard softmax lacked explicit geometric separation; adding an angular margin on a normalized hypersphere beat complex mining losses on open-set faces.
+  - paper: metric-learning-reality-check
+    note: Years of new losses claimed huge gains; controlled re-evaluation showed tuned contrastive and ArcFace baselines matched them once test-set leakage was removed.
+  - paper: supcon
+    note: Supervised metric learning and self-supervised contrastive training evolved separately; pulling all same-class samples in SimCLR's recipe beat cross-entropy on ImageNet.
