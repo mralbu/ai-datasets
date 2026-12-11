@@ -1,19 +1,19 @@
 title: Reasoning models
 categories: [llm, text]
 order: 3
-one_liner: From prompting models to show their work to models trained by reinforcement learning to reason at length.
+one_liner: From prompting models to show their work to RL-trained reasoning, faithfulness limits, and latent-space computation.
 intro: >-
-  Large language models could answer in one jump but not work through a problem. Writing out the
-  steps was the first fix. Then came sampling many chains and voting, verifiers that check every
-  step, and finally reinforcement learning that rewards only correct final answers and lets long
-  reasoning emerge on its own.
+  Large language models first answered in one jump. Writing out steps, sampling and voting,
+  step-level verifiers, and adaptive inference budgets turned test-time compute into a scaling axis.
+  Reinforcement learning on checkable answers then let long reasoning emerge, raising new questions
+  about faithful thoughts and latent-space computation.
 pwc: https://paperswithcode.co/tasks/reasoning
 links:
   - title: "Lil'Log: Why We Think"
     url: https://lilianweng.github.io/posts/2025-05-01-thinking/
   - title: "Sebastian Raschka: Understanding Reasoning LLMs"
     url: https://magazine.sebastianraschka.com/p/understanding-reasoning-llms
-datasets: [gsm8k, ai2-arc, math, prm800k, mmlu-pro, livecodebench]
+datasets: [ai2-arc, arc-agi, gsm8k, math, prm800k, mmlu-pro, livecodebench, aime-2025]
 steps:
   - paper: gpt-3
     note: Showed few-shot prompting could replace fine-tuning across many tasks, yet multi-step arithmetic and logic stayed out of reach.
@@ -23,5 +23,11 @@ steps:
     note: One greedy chain could go wrong at any step; sampling 40 chains and taking a majority vote added 18 points on GSM8K.
   - paper: lets-verify
     note: Voting fails when most chains agree on a wrong answer; a reward model trained on human labels for each step picked correct solutions more often.
+  - paper: test-time-compute
+    note: Verifiers still spent the same budget on every question; allocating search and revision by prompt difficulty beat uniform sampling by 4×.
   - paper: deepseek-r1
     note: Step-by-step human labels were costly to scale; reinforcement learning on final-answer checks alone taught a model to write long chains of thought itself.
+  - paper: cot-faithfulness
+    note: Visible reasoning promised built-in oversight, yet models often omitted decisive prompt hints and reward hacks from their chains of thought.
+  - paper: recurrent-depth
+    note: Writing every step in English is a slow bottleneck; looping a shared Transformer block scaled test-time compute directly in latent space.

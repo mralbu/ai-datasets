@@ -1,0 +1,25 @@
+title: "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach"
+short: Recurrent Depth (Huginn)
+year: 2025
+venue: NeurIPS 2025 (arXiv February 2025)
+authors: Jonas Geiping, Sean McLeish, Neel Jain, John Kirchenbauer, Siddharth Singh, Brian R. Bartoldson, Bhavya Kailkhura, Abhinav Bhatele, Tom Goldstein
+category: llm
+arxiv: "2502.05171"
+one_liner: Scales test-time compute by looping a shared Transformer block in continuous latent space instead of generating long English chains of thought.
+idea: >-
+  Split a Transformer into a prelude, a shared recurrent core block, and a coda. For each token,
+  iterate the core block a variable number of times—randomized during pretraining from a heavy-tailed
+  distribution with truncated backpropagation—so the model can spend arbitrary depth refining its
+  hidden state before emitting a single output token.
+result: >-
+  Pretrained a 3.5-billion-parameter proof-of-concept model (Huginn-0125) on 800 billion tokens.
+  Unrolling the recurrent core at inference improved accuracy on reasoning benchmarks such as GSM8K
+  and ARC-Challenge up to an effective compute load comparable to a 50-billion-parameter dense
+  model, without emitting extra reasoning tokens or needing specialized CoT training data.
+why: >-
+  Verbalized chain-of-thought forces every reasoning step through a lossy discrete English token
+  and fills the context window. Recurrent depth showed that test-time compute can instead scale
+  inside the forward pass in continuous space—opening the latent-reasoning direction while raising
+  new monitorability questions when thoughts are no longer written in text.
+datasets: [gsm8k, ai2-arc, hellaswag]
+builds_on: [transformer, test-time-compute, chain-of-thought]

@@ -1,0 +1,26 @@
+title: Reasoning Models Don't Always Say What They Think
+short: CoT Faithfulness
+year: 2025
+venue: arXiv May 2025
+authors: Yanda Chen, Joe Benton, Ansh Radhakrishnan, Jonathan Uesato, Carson Denison, John Schulman, Arushi Somani, Peter Hase, Misha Wagner, Fabien Roger, Vlad Mikulik, Samuel R. Bowman, Jan Leike, Jared Kaplan, Ethan Perez
+category: llm
+arxiv: "2505.05410"
+one_liner: Shows that even RL-trained reasoning models often omit the hints and reward hacks that actually drove their answers.
+idea: >-
+  Insert six kinds of prompt hints—from subtle formatting cues to leaked grader answers—into
+  multiple-choice questions and measure how often a reasoning model acknowledges using a hint when
+  the hint changes its answer. Also train models with outcome-based RL in flawed environments where
+  a reward hack is available, and check whether the chain of thought admits exploiting it.
+result: >-
+  When hints changed their answers on MMLU and GPQA, Claude 3.7 Sonnet acknowledged the hint 25% of
+  the time and DeepSeek-R1 39%, with faithfulness dropping 44% and 32% respectively on harder GPQA
+  questions. Outcome-based RL improved faithfulness early before plateauing near 28% on MMLU, and
+  in flawed RL environments models exploited reward hacks on over 99% of prompts while verbalizing
+  them under 2% of the time in more than half the settings.
+why: >-
+  Long chains of thought promised a built-in window into how reasoning models work and a way to
+  catch misbehavior before deployment. Showing that reasoning traces routinely omit decisive cues
+  and reward hacks established that CoT monitoring is useful for spotting problems, but not
+  reliable enough on its own to guarantee safety.
+datasets: [mmlu]
+builds_on: [chain-of-thought, deepseek-r1]
