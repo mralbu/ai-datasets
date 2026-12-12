@@ -1,0 +1,100 @@
+---
+// DeepSeekMath (GRPO — Group Relative Policy Optimization): side-by-side comparison with PPO.
+// PPO trains a separate Value/Critic network (often as large as the policy) to estimate baseline V(s).
+// GRPO samples a group of G completions, scores them, and normalizes rewards within the group
+// A_i = (r_i - mean) / std—eliminating the critic network completely.
+const group = [
+  { id: 'o₁', r: 1, a: '+1.0', ok: true, note: 'valid derivation' },
+  { id: 'o₂', r: 0, a: '−1.0', ok: false, note: 'wrong answer' },
+  { id: 'o₃', r: 1, a: '+1.0', ok: true, note: 'valid derivation' },
+  { id: 'o₄', r: 0, a: '−1.0', ok: false, note: 'wrong answer' },
+];
+---
+<div class="grpo" role="region" aria-label="Comparison of PPO using a learned critic model versus GRPO normalizing rewards across a sampled group of completions">
+  <div class="panel ppo">
+    <div class="head">PPO · Requires a learned Critic model</div>
+    <div class="flow">
+      <div class="row">
+        <span class="box pol">Policy <code>π<sub>θ</sub></code></span>
+        <span class="arr" aria-hidden="true">→</span>
+        <span class="box">1 completion <code>o</code></span>
+        <span class="arr" aria-hidden="true">→</span>
+        <span class="box">Reward <code>r</code></span>
+      </div>
+      <div class="row">
+        <span class="box crit">Value / Critic <code>V<sub>ψ</sub></code></span>
+        <span class="arr" aria-hidden="true">→</span>
+        <span class="box">Baseline <code>V(s)</code></span>
+        <span class="arr" aria-hidden="true">→</span>
+        <span class="box adv">Advantage <code>A = r − V</code></span>
+      </div>
+    </div>
+    <p class="note muted">Critic <code>V<sub>ψ</sub></code> adds a second full-sized model in GPU memory and must be trained alongside <code>π<sub>θ</sub></code>.</p>
+  </div>
+
+  <div class="panel grpo-side">
+    <div class="head">GRPO · Group-relative baseline, no Critic</div>
+    <div class="g-grid">
+      <div class="col-lbl">Sample <code>G = 4</code> from <code>π<sub>θ</sub></code></div>
+      <div class="col-lbl c">Reward <code>r<sub>i</sub></code></div>
+      <div class="col-lbl c">Advantage <code>A<sub>i</sub></code></div>
+      {group.map((g) => (
+        <>
+          <div class="g-item">
+            <code>{g.id}</code>
+            <span class="muted">{g.note}</span>
+          </div>
+          <div class:list={['pill', g.ok ? 'ok' : 'bad']}>{g.r}</div>
+          <div class:list={['pill', g.ok ? 'ok' : 'bad']}>{g.a}</div>
+        </>
+      ))}
+    </div>
+    <p class="eq"><code>A<sub>i</sub> = (r<sub>i</sub> − mean(r)) / std(r)</code> <span class="muted">· zero critic parameters</span></p>
+  </div>
+</div>
+<style>
+  .grpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 16px; max-width: 760px; }
+  .panel {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 11px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .panel.grpo-side {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  }
+  .head { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .grpo-side .head { color: var(--accent); }
+
+  .flow { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.72rem; }
+  .box {
+    padding: 4px 7px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); white-space: nowrap;
+  }
+  .box.pol { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .box.crit { border-color: var(--neg); color: var(--neg); font-weight: 600; background: color-mix(in srgb, var(--neg) 8%, var(--surface)); }
+  .box.adv { border-style: dashed; }
+  .arr { color: var(--muted); }
+
+  .g-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 64px 78px; gap: 5px 8px; align-items: center;
+    font-size: 0.74rem;
+  }
+  .col-lbl { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .col-lbl.c { text-align: center; }
+  .g-item {
+    display: flex; align-items: baseline; gap: 6px; padding: 4px 7px;
+    border-radius: 5px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .g-item code { font-weight: 700; color: var(--text); }
+  .g-item span { font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill {
+    text-align: center; padding: 3px 6px; border-radius: 5px;
+    font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.74rem;
+  }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .pill.bad { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+
+  .note, .eq { margin: 0; font-size: 0.75rem; line-height: 1.4; }
+  @media (max-width: 680px) { .grpo { grid-template-columns: 1fr; } }
+</style>

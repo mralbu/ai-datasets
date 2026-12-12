@@ -1,0 +1,121 @@
+---
+// ReAct: interleaved Thought -> Action -> Observation trace on a real 2-hop HotpotQA question,
+// using the dataset's actual supporting Wikipedia titles and sentences as tool observations.
+import { getSamples } from '../../lib/data';
+
+const clip = (text: string, max: number) => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+};
+
+interface Hop {
+  title: string;
+  sent: string;
+}
+
+const s = getSamples('hotpotqa');
+let question = '';
+let answer = '';
+let hops: Hop[] = [];
+
+if (s) {
+  for (const r of s.rows) {
+    const q = String(r.row.question ?? '').trim();
+    const a = String(r.row.answer ?? '').trim();
+    const ctx = r.row.context as { title?: string[]; sentences?: string[][] } | undefined;
+    const sup = r.row.supporting_facts as { title?: string[]; sent_id?: number[] } | undefined;
+    if (!q || !a || !ctx?.title || !ctx.sentences || !sup?.title || !sup.sent_id) continue;
+
+    const byTitle = new Map<string, string[]>();
+    for (let i = 0; i < sup.title.length; i++) {
+      const title = sup.title[i];
+      const sid = sup.sent_id[i];
+      const pIdx = ctx.title.indexOf(title);
+      const sent = pIdx >= 0 ? ctx.sentences[pIdx]?.[sid] : undefined;
+      if (sent) {
+        const list = byTitle.get(title) ?? [];
+        if (!list.includes(sent)) list.push(sent);
+        byTitle.set(title, list);
+      }
+    }
+    const found: Hop[] = [...byTitle.entries()].slice(0, 2).map(([title, sents]) => ({
+      title,
+      sent: clip(sents.join(' '), 135),
+    }));
+    if (found.length === 2) {
+      question = q;
+      answer = a;
+      hops = found;
+      if (q.length <= 155) break;
+    }
+  }
+}
+---
+{question && hops.length === 2 && (
+  <div class="react" role="region" aria-label="ReAct interleaved Thought, Action, and Observation loop answering a real two-hop HotpotQA question">
+    <div class="qbox">
+      <span class="qtag">HotpotQA · 2-hop question</span>
+      <p>{question}</p>
+    </div>
+
+    <ol class="trace">
+      <li class="step th">
+        <span class="pill th">Thought 1</span>
+        <span class="body">I need to look up <strong>{hops[0].title}</strong> first to find the bridge fact.</span>
+      </li>
+      <li class="step act">
+        <span class="pill act">Action 1</span>
+        <span class="body"><code>Search[{hops[0].title}]</code></span>
+      </li>
+      <li class="step obs">
+        <span class="pill obs">Obs 1</span>
+        <span class="body">{hops[0].sent}</span>
+      </li>
+      <li class="step th">
+        <span class="pill th">Thought 2</span>
+        <span class="body">Now check <strong>{hops[1].title}</strong> to connect the second fact and answer the question.</span>
+      </li>
+      <li class="step act">
+        <span class="pill act">Action 2</span>
+        <span class="body"><code>Search[{hops[1].title}]</code></span>
+      </li>
+      <li class="step obs">
+        <span class="pill obs">Obs 2</span>
+        <span class="body">{hops[1].sent}</span>
+      </li>
+      <li class="step fin">
+        <span class="pill fin">Finish</span>
+        <span class="body"><code>Finish[{answer}]</code> <span class="muted">· grounded in both Wikipedia observations</span></span>
+      </li>
+    </ol>
+  </div>
+)}
+<style>
+  .react { display: flex; flex-direction: column; gap: 10px; max-width: 740px; }
+  .qbox {
+    padding: 9px 12px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border);
+    font-size: 0.82rem; line-height: 1.42;
+  }
+  .qbox p { margin: 3px 0 0; font-weight: 600; }
+  .qtag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-llm); }
+
+  .trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .step {
+    display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; align-items: baseline;
+    padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 0.77rem; line-height: 1.4;
+  }
+  .step.obs { background: var(--code-bg); }
+  .step.fin { border-color: color-mix(in srgb, var(--pos) 50%, var(--border)); background: color-mix(in srgb, var(--pos) 7%, var(--surface)); }
+
+  .pill {
+    display: inline-block; text-align: center; padding: 1px 6px; border-radius: 4px;
+    font-size: 0.68rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace;
+  }
+  .pill.th { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .pill.act { background: color-mix(in srgb, var(--c-llm) 15%, transparent); color: var(--c-llm); }
+  .pill.obs { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .pill.fin { background: color-mix(in srgb, var(--pos) 16%, transparent); color: var(--pos); }
+  .body { color: var(--text); overflow-wrap: anywhere; }
+  .step.obs .body { color: var(--muted); }
+</style>

@@ -1,0 +1,110 @@
+---
+// RetinaNet (Focal Loss): exact plot of FL(p_t) = -(1 - p_t)^γ log(p_t) for γ = 0 (standard
+// Cross-Entropy), γ = 1, γ = 2 (RetinaNet default), and γ = 5.
+const X0 = 54, X1 = 490, Y0 = 24, Y1 = 194;
+const YMAX = 5;
+
+const px = (p: number) => X0 + p * (X1 - X0);
+const py = (loss: number) => Y1 - (Math.min(YMAX, loss) / YMAX) * (Y1 - Y0);
+
+const curve = (gamma: number) => {
+  const pts: string[] = [];
+  for (let i = 1; i <= 100; i++) {
+    const p = i / 100;
+    const loss = -Math.pow(1 - p, gamma) * Math.log(p);
+    if (loss > YMAX + 0.15) continue;
+    pts.push(`${px(p).toFixed(1)},${py(loss).toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+
+const CURVES = [
+  { gamma: 0, label: 'γ = 0 (Cross-Entropy)', cls: 'g0', pts: curve(0) },
+  { gamma: 1, label: 'γ = 1', cls: 'g1', pts: curve(1) },
+  { gamma: 2, label: 'γ = 2 (Focal Loss)', cls: 'g2', pts: curve(2) },
+  { gamma: 5, label: 'γ = 5', cls: 'g5', pts: curve(5) },
+];
+
+// Exact comparison at p_t = 0.9: CE = 0.1054 vs FL(γ=2) = 0.00105 (100× smaller!)
+const pMark = 0.9;
+const ceAt90 = -Math.log(pMark);
+const flAt90 = -Math.pow(1 - pMark, 2) * Math.log(pMark);
+---
+<div class="fl">
+  <svg viewBox="0 0 536 238" role="img" aria-label="Exact plot of Focal Loss versus predicted probability p_t for gamma equals 0, 1, 2, and 5, showing easy well-classified examples above p_t = 0.6 down-weighted by orders of magnitude">
+    {/* Shaded well-classified / easy background zone (p_t >= 0.6) */}
+    <rect x={px(0.6)} y={Y0} width={px(1) - px(0.6)} height={Y1 - Y0} class="easy-zone" />
+    <text x={px(0.8)} y={Y0 + 14} text-anchor="middle" class="ztitle">Well-classified examples</text>
+    <text x={px(0.8)} y={Y0 + 26} text-anchor="middle" class="zsub">(easy background anchors)</text>
+
+    {/* Subtle horizontal grid */}
+    {[1, 2, 3, 4, 5].map((y) => (
+      <g>
+        <line x1={X0} y1={py(y)} x2={X1} y2={py(y)} class="grid" />
+        <text x={X0 - 8} y={py(y) + 3.5} text-anchor="end" class="tick">{y}</text>
+      </g>
+    ))}
+    <text x={X0 - 8} y={Y1 + 3.5} text-anchor="end" class="tick">0</text>
+
+    {/* X ticks */}
+    {[0, 0.2, 0.4, 0.6, 0.8, 1.0].map((p) => (
+      <g>
+        <line x1={px(p)} y1={Y1} x2={px(p)} y2={Y1 + 4} class="axis" />
+        <text x={px(p)} y={Y1 + 17} text-anchor="middle" class="tick">{p.toFixed(1)}</text>
+      </g>
+    ))}
+
+    {/* Axes */}
+    <line x1={X0} y1={Y1} x2={X1} y2={Y1} class="axis" />
+    <line x1={X0} y1={Y0} x2={X0} y2={Y1} class="axis" />
+    <text x={(X0 + X1) / 2} y="229" text-anchor="middle" class="axlbl">Probability of ground-truth class p_t →</text>
+    <text x="16" y={(Y0 + Y1) / 2} text-anchor="middle" transform={`rotate(-90 16 ${(Y0 + Y1) / 2})`} class="axlbl">Loss →</text>
+
+    {/* Curves */}
+    {CURVES.map((c) => (
+      <polyline class={`curve ${c.cls}`} points={c.pts}>
+        <title>{c.label}: FL(p_t) = -(1 − p_t)^{c.gamma} log(p_t)</title>
+      </polyline>
+    ))}
+
+    {/* Callout at p_t = 0.9 */}
+    <line x1={px(pMark)} y1={py(ceAt90) - 24} x2={px(pMark)} y2={py(flAt90)} class="callout-line" />
+    <circle cx={px(pMark)} cy={py(ceAt90)} r="3.2" class="dot g0" />
+    <circle cx={px(pMark)} cy={py(flAt90)} r="3.5" class="dot g2" />
+    <text x={px(pMark) - 6} y={py(ceAt90) - 29} text-anchor="end" class="clbl">at p_t = 0.9: γ = 2 is 100× smaller</text>
+
+    {/* Legend */}
+    <g transform="translate(216, 40)">
+      {CURVES.map((c, idx) => (
+        <g transform={`translate(0, ${idx * 16})`}>
+          <line x1="0" y1="0" x2="18" y2="0" class={`curve ${c.cls}`} />
+          <text x="24" y="3.5" class:list={['leg', { bold: c.gamma === 2 }]}>{c.label}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+</div>
+<style>
+  .fl svg { width: 100%; max-width: 560px; height: auto; display: block; }
+  .easy-zone { fill: color-mix(in srgb, var(--c-vision) 8%, transparent); }
+  .ztitle { fill: var(--c-vision); font-size: 9.5px; font-weight: 700; }
+  .zsub { fill: var(--muted); font-size: 8.5px; }
+  .grid { stroke: var(--border); stroke-width: 0.8; stroke-dasharray: 2 3; }
+  .axis { stroke: var(--muted); stroke-width: 1.2; stroke-opacity: 0.75; }
+  .tick { fill: var(--muted); font-size: 9.5px; font-family: ui-monospace, Menlo, monospace; }
+  .axlbl { fill: var(--muted); font-size: 10px; font-weight: 600; }
+
+  .curve { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .curve.g0 { stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 3; }
+  .curve.g1 { stroke: var(--c-timeseries); stroke-width: 1.7; opacity: 0.85; }
+  .curve.g2 { stroke: var(--accent); stroke-width: 2.8; }
+  .curve.g5 { stroke: var(--c-llm); stroke-width: 1.7; opacity: 0.85; }
+
+  .callout-line { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 2; }
+  .dot { stroke: var(--surface); stroke-width: 1.2; }
+  .dot.g0 { fill: var(--muted); }
+  .dot.g2 { fill: var(--accent); }
+  .clbl { fill: var(--accent); font-size: 9px; font-weight: 700; }
+  .leg { fill: var(--muted); font-size: 9.5px; }
+  .leg.bold { fill: var(--text); font-weight: 700; }
+</style>

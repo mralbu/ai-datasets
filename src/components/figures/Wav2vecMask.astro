@@ -1,0 +1,152 @@
+---
+// wav2vec 2.0: self-supervised speech representation learning on a real LibriSpeech utterance.
+// Raw 16 kHz audio is encoded into latent frames z_t; a contiguous span is masked before the
+// Transformer, which predicts the true quantized codebook target q_t against negative distractors.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('librispeech');
+const pick =
+  s?.rows.find((r) => r.row.audio?.src && r.row.text && String(r.row.text).length >= 25 && String(r.row.text).length <= 95) ??
+  s?.rows.find((r) => r.row.audio?.src);
+
+const audioSrc = pick?.row.audio?.src as string | undefined;
+const transcript = pick?.row.text ? String(pick.row.text).trim() : '';
+
+// Deterministic speech-like waveform bars for the visual timeline (pure SVG, no decoding needed).
+const BARS = 56;
+const wave = Array.from({ length: BARS }, (_, i) => {
+  const env = Math.sin((i / (BARS - 1)) * Math.PI);
+  const mod = 0.45 + 0.55 * Math.abs(Math.sin(i * 0.72 + 0.4) * Math.cos(i * 0.29));
+  return Math.max(4, Math.round(env * mod * 26));
+});
+
+const FRAMES = 12;
+const MASK_START = 4;
+const MASK_END = 6; // indices 4, 5, 6 masked (contiguous span)
+const FOCUS = 5;
+const FX0 = 32;
+const FSTEP = 44;
+---
+{audioSrc && (
+  <div class="w2v" role="region" aria-label="wav2vec 2.0 self-supervised training diagram on a LibriSpeech audio clip: raw audio encoded into frames, a contiguous span masked, and contrasted against quantized codebook targets">
+    <div class="clip-bar">
+      <audio controls preload="none" src={url(audioSrc)}></audio>
+      {transcript && <span class="tr muted" title="LibriSpeech transcript (unused during pretraining)">“{transcript.toLowerCase()}”</span>}
+    </div>
+
+    <svg viewBox="0 0 584 222" role="img" aria-label="Waveform encoded into 12 latent speech frames with frames 5 through 7 masked; Transformer context vector c_6 is pulled toward the true quantized vector q_6 and pushed away from distractor vectors">
+      <defs>
+        <marker id="w2v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-fill" />
+        </marker>
+        <marker id="w2v-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-pos" />
+        </marker>
+      </defs>
+
+      {/* Row 1: Raw waveform */}
+      <text x="16" y="14" class="rlbl">Raw 16 kHz audio (unlabeled)</text>
+      <g transform="translate(26, 36)">
+        {wave.map((h, i) => {
+          const x = i * 9.5;
+          const inMask = i >= 18 && i <= 31;
+          return <rect x={x} y={-h / 2} width="4.5" height={h} rx="2" class:list={['wbar', { masked: inMask }]} />;
+        })}
+      </g>
+
+      {/* CNN encoder band */}
+      <rect x="26" y="56" width="528" height="20" rx="5" class="band cnn" />
+      <text x="290" y="69.5" text-anchor="middle" class="blbl">CNN feature encoder · 20 ms latent speech frames z₁ … z₁₂</text>
+
+      {/* Latent frames z_1..z_12 with contiguous masked span */}
+      {Array.from({ length: FRAMES }, (_, i) => {
+        const x = FX0 + i * FSTEP;
+        const masked = i >= MASK_START && i <= MASK_END;
+        return (
+          <g>
+            <rect x={x} y="86" width="32" height="22" rx="4" class:list={['frame', { masked }]}>
+              <title>{masked ? `Masked latent frame z_${i + 1} (hidden from Transformer)` : `Visible latent frame z_${i + 1}`}</title>
+            </rect>
+            <text x={x + 16} y="100.5" text-anchor="middle" class:list={['flbl', { masked }]}>
+              {masked ? 'M' : `z${i + 1}`}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Mask span bracket */}
+      <text x={FX0 + FOCUS * FSTEP + 16} y="121" text-anchor="middle" class="mlbl">masked span (fed to Transformer)</text>
+
+      {/* Transformer encoder band */}
+      <rect x="26" y="129" width="340" height="24" rx="6" class="band trf" />
+      <text x="196" y="144.5" text-anchor="middle" class="blbl trf">Transformer context network → c₆</text>
+
+      {/* Quantization branch (parallel, from unmasked z_6) */}
+      <rect x="386" y="129" width="168" height="24" rx="6" class="band quant" />
+      <text x="470" y="144.5" text-anchor="middle" class="blbl quant">Codebook quantizer → q_t</text>
+
+      {/* Contrastive objective at bottom */}
+      <line x1="196" y1="153" x2="196" y2="174" class="wire" marker-end="url(#w2v-arr)" />
+      <line x1="470" y1="153" x2="470" y2="174" class="wire" marker-end="url(#w2v-arr)" />
+
+      <rect x="148" y="178" width="96" height="30" rx="6" class="cbox ctx" />
+      <text x="196" y="196.5" text-anchor="middle" class="clbl">context c₆</text>
+
+      {/* Pull arrow to true q_6 */}
+      <line x1="248" y1="193" x2="314" y2="193" class="pos-wire" marker-start="url(#w2v-pos)" marker-end="url(#w2v-pos)" />
+      <text x="281" y="186" text-anchor="middle" class="plbl">+ match</text>
+
+      <rect x="320" y="178" width="84" height="30" rx="6" class="cbox pos">
+        <title>True quantized target q_6 from the masked timestep</title>
+      </rect>
+      <text x="362" y="196.5" text-anchor="middle" class="clbl pos">true q₆</text>
+
+      <text x="419" y="196.5" text-anchor="middle" class="vs">vs.</text>
+
+      <rect x="434" y="178" width="120" height="30" rx="6" class="cbox neg">
+        <title>Negative distractors sampled from other masked timesteps in the same utterance</title>
+      </rect>
+      <text x="494" y="196.5" text-anchor="middle" class="clbl neg">− distractors q̃</text>
+    </svg>
+  </div>
+)}
+<style>
+  .w2v { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+  .clip-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .clip-bar audio { height: 32px; max-width: 240px; }
+  .tr { font-size: 0.78rem; font-style: italic; flex: 1; min-width: 180px; }
+
+  .w2v svg { width: 100%; height: auto; display: block; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; }
+  .rlbl { fill: var(--muted); font-size: 9.5px; font-weight: 600; }
+  .wbar { fill: var(--muted); opacity: 0.55; }
+  .wbar.masked { fill: var(--c-audio); opacity: 0.9; }
+
+  .band { stroke-width: 1.2; }
+  .band.cnn { fill: var(--surface); stroke: var(--border); }
+  .band.trf { fill: color-mix(in srgb, var(--c-audio) 12%, var(--surface)); stroke: var(--c-audio); }
+  .band.quant { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
+  .blbl { fill: var(--text); font-size: 10px; font-weight: 600; }
+  .blbl.trf { fill: var(--c-audio); }
+  .blbl.quant { fill: var(--accent); }
+
+  .frame { fill: var(--surface); stroke: var(--border); stroke-width: 1.1; }
+  .frame.masked { fill: color-mix(in srgb, var(--c-audio) 18%, var(--surface)); stroke: var(--c-audio); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .flbl { fill: var(--text); font-size: 9.5px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .flbl.masked { fill: var(--c-audio); font-weight: 700; }
+  .mlbl { fill: var(--c-audio); font-size: 9px; font-weight: 600; }
+
+  .wire { stroke: var(--muted); stroke-width: 1.3; }
+  .m-fill { fill: var(--muted); }
+  .pos-wire { stroke: var(--pos); stroke-width: 1.8; }
+  .m-pos { fill: var(--pos); }
+  .plbl { fill: var(--pos); font-size: 9.5px; font-weight: 700; }
+
+  .cbox { stroke-width: 1.3; }
+  .cbox.ctx { fill: var(--surface); stroke: var(--c-audio); }
+  .cbox.pos { fill: color-mix(in srgb, var(--pos) 14%, var(--surface)); stroke: var(--pos); }
+  .cbox.neg { fill: color-mix(in srgb, var(--neg) 12%, var(--surface)); stroke: var(--neg); stroke-dasharray: 4 2.5; }
+  .clbl { fill: var(--text); font-size: 10px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .clbl.pos { fill: var(--pos); }
+  .clbl.neg { fill: var(--neg); }
+  .vs { fill: var(--muted); font-size: 10px; font-style: italic; }
+</style>

@@ -24,6 +24,16 @@ import SelfConsistency from './SelfConsistency.astro';
 import GinMultiset from './GinMultiset.astro';
 import DoubleDescent from './DoubleDescent.astro';
 import PpoClip from './PpoClip.astro';
+import Wav2vecMask from './Wav2vecMask.astro';
+import DpoPreference from './DpoPreference.astro';
+import GrpoGroup from './GrpoGroup.astro';
+import FocalLoss from './FocalLoss.astro';
+import NeuralCollapse from './NeuralCollapse.astro';
+import ReactTrace from './ReactTrace.astro';
+import DetrQueries from './DetrQueries.astro';
+import RagPipeline from './RagPipeline.astro';
+import ArcfaceMargin from './ArcfaceMargin.astro';
+import DropoutNet from './DropoutNet.astro';
 import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
 import FisherLda from './FisherLda.astro';
@@ -137,6 +147,51 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   ppo: {
     C: PpoClip,
     caption: 'PPO\'s clipped surrogate objective L^CLIP(θ) = min(r(θ)A, clip(r(θ), 1−ε, 1+ε)A) plotted against the probability ratio r(θ) = π_θ / π_old. Flattening the objective outside [1−ε, 1+ε] removes any incentive for destructive policy jumps—keeping updates stable with simple first-order SGD instead of TRPO\'s second-order KL constraint.',
+  },
+  wav2vec2: {
+    C: Wav2vecMask,
+    needs: 'librispeech',
+    caption: 'A real LibriSpeech utterance illustrating wav2vec 2.0 pretraining. Raw 16 kHz audio is encoded into 20 ms latent frames; a contiguous span is masked before the Transformer, which must identify the true quantized codebook vector q_t among negative distractors—learning speech structure before seeing any transcripts.',
+  },
+  dpo: {
+    C: DpoPreference,
+    needs: 'hh-rlhf',
+    caption: 'A real preference pair from Anthropic HH-RLHF. Instead of fitting a separate reward model and running PPO, Direct Preference Optimization reparameterizes the optimal RLHF policy so a single classification-style loss directly raises the log-probability ratio of the chosen reply and lowers that of the rejected reply.',
+  },
+  deepseekmath: {
+    C: GrpoGroup,
+    caption: 'Group Relative Policy Optimization (GRPO) versus PPO. PPO needs a separate full-sized Value/Critic network V_ψ to estimate a baseline; GRPO samples a group of G completions from π_θ, scores each outcome, and normalizes rewards within the group—dropping the critic network completely.',
+  },
+  retinanet: {
+    C: FocalLoss,
+    caption: 'Focal Loss FL(p_t) = −(1 − p_t)^γ log(p_t) compared with standard Cross-Entropy (γ = 0). Adding the modulating factor (1 − p_t)^γ crushes the loss on well-classified easy background anchors (100× smaller at p_t = 0.9 for γ = 2), letting rare foreground objects drive training in a single-stage detector.',
+  },
+  'neural-collapse': {
+    C: NeuralCollapse,
+    caption: 'Geometry of last-layer features and classifier weights during the Terminal Phase of Training (after training error hits zero). Noisy class clouds collapse onto their class means, which lock into a maximally separated Simplex Equiangular Tight Frame (120° apart for 3 classes) with classifier weights aligned directly onto the means.',
+  },
+  react: {
+    C: ReactTrace,
+    needs: 'hotpotqa',
+    caption: 'A real two-hop question from HotpotQA solved by interleaving internal reasoning (Thought) with external tool calls (Action: Search) and real Wikipedia snippets (Obs). Grounding each step in retrieved observations prevents the hallucination common in pure chain-of-thought.',
+  },
+  detr: {
+    C: DetrQueries,
+    needs: 'coco',
+    caption: 'A real MS COCO image under DETR\'s set-prediction framework. A fixed set of learned object queries attend to global image features in a Transformer decoder and are matched 1-to-1 to ground-truth boxes (or ∅, no object) via Hungarian matching—eliminating anchor boxes and non-maximum suppression.',
+  },
+  rag: {
+    C: RagPipeline,
+    needs: 'natural-questions',
+    caption: 'A real query from Natural Questions flowing through Retrieval-Augmented Generation. A dense query encoder retrieves top-k Wikipedia passages from a non-parametric index (illustrative retrieval probabilities shown), and a seq2seq generator conditions on both the question and retrieved text to produce a grounded answer.',
+  },
+  arcface: {
+    C: ArcfaceMargin,
+    caption: 'Softmax versus ArcFace on the unit hypersphere. Standard softmax separates classes along a single boundary θ₁ = θ₂; ArcFace adds an explicit angular margin penalty m to the ground-truth angle, cos(θ + m), opening a dead-zone wedge that pulls same-identity embeddings into tight clusters without triplet mining.',
+  },
+  dropout: {
+    C: DropoutNet,
+    caption: 'Dropout during training versus inference. Randomly zeroing hidden units with probability p on each mini-batch trains an exponential family of thinned sub-networks and prevents co-adaptation; at test time, the full network runs with weights scaled by (1 − p) to approximate their ensemble.',
   },
   yolo: {
     C: YoloGrid,

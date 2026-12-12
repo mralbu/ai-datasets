@@ -1,0 +1,140 @@
+---
+// DETR (End-to-End Object Detection with Transformers): a real MS COCO image with its boxes
+// matched 1-to-1 to fixed learned object queries via bipartite Hungarian matching—eliminating
+// anchor boxes and non-maximum suppression (NMS).
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const names = s ? classNames(s, 'objects', 'category') : [];
+type Obj = { bbox: number[][]; category: number[] };
+
+// Pick a clean COCO photo with 2–4 distinct, reasonably sized objects.
+const pick =
+  s?.rows
+    .map((r) => r.row)
+    .find((r) => {
+      const o = r.objects as Obj | undefined;
+      const W = r.image?.width, H = r.image?.height;
+      if (!o?.bbox || !W || !H) return false;
+      return o.bbox.length >= 2 && o.bbox.length <= 4 && o.bbox.every((b) => (b[2] * b[3]) / (W * H) > 0.025);
+    }) ??
+  s?.rows.map((r) => r.row).find((r) => r.image?.src && r.objects?.bbox?.length >= 2);
+
+const W = (pick?.image?.width as number) ?? 0;
+const H = (pick?.image?.height as number) ?? 0;
+const COLORS = ['#2f6fd6', '#1f8a5b', '#c26a12', '#8a4fd1'];
+
+const rawObjs = pick
+  ? (pick.objects as Obj).bbox
+      .map((b, i) => ({
+        b,
+        area: b[2] * b[3],
+        name: names[(pick.objects as Obj).category[i]] ?? String((pick.objects as Obj).category[i]),
+      }))
+      .sort((a, b) => b.area - a.area)
+      .slice(0, 3)
+  : [];
+
+const objs = rawObjs.map((o, i) => ({ ...o, color: COLORS[i % COLORS.length] }));
+
+// Show N = 5 learned object queries: k matched 1-to-1 to real objects, the rest matched to ∅.
+const SLOTS = 5;
+const slots = Array.from({ length: SLOTS }, (_, i) => {
+  const match = objs[i];
+  return {
+    q: `q${i + 1}`,
+    matched: Boolean(match),
+    name: match ? match.name : '∅ no object',
+    color: match ? match.color : '',
+  };
+});
+---
+{pick && objs.length > 0 && (
+  <div class="detr" role="region" aria-label={`DETR bipartite matching on a COCO image: fixed learned object queries directly predict ${objs.map((o) => o.name).join(', ')} and no-object slots without NMS`}>
+    <div class="photo-wrap">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`COCO photo with ${objs.length} matched object boxes`}>
+        <image href={url(pick.image.src)} width={W} height={H} />
+        {objs.map((o, i) => (
+          <g>
+            <rect x={o.b[0]} y={o.b[1]} width={o.b[2]} height={o.b[3]} fill="none" stroke={o.color} stroke-width={Math.max(3, W / 130)} />
+            <text
+              x={o.b[0] + 4}
+              y={Math.max(o.b[1] + W / 24, W / 22)}
+              fill="#fff"
+              stroke={o.color}
+              stroke-width={Math.max(3, W / 110)}
+              paint-order="stroke"
+              font-size={Math.max(12, W / 26)}
+              font-weight="700"
+            >
+              q{i + 1}: {o.name}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <div class="mid">
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="dec">
+        <strong>Transformer</strong>
+        <span>Encoder + Decoder</span>
+        <small class="muted">fixed set of N queries</small>
+      </div>
+      <span class="arr" aria-hidden="true">→</span>
+    </div>
+
+    <div class="match">
+      <div class="mhead">1-to-1 Hungarian matching</div>
+      <ul class="slots">
+        {slots.map((sl) => (
+          <li class:list={['slot', { empty: !sl.matched }]}>
+            <span class="qtag" style={sl.color ? `border-color:${sl.color};color:${sl.color}` : undefined}>{sl.q}</span>
+            <span class="m-arr" aria-hidden="true">↔</span>
+            <span class="pred" style={sl.color ? `border-left-color:${sl.color}` : undefined}>
+              {sl.matched ? (
+                <><strong>{sl.name}</strong> <small class="muted">+ box</small></>
+              ) : (
+                <span class="muted">{sl.name}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <small class="muted foot">No anchors · No duplicate boxes · No NMS</small>
+    </div>
+  </div>
+)}
+<style>
+  .detr { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .photo-wrap { width: min(230px, 100%); flex: none; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); background: var(--code-bg); }
+  .photo-wrap svg { width: 100%; height: auto; display: block; }
+
+  .mid { display: flex; align-items: center; gap: 8px; }
+  .arr { color: var(--muted); font-size: 1.15rem; }
+  .dec {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+    padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--c-vision);
+    background: color-mix(in srgb, var(--c-vision) 9%, var(--surface));
+    font-size: 0.76rem;
+  }
+  .dec strong { color: var(--c-vision); }
+  .dec small { font-size: 0.68rem; }
+
+  .match { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; max-width: 280px; }
+  .mhead { font-size: 0.74rem; font-weight: 700; color: var(--text); }
+  .slots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .slot { display: grid; grid-template-columns: 32px 16px minmax(0, 1fr); align-items: center; gap: 4px; font-size: 0.75rem; }
+  .qtag {
+    text-align: center; padding: 2px 4px; border-radius: 4px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.72rem; color: var(--muted);
+  }
+  .m-arr { text-align: center; color: var(--muted); font-size: 0.75rem; }
+  .pred {
+    padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border);
+    border-left: 3px solid var(--border); background: var(--surface);
+  }
+  .slot.empty .pred { background: var(--code-bg); border-style: dashed; }
+  .foot { font-size: 0.7rem; }
+</style>

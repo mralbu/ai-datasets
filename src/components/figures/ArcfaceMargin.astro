@@ -1,0 +1,108 @@
+---
+// ArcFace: 2D unit-circle (hypersphere slice) comparison of standard Softmax (single decision
+// boundary θ₁ = θ₂) versus ArcFace's additive angular margin m (cos(θ₁ + m) = cos θ₂), which
+// opens an angular dead-zone wedge and packs same-identity embeddings tightly together.
+const CX = 110, CY = 152, R = 104;
+const pt = (deg: number, r = R) => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+};
+
+// Class centers W1 (left, -135°) and W2 (right, -45°); midpoint boundary at -90° (vertical)
+const w1 = pt(-135);
+const w2 = pt(-45);
+const mid = pt(-90, R + 8);
+const b1 = pt(-106, R + 6);
+const b2 = pt(-74, R + 6);
+
+// Arc path for the shaded dead-zone wedge between -106° and -74°
+const wedgePath = `M ${CX} ${CY} L ${pt(-106).x.toFixed(1)} ${pt(-106).y.toFixed(1)} A ${R} ${R} 0 0 1 ${pt(-74).x.toFixed(1)} ${pt(-74).y.toFixed(1)} Z`;
+
+// Loose embeddings near boundary (Softmax) vs compact clusters (ArcFace)
+const looseC1 = [-150, -141, -130, -118, -104, -95].map((d) => pt(d));
+const looseC2 = [-84, -74, -62, -50, -39, -30].map((d) => pt(d));
+const tightC1 = [-145, -140, -136, -132, -128, -124].map((d) => pt(d));
+const tightC2 = [-56, -52, -48, -44, -40, -35].map((d) => pt(d));
+---
+<div class="arc" role="region" aria-label="Unit circle comparison of Softmax versus ArcFace additive angular margin">
+  <div class="panel">
+    <div class="head">Softmax · Single boundary <code>θ₁ = θ₂</code></div>
+    <svg viewBox="0 0 220 184" role="img" aria-label="Unit semicircle with two class weight vectors separated by a single vertical boundary and loosely scattered class embeddings">
+      {/* Unit semicircle arc */}
+      <path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} class="circle" />
+      <line x1={CX} y1={CY} x2={mid.x} y2={mid.y} class="bound" />
+
+      {/* Class weight vectors */}
+      <line x1={CX} y1={CY} x2={w1.x} y2={w1.y} class="wvec c1" />
+      <line x1={CX} y1={CY} x2={w2.x} y2={w2.y} class="wvec c2" />
+
+      {/* Loose class embeddings on the unit circle */}
+      {looseC1.map((p) => <circle cx={p.x} cy={p.y} r="3.6" class="dot c1" />)}
+      {looseC2.map((p) => <circle cx={p.x} cy={p.y} r="3.6" class="dot c2" />)}
+
+      <circle cx={CX} cy={CY} r="2.8" class="origin" />
+      <text x={w1.x - 10} y={w1.y - 8} text-anchor="end" class="wlbl c1">W₁</text>
+      <text x={w2.x + 10} y={w2.y - 8} text-anchor="start" class="wlbl c2">W₂</text>
+      <text x={CX} y="32" text-anchor="middle" class="blbl">θ₁ = θ₂</text>
+      <text x={CX} y="174" text-anchor="middle" class="sub">Embeddings crowd right up to the boundary</text>
+    </svg>
+  </div>
+
+  <div class="arrow" aria-hidden="true">→</div>
+
+  <div class="panel">
+    <div class="head">ArcFace · Additive angular margin <code>m</code></div>
+    <svg viewBox="0 0 220 184" role="img" aria-label="Unit semicircle with a shaded angular margin wedge between class 1 and class 2 forcing embeddings into tight well-separated clusters">
+      {/* Shaded angular margin dead-zone wedge */}
+      <path d={wedgePath} class="wedge" />
+      <path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} class="circle" />
+
+      {/* Margin boundary rays */}
+      <line x1={CX} y1={CY} x2={b1.x} y2={b1.y} class="bound c1" />
+      <line x1={CX} y1={CY} x2={b2.x} y2={b2.y} class="bound c2" />
+
+      {/* Class weight vectors */}
+      <line x1={CX} y1={CY} x2={w1.x} y2={w1.y} class="wvec c1" />
+      <line x1={CX} y1={CY} x2={w2.x} y2={w2.y} class="wvec c2" />
+
+      {/* Compact class embeddings on the unit circle */}
+      {tightC1.map((p) => <circle cx={p.x} cy={p.y} r="3.6" class="dot c1" />)}
+      {tightC2.map((p) => <circle cx={p.x} cy={p.y} r="3.6" class="dot c2" />)}
+
+      <circle cx={CX} cy={CY} r="2.8" class="origin" />
+      <text x={w1.x - 10} y={w1.y - 8} text-anchor="end" class="wlbl c1">W₁</text>
+      <text x={w2.x + 10} y={w2.y - 8} text-anchor="start" class="wlbl c2">W₂</text>
+      <text x={CX} y="32" text-anchor="middle" class="mlbl">margin m</text>
+      <text x={CX} y="174" text-anchor="middle" class="sub">cos(θ + m) forces tight, separated clusters</text>
+    </svg>
+  </div>
+</div>
+<style>
+  .arc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(250px, 100%); }
+  .head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .circle { fill: none; stroke: var(--border); stroke-width: 1.4; }
+  .wedge { fill: color-mix(in srgb, var(--neg) 13%, transparent); }
+  .bound { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .bound.c1 { stroke: var(--accent); }
+  .bound.c2 { stroke: var(--pos); }
+  .wvec { stroke-width: 1.8; stroke-opacity: 0.8; }
+  .wvec.c1 { stroke: var(--accent); }
+  .wvec.c2 { stroke: var(--pos); }
+  .dot { stroke: var(--surface); stroke-width: 1.2; }
+  .dot.c1 { fill: var(--accent); }
+  .dot.c2 { fill: var(--pos); }
+  .origin { fill: var(--muted); }
+  .wlbl { font-size: 9.5px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .wlbl.c1 { fill: var(--accent); }
+  .wlbl.c2 { fill: var(--pos); }
+  .blbl { fill: var(--muted); font-size: 9px; font-family: ui-monospace, Menlo, monospace; font-weight: 600; }
+  .mlbl { fill: var(--neg); font-size: 9.5px; font-weight: 700; }
+  .sub { fill: var(--muted); font-size: 8.6px; }
+  .arrow { font-size: 1.25rem; color: var(--muted); }
+  @media (max-width: 560px) { .arrow { display: none; } }
+</style>

@@ -1,0 +1,108 @@
+---
+// Dropout: side-by-side neural network showing training (randomly dropping hidden units and their
+// connections with probability p = 0.5 to sample a thinned sub-network each step) versus inference
+// (using the full network with weights scaled by 1 - p).
+const LAYERS = [
+  { x: 42, ys: [42, 86, 130], dropped: new Set<number>() },
+  { x: 112, ys: [28, 66, 104, 142], dropped: new Set<number>([0, 2]) },
+  { x: 182, ys: [28, 66, 104, 142], dropped: new Set<number>([1, 3]) },
+  { x: 244, ys: [64, 108], dropped: new Set<number>() },
+];
+
+interface Edge {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  active: boolean;
+}
+
+const edges: Edge[] = [];
+for (let l = 0; l < LAYERS.length - 1; l++) {
+  const a = LAYERS[l];
+  const b = LAYERS[l + 1];
+  a.ys.forEach((y1, i) => {
+    b.ys.forEach((y2, j) => {
+      edges.push({
+        x1: a.x,
+        y1,
+        x2: b.x,
+        y2,
+        active: !a.dropped.has(i) && !b.dropped.has(j),
+      });
+    });
+  });
+}
+---
+<div class="drop" role="region" aria-label="Neural network diagram comparing Dropout during training with half of hidden units randomly zeroed versus inference with all units active and weights scaled">
+  <div class="panel">
+    <div class="head">Training · Sample thinned net (<code>p = 0.5</code>)</div>
+    <svg viewBox="0 0 286 176" role="img" aria-label="Four-layer neural network during training with half of the hidden neurons crossed out and their edges removed">
+      {edges.map((e) => (
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} class:list={['edge', e.active ? 'on' : 'off']} />
+      ))}
+      {LAYERS.map((layer, li) =>
+        layer.ys.map((y, ni) => {
+          const dead = layer.dropped.has(ni);
+          const isIo = li === 0 || li === LAYERS.length - 1;
+          return (
+            <g>
+              <circle cx={layer.x} cy={y} r="10" class:list={['node', { dead, io: isIo }]}>
+                <title>{dead ? 'Dropped neuron (activation set to 0 for this mini-batch)' : isIo ? 'Input / output unit' : 'Active hidden neuron'}</title>
+              </circle>
+              {dead && (
+                <g class="cross">
+                  <line x1={layer.x - 4.5} y1={y - 4.5} x2={layer.x + 4.5} y2={y + 4.5} />
+                  <line x1={layer.x + 4.5} y1={y - 4.5} x2={layer.x - 4.5} y2={y + 4.5} />
+                </g>
+              )}
+            </g>
+          );
+        }),
+      )}
+      <text x="143" y="168" text-anchor="middle" class="sub">Prevents co-adaptation · new mask each batch</text>
+    </svg>
+  </div>
+
+  <div class="arrow" aria-hidden="true">→</div>
+
+  <div class="panel">
+    <div class="head">Inference · Full net, weights <code>× (1 − p)</code></div>
+    <svg viewBox="0 0 286 176" role="img" aria-label="The same four-layer neural network at test time with all neurons active and all weights scaled by 1 minus p">
+      {edges.map((e) => (
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} class="edge full" />
+      ))}
+      {LAYERS.map((layer, li) =>
+        layer.ys.map((y) => {
+          const isIo = li === 0 || li === LAYERS.length - 1;
+          return (
+            <circle cx={layer.x} cy={y} r="10" class:list={['node', { io: isIo }]}>
+              <title>{isIo ? 'Input / output unit' : 'Active hidden neuron (weights scaled by 1 − p)'}</title>
+            </circle>
+          );
+        }),
+      )}
+      <text x="143" y="168" text-anchor="middle" class="sub">Approximates an ensemble of 2ⁿ thinned nets</text>
+    </svg>
+  </div>
+</div>
+<style>
+  .drop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(295px, 100%); }
+  .head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .edge.on { stroke: var(--accent); stroke-width: 1.5; stroke-opacity: 0.85; }
+  .edge.off { stroke: var(--border); stroke-width: 0.8; stroke-dasharray: 2 3; stroke-opacity: 0.55; }
+  .edge.full { stroke: var(--c-foundations); stroke-width: 1.1; stroke-opacity: 0.52; }
+
+  .node { fill: color-mix(in srgb, var(--accent) 18%, var(--surface)); stroke: var(--accent); stroke-width: 1.5; }
+  .node.io { fill: var(--surface); stroke: var(--muted); }
+  .node.dead { fill: var(--code-bg); stroke: var(--neg); stroke-dasharray: 3 2; stroke-width: 1.3; }
+  .cross line { stroke: var(--neg); stroke-width: 1.6; stroke-linecap: round; }
+  .sub { fill: var(--muted); font-size: 9px; }
+  .arrow { font-size: 1.25rem; color: var(--muted); }
+  @media (max-width: 600px) { .arrow { display: none; } }
+</style>

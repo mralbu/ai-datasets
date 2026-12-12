@@ -1,0 +1,132 @@
+---
+// DPO (Direct Preference Optimization): a real (prompt, chosen, rejected) preference pair from
+// Anthropic HH-RLHF contrasting multi-stage RLHF (reward model + PPO) with DPO's direct
+// classification-style log-ratio update on the policy itself.
+import { getSamples } from '../../lib/data';
+
+type Turn = { who: string; text: string };
+
+const parseTurns = (raw: unknown): Turn[] =>
+  String(raw ?? '')
+    .split(/\n\n(?=(?:Human|Assistant):)/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => {
+      const m = s.match(/^(Human|Assistant):\s*([\s\S]*)$/);
+      return m ? { who: m[1], text: m[2].trim() } : { who: '', text: s };
+    });
+
+const clip = (text: string, max: number) => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+};
+
+const s = getSamples('hh-rlhf');
+let prompt = '';
+let chosen = '';
+let rejected = '';
+
+if (s) {
+  for (const r of s.rows) {
+    const cTurns = parseTurns(r.row.chosen);
+    const rTurns = parseTurns(r.row.rejected);
+    let n = 0;
+    while (n < cTurns.length - 1 && n < rTurns.length - 1 && cTurns[n].who === rTurns[n].who && cTurns[n].text === rTurns[n].text) {
+      n++;
+    }
+    const lastHuman = [...cTurns.slice(0, n)].reverse().find((t) => t.who === 'Human');
+    const cReply = cTurns[n]?.text ?? '';
+    const rReply = rTurns[n]?.text ?? '';
+    if (lastHuman && cReply && rReply) {
+      prompt = clip(lastHuman.text, 125);
+      chosen = clip(cReply, 130);
+      rejected = clip(rReply, 130);
+      if (lastHuman.text.length <= 130 && cReply.length <= 160 && rReply.length <= 160) break;
+    }
+  }
+}
+---
+{prompt && chosen && rejected && (
+  <div class="dpo" role="region" aria-label="DPO direct preference optimization on an HH-RLHF pair compared with multi-stage RLHF">
+    <div class="pair-box">
+      <div class="prompt">
+        <span class="tag-lbl">HH-RLHF prompt <code>x</code></span>
+        <p>{prompt}</p>
+      </div>
+      <div class="replies">
+        <div class="reply pos">
+          <span class="rtag pos">✓ Chosen <code>y<sub>w</sub></code></span>
+          <p>{chosen}</p>
+        </div>
+        <div class="reply neg">
+          <span class="rtag neg">✗ Rejected <code>y<sub>l</sub></code></span>
+          <p>{rejected}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="pipe old">
+        <div class="phead">Classic RLHF · 2 separate models + RL loop</div>
+        <div class="stages">
+          <span class="st">1. Fit Reward Model <code>r<sub>φ</sub>(x,y)</code></span>
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="st">2. Sample &amp; optimize <code>π<sub>θ</sub></code> with PPO</span>
+        </div>
+      </div>
+
+      <div class="pipe direct">
+        <div class="phead">DPO · 1 direct objective, no reward model or RL</div>
+        <div class="pushpull">
+          <span class="pp pos">↑ raise <code>log π<sub>θ</sub>(y<sub>w</sub>|x) / π<sub>ref</sub>(y<sub>w</sub>|x)</code></span>
+          <span class="pp neg">↓ lower <code>log π<sub>θ</sub>(y<sub>l</sub>|x) / π<sub>ref</sub>(y<sub>l</sub>|x)</code></span>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .dpo { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .pair-box { display: flex; flex-direction: column; gap: 8px; }
+  .prompt {
+    padding: 9px 11px; border-radius: 7px; background: var(--code-bg); border: 1px solid var(--border);
+    font-size: 0.8rem; line-height: 1.4;
+  }
+  .prompt p, .reply p { margin: 3px 0 0; }
+  .tag-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-llm); }
+
+  .replies { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .reply {
+    padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 0.77rem; line-height: 1.38;
+  }
+  .reply.pos { border-left: 3px solid var(--pos); }
+  .reply.neg { border-left: 3px solid var(--neg); }
+  .rtag { font-size: 0.7rem; font-weight: 700; }
+  .rtag.pos { color: var(--pos); }
+  .rtag.neg { color: var(--neg); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; }
+  .pipe {
+    display: flex; flex-direction: column; gap: 7px; padding: 9px 11px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .pipe.direct {
+    border-color: color-mix(in srgb, var(--c-llm) 55%, var(--border));
+    background: color-mix(in srgb, var(--c-llm) 6%, var(--surface));
+  }
+  .phead { font-size: 0.73rem; font-weight: 700; color: var(--text); }
+  .pipe.direct .phead { color: var(--c-llm); }
+  .stages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.73rem; }
+  .st { padding: 4px 7px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .arr { color: var(--muted); }
+
+  .pushpull { display: flex; flex-direction: column; gap: 5px; font-size: 0.74rem; }
+  .pp { padding: 4px 8px; border-radius: 5px; font-weight: 600; }
+  .pp.pos { background: color-mix(in srgb, var(--pos) 13%, transparent); color: var(--pos); }
+  .pp.neg { background: color-mix(in srgb, var(--neg) 12%, transparent); color: var(--neg); }
+
+  @media (max-width: 640px) {
+    .replies, .compare { grid-template-columns: 1fr; }
+  }
+</style>

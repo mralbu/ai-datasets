@@ -1,0 +1,143 @@
+---
+// Neural Collapse (NC): geometric transition from early training (noisy feature clouds and
+// misaligned classifier vectors) to the Terminal Phase of Training (TPT), where within-class
+// variance vanishes and class means + classifier weights lock into a maximally separated
+// Simplex Equiangular Tight Frame (ETF — 120° apart for 3 classes).
+const CX = 110, CY = 104, R = 64;
+const angles = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
+
+// Deterministic scattered clouds for early training
+const clouds = [
+  { cls: 'c1', pts: [[-18, -54], [-6, -42], [12, -56], [-26, -34], [6, -30], [22, -40], [-8, -64]], wx: -18, wy: -62 },
+  { cls: 'c2', pts: [[38, 12], [54, 24], [30, 36], [62, 42], [44, 52], [22, 22], [58, 8]], wx: 64, wy: 18 },
+  { cls: 'c3', pts: [[-42, 16], [-58, 30], [-30, 40], [-50, 50], [-24, 24], [-64, 14], [-38, 54]], wx: -48, wy: 56 },
+];
+
+const etf = angles.map((a, i) => ({
+  cls: `c${i + 1}`,
+  name: `Class ${i + 1}`,
+  x: CX + R * Math.cos(a),
+  y: CY + R * Math.sin(a),
+  lx: CX + (R + 18) * Math.cos(a),
+  ly: CY + (R + 18) * Math.sin(a),
+}));
+---
+<div class="nc" role="region" aria-label="Geometric transition from noisy feature clouds in early training to a maximally separated 120-degree Simplex ETF during Neural Collapse">
+  <div class="panel">
+    <div class="head">Early training · Noisy feature clouds</div>
+    <svg viewBox="0 0 220 206" role="img" aria-label="Three scattered class feature clouds with misaligned classifier weight vectors">
+      <defs>
+        <marker id="nc-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-muted" />
+        </marker>
+      </defs>
+      <circle cx={CX} cy={CY} r={R} class="ring" />
+      <circle cx={CX} cy={CY} r="2.5" class="origin" />
+
+      {/* Misaligned classifier weight vectors */}
+      {clouds.map((cl, idx) => (
+        <g>
+          <line x1={CX} y1={CY} x2={CX + cl.wx} y2={CY + cl.wy} class="wvec early" marker-end="url(#nc-arr-m)">
+            <title>Early classifier weight w_{idx + 1} (not yet aligned with class mean)</title>
+          </line>
+          {cl.pts.map(([dx, dy]) => (
+            <circle cx={CX + dx} cy={CY + dy} r="3.4" class={`pt ${cl.cls}`} />
+          ))}
+        </g>
+      ))}
+
+      <text x="110" y="196" text-anchor="middle" class="sub">High within-class spread · arbitrary angles</text>
+    </svg>
+  </div>
+
+  <div class="arrow" aria-hidden="true">→</div>
+
+  <div class="panel">
+    <div class="head">Terminal phase · Neural Collapse (Simplex ETF)</div>
+    <svg viewBox="0 0 220 206" role="img" aria-label="Three class feature means collapsed to tight points at exact 120-degree angles forming a Simplex ETF, with classifier weights aligned directly onto the means">
+      <defs>
+        <marker id="nc-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-c1" />
+        </marker>
+        <marker id="nc-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-c2" />
+        </marker>
+        <marker id="nc-c3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-c3" />
+        </marker>
+      </defs>
+
+      <circle cx={CX} cy={CY} r={R} class="ring" />
+      {/* Equilateral triangle connecting the 3 ETF vertices */}
+      <polygon points={etf.map((e) => `${e.x.toFixed(1)},${e.y.toFixed(1)}`).join(' ')} class="simplex" />
+
+      {/* 120° angle arc */}
+      <path d={`M ${CX} ${CY - 20} A 20 20 0 0 1 ${(CX + 17.3).toFixed(1)} ${(CY + 10).toFixed(1)}`} class="ang" />
+      <text x={CX + 26} y={CY - 12} class="ang-lbl">120°</text>
+
+      {/* Aligned classifier vectors w_c = μ_c and collapsed class points */}
+      {etf.map((e, i) => (
+        <g>
+          <line
+            x1={CX}
+            y1={CY}
+            x2={(CX + (e.x - CX) * 0.84).toFixed(1)}
+            y2={(CY + (e.y - CY) * 0.84).toFixed(1)}
+            class={`wvec ${e.cls}`}
+            marker-end={`url(#nc-${e.cls})`}
+          >
+            <title>Self-duality: classifier weight w_{i + 1} aligns directly with class mean μ_{i + 1}</title>
+          </line>
+          <circle cx={e.x} cy={e.y} r="7.5" class={`halo ${e.cls}`} />
+          <circle cx={e.x} cy={e.y} r="4.5" class={`pt ${e.cls}`}>
+            <title>All {e.name} training features collapse onto μ_{i + 1}</title>
+          </circle>
+          <text x={e.lx} y={e.ly + 3} text-anchor="middle" class={`vlbl ${e.cls}`}>μ{i + 1}=w{i + 1}</text>
+        </g>
+      ))}
+      <circle cx={CX} cy={CY} r="3" class="origin" />
+      <text x="110" y="196" text-anchor="middle" class="sub">Zero spread · equal norms · maximal angles</text>
+    </svg>
+  </div>
+</div>
+<style>
+  .nc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(245px, 100%); }
+  .head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .ring { fill: none; stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+  .origin { fill: var(--muted); }
+  .simplex { fill: color-mix(in srgb, var(--accent) 6%, transparent); stroke: var(--muted); stroke-width: 0.9; stroke-dasharray: 3 3; }
+  .ang { fill: none; stroke: var(--muted); stroke-width: 1.1; }
+  .ang-lbl { fill: var(--muted); font-size: 8.5px; font-family: ui-monospace, Menlo, monospace; font-weight: 600; }
+
+  .wvec { stroke-width: 1.8; }
+  .wvec.early { stroke: var(--muted); stroke-dasharray: 3 2.5; stroke-width: 1.3; }
+  .wvec.c1 { stroke: var(--accent); }
+  .wvec.c2 { stroke: var(--pos); }
+  .wvec.c3 { stroke: var(--c-foundations); }
+  .m-muted { fill: var(--muted); }
+  .m-c1 { fill: var(--accent); }
+  .m-c2 { fill: var(--pos); }
+  .m-c3 { fill: var(--c-foundations); }
+
+  .pt { stroke: var(--surface); stroke-width: 1.1; }
+  .pt.c1 { fill: var(--accent); }
+  .pt.c2 { fill: var(--pos); }
+  .pt.c3 { fill: var(--c-foundations); }
+  .halo { opacity: 0.22; }
+  .halo.c1 { fill: var(--accent); }
+  .halo.c2 { fill: var(--pos); }
+  .halo.c3 { fill: var(--c-foundations); }
+
+  .vlbl { font-size: 8.5px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .vlbl.c1 { fill: var(--accent); }
+  .vlbl.c2 { fill: var(--pos); }
+  .vlbl.c3 { fill: var(--c-foundations); }
+  .sub { fill: var(--muted); font-size: 8.8px; }
+  .arrow { font-size: 1.25rem; color: var(--muted); }
+  @media (max-width: 560px) { .arrow { display: none; } }
+</style>

@@ -1,0 +1,128 @@
+---
+// RAG (Retrieval-Augmented Generation): a real Natural Questions query encoded into a dense
+// vector, retrieving top-k Wikipedia passages from a non-parametric index and conditioning a
+// generator to produce a grounded answer.
+import { getSamples } from '../../lib/data';
+
+const clip = (text: string, max: number) => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+};
+
+const getQ = (raw: unknown) =>
+  Array.isArray(raw) ? String(raw[0]?.input_text ?? raw[0] ?? '').trim() : String(raw ?? '').trim();
+
+const getAns = (raw: unknown) => {
+  if (Array.isArray(raw)) return String(raw[0]?.span_text ?? '').trim();
+  if (raw && typeof raw === 'object' && 'text' in raw) return String((raw as { text?: string[] }).text?.[0] ?? '').trim();
+  return '';
+};
+
+const s = getSamples('natural-questions');
+const pick =
+  s?.rows.find((r) => {
+    const q = getQ(r.row.questions);
+    const a = getAns(r.row.answers);
+    return q.length >= 18 && q.length <= 85 && a.length >= 2 && a.length <= 40 && r.row.contexts && r.row.name;
+  }) ?? s?.rows.find((r) => getQ(r.row.questions) && getAns(r.row.answers));
+
+const question = pick ? getQ(pick.row.questions) : '';
+const answer = pick ? getAns(pick.row.answers) : '';
+const goldTitle = pick ? String(pick.row.name ?? 'Wikipedia').replaceAll('_', ' ') : '';
+const goldSnippet = pick ? clip(String(pick.row.contexts ?? ''), 96) : '';
+
+// Pull 2 other real Wikipedia titles from the sample as lower-ranked dense retrieval candidates.
+const others = (s?.rows ?? [])
+  .filter((r) => r !== pick && r.row.name && String(r.row.name).replaceAll('_', ' ') !== goldTitle)
+  .map((r) => String(r.row.name).replaceAll('_', ' '))
+  .filter((t, i, arr) => arr.indexOf(t) === i)
+  .slice(0, 2);
+---
+{question && answer && (
+  <div class="rag" role="region" aria-label="RAG pipeline on a Natural Questions query retrieving top-k Wikipedia passages and generating a grounded answer">
+    <div class="stage qstage">
+      <div class="shead">1. Query encoder <code>q(x)</code></div>
+      <div class="qcard">
+        <span class="tag-lbl">Natural Questions</span>
+        <p>“{question}?”</p>
+      </div>
+      <span class="vec">dense vector ∈ ℝ<sup>768</sup></span>
+    </div>
+
+    <span class="arr" aria-hidden="true">→</span>
+
+    <div class="stage istage">
+      <div class="shead">2. Dense Wikipedia index (MIPS)</div>
+      <div class="docs">
+        <div class="doc top">
+          <div class="dhead">
+            <strong>{goldTitle}</strong>
+            <span class="score hi">p = 0.78</span>
+          </div>
+          <p>{goldSnippet}</p>
+        </div>
+        {others.map((title, idx) => (
+          <div class="doc dim">
+            <div class="dhead">
+              <span>{title}</span>
+              <span class="score">{idx === 0 ? 'p = 0.14' : 'p = 0.08'}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <span class="arr" aria-hidden="true">→</span>
+
+    <div class="stage gstage">
+      <div class="shead">3. Generator <code>p<sub>θ</sub>(y | x, z)</code></div>
+      <div class="gen-box">
+        <span class="muted tiny">marginalize over top-k docs</span>
+        <div class="ans-pill">{answer}</div>
+        <small class="muted">Grounded in retrieved text · index updatable without retraining</small>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .rag { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr) auto minmax(0, 0.95fr); gap: 10px 10px; align-items: center; }
+  .stage { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .shead { font-size: 0.72rem; font-weight: 700; color: var(--text); }
+  .arr { color: var(--muted); font-size: 1.15rem; padding-top: 16px; }
+
+  .qcard {
+    padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--code-bg);
+    font-size: 0.78rem; line-height: 1.38;
+  }
+  .qcard p { margin: 3px 0 0; font-weight: 600; }
+  .tag-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-text); }
+  .vec { font-size: 0.69rem; font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+
+  .docs { display: flex; flex-direction: column; gap: 5px; }
+  .doc {
+    padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 0.74rem; line-height: 1.35;
+  }
+  .doc.top { border-color: color-mix(in srgb, var(--c-text) 55%, var(--border)); background: color-mix(in srgb, var(--c-text) 6%, var(--surface)); }
+  .doc.dim { background: var(--code-bg); color: var(--muted); }
+  .doc p { margin: 4px 0 0; color: var(--muted); font-size: 0.71rem; }
+  .dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .score { font-family: ui-monospace, Menlo, monospace; font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+  .score.hi { color: var(--c-text); font-weight: 700; }
+
+  .gen-box {
+    display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border-radius: 8px;
+    border: 1.5px solid var(--pos); background: color-mix(in srgb, var(--pos) 6%, var(--surface));
+  }
+  .tiny { font-size: 0.67rem; }
+  .ans-pill {
+    padding: 5px 8px; border-radius: 6px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--pos) 45%, var(--border));
+    font-size: 0.84rem; font-weight: 700; color: var(--pos); overflow-wrap: anywhere;
+  }
+  .gen-box small { font-size: 0.68rem; line-height: 1.3; }
+
+  @media (max-width: 760px) {
+    .rag { grid-template-columns: 1fr; }
+    .arr { text-align: center; padding-top: 0; transform: rotate(90deg); }
+  }
+</style>
