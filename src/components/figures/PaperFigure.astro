@@ -43,11 +43,11 @@ import PatchTstPatches from './PatchTstPatches.astro';
 import ChronosTokens from './ChronosTokens.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
-// `needs`: the dataset whose local sample the figure draws; without it the figure renders nothing,
+// `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
 // so the card is left out too.
-const vitLabel = vitSample()?.label;
+const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' ? vitSample()?.label : undefined;
 const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
-const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
+const FIGURES: Record<string, { C: any; caption: string; needs?: string | string[] }> = {
   vit: {
     C: VitPatches,
     needs: 'imagenet',
@@ -128,7 +128,7 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   },
   t5: {
     C: T5TextToText,
-    needs: 'wmt14',
+    needs: ['wmt14', 'squad', 'cnn-dailymail', 'glue'],
     caption: 'Real examples from datasets on this site cast into T5\'s unified text-to-text format. Prepending a short task prefix lets one encoder–decoder architecture, loss function, and decoding procedure handle translation, question answering, summarization, and classification alike.',
   },
   'self-consistency': {
@@ -225,7 +225,9 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   },
 };
 const entry = FIGURES[p.id];
-const f = entry && (!entry.needs || getSamples(entry.needs)) ? entry : undefined;
+const hasNeeds = (needs?: string | string[]) =>
+  !needs || (Array.isArray(needs) ? needs.some((id) => getSamples(id)) : Boolean(getSamples(needs)));
+const f = entry && hasNeeds(entry.needs) ? entry : undefined;
 ---
 {f && (
   <figure class="card fig">

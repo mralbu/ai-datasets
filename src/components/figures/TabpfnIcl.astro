@@ -20,7 +20,8 @@ const pickedPart =
   preferred.map((c) => parts.find((p) => p.config === c)).find((p) => p && s!.rows.filter((r) => r.config === p.config).length >= 3) ??
   parts.find((p) => s!.rows.filter((r) => r.config === p.config).length >= 3);
 
-const partRows = pickedPart && s ? s.rows.filter((r) => r.config === pickedPart.config).slice(0, 3) : [];
+const allPartRows = pickedPart && s ? s.rows.filter((r) => r.config === pickedPart.config) : [];
+const partRows = allPartRows.slice(0, 3);
 const feats = pickedPart && s && partRows[0] ? featuresFor(s, partRows[0]) : [];
 const targetCol = pickedPart ? TARGETS[pickedPart.config] ?? feats.at(-1)?.name ?? 'target' : 'target';
 // Pick 3 compact feature columns for a readable table card.
@@ -32,21 +33,30 @@ const featureCols = feats
 const fmtVal = (v: unknown) => {
   if (v === null || v === undefined) return '∅';
   if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(1);
-  const str = String(v);
-  return str.length > 12 ? `${str.slice(0, 11)}…` : str;
+  const str = String(v).replace(/_/g, ' ').replace(/^tested /, '');
+  return str.length > 14 ? `${str.slice(0, 13).trimEnd()}…` : str;
 };
 
-const fmtCol = (c: string) =>
-  c
+const fmtCol = (c: string) => {
+  const words = c
     .replace(/_/g, ' ')
-    .replace(/\b(diagnosis|classification|bracket|acceptability|sound class)\b/g, '')
+    .replace(/\b(diagnosis|classification|bracket|acceptability|sound class|concentration|count)\b/g, '')
     .trim()
-    .slice(0, 14);
+    .split(/\s+/)
+    .filter(Boolean);
+  let out = '';
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (next.length <= 15) out = next;
+    else break;
+  }
+  return out || (words[0]?.length > 15 ? `${words[0].slice(0, 14)}…` : words[0] ?? c);
+};
 
 const trainRows = partRows.slice(0, 2);
 const testRow = partRows[2];
 const testTrue = testRow ? fmtVal(testRow.row[targetCol]) : '';
-const allLabels = Array.from(new Set(partRows.map((r) => fmtVal(r.row[targetCol]))));
+const allLabels = Array.from(new Set(allPartRows.map((r) => fmtVal(r.row[targetCol]))));
 const altLabel = allLabels.find((l) => l !== testTrue) ?? (testTrue === '1' ? '0' : 'other');
 ---
 {pickedPart && trainRows.length === 2 && testRow && (

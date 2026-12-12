@@ -14,27 +14,20 @@ const tokenize = (text: string) =>
     .split(/\s+/)
     .filter(Boolean);
 
-// Pick a crisp, self-contained WMT14 sentence pair (6–9 tokens each) so the heatmap stays roomy.
+// Pick a crisp, complete WMT14 sentence pair (prefer 5–12 tokens each) so we don't slice mid-clause.
 let srcTokens: string[] = [];
 let tgtTokens: string[] = [];
 if (s) {
-  let chosen: { en: string[]; de: string[] } | undefined;
-  for (const r of s.rows) {
-    const t = r.row.translation as { en?: string; de?: string } | undefined;
-    if (!t?.en || !t?.de) continue;
-    const en = tokenize(t.en);
-    const de = tokenize(t.de);
-    if (en.length >= 6 && en.length <= 9 && de.length >= 6 && de.length <= 9) {
-      chosen = { en, de };
-      break;
-    }
-  }
-  if (!chosen) {
-    const t = s.rows[0]?.row.translation as { en?: string; de?: string } | undefined;
-    if (t?.en && t?.de) {
-      chosen = { en: tokenize(t.en).slice(0, 8), de: tokenize(t.de).slice(0, 8) };
-    }
-  }
+  const candidates = s.rows
+    .map((r) => r.row.translation as { en?: string; de?: string } | undefined)
+    .filter((t): t is { en: string; de: string } => Boolean(t?.en && t?.de))
+    .map((t) => ({ en: tokenize(t.en), de: tokenize(t.de) }));
+  const chosen =
+    candidates.find((c) => c.en.length >= 5 && c.en.length <= 10 && c.de.length >= 5 && c.de.length <= 10) ??
+    candidates
+      .filter((c) => c.en.length >= 4 && c.de.length >= 4 && c.en.length <= 14 && c.de.length <= 14)
+      .sort((a, b) => Math.max(a.en.length, a.de.length) - Math.max(b.en.length, b.de.length))[0] ??
+    (candidates[0] ? { en: candidates[0].en.slice(0, 8), de: candidates[0].de.slice(0, 8) } : undefined);
   if (chosen) {
     srcTokens = [...chosen.en, '<eos>'];
     tgtTokens = [...chosen.de, '<eos>'];
@@ -131,11 +124,14 @@ const focusTop =
     .sort((a, b) => b.w - a.w)
     .slice(0, 3) ?? [];
 
-// SVG layout geometry
-const LEFT = 92;
+// SVG layout geometry (dynamic margins so long German row labels and angled source labels never clip)
+const maxTgtLen = Math.max(6, ...tgtTokens.map((t) => t.length));
+const LEFT = Math.max(92, Math.round(maxTgtLen * 6.6 + 18));
 const TOP = 68;
 const CELL = 28;
-const W = LEFT + srcTokens.length * CELL + 16;
+const lastSrcLen = Math.max(5, ...srcTokens.slice(-3).map((t, idx, arr) => t.length - (arr.length - 1 - idx) * 3));
+const RIGHT = Math.max(24, Math.round(lastSrcLen * 5.4 + 12));
+const W = LEFT + srcTokens.length * CELL + RIGHT;
 const H = TOP + tgtTokens.length * CELL + 16;
 ---
 {srcTokens.length > 0 && tgtTokens.length > 0 && (

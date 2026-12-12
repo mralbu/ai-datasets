@@ -31,15 +31,14 @@ const scale = img ? NAT_MAX / Math.max(img.width, img.height) : 1;
 const natW = img ? Math.round(img.width * scale) : 168;
 const natH = img ? Math.round(img.height * scale) : 200;
 
-// Keep drawn grid legible (every token if <= 14 per side, otherwise coarsened to ~8-12 cells
-// while annotating the exact 28×28 token count).
-const stepW = tokW > 14 ? Math.ceil(tokW / 10) : 1;
-const stepH = tokH > 14 ? Math.ceil(tokH / 12) : 1;
-const gridCols = Math.max(2, Math.round(tokW / stepW));
-const gridRows = Math.max(2, Math.round(tokH / stepH));
+// Keep drawn grid legible (every token if <= 14 per side, otherwise coarsened uniformly so cells
+// stay square while annotating the exact 28×28 token count).
+const step = Math.max(tokW > 14 ? Math.ceil(tokW / 10) : 1, tokH > 14 ? Math.ceil(tokH / 12) : 1);
+const gridCols = Math.max(2, Math.round(tokW / step));
+const gridRows = Math.max(2, Math.round(tokH / step));
 const cellW = natW / gridCols;
 const cellH = natH / gridRows;
-// Highlight one merged token cell near the upper-middle of the page.
+// Highlight one region near the upper-middle of the page.
 const hiC = Math.floor(gridCols * 0.35);
 const hiR = Math.floor(gridRows * 0.25);
 ---
@@ -101,7 +100,11 @@ const hiR = Math.floor(gridRows * 0.25);
             width={cellW}
             height={cellH}
           >
-            <title>2×2 merged 14×14 patches (28×28 px) → 1 visual token with 2D M-RoPE coordinates</title>
+            <title>
+              {step === 1
+                ? '2×2 merged 14×14 patches (28×28 px) → 1 visual token with 2D M-RoPE coordinates'
+                : `${step}×${step} visual tokens (${step * PATCH}×${step * PATCH} px; each 28×28 px token merges 2×2 patches of 14×14)`}
+            </title>
           </rect>
         </svg>
       </div>

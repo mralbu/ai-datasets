@@ -55,39 +55,39 @@ if (s) {
 
     <svg class="space" viewBox="0 0 380 185" role="img" aria-label="128-dimensional unit hypersphere showing Positive pulled close to Anchor and Negative pushed past the margin alpha">
       <defs>
-        <marker id="fn-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="fn-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
           <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-pos" />
         </marker>
-        <marker id="fn-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="fn-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
           <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-neg" />
         </marker>
       </defs>
 
       <text x="14" y="18" class="title">128-D unit hypersphere · L2 distance</text>
 
-      {/* Margin band around Anchor (fully inside y=31..159) */}
-      <circle cx="94" cy="95" r="36" class="inner-r" />
-      <circle cx="94" cy="95" r="64" class="margin-r" />
-      <text x="148" y="45" class="mlbl">margin α</text>
+      {/* Margin band around Anchor (fully inside y=27..163) */}
+      <circle cx="90" cy="95" r="46" class="inner-r" />
+      <circle cx="90" cy="95" r="68" class="margin-r" />
+      <text x="148" y="42" class="mlbl">margin α</text>
 
       {/* Pull arrow (A <-> P) */}
-      <line x1="106" y1="95" x2="117" y2="95" class="vec pos" marker-start="url(#fn-pos)" marker-end="url(#fn-pos)">
+      <line x1="104" y1="95" x2="122" y2="95" class="vec pos" marker-start="url(#fn-pos)" marker-end="url(#fn-pos)">
         <title>Same person: pull Positive closer to Anchor</title>
       </line>
-      <text x="112" y="116" text-anchor="middle" class="dlbl pos">d(A,P)</text>
+      <text x="113" y="116" text-anchor="middle" class="dlbl pos">d(A,P)</text>
 
       {/* Push arrow (margin -> N) */}
-      <line x1="164" y1="95" x2="236" y2="95" class="vec neg" marker-end="url(#fn-neg)">
+      <line x1="163" y1="95" x2="236" y2="95" class="vec neg" marker-end="url(#fn-neg)">
         <title>Different person: push Negative outside the margin α</title>
       </line>
-      <text x="202" y="86" text-anchor="middle" class="dlbl neg">push past α</text>
+      <text x="200" y="86" text-anchor="middle" class="dlbl neg">push past α</text>
 
       {/* Embedding dots */}
-      <circle cx="94" cy="95" r="10" class="dot a"><title>Anchor embedding f(A)</title></circle>
-      <text x="94" y="99" text-anchor="middle" class="dl">A</text>
+      <circle cx="90" cy="95" r="10" class="dot a"><title>Anchor embedding f(A)</title></circle>
+      <text x="90" y="99" text-anchor="middle" class="dl">A</text>
 
-      <circle cx="130" cy="95" r="10" class="dot p"><title>Positive embedding f(P)</title></circle>
-      <text x="130" y="99" text-anchor="middle" class="dl">P</text>
+      <circle cx="136" cy="95" r="10" class="dot p"><title>Positive embedding f(P)</title></circle>
+      <text x="136" y="99" text-anchor="middle" class="dl">P</text>
 
       <circle cx="254" cy="95" r="10" class="dot n"><title>Negative embedding f(N)</title></circle>
       <text x="254" y="99" text-anchor="middle" class="dl">N</text>

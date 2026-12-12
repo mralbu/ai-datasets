@@ -23,7 +23,7 @@ const items = [first?.row, secondRow]
   });
 ---
 {items.length === 2 && (
-  <div class="simclr" role="img" aria-label={`SimCLR contrastive views of two ImageNet photos (${items[0].name} and ${items[1].name}): augmented views of the same photo are pulled together, while views from different photos are pushed apart`}>
+  <div class="simclr" role="region" aria-label={`SimCLR contrastive views of two ImageNet photos (${items[0].name} and ${items[1].name}): augmented views of the same photo are pulled together, while views from different photos are pushed apart`}>
     <svg class="defs" width="0" height="0" aria-hidden="true">
       <defs>
         <filter id="simclr-jitter">

@@ -44,7 +44,7 @@ const others = (s?.rows ?? [])
       <div class="shead">1. Query encoder <code>q(x)</code></div>
       <div class="qcard">
         <span class="tag-lbl">Natural Questions</span>
-        <p>“{question}?”</p>
+        <p>“{question.endsWith('?') ? question : `${question}?`}”</p>
       </div>
       <span class="vec">dense vector ∈ ℝ<sup>768</sup></span>
     </div>

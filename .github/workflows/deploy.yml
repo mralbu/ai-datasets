@@ -77,6 +77,9 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Verify paper figures
+        run: npm run check:figures
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

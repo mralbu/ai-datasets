@@ -9,6 +9,10 @@ const py = (loss: number) => Y1 - (Math.min(YMAX, loss) / YMAX) * (Y1 - Y0);
 
 const curve = (gamma: number) => {
   const pts: string[] = [];
+  if (gamma === 0) {
+    const pTop = Math.exp(-YMAX);
+    pts.push(`${px(pTop).toFixed(1)},${py(YMAX).toFixed(1)}`);
+  }
   for (let i = 1; i <= 100; i++) {
     const p = i / 100;
     const loss = -Math.pow(1 - p, gamma) * Math.log(p);
@@ -57,13 +61,13 @@ const flAt90 = -Math.pow(1 - pMark, 2) * Math.log(pMark);
     {/* Axes */}
     <line x1={X0} y1={Y1} x2={X1} y2={Y1} class="axis" />
     <line x1={X0} y1={Y0} x2={X0} y2={Y1} class="axis" />
-    <text x={(X0 + X1) / 2} y="229" text-anchor="middle" class="axlbl">Probability of ground-truth class p_t →</text>
+    <text x={(X0 + X1) / 2} y="229" text-anchor="middle" class="axlbl">Probability of ground-truth class pₜ →</text>
     <text x="16" y={(Y0 + Y1) / 2} text-anchor="middle" transform={`rotate(-90 16 ${(Y0 + Y1) / 2})`} class="axlbl">Loss →</text>
 
     {/* Curves */}
     {CURVES.map((c) => (
       <polyline class={`curve ${c.cls}`} points={c.pts}>
-        <title>{c.label}: FL(p_t) = -(1 − p_t)^{c.gamma} log(p_t)</title>
+        <title>{c.label}: FL(pₜ) = −(1 − pₜ)^{c.gamma} log(pₜ)</title>
       </polyline>
     ))}
 
@@ -71,7 +75,7 @@ const flAt90 = -Math.pow(1 - pMark, 2) * Math.log(pMark);
     <line x1={px(pMark)} y1={py(ceAt90) - 24} x2={px(pMark)} y2={py(flAt90)} class="callout-line" />
     <circle cx={px(pMark)} cy={py(ceAt90)} r="3.2" class="dot g0" />
     <circle cx={px(pMark)} cy={py(flAt90)} r="3.5" class="dot g2" />
-    <text x={px(pMark) - 6} y={py(ceAt90) - 29} text-anchor="end" class="clbl">at p_t = 0.9: γ = 2 is 100× smaller</text>
+    <text x={px(pMark) - 6} y={py(ceAt90) - 29} text-anchor="end" class="clbl">at pₜ = 0.9: γ = 2 is 100× smaller</text>
 
     {/* Legend */}
     <g transform="translate(216, 40)">

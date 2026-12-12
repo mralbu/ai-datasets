@@ -8,16 +8,18 @@ import { renderMath } from '../../lib/math';
 
 const s = getSamples('prm800k');
 // Pick a concise 3–5 step solution that starts right and makes a clear mistake at the end.
-const pick = s?.rows
-  .map((r) => r.row as { prompt: string; completions: string[]; labels: (boolean | null)[] })
-  .find(
+const allRows = (s?.rows ?? []).map((r) => r.row as { prompt: string; completions: string[]; labels: (boolean | null)[] });
+const pick =
+  allRows.find(
     (r) =>
       r.completions.length >= 3 &&
       r.completions.length <= 5 &&
       r.labels[0] === true &&
       r.labels[r.labels.length - 1] === false &&
       r.prompt.length < 220,
-  );
+  ) ??
+  allRows.find((r) => r.completions.length >= 2 && r.labels.includes(false)) ??
+  allRows[0];
 const finalOk = pick ? pick.labels.every((l) => l !== false) : false;
 ---
 {pick && (
@@ -35,20 +37,22 @@ const finalOk = pick ? pick.labels.every((l) => l !== false) : false;
       </div>
 
       {pick.completions.map((step, i) => {
-        const ok = pick.labels[i] !== false;
+        const lbl = pick.labels[i];
+        const ok = lbl === true;
+        const bad = lbl === false;
         const isLast = i === pick.completions.length - 1;
         return (
-          <div class:list={['row', { bad: !ok }]} role="row">
+          <div class:list={['row', { bad }]} role="row">
             <div class="step" role="cell">
               <span class="num">Step {i + 1}</span>
               <span class="math-text" set:html={renderMath(step)} />
             </div>
             <div class="grade" role="cell">
               <span
-                class:list={['badge', ok ? 'ok' : 'err']}
-                title={ok ? 'PRM: step is valid' : 'PRM: error introduced at this exact step'}
+                class:list={['badge', ok ? 'ok' : bad ? 'err' : 'neu']}
+                title={ok ? 'PRM: step is valid' : bad ? 'PRM: error introduced at this exact step' : 'PRM: neutral step'}
               >
-                {ok ? '✓' : '✗'}
+                {ok ? '✓' : bad ? '✗' : '~'}
               </span>
             </div>
             <div class="grade" role="cell">
@@ -104,5 +108,6 @@ const finalOk = pick ? pick.labels.every((l) => l !== false) : false;
   }
   .badge.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
   .badge.err { background: color-mix(in srgb, var(--neg) 16%, transparent); color: var(--neg); }
+  .badge.neu { background: var(--code-bg); color: var(--muted); }
   .dash { color: var(--muted); font-size: 1.1rem; line-height: 1; }
 </style>

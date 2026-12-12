@@ -27,6 +27,7 @@ let chosen = '';
 let rejected = '';
 
 if (s) {
+  let fallback: { p: string; c: string; r: string } | undefined;
   for (const r of s.rows) {
     const cTurns = parseTurns(r.row.chosen);
     const rTurns = parseTurns(r.row.rejected);
@@ -38,12 +39,16 @@ if (s) {
     const cReply = cTurns[n]?.text ?? '';
     const rReply = rTurns[n]?.text ?? '';
     if (lastHuman && cReply && rReply) {
-      prompt = clip(lastHuman.text, 125);
-      chosen = clip(cReply, 130);
-      rejected = clip(rReply, 130);
-      if (lastHuman.text.length <= 130 && cReply.length <= 160 && rReply.length <= 160) break;
+      const cand = { p: clip(lastHuman.text, 125), c: clip(cReply, 130), r: clip(rReply, 130) };
+      fallback ??= cand;
+      const isSubstantive = lastHuman.text.includes('?') && lastHuman.text.length >= 20 && lastHuman.text.length <= 135;
+      if (isSubstantive && cReply.length >= 25 && rReply.length >= 25 && cReply.length <= 220 && rReply.length <= 220) {
+        ({ p: prompt, c: chosen, r: rejected } = cand);
+        break;
+      }
     }
   }
+  if (!prompt && fallback) ({ p: prompt, c: chosen, r: rejected } = fallback);
 }
 ---
 {prompt && chosen && rejected && (
@@ -78,8 +83,8 @@ if (s) {
       <div class="pipe direct">
         <div class="phead">DPO · 1 direct objective, no reward model or RL</div>
         <div class="pushpull">
-          <span class="pp pos">↑ raise <code>log π<sub>θ</sub>(y<sub>w</sub>|x) / π<sub>ref</sub>(y<sub>w</sub>|x)</code></span>
-          <span class="pp neg">↓ lower <code>log π<sub>θ</sub>(y<sub>l</sub>|x) / π<sub>ref</sub>(y<sub>l</sub>|x)</code></span>
+          <span class="pp pos">↑ raise <code>log(π<sub>θ</sub>(y<sub>w</sub>|x) / π<sub>ref</sub>(y<sub>w</sub>|x))</code></span>
+          <span class="pp neg">↓ lower <code>log(π<sub>θ</sub>(y<sub>l</sub>|x) / π<sub>ref</sub>(y<sub>l</sub>|x))</code></span>
         </div>
       </div>
     </div>

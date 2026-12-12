@@ -75,7 +75,7 @@ const FSTEP = 44;
       })}
 
       {/* Mask span bracket */}
-      <text x={FX0 + FOCUS * FSTEP + 16} y="121" text-anchor="middle" class="mlbl">masked span (fed to Transformer)</text>
+      <text x={FX0 + FOCUS * FSTEP + 16} y="121" text-anchor="middle" class="mlbl">masked span (replaced with mask token)</text>
 
       {/* Transformer encoder band */}
       <rect x="26" y="129" width="340" height="24" rx="6" class="band trf" />
@@ -83,11 +83,12 @@ const FSTEP = 44;
 
       {/* Quantization branch (parallel, from unmasked z_6) */}
       <rect x="386" y="129" width="168" height="24" rx="6" class="band quant" />
-      <text x="470" y="144.5" text-anchor="middle" class="blbl quant">Codebook quantizer → q_t</text>
+      <text x="470" y="144.5" text-anchor="middle" class="blbl quant">Codebook quantizer → qₜ</text>
 
       {/* Contrastive objective at bottom */}
       <line x1="196" y1="153" x2="196" y2="174" class="wire" marker-end="url(#w2v-arr)" />
-      <line x1="470" y1="153" x2="470" y2="174" class="wire" marker-end="url(#w2v-arr)" />
+      <path d="M 470 153 L 470 163 L 362 163 L 362 174" class="wire" marker-end="url(#w2v-arr)" />
+      <path d="M 470 163 L 494 163 L 494 174" class="wire" marker-end="url(#w2v-arr)" />
 
       <rect x="148" y="178" width="96" height="30" rx="6" class="cbox ctx" />
       <text x="196" y="196.5" text-anchor="middle" class="clbl">context c₆</text>
@@ -135,7 +136,7 @@ const FSTEP = 44;
   .flbl.masked { fill: var(--c-audio); font-weight: 700; }
   .mlbl { fill: var(--c-audio); font-size: 9px; font-weight: 600; }
 
-  .wire { stroke: var(--muted); stroke-width: 1.3; }
+  .wire { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; }
   .m-fill { fill: var(--muted); }
   .pos-wire { stroke: var(--pos); stroke-width: 1.8; }
   .m-pos { fill: var(--pos); }

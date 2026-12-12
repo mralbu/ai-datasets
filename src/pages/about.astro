@@ -8,7 +8,7 @@ const count = (await getDatasets()).length;
     <h1>About</h1>
     <p>
       Hugging Face lists hundreds of thousands of datasets. This site goes the other way: {count} that
-      shaped AI, across vision, language models, text, tabular data, time series and audio, each shown well enough that
+      shaped AI, across vision, language models, text, tabular data, time series, audio and graphs, each shown well enough that
       you come away knowing what the data looks like.
     </p>
     <h2>How entries are chosen</h2>
@@ -32,8 +32,8 @@ const count = (await getDatasets()).length;
       key idea, the headline result) are written for this site. For the full text and discussion, each
       page links to the paper on alphaXiv, or to the original publisher for papers not on
       arXiv, next to a small image of its first page when a PDF is available. Figures on paper pages are not
-      copied from the papers: they are drawn for this site, showing the paper's idea on data from
-      the site's own datasets. Reading <a href={url('/tracks')}>tracks</a> follow 4–8 papers in order,
+      copied from the papers: they are drawn for this site, illustrating each paper's core idea—often
+      directly on data from the site's own datasets. Reading <a href={url('/tracks')}>tracks</a> follow 4–8 papers in order,
       tracing how a field moved forward: each has its own page with the datasets woven in by year, and
       can also filter the timeline.
     </p>

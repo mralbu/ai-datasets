@@ -58,7 +58,7 @@ const STEPS = [
                 <rect width="92" height="110" filter={`url(#ddpm-n-${st.id})`} opacity={st.noiseOp} />
               )}
             </svg>
-            <span class="slbl">{st.label}</span>
+            <span class="slbl">{st.id === 't4' ? <>x<sub>T</sub></> : st.label}</span>
             <small class="muted">{st.sub}</small>
           </div>
         </>
@@ -66,9 +66,9 @@ const STEPS = [
     </div>
 
     <div class="dir rev">
-      <span class="dnote">← predict &amp; subtract noise <code>ε_θ(xₜ, t)</code></span>
+      <span class="dnote">← predict &amp; subtract noise <code>ε<sub>θ</sub>(x<sub>t</sub>, t)</code></span>
       <span class="rule" aria-hidden="true"></span>
-      <span class="dtag">Reverse <code>p_θ(xₜ₋₁ | xₜ)</code></span>
+      <span class="dtag">Reverse <code>p<sub>θ</sub>(x<sub>t−1</sub> | x<sub>t</sub>)</code></span>
     </div>
   </div>
 )}
