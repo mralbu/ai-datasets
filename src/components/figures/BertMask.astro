@@ -1,0 +1,154 @@
+---
+// BERT: a real sentence from SQuAD with ~15% of tokens replaced by [MASK], and bidirectional
+// attention arcs showing how the Transformer encoder reads both left and right context to
+// recover the hidden words.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('squad');
+// Pick a crisp, self-contained first sentence of 10–14 words from SQuAD.
+const pickSentence = () => {
+  if (!s) return undefined;
+  for (const r of s.rows) {
+    const first = String(r.row.context ?? '').split(/(?<=[.!?])\s+/)[0]?.trim();
+    if (!first) continue;
+    const words = first.replace(/[.!?]$/, '').split(/\s+/);
+    if (words.length >= 10 && words.length <= 14) return words;
+  }
+  const fallback = String(s.rows[0]?.row.context ?? '').split(/(?<=[.!?])\s+/)[0]?.trim();
+  return fallback ? fallback.replace(/[.!?]$/, '').split(/\s+/).slice(0, 12) : undefined;
+};
+
+const words = pickSentence();
+// Mask 2 content words (~15%): one near the middle and one near the end.
+const tokens = words
+  ? ['[CLS]', ...words, '[SEP]'].map((text, idx, arr) => {
+      const special = idx === 0 || idx === arr.length - 1;
+      const maskIdx1 = Math.floor(arr.length * 0.38);
+      const maskIdx2 = arr.length - 2;
+      const masked = idx === maskIdx1 || idx === maskIdx2;
+      return { text, idx, special, masked };
+    })
+  : [];
+
+// Compute x-positions for a clean horizontal SVG layout of tokens + bidirectional attention arcs.
+const PAD = 12;
+const GAP = 6;
+const H = 148;
+const TOK_Y = 66;
+const TOK_H = 26;
+
+interface LayoutTok {
+  text: string;
+  idx: number;
+  special: boolean;
+  masked: boolean;
+  x: number;
+  w: number;
+  cx: number;
+}
+
+const layout: LayoutTok[] = [];
+let curX = PAD;
+for (const t of tokens) {
+  const disp = t.masked ? '[MASK]' : t.text;
+  const w = Math.max(36, Math.round(disp.length * 6.8 + 14));
+  layout.push({ ...t, x: curX, w, cx: curX + w / 2 });
+  curX += w + GAP;
+}
+const W = Math.max(540, curX - GAP + PAD);
+const firstMask = layout.find((t) => t.masked);
+const maskedTokens = layout.filter((t) => t.masked);
+
+// Bidirectional arcs from the primary [MASK] token to left and right context tokens.
+const arcs = firstMask
+  ? layout
+      .filter((t) => !t.special && !t.masked)
+      .map((t) => {
+        const dx = Math.abs(t.cx - firstMask.cx);
+        const h = Math.min(48, 14 + dx * 0.14);
+        const side = t.cx < firstMask.cx ? 'left' : 'right';
+        return {
+          d: `M ${firstMask.cx.toFixed(1)} ${TOK_Y} Q ${((firstMask.cx + t.cx) / 2).toFixed(1)} ${(TOK_Y - h).toFixed(1)} ${t.cx.toFixed(1)} ${TOK_Y}`,
+          side,
+          target: t.text,
+        };
+      })
+  : [];
+---
+{layout.length > 0 && firstMask && (
+  <div class="bert">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`BERT masked language modeling on a SQuAD sentence: ${maskedTokens.map((m) => m.text).join(' and ')} are hidden with [MASK] and predicted using both left and right context`}>
+      <defs>
+        <marker id="bert-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-fill" />
+        </marker>
+      </defs>
+
+      {/* Left / Right context labels */}
+      <text x={Math.max(56, firstMask.cx * 0.45)} y="15" text-anchor="middle" class="side-lbl left">← left context</text>
+      <text x={Math.min(W - 60, (firstMask.cx + W) * 0.5)} y="15" text-anchor="middle" class="side-lbl right">right context →</text>
+
+      {/* Bidirectional attention arcs */}
+      {arcs.map((a) => (
+        <path class={`arc ${a.side}`} d={a.d}>
+          <title>[MASK] attends to {a.side} context token “{a.target}”</title>
+        </path>
+      ))}
+
+      {/* Token boxes */}
+      {layout.map((t) => (
+        <g>
+          <rect
+            class:list={['tok', { special: t.special, masked: t.masked }]}
+            x={t.x}
+            y={TOK_Y}
+            width={t.w}
+            height={TOK_H}
+            rx="5"
+          >
+            <title>{t.masked ? `Masked token (hidden word: “${t.text}”)` : t.special ? `Special token ${t.text}` : `Visible context token “${t.text}”`}</title>
+          </rect>
+          <text
+            class:list={['tlbl', { special: t.special, masked: t.masked }]}
+            x={t.cx}
+            y={TOK_Y + 17}
+            text-anchor="middle"
+          >
+            {t.masked ? '[MASK]' : t.text}
+          </text>
+        </g>
+      ))}
+
+      {/* Predictions below each [MASK] */}
+      {maskedTokens.map((m) => (
+        <g>
+          <line class="pred-wire" x1={m.cx} y1={TOK_Y + TOK_H + 2} x2={m.cx} y2={TOK_Y + TOK_H + 20} marker-end="url(#bert-arr)" />
+          <rect class="pred-box" x={m.cx - m.w / 2 - 4} y={TOK_Y + TOK_H + 23} width={m.w + 8} height="22" rx="5">
+            <title>Predicted word for [MASK]: “{m.text}”</title>
+          </rect>
+          <text class="pred-lbl" x={m.cx} y={TOK_Y + TOK_H + 38} text-anchor="middle">{m.text}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+)}
+<style>
+  .bert { overflow-x: auto; }
+  .bert svg { width: 100%; min-width: 520px; max-width: 780px; height: auto; display: block; }
+  .side-lbl { font-size: 10.5px; font-weight: 600; }
+  .side-lbl.left { fill: var(--c-text); }
+  .side-lbl.right { fill: var(--accent); }
+  .arc { fill: none; stroke-width: 1.3; stroke-opacity: 0.65; }
+  .arc.left { stroke: var(--c-text); }
+  .arc.right { stroke: var(--accent); }
+  .tok { fill: var(--code-bg); stroke: var(--border); stroke-width: 1.1; }
+  .tok.special { fill: transparent; stroke: var(--muted); stroke-dasharray: 3 2; }
+  .tok.masked { fill: color-mix(in srgb, var(--c-text) 16%, var(--surface)); stroke: var(--c-text); stroke-width: 1.6; }
+  .tlbl { fill: var(--text); font-size: 11px; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .tlbl.special { fill: var(--muted); font-size: 10px; }
+  .tlbl.masked { fill: var(--c-text); font-weight: 700; }
+  .pred-wire { stroke: var(--c-text); stroke-width: 1.4; }
+  .arr-fill { fill: var(--c-text); }
+  .pred-box { fill: color-mix(in srgb, var(--pos) 14%, var(--surface)); stroke: var(--pos); stroke-width: 1.2; }
+  .pred-lbl { fill: var(--pos); font-size: 11px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+</style>

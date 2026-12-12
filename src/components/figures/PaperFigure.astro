@@ -9,6 +9,11 @@ import SwinWindows from './SwinWindows.astro';
 import SimclrViews from './SimclrViews.astro';
 import ResnetBlock from './ResnetBlock.astro';
 import DeeplabAtrous from './DeeplabAtrous.astro';
+import DeepwalkGraph from './DeepwalkGraph.astro';
+import GatAttention from './GatAttention.astro';
+import FacenetTriplet from './FacenetTriplet.astro';
+import BertMask from './BertMask.astro';
+import PrmSteps from './PrmSteps.astro';
 import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
 import FisherLda from './FisherLda.astro';
@@ -50,6 +55,31 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   deeplab: {
     C: DeeplabAtrous,
     caption: 'A 3×3 atrous (dilated) convolution at rates r = 1, 2 and 4. Inserting r − 1 zeros between kernel weights keeps the parameter count fixed at 9 while expanding the receptive field from 3×3 to 5×5 to 9×9—letting DeepLab keep dense feature maps instead of downsampling away spatial detail.',
+  },
+  deepwalk: {
+    C: DeepwalkGraph,
+    needs: 'karate-club',
+    caption: 'Zachary\'s Karate Club graph from this site with two 6-node random walks—one starting from Mr. Hi (node 1) and one from the Officer (node 34). DeepWalk treats each walk as a sentence of node IDs and runs word2vec\'s Skip-gram objective so nodes that co-occur in walks end up near each other as vectors.',
+  },
+  gat: {
+    C: GatAttention,
+    needs: 'karate-club',
+    caption: 'Node 9 of Zachary\'s Karate Club and its five immediate neighbors (three in its own faction, two in the other). GCN assigns fixed weights 1/√((dᵢ+1)(dⱼ+1)) from node degrees alone; GAT learns softmax attention weights αᵢⱼ from node features, focusing on informative neighbors.',
+  },
+  facenet: {
+    C: FacenetTriplet,
+    needs: 'lfw',
+    caption: 'A triplet from Labeled Faces in the Wild: two photos of the same person (Anchor and Positive) and one of a different person (Negative). FaceNet maps each face directly onto a 128-dimensional unit hypersphere and optimizes triplet loss so the positive stays closer to the anchor than the negative by at least a margin α.',
+  },
+  bert: {
+    C: BertMask,
+    needs: 'squad',
+    caption: 'A sentence from SQuAD with ~15% of its words hidden behind [MASK] tokens. Unlike left-to-right language models, BERT\'s Transformer encoder attends in both directions at once—reading context to the left and right of each [MASK] to predict the missing words.',
+  },
+  'lets-verify': {
+    C: PrmSteps,
+    needs: 'prm800k',
+    caption: 'A real four-step GPT-4 solution from PRM800K. Outcome supervision (ORM) gives only a single ✗ at the end, whereas process supervision (PRM) grades every step—rewarding the three valid logarithm steps and pinpointing the exact algebra slip in Step 4.',
   },
   yolo: {
     C: YoloGrid,

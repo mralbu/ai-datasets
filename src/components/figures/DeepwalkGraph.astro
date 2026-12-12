@@ -1,0 +1,154 @@
+---
+// DeepWalk: Zachary's Karate Club graph from the site's samples, with two real random walks
+// highlighted on the graph and laid out as "sentences" of node IDs fed into Skip-gram.
+import { getSamples } from '../../lib/data';
+
+interface GNode { id: number; group: number; deg: number; x: number; y: number }
+interface GEdge { s: number; t: number; same?: boolean }
+interface GraphData { nodes: GNode[]; edges: GEdge[] }
+
+const s = getSamples('karate-club');
+const g = s?.rows?.[0]?.row?._graph as GraphData | undefined;
+
+const W = 280, H = 215, PAD = 18;
+const px = (x: number) => PAD + x * (W - 2 * PAD);
+const py = (y: number) => PAD + y * (H - 2 * PAD);
+
+// Build adjacency list and run two deterministic non-backtracking random walks of length 6
+// (one from Mr. Hi, node 1; one from the Officer, node 34).
+let walks: { name: string; cls: string; indices: number[] }[] = [];
+if (g && g.nodes.length > 0) {
+  const adj: number[][] = Array.from({ length: g.nodes.length }, () => []);
+  for (const e of g.edges) {
+    adj[e.s].push(e.t);
+    adj[e.t].push(e.s);
+  }
+  const makeWalk = (startIdx: number, seedInit: number, len: number) => {
+    let seed = seedInit;
+    const path = [startIdx];
+    const seen = new Set([startIdx]);
+    for (let step = 1; step < len; step++) {
+      const cur = path[path.length - 1];
+      const nbrs = adj[cur];
+      // Prefer unvisited neighbors in the same faction first so the walk stays legible.
+      const unvisited = nbrs.filter((n) => !seen.has(n));
+      const pool = unvisited.length ? unvisited : nbrs;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const next = pool[seed % pool.length];
+      path.push(next);
+      seen.add(next);
+    }
+    return path;
+  };
+  const hiIdx = g.nodes.findIndex((n) => n.id === 1);
+  const offIdx = g.nodes.findIndex((n) => n.id === 34);
+  if (hiIdx >= 0 && offIdx >= 0) {
+    walks = [
+      { name: 'Walk 1', cls: 'w1', indices: makeWalk(hiIdx, 17, 6) },
+      { name: 'Walk 2', cls: 'w2', indices: makeWalk(offIdx, 43, 6) },
+    ];
+  }
+}
+
+const walkNodeClass = (idx: number) => {
+  for (const w of walks) {
+    if (w.indices.includes(idx)) return w.cls;
+  }
+  return '';
+};
+---
+{g && walks.length === 2 && (
+  <div class="dw">
+    <svg class="graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Zachary's Karate Club graph with two highlighted 6-node random walks">
+      {/* Base edges */}
+      {g.edges.map((e) => (
+        <line
+          class="edge"
+          x1={px(g.nodes[e.s].x)}
+          y1={py(g.nodes[e.s].y)}
+          x2={px(g.nodes[e.t].x)}
+          y2={py(g.nodes[e.t].y)}
+        />
+      ))}
+      {/* Walk paths */}
+      {walks.map((w) => (
+        <polyline
+          class={`walk-path ${w.cls}`}
+          points={w.indices.map((idx) => `${px(g.nodes[idx].x).toFixed(1)},${py(g.nodes[idx].y).toFixed(1)}`).join(' ')}
+        />
+      ))}
+      {/* Nodes */}
+      {g.nodes.map((n, idx) => {
+        const wcls = walkNodeClass(idx);
+        return (
+          <g>
+            <circle
+              class:list={['node', `g${n.group}`, wcls]}
+              cx={px(n.x)}
+              cy={py(n.y)}
+              r={wcls ? 7.5 : 4.2}
+            >
+              <title>Node {n.id} ({n.group === 0 ? "Mr. Hi's faction" : "Officer's faction"}, degree {n.deg})</title>
+            </circle>
+            {wcls && (
+              <text class="nid" x={px(n.x)} y={py(n.y) + 2.8} text-anchor="middle">{n.id}</text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+
+    <div class="seqs" aria-label="Random walks treated as token sentences for Skip-gram">
+      <div class="head">Random walks → "sentences"</div>
+      {walks.map((w) => (
+        <div class="seq-row">
+          <span class={`wtag ${w.cls}`}>{w.name}</span>
+          <div class="tokens">
+            {w.indices.map((idx, k) => (
+              <>
+                {k > 0 && <span class="arr" aria-hidden="true">→</span>}
+                <span class={`tok ${w.cls}`} title={`Node ${g.nodes[idx].id}`}>{g.nodes[idx].id}</span>
+              </>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="skipgram">
+        <span class="arrow" aria-hidden="true">↓</span>
+        <span class="box"><strong>Skip-gram</strong> <span class="muted">predicts nearby nodes in each walk → node vectors</span></span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .dw { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .graph { width: min(290px, 100%); height: auto; flex: none; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; display: block; }
+  .edge { stroke: var(--border); stroke-width: 1; }
+  .walk-path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .walk-path.w1 { stroke: var(--c-graphs); }
+  .walk-path.w2 { stroke: var(--accent); }
+  .node { stroke: var(--surface); stroke-width: 1; }
+  .node.g0 { fill: color-mix(in srgb, var(--c-graphs) 35%, var(--muted)); }
+  .node.g1 { fill: color-mix(in srgb, var(--accent) 35%, var(--muted)); }
+  .node.w1 { fill: var(--c-graphs); stroke: var(--surface); stroke-width: 1.4; }
+  .node.w2 { fill: var(--accent); stroke: var(--surface); stroke-width: 1.4; }
+  .nid { fill: var(--surface); font-size: 7.5px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+
+  .seqs { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 230px; }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .seq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .wtag { font-size: 0.72rem; font-weight: 600; min-width: 46px; }
+  .wtag.w1 { color: var(--c-graphs); }
+  .wtag.w2 { color: var(--accent); }
+  .tokens { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .tok {
+    display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 5px;
+    border-radius: 5px; font-size: 0.76rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace;
+  }
+  .tok.w1 { background: color-mix(in srgb, var(--c-graphs) 16%, transparent); color: var(--c-graphs); border: 1px solid color-mix(in srgb, var(--c-graphs) 45%, transparent); }
+  .tok.w2 { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .arr { color: var(--muted); font-size: 0.78rem; }
+  .skipgram { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 2px; }
+  .skipgram .arrow { color: var(--muted); font-size: 0.85rem; margin-left: 16px; line-height: 1; }
+  .box { font-size: 0.78rem; padding: 7px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--code-bg); }
+</style>

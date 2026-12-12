@@ -1,0 +1,133 @@
+---
+// FaceNet: a real LFW triplet (Anchor + Positive of the same person, Negative of a different
+// person) mapped into a 128-D L2-normalized embedding space where triplet loss enforces
+// d(A, P) + α < d(A, N).
+import { getSamples, labelOf, url } from '../../lib/data';
+
+const s = getSamples('lfw');
+let anchor: { src: string; name: string } | undefined;
+let positive: { src: string; name: string } | undefined;
+let negative: { src: string; name: string } | undefined;
+
+if (s) {
+  const byLabel = new Map<unknown, typeof s.rows>();
+  for (const r of s.rows) {
+    if (!r.row.image?.src) continue;
+    const list = byLabel.get(r.row.label) ?? [];
+    list.push(r);
+    byLabel.set(r.row.label, list);
+  }
+  const cleanName = (lbl: unknown) => labelOf(s, 'label', lbl).replace(/_/g, ' ');
+  for (const [lbl, list] of byLabel) {
+    if (list.length >= 2) {
+      anchor = { src: url(list[0].row.image.src), name: cleanName(lbl) };
+      positive = { src: url(list[1].row.image.src), name: cleanName(lbl) };
+      const other =
+        s.rows.find((r) => r.row.label !== lbl && r.row.image?.src && cleanName(r.row.label).length <= 15) ??
+        s.rows.find((r) => r.row.label !== lbl && r.row.image?.src);
+      if (other) negative = { src: url(other.row.image.src), name: cleanName(other.row.label) };
+      break;
+    }
+  }
+}
+---
+{anchor && positive && negative && (
+  <div class="fn">
+    <div class="faces" aria-label={`LFW triplet: Anchor and Positive are both ${anchor.name}; Negative is ${negative.name}`}>
+      <div class="face a">
+        <img src={anchor.src} alt={`Anchor: ${anchor.name}`} loading="lazy" />
+        <span class="role">Anchor (A)</span>
+        <small class="muted">{anchor.name}</small>
+      </div>
+      <div class="face p">
+        <img src={positive.src} alt={`Positive: ${positive.name}`} loading="lazy" />
+        <span class="role pos">Positive (P)</span>
+        <small class="muted">{positive.name}</small>
+      </div>
+      <div class="face n">
+        <img src={negative.src} alt={`Negative: ${negative.name}`} loading="lazy" />
+        <span class="role neg">Negative (N)</span>
+        <small class="muted">{negative.name}</small>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <svg class="space" viewBox="0 0 380 185" role="img" aria-label="128-dimensional unit hypersphere showing Positive pulled close to Anchor and Negative pushed past the margin alpha">
+      <defs>
+        <marker id="fn-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-pos" />
+        </marker>
+        <marker id="fn-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-neg" />
+        </marker>
+      </defs>
+
+      <text x="14" y="18" class="title">128-D unit hypersphere · L2 distance</text>
+
+      {/* Margin band around Anchor (fully inside y=31..159) */}
+      <circle cx="94" cy="95" r="36" class="inner-r" />
+      <circle cx="94" cy="95" r="64" class="margin-r" />
+      <text x="148" y="45" class="mlbl">margin α</text>
+
+      {/* Pull arrow (A <-> P) */}
+      <line x1="106" y1="95" x2="117" y2="95" class="vec pos" marker-start="url(#fn-pos)" marker-end="url(#fn-pos)">
+        <title>Same person: pull Positive closer to Anchor</title>
+      </line>
+      <text x="112" y="116" text-anchor="middle" class="dlbl pos">d(A,P)</text>
+
+      {/* Push arrow (margin -> N) */}
+      <line x1="164" y1="95" x2="236" y2="95" class="vec neg" marker-end="url(#fn-neg)">
+        <title>Different person: push Negative outside the margin α</title>
+      </line>
+      <text x="202" y="86" text-anchor="middle" class="dlbl neg">push past α</text>
+
+      {/* Embedding dots */}
+      <circle cx="94" cy="95" r="10" class="dot a"><title>Anchor embedding f(A)</title></circle>
+      <text x="94" y="99" text-anchor="middle" class="dl">A</text>
+
+      <circle cx="130" cy="95" r="10" class="dot p"><title>Positive embedding f(P)</title></circle>
+      <text x="130" y="99" text-anchor="middle" class="dl">P</text>
+
+      <circle cx="254" cy="95" r="10" class="dot n"><title>Negative embedding f(N)</title></circle>
+      <text x="254" y="99" text-anchor="middle" class="dl">N</text>
+
+      <text x="14" y="175" class="eq">Triplet goal: ‖f(A) − f(P)‖² + α &lt; ‖f(A) − f(N)‖²</text>
+    </svg>
+  </div>
+)}
+<style>
+  .fn { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .faces { display: flex; gap: 10px; flex: none; }
+  .face { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 90px; }
+  .face img { width: 76px; height: 76px; object-fit: cover; border-radius: 6px; border: 2px solid var(--border); display: block; }
+  .face.a img { border-color: var(--accent); }
+  .face.p img { border-color: var(--pos); }
+  .face.n img { border-color: var(--neg); }
+  .role { font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+  .role.pos { color: var(--pos); }
+  .role.neg { color: var(--neg); }
+  .face small { font-size: 0.7rem; text-align: center; line-height: 1.2; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .arrow { font-size: 1.2rem; color: var(--muted); }
+  .space { width: min(380px, 100%); height: auto; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; display: block; }
+  .title { fill: var(--text); font-size: 11px; font-weight: 600; }
+  .inner-r { fill: color-mix(in srgb, var(--pos) 10%, transparent); stroke: var(--pos); stroke-width: 1; stroke-dasharray: 3 2; }
+  .margin-r { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .mlbl { fill: var(--muted); font-size: 10px; font-style: italic; }
+  .vec { stroke-width: 1.8; }
+  .vec.pos { stroke: var(--pos); }
+  .vec.neg { stroke: var(--neg); stroke-dasharray: 4 3; }
+  .m-pos { fill: var(--pos); }
+  .m-neg { fill: var(--neg); }
+  .dlbl { font-size: 10px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .dlbl.pos { fill: var(--pos); }
+  .dlbl.neg { fill: var(--neg); }
+  .dot { stroke: var(--surface); stroke-width: 1.6; }
+  .dot.a { fill: var(--accent); }
+  .dot.p { fill: var(--pos); }
+  .dot.n { fill: var(--neg); }
+  .dl { fill: var(--surface); font-size: 10px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .eq { fill: var(--muted); font-size: 10.5px; font-family: ui-monospace, Menlo, monospace; }
+  @media (max-width: 640px) { .arrow { display: none; } }
+</style>

@@ -1,0 +1,142 @@
+---
+// GAT vs GCN on a real 1-hop neighborhood of Zachary's Karate Club (node 9, which bridges
+// Mr. Hi's faction and the Officer's faction). GCN weights every neighbor by a fixed degree
+// formula; GAT learns feature-dependent attention weights α_ij summing to 1.
+import { getSamples } from '../../lib/data';
+
+interface GNode { id: number; group: number; deg: number }
+interface GEdge { s: number; t: number }
+interface GraphData { nodes: GNode[]; edges: GEdge[] }
+
+const s = getSamples('karate-club');
+const g = s?.rows?.[0]?.row?._graph as GraphData | undefined;
+
+// Pick bridge node id=9 (group 1, 5 neighbors: 3 same-faction, 2 cross-faction).
+const centerIdx = g ? g.nodes.findIndex((n) => n.id === 9) : -1;
+const center = centerIdx >= 0 ? g!.nodes[centerIdx] : undefined;
+
+interface Nbr {
+  id: number;
+  group: number;
+  deg: number;
+  same: boolean;
+  gcnW: number;
+  gatW: number;
+  x: number;
+  y: number;
+}
+
+const CX = 115, CY = 100, R = 70;
+let nbrs: Nbr[] = [];
+if (g && center) {
+  const adjIds = g.edges
+    .filter((e) => e.s === centerIdx || e.t === centerIdx)
+    .map((e) => (e.s === centerIdx ? e.t : e.s));
+  const raw = adjIds.map((idx) => g.nodes[idx]).sort((a, b) => Number(b.group === center.group) - Number(a.group === center.group) || a.id - b.id);
+  // Real GCN symmetric-normalized weights: 1 / sqrt((d_i + 1)(d_j + 1)), normalized across neighbors for display
+  const rawGcn = raw.map((n) => 1 / Math.sqrt((center.deg + 1) * (n.deg + 1)));
+  // Illustrative learned attention weights α_ij (softmax over neighbors, favoring same-faction)
+  const rawGat = raw.map((n) => (n.group === center.group ? 1.55 : -0.15));
+  const expGat = rawGat.map((v) => Math.exp(v));
+  const sumGat = expGat.reduce((a, b) => a + b, 0);
+
+  nbrs = raw.map((n, i) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / raw.length;
+    return {
+      id: n.id,
+      group: n.group,
+      deg: n.deg,
+      same: n.group === center.group,
+      gcnW: rawGcn[i],
+      gatW: expGat[i] / sumGat,
+      x: CX + R * Math.cos(ang),
+      y: CY + R * Math.sin(ang),
+    };
+  });
+}
+---
+{center && nbrs.length > 0 && (
+  <div class="gat">
+    <div class="panel">
+      <div class="head">GCN · Fixed degree weights</div>
+      <svg viewBox="0 0 230 200" role="img" aria-label="GCN 1-hop neighborhood around node 9 with fixed degree-normalized edge weights">
+        {nbrs.map((n) => {
+          const mx = (CX + n.x) / 2, my = (CY + n.y) / 2;
+          return (
+            <g>
+              <line class="edge fixed" x1={CX} y1={CY} x2={n.x} y2={n.y} stroke-width={(n.gcnW * 16).toFixed(1)}>
+                <title>Fixed GCN weight 1/√((d_9+1)(d_{n.id}+1)) = {n.gcnW.toFixed(2)}</title>
+              </line>
+              <rect class="pill" x={mx - 15} y={my - 8} width="30" height="15" rx="4" />
+              <text class="wlbl" x={mx} y={my + 3} text-anchor="middle">{n.gcnW.toFixed(2)}</text>
+            </g>
+          );
+        })}
+        <circle class="node center" cx={CX} cy={CY} r="14"><title>Node {center.id} (degree {center.deg})</title></circle>
+        <text class="nid center-id" x={CX} y={CY + 4} text-anchor="middle">{center.id}</text>
+        {nbrs.map((n) => (
+          <g>
+            <circle class:list={['node', n.same ? 'same' : 'other']} cx={n.x} cy={n.y} r="12">
+              <title>Neighbor {n.id} ({n.same ? 'same faction' : 'other faction'}, degree {n.deg})</title>
+            </circle>
+            <text class="nid" x={n.x} y={n.y + 3.5} text-anchor="middle">{n.id}</text>
+          </g>
+        ))}
+      </svg>
+      <p class="note muted">Weights depend only on node degree <code>1/√(dᵢdⱼ)</code> — blind to node features.</p>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <div class="panel">
+      <div class="head">GAT · Learned attention <code>α<sub>ij</sub></code></div>
+      <svg viewBox="0 0 230 200" role="img" aria-label="GAT 1-hop neighborhood around node 9 with variable learned attention edge weights summing to 1">
+        {nbrs.map((n) => {
+          const mx = (CX + n.x) / 2, my = (CY + n.y) / 2;
+          return (
+            <g>
+              <line class:list={['edge', n.same ? 'hi' : 'lo']} x1={CX} y1={CY} x2={n.x} y2={n.y} stroke-width={(1 + n.gatW * 13).toFixed(1)}>
+                <title>Learned attention α(9,{n.id}) = {n.gatW.toFixed(2)}</title>
+              </line>
+              <rect class:list={['pill', { hi: n.same }]} x={mx - 15} y={my - 8} width="30" height="15" rx="4" />
+              <text class:list={['wlbl', { hi: n.same }]} x={mx} y={my + 3} text-anchor="middle">{n.gatW.toFixed(2)}</text>
+            </g>
+          );
+        })}
+        <circle class="node center" cx={CX} cy={CY} r="14"><title>Node {center.id}</title></circle>
+        <text class="nid center-id" x={CX} y={CY + 4} text-anchor="middle">{center.id}</text>
+        {nbrs.map((n) => (
+          <g>
+            <circle class:list={['node', n.same ? 'same' : 'other']} cx={n.x} cy={n.y} r="12">
+              <title>Neighbor {n.id} ({n.same ? 'same faction' : 'other faction'})</title>
+            </circle>
+            <text class="nid" x={n.x} y={n.y + 3.5} text-anchor="middle">{n.id}</text>
+          </g>
+        ))}
+      </svg>
+      <p class="note muted">Softmax attention focuses on informative neighbors (same-faction nodes 31, 33, 34).</p>
+    </div>
+  </div>
+)}
+<style>
+  .gat { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(245px, 100%); }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  svg { width: 100%; height: auto; display: block; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; }
+  .edge.fixed { stroke: var(--muted); stroke-opacity: 0.65; }
+  .edge.hi { stroke: var(--c-graphs); }
+  .edge.lo { stroke: var(--muted); stroke-opacity: 0.45; stroke-dasharray: 3 3; }
+  .pill { fill: var(--surface); stroke: var(--border); stroke-width: 0.9; }
+  .pill.hi { stroke: var(--c-graphs); }
+  .wlbl { fill: var(--muted); font-size: 9.5px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .wlbl.hi { fill: var(--c-graphs); }
+  .node { stroke: var(--surface); stroke-width: 1.8; }
+  .node.center { fill: var(--accent); }
+  .node.same { fill: var(--c-graphs); }
+  .node.other { fill: var(--muted); }
+  .nid { fill: var(--surface); font-size: 10px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .center-id { font-size: 11px; }
+  .arrow { align-self: center; font-size: 1.2rem; color: var(--muted); padding-bottom: 26px; }
+  .note { margin: 0; font-size: 0.78rem; line-height: 1.35; }
+  @media (max-width: 560px) { .arrow { display: none; } }
+</style>

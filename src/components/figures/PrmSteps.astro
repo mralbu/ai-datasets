@@ -1,0 +1,108 @@
+---
+// Let's Verify Step by Step: a real multi-step solution from PRM800K showing Process Supervision
+// (PRM, grading every intermediate step) side by side with Outcome Supervision (ORM, grading
+// only the final answer).
+import 'katex/dist/katex.min.css';
+import { getSamples } from '../../lib/data';
+import { renderMath } from '../../lib/math';
+
+const s = getSamples('prm800k');
+// Pick a concise 3–5 step solution that starts right and makes a clear mistake at the end.
+const pick = s?.rows
+  .map((r) => r.row as { prompt: string; completions: string[]; labels: (boolean | null)[] })
+  .find(
+    (r) =>
+      r.completions.length >= 3 &&
+      r.completions.length <= 5 &&
+      r.labels[0] === true &&
+      r.labels[r.labels.length - 1] === false &&
+      r.prompt.length < 220,
+  );
+const finalOk = pick ? pick.labels.every((l) => l !== false) : false;
+---
+{pick && (
+  <div class="prm" role="region" aria-label="Comparison of Process Supervision (PRM) and Outcome Supervision (ORM) on a PRM800K math solution">
+    <div class="prompt">
+      <span class="tag-lbl">MATH problem</span>
+      <div class="math-text" set:html={renderMath(pick.prompt)} />
+    </div>
+
+    <div class="grid" role="table" aria-label="Step-by-step grades under PRM versus ORM">
+      <div class="hdr" role="row">
+        <span role="columnheader">Model solution step</span>
+        <span class="col-h" role="columnheader" title="Process Reward Model: grades every step">PRM</span>
+        <span class="col-h" role="columnheader" title="Outcome Reward Model: grades only the final result">ORM</span>
+      </div>
+
+      {pick.completions.map((step, i) => {
+        const ok = pick.labels[i] !== false;
+        const isLast = i === pick.completions.length - 1;
+        return (
+          <div class:list={['row', { bad: !ok }]} role="row">
+            <div class="step" role="cell">
+              <span class="num">Step {i + 1}</span>
+              <span class="math-text" set:html={renderMath(step)} />
+            </div>
+            <div class="grade" role="cell">
+              <span
+                class:list={['badge', ok ? 'ok' : 'err']}
+                title={ok ? 'PRM: step is valid' : 'PRM: error introduced at this exact step'}
+              >
+                {ok ? '✓' : '✗'}
+              </span>
+            </div>
+            <div class="grade" role="cell">
+              {isLast ? (
+                <span
+                  class:list={['badge', finalOk ? 'ok' : 'err']}
+                  title="ORM: grades only the final outcome — does not identify which step failed"
+                >
+                  {finalOk ? '✓' : '✗'}
+                </span>
+              ) : (
+                <span class="dash" aria-label="ungraded by ORM" title="ORM does not supervise intermediate steps">·</span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+<style>
+  .prm { display: flex; flex-direction: column; gap: 12px; max-width: 740px; }
+  .prompt {
+    padding: 10px 12px; border-radius: 7px; background: var(--code-bg); border: 1px solid var(--border);
+    font-size: 0.84rem; line-height: 1.45;
+  }
+  .tag-lbl {
+    display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--c-llm); margin-bottom: 3px;
+  }
+  .grid { display: flex; flex-direction: column; gap: 6px; }
+  .hdr, .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 52px 52px; gap: 8px; align-items: center;
+  }
+  .hdr { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding: 0 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .col-h { text-align: center; }
+  .row {
+    padding: 8px 8px 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 0.82rem; line-height: 1.4;
+  }
+  .row.bad {
+    border-color: color-mix(in srgb, var(--neg) 48%, var(--border));
+    background: color-mix(in srgb, var(--neg) 6%, var(--surface));
+  }
+  .step { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .num { font-size: 0.7rem; font-weight: 700; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .row.bad .num { color: var(--neg); }
+  .math-text :global(.katex) { font-size: 0.96em; white-space: nowrap; }
+  .grade { display: grid; place-items: center; }
+  .badge {
+    width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .badge.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .badge.err { background: color-mix(in srgb, var(--neg) 16%, transparent); color: var(--neg); }
+  .dash { color: var(--muted); font-size: 1.1rem; line-height: 1; }
+</style>
