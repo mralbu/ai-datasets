@@ -1,62 +1,15 @@
 ---
 // Site search: a header button that opens a small palette. Press "/" (or Ctrl/⌘ K) anywhere to open it.
-// The index is tiny (one entry per dataset), so it is inlined as JSON and searched in the browser.
-import { getDatasets, getPapers, getTracks, trackCategory, url, MODALITIES, TAGS } from '../lib/data';
-const index = (await getDatasets()).map((d) => ({
-  id: d.id,
-  name: d.data.name,
-  year: d.data.year,
-  m: d.data.modality as string,
-  cat: MODALITIES[d.data.modality] ?? d.data.modality,
-  tags: d.data.tags.map((t) => TAGS[t]).join(' '),
-  task: d.data.task,
-  line: d.data.one_liner,
-  who: d.data.creators ?? '',
-  rel: (d.data.lineage ?? []).filter((l) => !l.id).map((l) => l.name),
-  href: url(`/d/${d.id}`),
-}));
-// Papers search like datasets: by common name and title; the sub line says it is a paper.
-const papers = await getPapers();
-const pById = new Map(papers.map((p) => [p.id, p]));
-for (const p of papers) {
-  index.push({
-    id: p.id,
-    name: p.data.short,
-    year: p.data.year,
-    m: p.data.category,
-    cat: 'Paper',
-    tags: '',
-    task: `Paper: ${p.data.title}`,
-    line: `${p.data.one_liner} paper`,
-    who: p.data.authors,
-    rel: [],
-    href: url(`/p/${p.id}`),
-  });
-}
-// Tracks: searchable by title, categories, intro and the papers they contain.
-for (const t of await getTracks()) {
-  const stepPapers = t.data.steps.map((s) => pById.get(s.paper.id)!);
-  index.push({
-    id: t.id,
-    name: t.data.title,
-    year: Math.min(...stepPapers.map((p) => p.data.year)),
-    m: trackCategory(t),
-    cat: 'Track',
-    tags: t.data.categories.map((c) => MODALITIES[c]).join(' '),
-    task: `Track (${stepPapers.length} papers): ${t.data.one_liner}`,
-    line: `${stepPapers.map((p) => p.data.short).join(' ')} ${t.data.intro} track`,
-    who: '',
-    rel: [],
-    href: url(`/t/${t.id}`),
-  });
-}
+// The index is served as a single static JSON file (/search-index.json) and fetched lazily on first open.
+import { url } from '../lib/data';
+const indexUrl = url('/search-index.json');
 ---
 <button type="button" class="search-btn" data-search-open aria-label="Search datasets, papers and tracks" aria-keyshortcuts="/">
   <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
   <span class="ph">Search</span>
 </button>
 
-<dialog class="search" aria-label="Search datasets, papers and tracks">
+<dialog class="search" data-index-url={indexUrl} aria-label="Search datasets, papers and tracks">
   <div class="box">
     <div class="field">
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
@@ -72,27 +25,54 @@ for (const t of await getTracks()) {
     </p>
   </div>
 </dialog>
-<script type="application/json" id="search-index" set:html={JSON.stringify(index).replace(/</g, '\\u003c')} />
 
 <script>
   interface Entry { id: string; name: string; year: number; m: string; cat: string; tags: string; task: string; line: string; who: string; rel: string[]; href: string }
-  const index: Entry[] = JSON.parse(document.getElementById('search-index')!.textContent!);
+  interface Prepared { e: Entry; name: string; words: string[]; rest: string; rel: string[] }
+
   const dialog = document.querySelector<HTMLDialogElement>('dialog.search')!;
   const input = dialog.querySelector('input')!;
   const list = dialog.querySelector<HTMLUListElement>('#search-results')!;
+  const indexUrl = dialog.dataset.indexUrl!;
 
   // Lowercase, drop accents; "squash" removes punctuation too, so "cifar10" finds CIFAR-10.
   const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const squash = (s: string) => norm(s).replace(/[^a-z0-9]/g, '');
-  const prepared = index.map((e) => ({
-    e,
-    name: squash(e.name) + ' ' + squash(e.id),
-    words: norm(`${e.name} ${e.id}`).split(/[^a-z0-9]+/),
-    rest: norm(`${e.task} ${e.line} ${e.cat} ${e.tags} ${e.year} ${e.who}`),
-    rel: e.rel.map(norm),
-  }));
 
-  function score(p: (typeof prepared)[number], terms: string[]): { s: number; via?: string } | null {
+  let index: Entry[] = [];
+  let prepared: Prepared[] = [];
+  let loadPromise: Promise<void> | undefined;
+  let loadError = false;
+
+  function ensureLoaded() {
+    if (loadPromise) return loadPromise;
+    loadPromise = fetch(indexUrl)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<Entry[]>;
+      })
+      .then((data) => {
+        index = data;
+        prepared = index.map((e) => ({
+          e,
+          name: squash(e.name) + ' ' + squash(e.id),
+          words: norm(`${e.name} ${e.id}`).split(/[^a-z0-9]+/),
+          rest: norm(`${e.task} ${e.line} ${e.cat} ${e.tags} ${e.year} ${e.who}`),
+          rel: e.rel.map(norm),
+        }));
+        loadError = false;
+      })
+      .catch(() => {
+        loadError = true;
+        loadPromise = undefined;
+      })
+      .finally(() => {
+        if (dialog.open) render();
+      });
+    return loadPromise;
+  }
+
+  function score(p: Prepared, terms: string[]): { s: number; via?: string } | null {
     let s = 0;
     let via: string | undefined;
     for (const t of terms) {
@@ -121,6 +101,12 @@ for (const t of await getTracks()) {
   let active = 0;
 
   function render() {
+    if (!index.length) {
+      results = [];
+      list.innerHTML = `<li class="none muted">${loadError ? 'Could not load search index.' : 'Loading index…'}</li>`;
+      input.setAttribute('aria-activedescendant', '');
+      return;
+    }
     const raw = norm(input.value.trim());
     const terms = raw.split(/\s+/).filter(Boolean);
     let hits: { e: Entry; s: number; via?: string }[];
@@ -159,6 +145,7 @@ for (const t of await getTracks()) {
     if (dialog.open) return;
     active = 0;
     input.value = '';
+    ensureLoaded();
     render();
     dialog.showModal();
     input.focus();

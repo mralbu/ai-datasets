@@ -29,6 +29,12 @@ const cells = Array.from({ length: TOTAL }, (_, idx) => ({
 const sampleVisible = cells
   .filter((c) => c.visible && c.r >= 3 && c.r <= 10 && c.c >= 3 && c.c <= 10)
   .slice(0, 5);
+
+// Collapse 196 patch rects per panel into two compound paths (masked vs visible) to keep DOM tiny.
+const patchPath = (list: typeof cells) =>
+  list.map((c) => `M${c.c * P} ${c.r * P}h${P}v${P}h-${P}Z`).join('');
+const maskedPath = patchPath(cells.filter((c) => !c.visible));
+const visiblePath = patchPath(cells.filter((c) => c.visible));
 ---
 {img && crop && (
   <div class="mae">
@@ -36,17 +42,8 @@ const sampleVisible = cells
       <div class="label">Masked input <span class="muted">(75% removed)</span></div>
       <svg class="img-grid" viewBox="0 0 224 224" role="img" aria-label="ImageNet photo cut into 196 patches with 147 patches masked out and 49 visible">
         <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
-        {cells.map((cell) => (
-          <rect
-            class:list={['cell', cell.visible ? 'vis' : 'masked']}
-            x={cell.c * P}
-            y={cell.r * P}
-            width={P}
-            height={P}
-          >
-            <title>patch {cell.idx + 1}: {cell.visible ? 'visible (fed to encoder)' : 'masked (dropped before encoder)'}</title>
-          </rect>
-        ))}
+        <path class="cell masked" d={maskedPath}><title>147 masked patches (75%, dropped before encoder)</title></path>
+        <path class="cell vis" d={visiblePath}><title>49 visible patches (25%, fed to ViT encoder)</title></path>
       </svg>
     </div>
 
@@ -97,17 +94,8 @@ const sampleVisible = cells
       <div class="label">Reconstruct pixels <span class="muted">(loss on masked)</span></div>
       <svg class="img-grid" viewBox="0 0 224 224" role="img" aria-label="Full reconstructed image with dashed outlines on the 147 patches supervised by pixel loss">
         <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
-        {cells.map((cell) => (
-          <rect
-            class:list={['cell', cell.visible ? 'recon-vis' : 'recon-mask']}
-            x={cell.c * P}
-            y={cell.r * P}
-            width={P}
-            height={P}
-          >
-            <title>patch {cell.idx + 1}: {cell.visible ? 'original visible patch' : 'reconstructed patch (pixel MSE loss)'}</title>
-          </rect>
-        ))}
+        <path class="cell recon-vis" d={visiblePath}><title>49 original visible patches</title></path>
+        <path class="cell recon-mask" d={maskedPath}><title>147 reconstructed patches (pixel MSE loss)</title></path>
       </svg>
     </div>
   </div>

@@ -114,12 +114,12 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   ddpm: {
     C: DdpmDiffusion,
     needs: 'celeba',
-    caption: 'A CelebA face across the forward and reverse diffusion chains. The fixed forward process q(xₜ | xₜ₋₁) gradually corrupts the image into pure Gaussian noise x_T; DDPM trains a neural network ε_θ(xₜ, t) to predict and subtract that noise one step at a time to generate new images from static.',
+    caption: 'A CelebA face across the forward and reverse diffusion chains. The fixed forward process q(x<sub>t</sub> | x<sub>t−1</sub>) gradually corrupts the image into pure Gaussian noise x<sub>T</sub>; DDPM trains a neural network ε<sub>θ</sub>(x<sub>t</sub>, t) to predict and subtract that noise one step at a time to generate new images from static.',
   },
   'bahdanau-attention': {
     C: BahdanauAlign,
     needs: 'wmt14',
-    caption: 'An illustrative soft alignment matrix on a real English–German sentence pair from WMT14. Instead of compressing the whole source sentence into one fixed vector, Bahdanau attention computes a weighted context vector cᵢ = Σ αᵢⱼ hⱼ at every decoding step so each German word attends directly to the relevant English words.',
+    caption: 'An illustrative soft alignment matrix on a real English–German sentence pair from WMT14. Instead of compressing the whole source sentence into one fixed vector, Bahdanau attention computes a weighted context vector c<sub>i</sub> = Σ α<sub>ij</sub> h<sub>j</sub> at every decoding step so each German word attends directly to the relevant English words.',
   },
   tabpfn: {
     C: TabpfnIcl,
@@ -134,7 +134,7 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   'self-consistency': {
     C: SelfConsistency,
     needs: 'gsm8k',
-    caption: 'A real GSM8K math word problem solved with self-consistency. Instead of trusting one greedy chain of thought, the model samples several diverse reasoning paths at positive temperature and takes a majority vote over their final answers—filtering out isolated arithmetic slips.',
+    caption: 'A real GSM8K math word problem solved with self-consistency (Path 1 shows the dataset derivation; Paths 2–4 are illustrative sampled traces). Instead of trusting one greedy chain of thought, the model samples several diverse reasoning paths at positive temperature and takes a majority vote over their final answers—filtering out isolated arithmetic slips.',
   },
   gin: {
     C: GinMultiset,
@@ -146,12 +146,12 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   },
   ppo: {
     C: PpoClip,
-    caption: 'PPO\'s clipped surrogate objective L^CLIP(θ) = min(r(θ)A, clip(r(θ), 1−ε, 1+ε)A) plotted against the probability ratio r(θ) = π_θ / π_old. Flattening the objective outside [1−ε, 1+ε] removes any incentive for destructive policy jumps—keeping updates stable with simple first-order SGD instead of TRPO\'s second-order KL constraint.',
+    caption: 'PPO\'s clipped surrogate objective L<sup>CLIP</sup>(θ) = min(r(θ)A, clip(r(θ), 1−ε, 1+ε)A) plotted against the probability ratio r(θ) = π<sub>θ</sub> / π<sub>old</sub>. Flattening the objective outside [1−ε, 1+ε] removes any incentive for destructive policy jumps—keeping updates stable with simple first-order SGD instead of TRPO\'s second-order KL constraint.',
   },
   wav2vec2: {
     C: Wav2vecMask,
     needs: 'librispeech',
-    caption: 'A real LibriSpeech utterance illustrating wav2vec 2.0 pretraining. Raw 16 kHz audio is encoded into 20 ms latent frames; a contiguous span is masked before the Transformer, which must identify the true quantized codebook vector q_t among negative distractors—learning speech structure before seeing any transcripts.',
+    caption: 'A real LibriSpeech utterance paired with a schematic diagram of wav2vec 2.0 pretraining. Raw 16 kHz audio is encoded into 20 ms latent frames; a contiguous span is masked before the Transformer, which must identify the true quantized codebook vector q<sub>t</sub> among negative distractors—learning speech structure before seeing any transcripts.',
   },
   dpo: {
     C: DpoPreference,
@@ -160,11 +160,11 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   },
   deepseekmath: {
     C: GrpoGroup,
-    caption: 'Group Relative Policy Optimization (GRPO) versus PPO. PPO needs a separate full-sized Value/Critic network V_ψ to estimate a baseline; GRPO samples a group of G completions from π_θ, scores each outcome, and normalizes rewards within the group—dropping the critic network completely.',
+    caption: 'Group Relative Policy Optimization (GRPO) versus PPO. PPO needs a separate full-sized Value/Critic network V<sub>ψ</sub> to estimate a baseline; GRPO samples a group of G completions from π<sub>θ</sub>, scores each outcome, and normalizes rewards within the group—dropping the critic network completely.',
   },
   retinanet: {
     C: FocalLoss,
-    caption: 'Focal Loss FL(p_t) = −(1 − p_t)^γ log(p_t) compared with standard Cross-Entropy (γ = 0). Adding the modulating factor (1 − p_t)^γ crushes the loss on well-classified easy background anchors (100× smaller at p_t = 0.9 for γ = 2), letting rare foreground objects drive training in a single-stage detector.',
+    caption: 'Focal Loss FL(p<sub>t</sub>) = −(1 − p<sub>t</sub>)<sup>γ</sup> log(p<sub>t</sub>) compared with standard Cross-Entropy (γ = 0). Adding the modulating factor (1 − p<sub>t</sub>)<sup>γ</sup> crushes the loss on well-classified easy background anchors (100× smaller at p<sub>t</sub> = 0.9 for γ = 2), letting rare foreground objects drive training in a single-stage detector.',
   },
   'neural-collapse': {
     C: NeuralCollapse,
@@ -232,7 +232,7 @@ const f = entry && hasNeeds(entry.needs) ? entry : undefined;
 {f && (
   <figure class="card fig">
     <f.C />
-    <figcaption class="muted">{f.caption}</figcaption>
+    <figcaption class="muted" set:html={f.caption} />
   </figure>
 )}
 <style>
