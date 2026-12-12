@@ -1,0 +1,94 @@
+---
+// Swin Transformer: regular local windows in layer l (W-MSA) vs. shifted windows in layer l+1
+// (SW-MSA) on the same 224×224 ImageNet photo as ViT. At Stage 2 (8×8 px merged patches), the
+// 28×28 patch grid splits into 4×4 windows of 7×7 patches; shifting by 3 patches lets each
+// window straddle the previous borders.
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const row = vitSample()?.row;
+const img = row?.row.image as { src: string; width: number; height: number } | undefined;
+const crop = img && { x: (img.width - 224) / 2, y: (img.height - 224) / 2 };
+
+const SIZE = 224;
+const PATCH = 8; // 28×28 patches (Stage 2 resolution)
+const M = 7;     // 7×7 patches per window
+const WIN = M * PATCH; // 56 px
+const SHIFT = 3 * PATCH; // floor(M/2) = 3 patches = 24 px
+
+// Regular 4×4 window boundaries (at 56, 112, 168)
+const regLines = [WIN, 2 * WIN, 3 * WIN];
+// Shifted window boundaries (at 24, 80, 136, 192)
+const shiftLines = [SHIFT, SHIFT + WIN, SHIFT + 2 * WIN, SHIFT + 3 * WIN];
+---
+{img && crop && (
+  <div class="swin">
+    <div class="panel">
+      <div class="head">Layer <em>l</em> · Regular windows <span class="muted">(W-MSA)</span></div>
+      <svg class="view" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Photo divided into a 4 by 4 grid of non-overlapping local windows">
+        <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+        {/* Fine 7×7 patch grid inside one window to show patches inside a window */}
+        {Array.from({ length: M - 1 }, (_, i) => (
+          <>
+            <line class="sub" x1={WIN + (i + 1) * PATCH} y1={WIN} x2={WIN + (i + 1) * PATCH} y2={2 * WIN} />
+            <line class="sub" x1={WIN} y1={WIN + (i + 1) * PATCH} x2={2 * WIN} y2={WIN + (i + 1) * PATCH} />
+          </>
+        ))}
+        {/* Regular 4×4 window lines */}
+        {regLines.map((pos) => (
+          <>
+            <line class="win" x1={pos} y1="0" x2={pos} y2={SIZE} />
+            <line class="win" x1="0" y1={pos} x2={SIZE} y2={pos} />
+          </>
+        ))}
+        <rect class="focus" x={WIN} y={WIN} width={WIN} height={WIN}>
+          <title>One 7×7-patch window: self-attention runs only among these 49 patches</title>
+        </rect>
+      </svg>
+      <p class="note muted">Attention stays inside each 7×7-patch window — fast, but windows cannot talk.</p>
+    </div>
+
+    <div class="bridge" aria-hidden="true">→</div>
+
+    <div class="panel">
+      <div class="head">Layer <em>l</em>+1 · Shifted windows <span class="muted">(SW-MSA)</span></div>
+      <svg class="view" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Same photo with window boundaries shifted down and right by half a window so new windows bridge previous borders">
+        <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+        {/* Faint dashed lines showing the previous layer's boundaries */}
+        {regLines.map((pos) => (
+          <>
+            <line class="prev" x1={pos} y1="0" x2={pos} y2={SIZE} />
+            <line class="prev" x1="0" y1={pos} x2={SIZE} y2={pos} />
+          </>
+        ))}
+        {/* Shifted window boundaries */}
+        {shiftLines.map((pos) => (
+          <>
+            <line class="win" x1={pos} y1="0" x2={pos} y2={SIZE} />
+            <line class="win" x1="0" y1={pos} x2={SIZE} y2={pos} />
+          </>
+        ))}
+        {/* Highlight one shifted window bridging 4 previous windows */}
+        <rect class="focus shifted" x={SHIFT + WIN} y={SHIFT + WIN} width={WIN} height={WIN}>
+          <title>Shifted window: straddles the dashed borders, connecting 4 windows from layer l</title>
+        </rect>
+      </svg>
+      <p class="note muted">Grid shifts by ⌊7/2⌋ = 3 patches; each new window bridges 4 windows from layer <em>l</em>.</p>
+    </div>
+  </div>
+)}
+<style>
+  .swin { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(268px, 100%); }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .head .muted { font-weight: 400; white-space: nowrap; }
+  .view { width: 100%; height: auto; border-radius: 6px; display: block; border: 1px solid var(--border); }
+  .win { stroke: #fff; stroke-opacity: 0.92; stroke-width: 1.5; }
+  .prev { stroke: #fff; stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 3 3; }
+  .sub { stroke: #fff; stroke-opacity: 0.45; stroke-width: 0.55; }
+  .focus { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 2.2; }
+  .focus.shifted { fill: color-mix(in srgb, var(--c-tabular) 26%, transparent); stroke: var(--c-tabular); }
+  .bridge { align-self: center; font-size: 1.2rem; color: var(--muted); padding-bottom: 24px; }
+  .note { margin: 0; font-size: 0.78rem; line-height: 1.35; }
+  @media (max-width: 560px) { .bridge { display: none; } }
+</style>

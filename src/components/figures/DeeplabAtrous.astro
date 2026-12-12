@@ -1,0 +1,84 @@
+---
+// DeepLab: atrous (dilated) 3×3 convolution at rates r = 1, 2, 4 on a 9×9 feature map.
+// All three use the exact same 9 kernel weights, but the effective field of view grows from
+// 3×3 to 5×5 to 9×9 without downsampling the feature map.
+const GRID = 9;
+const CENTER = 4;
+const CELL = 18;
+const GAP = 2;
+const STEP = CELL + GAP; // 20 px
+const BOARD = GRID * STEP - GAP; // 178 px
+
+const panels = [
+  { rate: 1, fov: '3×3', note: 'standard conv' },
+  { rate: 2, fov: '5×5', note: '1-cell holes' },
+  { rate: 4, fov: '9×9', note: '3-cell holes' },
+];
+
+const isKernel = (r: number, c: number, rate: number) => {
+  const dr = r - CENTER;
+  const dc = c - CENTER;
+  return (
+    Math.abs(dr) <= rate &&
+    Math.abs(dc) <= rate &&
+    dr % rate === 0 &&
+    dc % rate === 0
+  );
+};
+---
+<div class="atrous">
+  {panels.map((p) => {
+    const lo = CENTER - p.rate;
+    const span = 2 * p.rate + 1;
+    return (
+      <div class="panel">
+        <div class="head">
+          rate <code>r = {p.rate}</code> <span class="muted">· {p.note}</span>
+        </div>
+        <svg viewBox={`0 0 ${BOARD + 4} ${BOARD + 4}`} role="img" aria-label={`3 by 3 convolution at dilation rate ${p.rate}: 9 active weights spanning a ${p.fov} receptive field`}>
+          <g transform="translate(2, 2)">
+            {Array.from({ length: GRID }, (_, r) =>
+              Array.from({ length: GRID }, (_, c) => {
+                const hit = isKernel(r, c, p.rate);
+                const mid = r === CENTER && c === CENTER;
+                return (
+                  <rect
+                    class:list={['cell', { hit, mid }]}
+                    x={c * STEP}
+                    y={r * STEP}
+                    width={CELL}
+                    height={CELL}
+                    rx="3"
+                  >
+                    <title>{hit ? `Kernel weight (${(r - CENTER) / p.rate + 2}, ${(c - CENTER) / p.rate + 2}) at rate ${p.rate}` : 'Untouched cell (hole / outside kernel)'}</title>
+                  </rect>
+                );
+              }),
+            )}
+            <rect
+              class="fov"
+              x={lo * STEP - 2}
+              y={lo * STEP - 2}
+              width={span * STEP - GAP + 4}
+              height={span * STEP - GAP + 4}
+              rx="4"
+            />
+          </g>
+        </svg>
+        <div class="foot"><strong>9 weights</strong> <span class="muted">→ {p.fov} view</span></div>
+      </div>
+    );
+  })}
+</div>
+<style>
+  .atrous { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(192px, 100%); }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .head .muted { font-weight: 400; }
+  svg { width: 100%; height: auto; display: block; }
+  .cell { fill: var(--code-bg); stroke: var(--border); stroke-width: 1; }
+  .cell.hit { fill: color-mix(in srgb, var(--c-vision) 78%, transparent); stroke: var(--c-vision); }
+  .cell.mid { fill: var(--c-vision); stroke: var(--c-vision); }
+  .fov { fill: none; stroke: var(--c-vision); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .foot { font-size: 0.78rem; color: var(--text); font-variant-numeric: tabular-nums; }
+</style>

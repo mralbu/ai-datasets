@@ -1,0 +1,157 @@
+---
+// MAE: the same 224×224 ImageNet photo as ViT, cut into 14×14 patches with 75% masked out.
+// Only the 25% visible patches enter the heavy ViT encoder; mask tokens are added back before a
+// lightweight decoder that predicts the missing pixels.
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const row = vitSample()?.row;
+const img = row?.row.image as { src: string; width: number; height: number } | undefined;
+const crop = img && { x: (img.width - 224) / 2, y: (img.height - 224) / 2 };
+const P = 16, N = 14, TOTAL = N * N; // 196 patches
+
+// Deterministic Fisher-Yates shuffle to pick exactly 49 visible patches (25%) out of 196.
+const order = Array.from({ length: TOTAL }, (_, i) => i);
+let seed = 4219;
+for (let i = TOTAL - 1; i > 0; i--) {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  const j = seed % (i + 1);
+  [order[i], order[j]] = [order[j], order[i]];
+}
+const visibleSet = new Set(order.slice(0, 49));
+const cells = Array.from({ length: TOTAL }, (_, idx) => ({
+  idx,
+  r: Math.floor(idx / N),
+  c: idx % N,
+  visible: visibleSet.has(idx),
+}));
+// Pick 5 visible patches near the center of the image for the encoder token strip.
+const sampleVisible = cells
+  .filter((c) => c.visible && c.r >= 3 && c.r <= 10 && c.c >= 3 && c.c <= 10)
+  .slice(0, 5);
+---
+{img && crop && (
+  <div class="mae">
+    <div class="stage">
+      <div class="label">Masked input <span class="muted">(75% removed)</span></div>
+      <svg class="img-grid" viewBox="0 0 224 224" role="img" aria-label="ImageNet photo cut into 196 patches with 147 patches masked out and 49 visible">
+        <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+        {cells.map((cell) => (
+          <rect
+            class:list={['cell', cell.visible ? 'vis' : 'masked']}
+            x={cell.c * P}
+            y={cell.r * P}
+            width={P}
+            height={P}
+          >
+            <title>patch {cell.idx + 1}: {cell.visible ? 'visible (fed to encoder)' : 'masked (dropped before encoder)'}</title>
+          </rect>
+        ))}
+      </svg>
+    </div>
+
+    <div class="flow" aria-label="Asymmetric encoder-decoder pipeline">
+      <div class="step">
+        <div class="step-head">49 visible patches only</div>
+        <div class="strip">
+          {sampleVisible.map((t) => (
+            <svg class="tok-img" viewBox={`${t.c * P + crop.x} ${t.r * P + crop.y} ${P} ${P}`} width="24" height="24" aria-hidden="true">
+              <image href={url(img.src)} width={img.width} height={img.height} />
+            </svg>
+          ))}
+          <span class="dots">… 49</span>
+        </div>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="block encoder">
+        <strong>ViT encoder</strong>
+        <span>heavy · 25% of tokens → 3×+ faster</span>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="step">
+        <div class="step-head">+ 147 learned <code>[mask]</code> tokens</div>
+        <div class="strip">
+          <span class="mini vis-dot" title="encoded visible patch" />
+          <span class="mini mask-dot" title="mask token">M</span>
+          <span class="mini mask-dot" title="mask token">M</span>
+          <span class="mini mask-dot" title="mask token">M</span>
+          <span class="mini vis-dot" title="encoded visible patch" />
+          <span class="mini mask-dot" title="mask token">M</span>
+          <span class="dots">… 196</span>
+        </div>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="block decoder">
+        <strong>Small decoder</strong>
+        <span>lightweight · pretraining only</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="label">Reconstruct pixels <span class="muted">(loss on masked)</span></div>
+      <svg class="img-grid" viewBox="0 0 224 224" role="img" aria-label="Full reconstructed image with dashed outlines on the 147 patches supervised by pixel loss">
+        <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+        {cells.map((cell) => (
+          <rect
+            class:list={['cell', cell.visible ? 'recon-vis' : 'recon-mask']}
+            x={cell.c * P}
+            y={cell.r * P}
+            width={P}
+            height={P}
+          >
+            <title>patch {cell.idx + 1}: {cell.visible ? 'original visible patch' : 'reconstructed patch (pixel MSE loss)'}</title>
+          </rect>
+        ))}
+      </svg>
+    </div>
+  </div>
+)}
+<style>
+  .mae { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+  .stage { display: flex; flex-direction: column; gap: 6px; flex: none; }
+  .label { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .label .muted { font-weight: 400; }
+  .img-grid { width: min(210px, 100%); height: auto; border-radius: 6px; display: block; border: 1px solid var(--border); }
+  .cell.masked { fill: var(--code-bg); stroke: var(--border); stroke-width: 0.6; }
+  .cell.vis { fill: none; stroke: var(--accent); stroke-width: 0.9; }
+  .cell.recon-vis { fill: none; stroke: #fff; stroke-opacity: 0.35; stroke-width: 0.5; }
+  .cell.recon-mask { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: #fff; stroke-opacity: 0.75; stroke-width: 0.5; stroke-dasharray: 2 1.5; }
+
+  .flow {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    flex: 1; min-width: 210px; max-width: 280px;
+  }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+  .step-head { font-size: 0.75rem; color: var(--muted); text-align: center; }
+  .strip { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .tok-img { border-radius: 3px; outline: 1.5px solid var(--accent); display: block; }
+  .dots { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+  .arrow-down { color: var(--muted); font-size: 0.85rem; line-height: 1; }
+
+  .block {
+    width: 100%; padding: 8px 12px; border-radius: 7px; text-align: center;
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .block strong { font-size: 0.82rem; }
+  .block span { font-size: 0.72rem; color: var(--muted); }
+  .encoder {
+    border: 1.5px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+  .decoder {
+    border: 1px dashed var(--muted);
+    background: var(--code-bg);
+  }
+  .mini {
+    width: 18px; height: 18px; border-radius: 3px; display: inline-grid; place-items: center;
+    font-size: 0.65rem; font-weight: 600; font-family: ui-monospace, Menlo, monospace;
+  }
+  .vis-dot { background: var(--accent); }
+  .mask-dot { border: 1px dashed var(--muted); color: var(--muted); background: var(--code-bg); }
+</style>

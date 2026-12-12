@@ -4,6 +4,11 @@
 import { getSamples, type Paper } from '../../lib/data';
 import { vitSample } from './vit-sample';
 import VitPatches from './VitPatches.astro';
+import MaeMask from './MaeMask.astro';
+import SwinWindows from './SwinWindows.astro';
+import SimclrViews from './SimclrViews.astro';
+import ResnetBlock from './ResnetBlock.astro';
+import DeeplabAtrous from './DeeplabAtrous.astro';
 import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
 import FisherLda from './FisherLda.astro';
@@ -16,11 +21,35 @@ const { p } = Astro.props;
 // `needs`: the dataset whose local sample the figure draws; without it the figure renders nothing,
 // so the card is left out too.
 const vitLabel = vitSample()?.label;
+const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
 const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   vit: {
     C: VitPatches,
     needs: 'imagenet',
-    caption: `An ImageNet validation photo${vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : ''}, cropped to the central 224×224 pixels as in evaluation and cut into 14×14 = 196 patches of 16×16. ViT flattens each patch into a vector and reads them in order, row by row, like the words of a sentence, after a learned [class] token whose output is the prediction. Outlined: the first two patches and part of row 8.`,
+    caption: `An ImageNet validation photo${vitPhrase}, cropped to the central 224×224 pixels as in evaluation and cut into 14×14 = 196 patches of 16×16. ViT flattens each patch into a vector and reads them in order, row by row, like the words of a sentence, after a learned [class] token whose output is the prediction. Outlined: the first two patches and part of row 8.`,
+  },
+  mae: {
+    C: MaeMask,
+    needs: 'imagenet',
+    caption: `The same 224×224 ImageNet photo${vitPhrase} cut into 196 patches, with 75% (147 patches) dropped at random. MAE runs the heavy ViT encoder only on the 49 visible patches, then inserts learned [mask] tokens and uses a small decoder—discarded after pretraining—to reconstruct the missing pixels.`,
+  },
+  swin: {
+    C: SwinWindows,
+    needs: 'imagenet',
+    caption: `The same 224×224 ImageNet photo${vitPhrase} at Stage 2 resolution (28×28 patches of 8×8 pixels, grouped into 4×4 windows of 7×7 patches). Layer l runs self-attention only inside each local window; layer l+1 shifts the grid by ⌊7/2⌋ = 3 patches so each new window straddles four previous ones and information crosses window borders.`,
+  },
+  simclr: {
+    C: SimclrViews,
+    needs: 'imagenet',
+    caption: 'SimCLR turns each ImageNet photo into two heavily augmented views—here combining random crops, horizontal flipping, color distortion and grayscale blur—encodes them through a shared backbone f(·) and throwaway MLP head g(·), and trains with a contrastive loss that pulls views of the same image together while pushing every other view in the mini-batch apart.',
+  },
+  resnet: {
+    C: ResnetBlock,
+    caption: 'A plain two-layer block must learn the full mapping H(x) directly; adding layers past ~20 made even training error rise. A residual block adds an identity shortcut that carries x around the layers so they only learn the change F(x) = H(x) − x—if extra layers are unneeded, driving F(x) toward zero leaves x untouched.',
+  },
+  deeplab: {
+    C: DeeplabAtrous,
+    caption: 'A 3×3 atrous (dilated) convolution at rates r = 1, 2 and 4. Inserting r − 1 zeros between kernel weights keeps the parameter count fixed at 9 while expanding the receptive field from 3×3 to 5×5 to 9×9—letting DeepLab keep dense feature maps instead of downsampling away spatial detail.',
   },
   yolo: {
     C: YoloGrid,

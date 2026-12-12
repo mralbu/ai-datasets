@@ -1,0 +1,111 @@
+---
+// ResNet: side-by-side comparison of a plain two-layer block learning H(x) directly vs. a
+// residual block learning F(x) = H(x) - x with an identity skip connection adding x back.
+---
+<div class="resnet">
+  <svg viewBox="0 0 640 245" role="img" aria-label="Plain block computing H(x) directly versus Residual block adding identity skip connection x to F(x)">
+    <defs>
+      <marker id="rn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-fill" />
+      </marker>
+      <marker id="rn-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-acc" />
+      </marker>
+    </defs>
+
+    {/* Left: Plain block */}
+    <g transform="translate(0, 0)">
+      <text x="140" y="20" text-anchor="middle" class="title">Plain block</text>
+
+      <text x="140" y="46" text-anchor="middle" class="var">x</text>
+      <line x1="140" y1="52" x2="140" y2="72" class="wire" marker-end="url(#rn-arr)" />
+
+      <rect x="74" y="75" width="132" height="32" rx="6" class="layer">
+        <title>First weight layer (conv + batch norm)</title>
+      </rect>
+      <text x="140" y="95" text-anchor="middle" class="lbl">Weight layer</text>
+
+      <line x1="140" y1="107" x2="140" y2="129" class="wire" marker-end="url(#rn-arr)" />
+      <text x="150" y="121" class="act">ReLU</text>
+
+      <rect x="74" y="132" width="132" height="32" rx="6" class="layer">
+        <title>Second weight layer (conv + batch norm)</title>
+      </rect>
+      <text x="140" y="152" text-anchor="middle" class="lbl">Weight layer</text>
+
+      <line x1="140" y1="164" x2="140" y2="205" class="wire" marker-end="url(#rn-arr)" />
+      <text x="150" y="187" class="act">ReLU</text>
+
+      <text x="140" y="224" text-anchor="middle" class="var">H(x)</text>
+      <text x="140" y="240" text-anchor="middle" class="sub">must learn identity from scratch</text>
+    </g>
+
+    {/* Divider */}
+    <line x1="300" y1="18" x2="300" y2="232" class="div" />
+
+    {/* Right: Residual block */}
+    <g transform="translate(320, 0)">
+      <text x="155" y="20" text-anchor="middle" class="title">Residual block</text>
+
+      <text x="115" y="46" text-anchor="middle" class="var">x</text>
+      <line x1="115" y1="52" x2="115" y2="72" class="wire" marker-end="url(#rn-arr)" />
+
+      {/* Identity shortcut arc */}
+      <circle cx="115" cy="59" r="3" class="dot-acc" />
+      <path d="M 115 59 L 228 59 Q 248 59 248 79 L 248 168 Q 248 188 228 188 L 131 188" class="skip" marker-end="url(#rn-arr-acc)">
+        <title>Identity shortcut: passes x unchanged around the weight layers (zero extra parameters)</title>
+      </path>
+      <text x="256" y="118" class="skip-lbl">x</text>
+      <text x="256" y="132" class="skip-sub">identity</text>
+      <text x="256" y="144" class="skip-sub">shortcut</text>
+
+      <rect x="49" y="75" width="132" height="32" rx="6" class="layer">
+        <title>First weight layer of residual branch F(x)</title>
+      </rect>
+      <text x="115" y="95" text-anchor="middle" class="lbl">Weight layer</text>
+
+      <line x1="115" y1="107" x2="115" y2="129" class="wire" marker-end="url(#rn-arr)" />
+      <text x="125" y="121" class="act">ReLU</text>
+
+      <rect x="49" y="132" width="132" height="32" rx="6" class="layer">
+        <title>Second weight layer of residual branch F(x)</title>
+      </rect>
+      <text x="115" y="152" text-anchor="middle" class="lbl">Weight layer</text>
+
+      <line x1="115" y1="164" x2="115" y2="174" class="wire" marker-end="url(#rn-arr)" />
+      <text x="102" y="175" text-anchor="end" class="act">F(x)</text>
+
+      {/* Addition node */}
+      <circle cx="115" cy="188" r="11" class="add">
+        <title>Element-wise addition: F(x) + x</title>
+      </circle>
+      <text x="115" y="193" text-anchor="middle" class="plus">+</text>
+
+      <line x1="115" y1="199" x2="115" y2="210" class="wire" marker-end="url(#rn-arr)" />
+      <text x="126" y="209" class="act">ReLU</text>
+
+      <text x="115" y="226" text-anchor="middle" class="var acc">F(x) + x</text>
+      <text x="155" y="240" text-anchor="middle" class="sub">F(x) → 0 leaves x untouched</text>
+    </g>
+  </svg>
+</div>
+<style>
+  .resnet svg { width: 100%; max-width: 640px; height: auto; display: block; }
+  .title { fill: var(--text); font-size: 13px; font-weight: 700; }
+  .var { fill: var(--text); font-size: 13px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .var.acc { fill: var(--accent); }
+  .lbl { fill: var(--text); font-size: 12px; font-weight: 500; }
+  .act { fill: var(--muted); font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+  .sub { fill: var(--muted); font-size: 11px; }
+  .layer { fill: var(--code-bg); stroke: var(--border); stroke-width: 1.4; }
+  .wire { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arr-fill { fill: var(--muted); }
+  .arr-acc { fill: var(--accent); }
+  .dot-acc { fill: var(--accent); }
+  .skip { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+  .skip-lbl { fill: var(--accent); font-size: 13px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .skip-sub { fill: var(--accent); font-size: 10.5px; }
+  .add { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); stroke-width: 1.8; }
+  .plus { fill: var(--accent); font-size: 15px; font-weight: 700; }
+  .div { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+</style>

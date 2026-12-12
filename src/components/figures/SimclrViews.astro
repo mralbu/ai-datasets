@@ -1,0 +1,124 @@
+---
+// SimCLR: two ImageNet photos, each turned into two strongly augmented views (random crop +
+// horizontal flip + color distortion / grayscale). Training pulls views of the same image
+// together and pushes views of different images apart.
+import { getSamples, labelOf, url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const s = getSamples('imagenet');
+const first = vitSample();
+const secondRow = s?.rows.find(
+  (r) => r.row_idx !== first?.row.row_idx && r.row.label !== first?.row.row.label && r.row.image?.src,
+);
+const items = [first?.row, secondRow]
+  .filter((r): r is NonNullable<typeof r> => Boolean(r && r.row.image?.src))
+  .map((r, i) => {
+    const img = r.row.image as { src: string; width: number; height: number };
+    const name = s ? labelOf(s, 'label', r.row.label).split(',')[0].trim() : `image ${i + 1}`;
+    // Two distinct crops inside the image (view A: upper-left crop; view B: tighter lower-right crop)
+    const minSide = Math.min(img.width, img.height);
+    const cropA = { x: Math.round((img.width - minSide * 0.72) * 0.25), y: Math.round((img.height - minSide * 0.72) * 0.2), s: Math.round(minSide * 0.72) };
+    const cropB = { x: Math.round((img.width - minSide * 0.62) * 0.72), y: Math.round((img.height - minSide * 0.62) * 0.65), s: Math.round(minSide * 0.62) };
+    return { img, name, cropA, cropB, id: i + 1 };
+  });
+---
+{items.length === 2 && (
+  <div class="simclr" role="img" aria-label={`SimCLR contrastive views of two ImageNet photos (${items[0].name} and ${items[1].name}): augmented views of the same photo are pulled together, while views from different photos are pushed apart`}>
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="simclr-jitter">
+          <feColorMatrix type="saturate" values="1.65" />
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1.08" intercept="0.02" />
+            <feFuncB type="linear" slope="0.86" intercept="0.02" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="simclr-gray-blur">
+          <feColorMatrix type="saturate" values="0.08" />
+          <feGaussianBlur stdDeviation="0.9" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="rows">
+      {items.map((it) => (
+        <div class="pair">
+          <div class="orig">
+            <img src={url(it.img.src)} alt={it.name} loading="lazy" />
+            <small>{it.name}</small>
+          </div>
+          <div class="branch" aria-hidden="true">
+            <span>crop + color ↗</span>
+            <span>crop + flip + gray ↘</span>
+          </div>
+          <div class="views">
+            <div class="view-row">
+              <svg viewBox={`${it.cropA.x} ${it.cropA.y} ${it.cropA.s} ${it.cropA.s}`} width="56" height="56">
+                <image href={url(it.img.src)} width={it.img.width} height={it.img.height} filter="url(#simclr-jitter)" />
+                <title>View 1 of {it.name}: random crop + color jitter</title>
+              </svg>
+              <span class="pipe">f(·) → g(·) → <strong>z<sub>{it.id}a</sub></strong></span>
+            </div>
+            <div class="view-row">
+              <svg viewBox={`${it.cropB.x} ${it.cropB.y} ${it.cropB.s} ${it.cropB.s}`} width="56" height="56">
+                <g transform={`translate(${2 * it.cropB.x + it.cropB.s}, 0) scale(-1, 1)`}>
+                  <image href={url(it.img.src)} width={it.img.width} height={it.img.height} filter="url(#simclr-gray-blur)" />
+                </g>
+                <title>View 2 of {it.name}: random crop + horizontal flip + grayscale + blur</title>
+              </svg>
+              <span class="pipe">f(·) → g(·) → <strong>z<sub>{it.id}b</sub></strong></span>
+            </div>
+          </div>
+          <div class="pos-tag" title="Same source image: maximize cosine similarity">
+            <span class="bracket" aria-hidden="true" />
+            <span class="badge pos">+ pull together</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="neg-bar">
+      <span class="badge neg">− push apart</span>
+      <span class="muted">all cross-image pairs (z<sub>1a</sub>, z<sub>2a</sub>), (z<sub>1a</sub>, z<sub>2b</sub>), … across the mini-batch</span>
+    </div>
+  </div>
+)}
+<style>
+  .defs { position: absolute; }
+  .simclr { display: flex; flex-direction: column; gap: 12px; }
+  .rows { display: flex; flex-direction: column; gap: 14px; }
+  .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .orig { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 76px; flex: none; }
+  .orig img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+  .orig small { font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.2; max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .branch {
+    display: flex; flex-direction: column; justify-content: space-between; height: 92px;
+    font-size: 0.7rem; color: var(--muted); text-align: right; flex: none;
+  }
+  .views { display: flex; flex-direction: column; gap: 8px; }
+  .view-row { display: flex; align-items: center; gap: 10px; }
+  .view-row svg { border-radius: 5px; border: 1.5px solid var(--accent); display: block; flex: none; }
+  .pipe { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+  .pipe strong { color: var(--text); }
+
+  .pos-tag { display: flex; align-items: center; gap: 8px; }
+  .bracket {
+    width: 8px; height: 74px; border: 1.5px solid var(--pos); border-left: none;
+    border-radius: 0 5px 5px 0; display: inline-block;
+  }
+  .badge {
+    font-size: 0.74rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.pos { background: color-mix(in srgb, var(--pos) 14%, transparent); color: var(--pos); }
+  .badge.neg { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+
+  .neg-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.8rem;
+  }
+  @media (max-width: 560px) {
+    .branch { display: none; }
+    .bracket { display: none; }
+  }
+</style>
