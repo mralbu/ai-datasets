@@ -1,0 +1,100 @@
+---
+// PPO (Proximal Policy Optimization): the clipped surrogate objective L^CLIP(θ) vs. probability
+// ratio r_t(θ) = π_θ / π_old for positive advantage (A > 0) and negative advantage (A < 0).
+---
+<div class="ppo" role="region" aria-label="PPO clipped surrogate objective plotted against policy ratio r for positive advantage and negative advantage">
+  <div class="panel">
+    <div class="head">Advantage <code>A &gt; 0</code> <span class="muted">(good action)</span></div>
+    <svg viewBox="0 0 256 178" role="img" aria-label="When advantage is positive, L^CLIP increases with policy ratio r up to 1 + epsilon and then flattens so the policy is not pushed too far">
+      {/* Shaded trust region [1-ε, 1+ε] */}
+      <rect x="100" y="18" width="68" height="122" class="band" />
+      <line x1="134" y1="18" x2="134" y2="140" class="mid" />
+
+      {/* Axes */}
+      <line x1="32" y1="140" x2="240" y2="140" class="axis" />
+      <line x1="32" y1="18" x2="32" y2="140" class="axis" />
+
+      {/* Unclipped objective r * A (dashed) */}
+      <line x1="48" y1="134" x2="226" y2="28" class="unclip" />
+
+      {/* Clipped objective L^CLIP: rises to r = 1+ε (x=168, y=62), then flat */}
+      <polyline points="48,134 168,62 232,62" class="clip pos" />
+      <circle cx="168" cy="62" r="4" class="dot pos" />
+
+      {/* Annotations */}
+      <text x="168" y="52" text-anchor="middle" class="clbl pos">clipped at 1+ε</text>
+      <text x="200" y="77" text-anchor="middle" class="sub">zero gradient</text>
+      <text x="196" y="34" class="unlbl">r · A</text>
+
+      {/* X ticks */}
+      <text x="100" y="154" text-anchor="middle" class="tick">1−ε</text>
+      <text x="134" y="154" text-anchor="middle" class="tick">1</text>
+      <text x="168" y="154" text-anchor="middle" class="tick hi">1+ε</text>
+      <text x="136" y="170" text-anchor="middle" class="axlbl">ratio r(θ) = π_θ / π_old</text>
+      <text x="15" y="80" text-anchor="middle" transform="rotate(-90 15 80)" class="axlbl">L^CLIP</text>
+    </svg>
+    <p class="note muted">Stops rewarding further increases once the action becomes <code>1+ε</code>× more likely.</p>
+  </div>
+
+  <div class="panel">
+    <div class="head">Advantage <code>A &lt; 0</code> <span class="muted">(bad action)</span></div>
+    <svg viewBox="0 0 256 178" role="img" aria-label="When advantage is negative, L^CLIP improves as policy ratio r decreases down to 1 - epsilon and then flattens">
+      {/* Shaded trust region [1-ε, 1+ε] */}
+      <rect x="100" y="18" width="68" height="122" class="band" />
+      <line x1="134" y1="18" x2="134" y2="140" class="mid" />
+
+      {/* Axes */}
+      <line x1="32" y1="140" x2="240" y2="140" class="axis" />
+      <line x1="32" y1="18" x2="32" y2="140" class="axis" />
+
+      {/* Unclipped objective r * A (dashed, slopes downward) */}
+      <line x1="48" y1="30" x2="226" y2="134" class="unclip" />
+
+      {/* Clipped objective L^CLIP: flat below r = 1-ε (x=100, y=60), then slopes down */}
+      <polyline points="44,60 100,60 226,134" class="clip neg" />
+      <circle cx="100" cy="60" r="4" class="dot neg" />
+
+      {/* Annotations */}
+      <text x="100" y="50" text-anchor="middle" class="clbl neg">clipped at 1−ε</text>
+      <text x="70" y="75" text-anchor="middle" class="sub">zero gradient</text>
+      <text x="206" y="114" class="unlbl">r · A</text>
+
+      {/* X ticks */}
+      <text x="100" y="154" text-anchor="middle" class="tick hi-neg">1−ε</text>
+      <text x="134" y="154" text-anchor="middle" class="tick">1</text>
+      <text x="168" y="154" text-anchor="middle" class="tick">1+ε</text>
+      <text x="136" y="170" text-anchor="middle" class="axlbl">ratio r(θ) = π_θ / π_old</text>
+      <text x="15" y="80" text-anchor="middle" transform="rotate(-90 15 80)" class="axlbl">L^CLIP</text>
+    </svg>
+    <p class="note muted">Stops rewarding further decreases once the action drops below <code>1−ε</code>× its old probability.</p>
+  </div>
+</div>
+<style>
+  .ppo { display: flex; flex-wrap: wrap; gap: 16px 20px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(275px, 100%); }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .band { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .mid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+  .axis { stroke: var(--muted); stroke-width: 1.2; stroke-opacity: 0.7; }
+  .unclip { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; stroke-opacity: 0.7; }
+  .clip { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .clip.pos { stroke: var(--pos); }
+  .clip.neg { stroke: var(--neg); }
+  .dot { stroke: var(--surface); stroke-width: 1.5; }
+  .dot.pos { fill: var(--pos); }
+  .dot.neg { fill: var(--neg); }
+  .clbl { font-size: 9px; font-weight: 700; }
+  .clbl.pos { fill: var(--pos); }
+  .clbl.neg { fill: var(--neg); }
+  .sub { fill: var(--muted); font-size: 8.5px; }
+  .unlbl { fill: var(--muted); font-size: 9px; font-style: italic; }
+  .tick { fill: var(--muted); font-size: 9px; font-family: ui-monospace, Menlo, monospace; }
+  .tick.hi { fill: var(--pos); font-weight: 700; }
+  .tick.hi-neg { fill: var(--neg); font-weight: 700; }
+  .axlbl { fill: var(--muted); font-size: 9px; font-weight: 600; }
+  .note { margin: 0; font-size: 0.76rem; line-height: 1.35; }
+</style>

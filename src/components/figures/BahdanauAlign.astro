@@ -1,0 +1,266 @@
+---
+// Bahdanau Attention: a soft alignment matrix on a real English–German sentence pair from WMT14,
+// showing how the decoder computes a dynamic weighted sum c_i = Σ α_ij h_j over source words at
+// every output step instead of relying on a single fixed-length encoder vector.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('wmt14');
+
+const tokenize = (text: string) =>
+  text
+    .replace(/[“”"()]/g, '')
+    .replace(/([.,!?;:])/g, ' $1')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+// Pick a crisp, self-contained WMT14 sentence pair (6–9 tokens each) so the heatmap stays roomy.
+let srcTokens: string[] = [];
+let tgtTokens: string[] = [];
+if (s) {
+  let chosen: { en: string[]; de: string[] } | undefined;
+  for (const r of s.rows) {
+    const t = r.row.translation as { en?: string; de?: string } | undefined;
+    if (!t?.en || !t?.de) continue;
+    const en = tokenize(t.en);
+    const de = tokenize(t.de);
+    if (en.length >= 6 && en.length <= 9 && de.length >= 6 && de.length <= 9) {
+      chosen = { en, de };
+      break;
+    }
+  }
+  if (!chosen) {
+    const t = s.rows[0]?.row.translation as { en?: string; de?: string } | undefined;
+    if (t?.en && t?.de) {
+      chosen = { en: tokenize(t.en).slice(0, 8), de: tokenize(t.de).slice(0, 8) };
+    }
+  }
+  if (chosen) {
+    srcTokens = [...chosen.en, '<eos>'];
+    tgtTokens = [...chosen.de, '<eos>'];
+  }
+}
+
+// Compute illustrative soft alignment weights α_ij combining cognate/lexicon cues with a soft
+// monotonic prior, normalized via row-wise softmax so each target word's weights sum to 1.
+const LEX: Record<string, string[]> = {
+  the: ['der', 'die', 'das', 'den', 'dem', 'des'],
+  a: ['ein', 'eine', 'einen', 'einem', 'einer'],
+  an: ['ein', 'eine', 'einen'],
+  and: ['und'],
+  or: ['oder'],
+  in: ['in', 'im'],
+  of: ['von', 'vom', 'der', 'des'],
+  to: ['zu', 'zum', 'zur', 'nach', 'an'],
+  for: ['für', 'fuer'],
+  with: ['mit'],
+  on: ['auf', 'am', 'an'],
+  at: ['bei', 'an', 'um'],
+  from: ['aus', 'von'],
+  by: ['durch', 'von'],
+  is: ['ist'],
+  are: ['sind'],
+  was: ['war'],
+  were: ['waren'],
+  be: ['sein'],
+  not: ['nicht'],
+  no: ['kein', 'keine', 'nein'],
+  that: ['dass', 'das', 'die', 'der'],
+  this: ['dies', 'diese', 'dieser', 'dieses'],
+  it: ['es'],
+  he: ['er'],
+  she: ['sie'],
+  we: ['wir'],
+  they: ['sie'],
+  have: ['haben', 'habe'],
+  has: ['hat'],
+  had: ['hatte', 'hatten'],
+  will: ['wird', 'werden'],
+  can: ['kann', 'können'],
+  also: ['auch'],
+  but: ['aber', 'doch'],
+  as: ['als', 'wie'],
+  new: ['neu', 'neue', 'neuen', 'neuer'],
+  more: ['mehr'],
+};
+
+const norm = (w: string) => w.toLowerCase().replace(/[^a-zäöüß0-9<>]/g, '');
+const bigrams = (w: string) => {
+  const set = new Set<string>();
+  for (let i = 0; i < w.length - 1; i++) set.add(w.slice(i, i + 2));
+  return set;
+};
+const lexicalSim = (enRaw: string, deRaw: string) => {
+  if (enRaw === '<eos>' && deRaw === '<eos>') return 3.2;
+  if (enRaw === '<eos>' || deRaw === '<eos>') return -2.0;
+  if (/^[.,!?;:]$/.test(enRaw) && enRaw === deRaw) return 2.8;
+  const en = norm(enRaw);
+  const de = norm(deRaw);
+  if (!en || !de) return 0;
+  if (en === de) return 3.0;
+  if (LEX[en]?.includes(de)) return 2.2;
+  if (en.length >= 4 && de.length >= 4) {
+    const ba = bigrams(en);
+    const bb = bigrams(de);
+    let hit = 0;
+    for (const g of ba) if (bb.has(g)) hit++;
+    const dice = (2 * hit) / (ba.size + bb.size);
+    if (dice >= 0.35) return dice * 3.0;
+  }
+  return 0;
+};
+
+const weights: number[][] = tgtTokens.map((deTok, i) => {
+  const M = Math.max(1, tgtTokens.length - 1);
+  const N = Math.max(1, srcTokens.length - 1);
+  const scores = srcTokens.map((enTok, j) => {
+    const pos = -3.4 * Math.pow(i / M - j / N, 2);
+    return pos + lexicalSim(enTok, deTok);
+  });
+  const maxS = Math.max(...scores);
+  const exps = scores.map((v) => Math.exp((v - maxS) * 1.35));
+  const sum = exps.reduce((a, b) => a + b, 0);
+  return exps.map((e) => e / sum);
+});
+
+// Highlight a middle content word row to illustrate c_i = Σ α_ij h_j.
+const focusRow = Math.min(Math.max(1, Math.floor(tgtTokens.length / 2)), Math.max(0, tgtTokens.length - 2));
+const focusTop =
+  weights[focusRow]
+    ?.map((w, j) => ({ tok: srcTokens[j], w }))
+    .sort((a, b) => b.w - a.w)
+    .slice(0, 3) ?? [];
+
+// SVG layout geometry
+const LEFT = 92;
+const TOP = 68;
+const CELL = 28;
+const W = LEFT + srcTokens.length * CELL + 16;
+const H = TOP + tgtTokens.length * CELL + 16;
+---
+{srcTokens.length > 0 && tgtTokens.length > 0 && (
+  <div class="bahd">
+    <div class="mat-wrap">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width={W}
+        height={H}
+        role="img"
+        aria-label="Soft attention alignment heatmap between an English source sentence and its German translation from WMT14"
+      >
+        <text x={LEFT + (srcTokens.length * CELL) / 2} y="13" text-anchor="middle" class="axis-lbl">Source (English) →</text>
+
+        {/* Source column labels (angled) */}
+        {srcTokens.map((tok, j) => {
+          const cx = LEFT + j * CELL + CELL / 2;
+          return (
+            <text
+              x={cx}
+              y={TOP - 8}
+              transform={`rotate(-36 ${cx} ${TOP - 8})`}
+              class:list={['tok', { eos: tok === '<eos>' }]}
+            >
+              {tok}
+            </text>
+          );
+        })}
+
+        {/* Target row labels & alignment cells */}
+        {tgtTokens.map((deTok, i) => {
+          const y = TOP + i * CELL;
+          const isFocus = i === focusRow;
+          return (
+            <g>
+              <text
+                x={LEFT - 8}
+                y={y + CELL / 2 + 3.5}
+                text-anchor="end"
+                class:list={['tok', { eos: deTok === '<eos>', focus: isFocus }]}
+              >
+                {deTok}
+              </text>
+              {srcTokens.map((enTok, j) => {
+                const a = weights[i][j];
+                const x = LEFT + j * CELL;
+                return (
+                  <g>
+                    <rect x={x} y={y} width={CELL - 2} height={CELL - 2} rx="3" class="cell-bg" />
+                    <rect
+                      x={x}
+                      y={y}
+                      width={CELL - 2}
+                      height={CELL - 2}
+                      rx="3"
+                      class="cell"
+                      fill-opacity={Math.min(0.95, Math.max(0.03, a)).toFixed(2)}
+                    >
+                      <title>α(“{deTok}”, “{enTok}”) = {a.toFixed(2)}</title>
+                    </rect>
+                  </g>
+                );
+              })}
+              {isFocus && (
+                <rect
+                  x={LEFT - 2}
+                  y={y - 1.5}
+                  width={srcTokens.length * CELL + 2}
+                  height={CELL + 1}
+                  rx="4"
+                  class="focus-ring"
+                />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+
+    <div class="aside">
+      <div class="ahead">Dynamic context vector</div>
+      <p class="eq"><code>c<sub>i</sub> = Σ<sub>j</sub> α<sub>ij</sub> h<sub>j</sub></code></p>
+      <p class="muted desc">
+        When generating <strong class="hi">“{tgtTokens[focusRow]}”</strong>, the decoder attends across the whole source sentence instead of reading one frozen vector:
+      </p>
+      <ul class="topw">
+        {focusTop.map((t) => (
+          <li>
+            <span class="wtok">{t.tok}</span>
+            <span class="bar-track"><span class="bar-fill" style={`width: ${Math.round(t.w * 100)}%`}></span></span>
+            <span class="wval">{t.w.toFixed(2)}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="legend">
+        <span class="muted">α = 0</span>
+        <span class="ramp" aria-hidden="true"></span>
+        <span class="muted">α = 1</span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .bahd { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .mat-wrap { overflow-x: auto; max-width: 100%; }
+  .mat-wrap svg { display: block; height: auto; max-width: 100%; }
+  .axis-lbl { fill: var(--muted); font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tok { fill: var(--text); font-size: 10.5px; font-family: ui-monospace, Menlo, monospace; }
+  .tok.eos { fill: var(--muted); font-size: 9.5px; }
+  .tok.focus { fill: var(--accent); font-weight: 700; }
+  .cell-bg { fill: var(--code-bg); stroke: var(--border); stroke-width: 0.6; }
+  .cell { fill: var(--c-text); }
+  .focus-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+
+  .aside { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 210px; max-width: 280px; }
+  .ahead { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .eq { margin: 0; font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; background: var(--code-bg); border: 1px solid var(--border); width: fit-content; }
+  .desc { margin: 0; font-size: 0.78rem; line-height: 1.4; }
+  .hi { color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .topw { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .topw li { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 6px; font-size: 0.74rem; font-family: ui-monospace, Menlo, monospace; }
+  .wtok { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--code-bg); overflow: hidden; }
+  .bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--c-text); }
+  .wval { text-align: right; color: var(--muted); }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; margin-top: 2px; }
+  .ramp { width: 72px; height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--code-bg), var(--c-text)); border: 1px solid var(--border); }
+</style>

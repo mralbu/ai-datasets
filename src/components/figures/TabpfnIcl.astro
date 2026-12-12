@@ -1,0 +1,171 @@
+---
+// TabPFN: a real mini-table from OpenML-CC18 showing labeled training rows (X_train, y_train)
+// and an unlabeled query row (X_test, ?) fed together in a single forward pass into a frozen
+// Transformer pretrained on synthetic tables—predicting P(y | X_test, D_train) with zero training.
+import { featuresFor, getSamples } from '../../lib/data';
+
+const TARGETS: Record<string, string> = {
+  diabetes: 'diabetes_diagnosis',
+  'credit-g': 'credit_risk_classification',
+  adult: 'income_bracket',
+  car: 'car_acceptability',
+  vehicle: 'vehicle_type',
+  phoneme: 'phoneme_sound_class',
+};
+
+const s = getSamples('openml-cc18');
+const preferred = ['diabetes', 'phoneme', 'credit-g', 'adult'];
+const parts = s?.parts ?? [];
+const pickedPart =
+  preferred.map((c) => parts.find((p) => p.config === c)).find((p) => p && s!.rows.filter((r) => r.config === p.config).length >= 3) ??
+  parts.find((p) => s!.rows.filter((r) => r.config === p.config).length >= 3);
+
+const partRows = pickedPart && s ? s.rows.filter((r) => r.config === pickedPart.config).slice(0, 3) : [];
+const feats = pickedPart && s && partRows[0] ? featuresFor(s, partRows[0]) : [];
+const targetCol = pickedPart ? TARGETS[pickedPart.config] ?? feats.at(-1)?.name ?? 'target' : 'target';
+// Pick 3 compact feature columns for a readable table card.
+const featureCols = feats
+  .map((f) => f.name)
+  .filter((c) => c !== targetCol)
+  .slice(0, 3);
+
+const fmtVal = (v: unknown) => {
+  if (v === null || v === undefined) return '∅';
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  const str = String(v);
+  return str.length > 12 ? `${str.slice(0, 11)}…` : str;
+};
+
+const fmtCol = (c: string) =>
+  c
+    .replace(/_/g, ' ')
+    .replace(/\b(diagnosis|classification|bracket|acceptability|sound class)\b/g, '')
+    .trim()
+    .slice(0, 14);
+
+const trainRows = partRows.slice(0, 2);
+const testRow = partRows[2];
+const testTrue = testRow ? fmtVal(testRow.row[targetCol]) : '';
+const allLabels = Array.from(new Set(partRows.map((r) => fmtVal(r.row[targetCol]))));
+const altLabel = allLabels.find((l) => l !== testTrue) ?? (testTrue === '1' ? '0' : 'other');
+---
+{pickedPart && trainRows.length === 2 && testRow && (
+  <div class="tabpfn" role="region" aria-label={`TabPFN in-context classification on ${pickedPart.config} from OpenML-CC18: training rows and an unlabeled test row enter a frozen Transformer together in one forward pass`}>
+    <div class="tbl-card">
+      <div class="tbl-head">
+        <span>OpenML-CC18 · <code>{pickedPart.config}</code></span>
+        <span class="muted">entire table as prompt</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="role-col">Split</th>
+            {featureCols.map((c) => <th title={c}>{fmtCol(c)}</th>)}
+            <th class="ycol" title={targetCol}>y</th>
+          </tr>
+        </thead>
+        <tbody>
+          {trainRows.map((r, i) => (
+            <tr class="tr-row">
+              <td class="role"><span class="chip tr">Train {i + 1}</span></td>
+              {featureCols.map((c) => <td>{fmtVal(r.row[c])}</td>)}
+              <td class="yval tr">{fmtVal(r.row[targetCol])}</td>
+            </tr>
+          ))}
+          <tr class="te-row">
+            <td class="role"><span class="chip te">Query</span></td>
+            {featureCols.map((c) => <td>{fmtVal(testRow.row[c])}</td>)}
+            <td class="yval te" title={`Held-out label (ground truth: ${testTrue})`}>?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pipe">
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="model">
+        <strong>Frozen Transformer</strong>
+        <small class="muted">pretrained on synthetic tables</small>
+        <span class="badge">1 forward pass · 0 grad steps</span>
+      </div>
+      <span class="arr" aria-hidden="true">→</span>
+    </div>
+
+    <div class="pred">
+      <div class="phead">Predicted <code>P(y | X<sub>test</sub>, D<sub>train</sub>)</code></div>
+      <div class="bars">
+        <div class="brow" title={`Illustrative posterior favoring ground-truth class “${testTrue}”`}>
+          <span class="clbl win">{testTrue}</span>
+          <span class="track"><span class="fill win" style="width: 82%"></span></span>
+          <span class="pct">0.82</span>
+        </div>
+        <div class="brow">
+          <span class="clbl">{altLabel}</span>
+          <span class="track"><span class="fill" style="width: 18%"></span></span>
+          <span class="pct">0.18</span>
+        </div>
+      </div>
+      <small class="muted">No fitting or hyperparameter tuning on this dataset</small>
+    </div>
+  </div>
+)}
+<style>
+  .tabpfn { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .tbl-card {
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    overflow-x: auto; max-width: 100%;
+  }
+  .tbl-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 6px 10px; background: var(--code-bg); border-bottom: 1px solid var(--border);
+    font-size: 0.74rem; font-weight: 600;
+  }
+  table { border-collapse: collapse; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { font-weight: 600; color: var(--muted); font-size: 0.7rem; }
+  tr:last-child td { border-bottom: 0; }
+  .role-col, .role { text-align: left; }
+  .ycol { color: var(--text); border-left: 1px solid var(--border); }
+  .yval { border-left: 1px solid var(--border); font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .yval.tr { color: var(--pos); background: color-mix(in srgb, var(--pos) 8%, transparent); }
+  .yval.te { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); text-align: center; }
+  .te-row td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+  .chip {
+    display: inline-block; padding: 1px 6px; border-radius: 4px;
+    font-size: 0.68rem; font-weight: 700;
+  }
+  .chip.tr { background: color-mix(in srgb, var(--pos) 14%, transparent); color: var(--pos); }
+  .chip.te { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+
+  .pipe { display: flex; align-items: center; gap: 10px; }
+  .arr { color: var(--muted); font-size: 1.15rem; }
+  .model {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--c-tabular);
+    background: color-mix(in srgb, var(--c-tabular) 10%, var(--surface));
+    font-size: 0.78rem;
+  }
+  .model small { font-size: 0.69rem; }
+  .badge {
+    margin-top: 2px; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface); border: 1px solid color-mix(in srgb, var(--c-tabular) 45%, var(--border));
+    font-size: 0.68rem; font-weight: 600; color: var(--c-tabular); font-family: ui-monospace, Menlo, monospace;
+  }
+
+  .pred {
+    display: flex; flex-direction: column; gap: 7px; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg);
+    min-width: 185px; flex: 1; max-width: 240px;
+  }
+  .phead { font-size: 0.76rem; font-weight: 600; color: var(--text); }
+  .bars { display: flex; flex-direction: column; gap: 5px; }
+  .brow { display: grid; grid-template-columns: minmax(42px, auto) 1fr 32px; align-items: center; gap: 6px; font-size: 0.73rem; font-family: ui-monospace, Menlo, monospace; }
+  .clbl { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .clbl.win { color: var(--text); font-weight: 700; }
+  .track { height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 999px; background: var(--muted); opacity: 0.5; }
+  .fill.win { background: var(--c-tabular); opacity: 1; }
+  .pct { text-align: right; color: var(--muted); }
+  .pred small { font-size: 0.69rem; line-height: 1.3; }
+</style>

@@ -120,15 +120,19 @@ const arcs = firstMask
       ))}
 
       {/* Predictions below each [MASK] */}
-      {maskedTokens.map((m) => (
-        <g>
-          <line class="pred-wire" x1={m.cx} y1={TOK_Y + TOK_H + 2} x2={m.cx} y2={TOK_Y + TOK_H + 20} marker-end="url(#bert-arr)" />
-          <rect class="pred-box" x={m.cx - m.w / 2 - 4} y={TOK_Y + TOK_H + 23} width={m.w + 8} height="22" rx="5">
-            <title>Predicted word for [MASK]: “{m.text}”</title>
-          </rect>
-          <text class="pred-lbl" x={m.cx} y={TOK_Y + TOK_H + 38} text-anchor="middle">{m.text}</text>
-        </g>
-      ))}
+      {maskedTokens.map((m) => {
+        const predW = Math.max(m.w + 8, Math.round(m.text.length * 6.8 + 18));
+        const predX = Math.max(4, Math.min(W - predW - 4, m.cx - predW / 2));
+        return (
+          <g>
+            <line class="pred-wire" x1={m.cx} y1={TOK_Y + TOK_H + 2} x2={m.cx} y2={TOK_Y + TOK_H + 20} marker-end="url(#bert-arr)" />
+            <rect class="pred-box" x={predX} y={TOK_Y + TOK_H + 23} width={predW} height="22" rx="5">
+              <title>Predicted word for [MASK]: “{m.text}”</title>
+            </rect>
+            <text class="pred-lbl" x={predX + predW / 2} y={TOK_Y + TOK_H + 38} text-anchor="middle">{m.text}</text>
+          </g>
+        );
+      })}
     </svg>
   </div>
 )}

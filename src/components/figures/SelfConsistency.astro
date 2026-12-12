@@ -1,0 +1,142 @@
+---
+// Self-Consistency: a real GSM8K word problem branching into multiple sampled chains of thought
+// (temperature > 0) that take diverse reasoning paths and converge via majority vote on the
+// final answer.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('gsm8k');
+
+// Pick a concise GSM8K problem with a clean integer answer and 2-4 reasoning lines.
+const parseAnswer = (raw: string) => {
+  const [body = '', finalPart = ''] = raw.split('####');
+  const ans = finalPart.trim();
+  const steps = body
+    .replace(/<<[^>]+>>/g, '')
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return { steps, ans };
+};
+
+const pick =
+  s?.rows.find((r) => {
+    const q = String(r.row.question ?? '');
+    const a = String(r.row.answer ?? '');
+    const { steps, ans } = parseAnswer(a);
+    return q.length >= 70 && q.length <= 210 && /^\d+$/.test(ans) && steps.length >= 2 && steps.length <= 5;
+  }) ?? s?.rows.find((r) => r.row.question && r.row.answer);
+
+const question = pick ? String(pick.row.question).trim() : '';
+const parsed = pick ? parseAnswer(String(pick.row.answer)) : undefined;
+const trueAns = parsed?.ans ?? '';
+const numAns = Number(trueAns.replace(/,/g, ''));
+// Construct a plausible off-by-one/arithmetic slip for the minority path.
+const wrongAns = Number.isFinite(numAns) && numAns > 4 ? String(Math.round(numAns * 0.75) || numAns - 2) : `${trueAns}0`;
+
+const clip = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+const step1 = parsed?.steps[0] ? clip(parsed.steps[0], 68) : 'Break down the quantities step by step…';
+const stepLast = parsed?.steps.at(-1) ? clip(parsed.steps.at(-1)!, 68) : `Combine intermediate totals → ${trueAns}`;
+
+const paths = parsed
+  ? [
+      { id: 'Path 1', ok: true, trace: `${step1} → ${stepLast}`, ans: trueAns },
+      { id: 'Path 2', ok: true, trace: 'Group terms differently and recompute each subtotal', ans: trueAns },
+      { id: 'Path 3', ok: false, trace: 'Misreads one intermediate step and carries an arithmetic slip', ans: wrongAns },
+      { id: 'Path 4', ok: true, trace: 'Works backward from total units and verifies the result', ans: trueAns },
+    ]
+  : [];
+---
+{pick && trueAns && (
+  <div class="sc" role="region" aria-label="Self-consistency decoding on a GSM8K problem: sampling four chains of thought and selecting the majority-vote answer">
+    <div class="prob">
+      <span class="ptag">GSM8K problem</span>
+      <p>{question}</p>
+    </div>
+
+    <div class="flow">
+      <div class="paths">
+        <div class="shead">Sample diverse chains (<code>T &gt; 0</code>)</div>
+        {paths.map((p) => (
+          <div class:list={['path', p.ok ? 'ok' : 'err']}>
+            <span class="pid">{p.id}</span>
+            <span class="trace">{p.trace}</span>
+            <span class="ans">→ <strong>{p.ans}</strong></span>
+          </div>
+        ))}
+      </div>
+
+      <div class="vote">
+        <div class="shead">Majority vote</div>
+        <div class="tally">
+          <div class="trow win">
+            <span class="tval">{trueAns}</span>
+            <span class="tbar"><span class="tfill win" style="width: 75%"></span></span>
+            <span class="tcnt">3 / 4</span>
+          </div>
+          <div class="trow">
+            <span class="tval">{wrongAns}</span>
+            <span class="tbar"><span class="tfill" style="width: 25%"></span></span>
+            <span class="tcnt">1 / 4</span>
+          </div>
+        </div>
+        <div class="final">
+          <span class="muted">Selected answer</span>
+          <strong>{trueAns}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .sc { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .prob {
+    padding: 10px 12px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border);
+    font-size: 0.82rem; line-height: 1.45;
+  }
+  .prob p { margin: 3px 0 0; }
+  .ptag {
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--c-llm);
+  }
+
+  .flow { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(195px, 0.85fr); gap: 14px; align-items: start; }
+  .shead { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
+  .paths { display: flex; flex-direction: column; gap: 6px; }
+  .path {
+    display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+    padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 0.76rem; line-height: 1.35;
+  }
+  .path.ok { border-left: 3px solid var(--pos); }
+  .path.err { border-left: 3px solid var(--neg); background: color-mix(in srgb, var(--neg) 5%, var(--surface)); }
+  .pid { font-size: 0.7rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+  .trace { color: var(--text); overflow-wrap: anywhere; }
+  .ans { font-family: ui-monospace, Menlo, monospace; white-space: nowrap; font-size: 0.78rem; }
+  .path.ok .ans strong { color: var(--pos); }
+  .path.err .ans strong { color: var(--neg); }
+
+  .vote {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .tally { display: flex; flex-direction: column; gap: 6px; }
+  .trow { display: grid; grid-template-columns: minmax(34px, auto) 1fr 34px; align-items: center; gap: 6px; font-size: 0.75rem; font-family: ui-monospace, Menlo, monospace; }
+  .tval { color: var(--muted); }
+  .trow.win .tval { color: var(--text); font-weight: 700; }
+  .tbar { height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .tfill { display: block; height: 100%; border-radius: 999px; background: var(--neg); opacity: 0.65; }
+  .tfill.win { background: var(--pos); opacity: 1; }
+  .tcnt { text-align: right; color: var(--muted); font-size: 0.72rem; }
+  .final {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.78rem;
+  }
+  .final strong {
+    font-size: 0.98rem; font-family: ui-monospace, Menlo, monospace; color: var(--pos);
+    padding: 1px 8px; border-radius: 6px; background: color-mix(in srgb, var(--pos) 14%, transparent);
+  }
+
+  @media (max-width: 680px) {
+    .flow { grid-template-columns: 1fr; }
+  }
+</style>

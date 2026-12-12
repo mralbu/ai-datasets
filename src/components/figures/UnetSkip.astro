@@ -1,0 +1,170 @@
+---
+// U-Net: symmetric encoder–decoder with horizontal skip connections anchored to a real
+// Cell Tracking Challenge microscopy frame and its gold-truth cell mask.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('cell-tracking-challenge');
+const pick = s?.rows.find((r) => r.row.image?.src && r.row.mask?.src);
+const img = pick?.row.image as { src: string; width: number; height: number } | undefined;
+const mask = pick?.row.mask as { src: string; width: number; height: number } | undefined;
+---
+{img && mask && (
+  <div class="unet" role="region" aria-label="U-Net encoder-decoder with skip connections transforming a live-cell microscopy frame into a cell segmentation mask">
+    <div class="io">
+      <div class="thumb">
+        <img src={url(img.src)} width={img.width} height={img.height} alt="Input live-cell microscopy frame" loading="lazy" />
+      </div>
+      <span class="lbl">Input frame</span>
+      <small class="muted">microscopy</small>
+    </div>
+
+    <svg class="arch" viewBox="0 0 360 176" role="img" aria-label="U-shaped encoder-decoder architecture with three skip connections copying high-resolution features from the contracting path to the expanding path">
+      <defs>
+        <marker id="unet-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-down" />
+        </marker>
+        <marker id="unet-skip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="m-skip" />
+        </marker>
+      </defs>
+
+      {/* Path titles */}
+      <text x="64" y="14" text-anchor="middle" class="ptitle">Contracting (context)</text>
+      <text x="296" y="14" text-anchor="middle" class="ptitle">Expanding (localization)</text>
+
+      {/* Skip connections (horizontal, carrying fine spatial detail) */}
+      <line x1="78" y1="36" x2="274" y2="36" class="skip" marker-end="url(#unet-skip)">
+        <title>Skip connection at full resolution: copies crisp cell edges directly to the decoder</title>
+      </line>
+      <line x1="116" y1="78" x2="236" y2="78" class="skip" marker-end="url(#unet-skip)">
+        <title>Skip connection at 1/2 resolution</title>
+      </line>
+      <line x1="150" y1="118" x2="202" y2="118" class="skip" marker-end="url(#unet-skip)">
+        <title>Skip connection at 1/4 resolution</title>
+      </line>
+      <text x="180" y="30" text-anchor="middle" class="skip-lbl">skip connections (copy &amp; concat)</text>
+
+      {/* Down arrows (max-pool 2x2) */}
+      <path d="M 60 52 L 60 76 L 78 76" class="step" marker-end="url(#unet-arr)" />
+      <path d="M 98 92 L 98 116 L 116 116" class="step" marker-end="url(#unet-arr)" />
+      <path d="M 134 130 L 134 152 L 154 152" class="step" marker-end="url(#unet-arr)" />
+
+      {/* Up arrows (up-conv 2x2) */}
+      <path d="M 204 152 L 226 152 L 226 132" class="step up" marker-end="url(#unet-arr)" />
+      <path d="M 244 116 L 262 116 L 262 94" class="step up" marker-end="url(#unet-arr)" />
+      <path d="M 282 78 L 300 78 L 300 54" class="step up" marker-end="url(#unet-arr)" />
+
+      {/* Encoder blocks (tall -> short as resolution halves, wider as channels double) */}
+      <rect x="44" y="22" width="32" height="28" rx="4" class="blk enc"><title>Encoder level 1: full resolution, 64 channels</title></rect>
+      <text x="60" y="40" text-anchor="middle" class="blbl">1×</text>
+
+      <rect x="82" y="65" width="32" height="24" rx="4" class="blk enc"><title>Encoder level 2: 1/2 resolution, 128 channels</title></rect>
+      <text x="98" y="81" text-anchor="middle" class="blbl">½×</text>
+
+      <rect x="118" y="107" width="30" height="20" rx="4" class="blk enc"><title>Encoder level 3: 1/4 resolution, 256 channels</title></rect>
+      <text x="133" y="121" text-anchor="middle" class="blbl">¼×</text>
+
+      {/* Bottleneck */}
+      <rect x="158" y="142" width="44" height="20" rx="4" class="blk bot"><title>Bottleneck: 1/8 resolution, 512–1024 channels (global context)</title></rect>
+      <text x="180" y="155" text-anchor="middle" class="blbl bot">bottleneck</text>
+
+      {/* Decoder blocks (mirroring encoder) */}
+      <rect x="210" y="107" width="32" height="20" rx="4" class="blk dec"><title>Decoder level 3: up-conv + skip features</title></rect>
+      <text x="226" y="121" text-anchor="middle" class="blbl">¼×</text>
+
+      <rect x="246" y="65" width="32" height="24" rx="4" class="blk dec"><title>Decoder level 2: up-conv + skip features</title></rect>
+      <text x="262" y="81" text-anchor="middle" class="blbl">½×</text>
+
+      <rect x="282" y="22" width="34" height="28" rx="4" class="blk dec"><title>Decoder level 1: full resolution + skip features → 1×1 conv mask</title></rect>
+      <text x="299" y="40" text-anchor="middle" class="blbl">1×</text>
+
+      <text x="82" y="168" text-anchor="middle" class="cap">↓ pool</text>
+      <text x="278" y="168" text-anchor="middle" class="cap">↑ up-conv</text>
+    </svg>
+
+    <div class="io">
+      <div class="thumb out">
+        <img src={url(img.src)} width={img.width} height={img.height} alt="Microscopy frame with segmented cell outlines" loading="lazy" />
+        <canvas
+          data-unet-mask
+          data-src={url(mask.src)}
+          width={mask.width}
+          height={mask.height}
+          aria-hidden="true"
+        />
+      </div>
+      <span class="lbl">Cell mask</span>
+      <small class="muted">sharp outlines</small>
+    </div>
+  </div>
+)}
+
+<script>
+  for (const c of document.querySelectorAll<HTMLCanvasElement>('[data-unet-mask]')) {
+    const src = c.dataset.src;
+    if (!src) continue;
+    const im = new Image();
+    im.onload = () => {
+      const w = c.width, h = c.height;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(im, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const out = ctx.createImageData(w, h);
+      const r = Math.max(1, Math.round(w / 240));
+      const isEdge = (x: number, y: number, id: number) => {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx >= 0 && yy >= 0 && xx < w && yy < h && data[(yy * w + xx) * 4] !== id) return true;
+          }
+        }
+        return false;
+      };
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4;
+          const id = data[p];
+          if (!id) continue;
+          const edge = isEdge(x, y, id);
+          out.data[p] = 57;
+          out.data[p + 1] = 255;
+          out.data[p + 2] = 136;
+          out.data[p + 3] = edge ? 245 : 65;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+    };
+    im.src = src;
+  }
+</script>
+
+<style>
+  .unet { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .io { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 112px; flex: none; }
+  .thumb {
+    position: relative; width: 108px; height: 92px; border-radius: 7px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .thumb.out { border-color: color-mix(in srgb, var(--pos) 60%, var(--border)); }
+  .thumb img, .thumb canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .lbl { font-size: 0.76rem; font-weight: 600; color: var(--text); }
+  .io small { font-size: 0.7rem; }
+
+  .arch { width: min(360px, 100%); height: auto; flex: 1; min-width: 260px; max-width: 390px; display: block; }
+  .ptitle { fill: var(--text); font-size: 9.5px; font-weight: 600; }
+  .skip { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 2.5; }
+  .m-skip { fill: var(--accent); }
+  .skip-lbl { fill: var(--accent); font-size: 8.5px; font-weight: 600; }
+  .step { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; }
+  .m-down { fill: var(--muted); }
+  .blk { stroke-width: 1.3; }
+  .blk.enc { fill: color-mix(in srgb, var(--c-vision) 15%, var(--surface)); stroke: var(--c-vision); }
+  .blk.dec { fill: color-mix(in srgb, var(--pos) 14%, var(--surface)); stroke: var(--pos); }
+  .blk.bot { fill: color-mix(in srgb, var(--accent) 18%, var(--surface)); stroke: var(--accent); }
+  .blbl { fill: var(--text); font-size: 9px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .blbl.bot { font-size: 7.5px; font-family: inherit; }
+  .cap { fill: var(--muted); font-size: 8.5px; }
+</style>

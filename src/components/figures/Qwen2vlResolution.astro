@@ -1,0 +1,136 @@
+---
+// Qwen2-VL: Naive Dynamic Resolution compared with a standard fixed-square ViT on a real scanned
+// DocVQA page. Standard ViT squashes every image into 224×224 (14×14 = 196 tokens), distorting
+// aspect ratio and blurring small print; Qwen2-VL keeps the native aspect ratio and produces a
+// variable grid of 28×28 merged visual tokens (2×2 groups of 14×14 patches) with M-RoPE.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('docvqa');
+// Pick a clearly non-square scanned document page so the distortion vs. native grid is obvious.
+const pick =
+  s?.rows.find((r) => {
+    const im = r.row.image as { src?: string; width?: number; height?: number } | undefined;
+    if (!im?.src || !im.width || !im.height) return false;
+    const ratio = Math.max(im.width / im.height, im.height / im.width);
+    return ratio >= 1.18 && Math.max(im.width, im.height) >= 400;
+  }) ?? s?.rows.find((r) => r.row.image?.src);
+
+const img = pick?.row.image as { src: string; width: number; height: number } | undefined;
+
+// Qwen2-VL uses 14×14 ViT patches merged 2×2 into 28×28 visual tokens.
+const PATCH = 28;
+const tokW = img ? Math.max(2, Math.round(img.width / PATCH)) : 0;
+const tokH = img ? Math.max(2, Math.round(img.height / PATCH)) : 0;
+const totalToks = tokW * tokH;
+
+// Display geometry: fixed square (168×168) on the left vs. native aspect ratio on the right.
+const SQ = 168;
+const VIT_N = 14;
+const NAT_MAX = 200;
+const scale = img ? NAT_MAX / Math.max(img.width, img.height) : 1;
+const natW = img ? Math.round(img.width * scale) : 168;
+const natH = img ? Math.round(img.height * scale) : 200;
+
+// Keep drawn grid legible (every token if <= 14 per side, otherwise coarsened to ~8-12 cells
+// while annotating the exact 28×28 token count).
+const stepW = tokW > 14 ? Math.ceil(tokW / 10) : 1;
+const stepH = tokH > 14 ? Math.ceil(tokH / 12) : 1;
+const gridCols = Math.max(2, Math.round(tokW / stepW));
+const gridRows = Math.max(2, Math.round(tokH / stepH));
+const cellW = natW / gridCols;
+const cellH = natH / gridRows;
+// Highlight one merged token cell near the upper-middle of the page.
+const hiC = Math.floor(gridCols * 0.35);
+const hiR = Math.floor(gridRows * 0.25);
+---
+{img && (
+  <div class="qwen">
+    <div class="panel">
+      <div class="head">Standard ViT · Fixed 224×224</div>
+      <div class="frame-wrap">
+        <svg
+          class="doc sq"
+          viewBox={`0 0 ${SQ} ${SQ}`}
+          width={SQ}
+          height={SQ}
+          role="img"
+          aria-label="A rectangular DocVQA document squashed into a fixed 14 by 14 square grid"
+        >
+          <image href={url(img.src)} x="0" y="0" width={SQ} height={SQ} preserveAspectRatio="none" />
+          {Array.from({ length: VIT_N - 1 }, (_, i) => {
+            const p = ((i + 1) * SQ) / VIT_N;
+            return (
+              <>
+                <line class="gline" x1={p} y1="0" x2={p} y2={SQ} />
+                <line class="gline" x1="0" y1={p} x2={SQ} y2={p} />
+              </>
+            );
+          })}
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="pill warn">14×14 = 196 fixed tokens</span>
+        <span class="muted">Squashed to square · small text blurs</span>
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <div class="panel">
+      <div class="head">Qwen2-VL · Naive Dynamic Resolution</div>
+      <div class="frame-wrap">
+        <svg
+          class="doc nat"
+          viewBox={`0 0 ${natW} ${natH}`}
+          width={natW}
+          height={natH}
+          role="img"
+          aria-label={`The same DocVQA document kept at its native ${img.width} by ${img.height} aspect ratio and tiled into ${tokW} by ${tokH} visual tokens`}
+        >
+          <image href={url(img.src)} x="0" y="0" width={natW} height={natH} preserveAspectRatio="xMidYMid slice" />
+          {Array.from({ length: gridCols - 1 }, (_, i) => (
+            <line class="gline hi" x1={(i + 1) * cellW} y1="0" x2={(i + 1) * cellW} y2={natH} />
+          ))}
+          {Array.from({ length: gridRows - 1 }, (_, i) => (
+            <line class="gline hi" x1="0" y1={(i + 1) * cellH} x2={natW} y2={(i + 1) * cellH} />
+          ))}
+          <rect
+            class="pick"
+            x={hiC * cellW}
+            y={hiR * cellH}
+            width={cellW}
+            height={cellH}
+          >
+            <title>2×2 merged 14×14 patches (28×28 px) → 1 visual token with 2D M-RoPE coordinates</title>
+          </rect>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="pill ok">{tokW}×{tokH} = {totalToks} visual tokens</span>
+        <span class="muted">Native {img.width}×{img.height} kept · 28×28 merged patches + M-RoPE</span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .qwen { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .panel { display: flex; flex-direction: column; gap: 8px; }
+  .head { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .frame-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border);
+  }
+  .doc { display: block; border-radius: 4px; max-width: 100%; height: auto; background: #fff; }
+  .gline { stroke: var(--accent); stroke-opacity: 0.42; stroke-width: 0.7; }
+  .gline.hi { stroke: var(--c-vision); stroke-opacity: 0.55; stroke-width: 0.8; }
+  .pick { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1.6; }
+  .meta { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; }
+  .pill {
+    display: inline-block; width: fit-content; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600; font-family: ui-monospace, Menlo, monospace;
+  }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .arrow { font-size: 1.25rem; color: var(--muted); }
+  @media (max-width: 560px) { .arrow { display: none; } }
+</style>

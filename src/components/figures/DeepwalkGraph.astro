@@ -30,7 +30,7 @@ if (g && g.nodes.length > 0) {
     for (let step = 1; step < len; step++) {
       const cur = path[path.length - 1];
       const nbrs = adj[cur];
-      // Prefer unvisited neighbors in the same faction first so the walk stays legible.
+      // Prefer unvisited neighbors first so the walk stays legible.
       const unvisited = nbrs.filter((n) => !seen.has(n));
       const pool = unvisited.length ? unvisited : nbrs;
       seed = (seed * 1664525 + 1013904223) >>> 0;

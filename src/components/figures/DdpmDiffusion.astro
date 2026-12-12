@@ -1,0 +1,96 @@
+---
+// DDPM: a real CelebA face progressively corrupted with Gaussian noise across timesteps
+// x_0 -> x_t -> x_T (forward process q), paired with the learned reverse denoising process p_θ
+// that predicts and subtracts the noise ε_θ(x_t, t) one step at a time.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('celeba');
+const pick = s?.rows.find((r) => r.row.image?.src);
+const img = pick?.row.image as { src: string; width: number; height: number } | undefined;
+
+const STEPS = [
+  { id: 't0', label: 'x₀', sub: 't = 0', imgOp: 1, noiseOp: 0, seed: 1, tip: 'Clean training photo x₀ from CelebA' },
+  { id: 't1', label: 'x₂₅₀', sub: 't = 250', imgOp: 0.84, noiseOp: 0.34, seed: 7, tip: 'Early forward step: fine texture starts to dissolve into Gaussian noise' },
+  { id: 't2', label: 'x₅₀₀', sub: 't = 500', imgOp: 0.54, noiseOp: 0.64, seed: 19, tip: 'Midway step: only coarse face structure survives through the noise' },
+  { id: 't3', label: 'x₇₅₀', sub: 't = 750', imgOp: 0.24, noiseOp: 0.86, seed: 37, tip: 'Late step: nearly indistinguishable from random noise' },
+  { id: 't4', label: 'x_T', sub: 't = T', imgOp: 0, noiseOp: 1, seed: 53, tip: 'Pure isotropic Gaussian noise N(0, I) — the starting point for generation' },
+];
+---
+{img && (
+  <div class="ddpm" role="region" aria-label="DDPM forward noising and reverse denoising process on a CelebA face across five timesteps from x_0 to pure Gaussian noise x_T">
+    <div class="dir fwd">
+      <span class="dtag">Forward <code>q(xₜ | xₜ₋₁)</code></span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="dnote">add small Gaussian noise →</span>
+    </div>
+
+    <div class="strip">
+      {STEPS.map((st, idx) => (
+        <>
+          {idx > 0 && <span class="step-arr" aria-hidden="true">⇄</span>}
+          <div class="frame" title={st.tip}>
+            <svg viewBox="0 0 92 110" width="92" height="110" role="img" aria-label={`${st.label} (${st.sub}): ${st.tip}`}>
+              <defs>
+                {st.noiseOp > 0 && (
+                  <filter id={`ddpm-n-${st.id}`} x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" seed={st.seed} result="n" />
+                    <feComponentTransfer>
+                      <feFuncR type="linear" slope="1.25" intercept="-0.12" />
+                      <feFuncG type="linear" slope="1.25" intercept="-0.12" />
+                      <feFuncB type="linear" slope="1.25" intercept="-0.12" />
+                    </feComponentTransfer>
+                  </filter>
+                )}
+              </defs>
+              <rect width="92" height="110" class="bg" />
+              {st.imgOp > 0 && (
+                <image
+                  href={url(img.src)}
+                  x="0"
+                  y="0"
+                  width="92"
+                  height="110"
+                  preserveAspectRatio="xMidYMid slice"
+                  opacity={st.imgOp}
+                />
+              )}
+              {st.noiseOp > 0 && (
+                <rect width="92" height="110" filter={`url(#ddpm-n-${st.id})`} opacity={st.noiseOp} />
+              )}
+            </svg>
+            <span class="slbl">{st.label}</span>
+            <small class="muted">{st.sub}</small>
+          </div>
+        </>
+      ))}
+    </div>
+
+    <div class="dir rev">
+      <span class="dnote">← predict &amp; subtract noise <code>ε_θ(xₜ, t)</code></span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="dtag">Reverse <code>p_θ(xₜ₋₁ | xₜ)</code></span>
+    </div>
+  </div>
+)}
+<style>
+  .ddpm { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+  .dir { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; flex-wrap: wrap; }
+  .dir.fwd { color: var(--muted); }
+  .dir.rev { color: var(--accent); }
+  .dtag { font-weight: 600; color: var(--text); }
+  .dir.rev .dtag { color: var(--accent); }
+  .dnote { font-weight: 500; }
+  .rule { flex: 1; min-width: 24px; height: 1px; background: currentColor; opacity: 0.35; }
+
+  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .frame svg {
+    width: 92px; height: 110px; border-radius: 6px; border: 1px solid var(--border);
+    display: block; overflow: hidden;
+  }
+  .bg { fill: var(--code-bg); }
+  .slbl { font-size: 0.78rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace; color: var(--text); }
+  .frame small { font-size: 0.68rem; }
+  .step-arr { color: var(--muted); font-size: 0.85rem; padding-bottom: 24px; }
+  @media (max-width: 560px) { .step-arr { display: none; } }
+</style>

@@ -1,0 +1,119 @@
+---
+// GIN (Graph Isomorphism Network): visual proof of why Max and Mean pooling fail to distinguish
+// non-isomorphic neighborhood multisets while Sum pooling (1-WL / GIN) separates them all.
+---
+<div class="gin" role="region" aria-label="Comparison of Max, Mean, and Sum neighborhood aggregation on two pairs of non-isomorphic graph neighborhoods">
+  <div class="case">
+    <div class="chead">Pair 1 · Same ratio, different size</div>
+    <svg viewBox="0 0 280 124" role="img" aria-label="Neighborhood A has one green and one blue neighbor; Neighborhood B has two green and two blue neighbors. Max and Mean produce identical outputs while Sum distinguishes them.">
+      {/* Left neighborhood: {green, blue} */}
+      <g>
+        <line x1="68" y1="74" x2="40" y2="34" class="edge" />
+        <line x1="68" y1="74" x2="96" y2="34" class="edge" />
+        <circle cx="40" cy="34" r="10" class="n a"><title>Feature A</title></circle>
+        <text x="40" y="37.5" text-anchor="middle" class="nl">A</text>
+        <polygon points="96,23 107,43 85,43" class="n b"><title>Feature B</title></polygon>
+        <text x="96" y="40" text-anchor="middle" class="nl">B</text>
+        <circle cx="68" cy="74" r="11" class="n root"><title>Target node v₁</title></circle>
+        <text x="68" y="77.5" text-anchor="middle" class="nl root">v₁</text>
+        <text x="68" y="106" text-anchor="middle" class="set">{"{A, B}"}</text>
+      </g>
+
+      <text x="140" y="64" text-anchor="middle" class="vs">vs.</text>
+
+      {/* Right neighborhood: {green, green, blue, blue} */}
+      <g>
+        <line x1="212" y1="74" x2="172" y2="38" class="edge" />
+        <line x1="212" y1="74" x2="198" y2="24" class="edge" />
+        <line x1="212" y1="74" x2="226" y2="24" class="edge" />
+        <line x1="212" y1="74" x2="252" y2="38" class="edge" />
+        <circle cx="172" cy="38" r="9.5" class="n a"><title>Feature A</title></circle>
+        <text x="172" y="41" text-anchor="middle" class="nl">A</text>
+        <circle cx="198" cy="24" r="9.5" class="n a"><title>Feature A</title></circle>
+        <text x="198" y="27" text-anchor="middle" class="nl">A</text>
+        <polygon points="226,13 236,32 216,32" class="n b"><title>Feature B</title></polygon>
+        <text x="226" y="29" text-anchor="middle" class="nl">B</text>
+        <polygon points="252,27 262,46 242,46" class="n b"><title>Feature B</title></polygon>
+        <text x="252" y="43" text-anchor="middle" class="nl">B</text>
+        <circle cx="212" cy="74" r="11" class="n root"><title>Target node v₂</title></circle>
+        <text x="212" y="77.5" text-anchor="middle" class="nl root">v₂</text>
+        <text x="212" y="106" text-anchor="middle" class="set">{"{A, A, B, B}"}</text>
+      </g>
+    </svg>
+    <div class="verdicts">
+      <span class="v bad" title="Max sees only the set of unique features {A, B}">Max: same ✗</span>
+      <span class="v bad" title="Mean sees 50% A + 50% B in both graphs">Mean: same ✗</span>
+      <span class="v ok" title="Sum preserves multiset size and counts: A+B ≠ 2A+2B">Sum (GIN): distinct ✓</span>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="chead">Pair 2 · Same unique set, different counts</div>
+    <svg viewBox="0 0 280 124" role="img" aria-label="Neighborhood C has one green and two blue neighbors; Neighborhood D has two green and one blue neighbor. Max produces identical outputs while Mean and Sum distinguish them.">
+      {/* Left neighborhood: {A, B, B} */}
+      <g>
+        <line x1="68" y1="74" x2="36" y2="34" class="edge" />
+        <line x1="68" y1="74" x2="68" y2="26" class="edge" />
+        <line x1="68" y1="74" x2="100" y2="34" class="edge" />
+        <circle cx="36" cy="34" r="9.5" class="n a"><title>Feature A</title></circle>
+        <text x="36" y="37" text-anchor="middle" class="nl">A</text>
+        <polygon points="68,15 78,34 58,34" class="n b"><title>Feature B</title></polygon>
+        <text x="68" y="31" text-anchor="middle" class="nl">B</text>
+        <polygon points="100,23 110,42 90,42" class="n b"><title>Feature B</title></polygon>
+        <text x="100" y="39" text-anchor="middle" class="nl">B</text>
+        <circle cx="68" cy="74" r="11" class="n root"><title>Target node v₃</title></circle>
+        <text x="68" y="77.5" text-anchor="middle" class="nl root">v₃</text>
+        <text x="68" y="106" text-anchor="middle" class="set">{"{A, B, B}"}</text>
+      </g>
+
+      <text x="140" y="64" text-anchor="middle" class="vs">vs.</text>
+
+      {/* Right neighborhood: {A, A, B} */}
+      <g>
+        <line x1="212" y1="74" x2="180" y2="34" class="edge" />
+        <line x1="212" y1="74" x2="212" y2="26" class="edge" />
+        <line x1="212" y1="74" x2="244" y2="34" class="edge" />
+        <circle cx="180" cy="34" r="9.5" class="n a"><title>Feature A</title></circle>
+        <text x="180" y="37" text-anchor="middle" class="nl">A</text>
+        <circle cx="212" cy="26" r="9.5" class="n a"><title>Feature A</title></circle>
+        <text x="212" y="29" text-anchor="middle" class="nl">A</text>
+        <polygon points="244,23 254,42 234,42" class="n b"><title>Feature B</title></polygon>
+        <text x="244" y="39" text-anchor="middle" class="nl">B</text>
+        <circle cx="212" cy="74" r="11" class="n root"><title>Target node v₄</title></circle>
+        <text x="212" y="77.5" text-anchor="middle" class="nl root">v₄</text>
+        <text x="212" y="106" text-anchor="middle" class="set">{"{A, A, B}"}</text>
+      </g>
+    </svg>
+    <div class="verdicts">
+      <span class="v bad" title="Max collapses both to the underlying set {A, B}">Max: same ✗</span>
+      <span class="v ok" title="Mean distinguishes the different proportions (1/3 vs 2/3)">Mean: distinct ✓</span>
+      <span class="v ok" title="Sum distinguishes the full multiset: A+2B ≠ 2A+B">Sum (GIN): distinct ✓</span>
+    </div>
+  </div>
+</div>
+<style>
+  .gin { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+  .case { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 265px; max-width: 340px; }
+  .chead { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .edge { stroke: var(--muted); stroke-width: 1.5; stroke-opacity: 0.75; }
+  .n { stroke: var(--surface); stroke-width: 1.5; }
+  .n.a { fill: var(--c-graphs); }
+  .n.b { fill: var(--accent); }
+  .n.root { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
+  .nl { fill: var(--surface); font-size: 9px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; pointer-events: none; }
+  .nl.root { fill: var(--text); font-size: 9.5px; }
+  .vs { fill: var(--muted); font-size: 10.5px; font-style: italic; }
+  .set { fill: var(--muted); font-size: 9.5px; font-family: ui-monospace, Menlo, monospace; }
+
+  .verdicts { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v {
+    font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .v.bad { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .v.ok { background: color-mix(in srgb, var(--pos) 14%, transparent); color: var(--pos); }
+</style>

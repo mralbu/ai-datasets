@@ -1,0 +1,156 @@
+---
+// T5: real snippets from multiple datasets on this site (WMT14, SQuAD, CNN/DailyMail, GLUE)
+// cast into a single unified text-to-text interface with task prefixes, all flowing through
+// one shared Encoder–Decoder model.
+import { getSamples, labelOf } from '../../lib/data';
+
+const clip = (text: string, max: number) => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+};
+
+interface TaskRow {
+  cls: string;
+  tag: string;
+  prefix: string;
+  input: string;
+  output: string;
+}
+
+const rows: TaskRow[] = [];
+
+// 1. Translation (WMT14)
+const wmt = getSamples('wmt14');
+const wmtPick =
+  wmt?.rows.find((r) => {
+    const t = r.row.translation as { en?: string; de?: string } | undefined;
+    return t?.en && t?.de && t.en.length >= 25 && t.en.length <= 75;
+  }) ?? wmt?.rows[0];
+if (wmtPick?.row.translation?.en && wmtPick?.row.translation?.de) {
+  rows.push({
+    cls: 't1',
+    tag: 'WMT14',
+    prefix: 'translate English to German:',
+    input: clip(String(wmtPick.row.translation.en), 58),
+    output: clip(String(wmtPick.row.translation.de), 52),
+  });
+}
+
+// 2. Question Answering (SQuAD)
+const squad = getSamples('squad');
+const sqPick =
+  squad?.rows.find((r) => r.row.question && r.row.answers?.text?.[0] && String(r.row.question).length <= 65) ??
+  squad?.rows[0];
+if (sqPick?.row.question && sqPick?.row.answers?.text?.[0]) {
+  rows.push({
+    cls: 't2',
+    tag: 'SQuAD',
+    prefix: 'question:',
+    input: `${clip(String(sqPick.row.question), 44)} context: ${clip(String(sqPick.row.context ?? ''), 28)}`,
+    output: clip(String(sqPick.row.answers.text[0]), 40),
+  });
+}
+
+// 3. Summarization (CNN/DailyMail)
+const cnn = getSamples('cnn-dailymail');
+const cnnPick = cnn?.rows.find((r) => r.row.article && r.row.highlights);
+if (cnnPick) {
+  const firstHl = String(cnnPick.row.highlights).split(/\n+/)[0] ?? '';
+  rows.push({
+    cls: 't3',
+    tag: 'CNN/DM',
+    prefix: 'summarize:',
+    input: clip(String(cnnPick.row.article), 62),
+    output: clip(firstHl, 52),
+  });
+}
+
+// 4. Sentiment / Acceptability (GLUE SST-2 or CoLA)
+const glue = getSamples('glue');
+const gluePick =
+  glue?.rows.find((r) => r.config === 'sst2' && r.row.sentence) ??
+  glue?.rows.find((r) => r.config === 'cola' && r.row.sentence);
+if (glue && gluePick) {
+  const lbl = labelOf(glue, 'label', gluePick.row.label, gluePick);
+  rows.push({
+    cls: 't4',
+    tag: `GLUE · ${gluePick.config}`,
+    prefix: `${gluePick.config} sentence:`,
+    input: clip(String(gluePick.row.sentence), 56),
+    output: lbl,
+  });
+}
+---
+{rows.length > 0 && (
+  <div class="t5" role="region" aria-label="T5 unified text-to-text framework turning translation, QA, summarization, and classification into prefixed text inputs and plain text outputs">
+    <div class="col inputs">
+      <div class="chead">Prefixed text inputs</div>
+      {rows.map((r) => (
+        <div class={`card-row ${r.cls}`}>
+          <span class="src">{r.tag}</span>
+          <span class="txt"><strong class="pfx">{r.prefix}</strong> {r.input}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="hub" aria-label="Single shared T5 encoder-decoder model">
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="box">
+        <strong>T5</strong>
+        <span>Encoder–Decoder</span>
+        <small class="muted">one model · one loss</small>
+      </div>
+      <span class="arr" aria-hidden="true">→</span>
+    </div>
+
+    <div class="col outputs">
+      <div class="chead">Plain text outputs</div>
+      {rows.map((r) => (
+        <div class={`card-row out ${r.cls}`}>
+          <span class="txt">{r.output}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+<style>
+  .t5 { display: grid; grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 0.95fr); gap: 12px 14px; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .chead { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card-row {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); background: var(--surface);
+    font-size: 0.76rem; line-height: 1.35; min-height: 46px; justify-content: center;
+  }
+  .card-row.t1 { border-left-color: var(--c-text); }
+  .card-row.t2 { border-left-color: var(--accent); }
+  .card-row.t3 { border-left-color: var(--c-llm); }
+  .card-row.t4 { border-left-color: var(--c-tabular); }
+  .card-row.out { background: var(--code-bg); font-weight: 500; }
+  .src { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .pfx { font-family: ui-monospace, Menlo, monospace; font-size: 0.73rem; }
+  .t1 .pfx { color: var(--c-text); }
+  .t2 .pfx { color: var(--accent); }
+  .t3 .pfx { color: var(--c-llm); }
+  .t4 .pfx { color: var(--c-tabular); }
+  .txt { color: var(--text); overflow-wrap: anywhere; }
+
+  .hub { display: flex; align-items: center; gap: 8px; padding-top: 18px; }
+  .arr { color: var(--muted); font-size: 1.15rem; }
+  .box {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+    padding: 14px 13px; border-radius: 9px;
+    border: 1.5px solid var(--c-text);
+    background: color-mix(in srgb, var(--c-text) 10%, var(--surface));
+    font-size: 0.78rem;
+  }
+  .box strong { font-size: 0.96rem; color: var(--c-text); }
+  .box small { font-size: 0.68rem; }
+
+  @media (max-width: 720px) {
+    .t5 { grid-template-columns: 1fr; }
+    .hub { justify-content: center; padding-top: 0; }
+    .arr { transform: rotate(90deg); }
+  }
+</style>

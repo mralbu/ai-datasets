@@ -14,6 +14,16 @@ import GatAttention from './GatAttention.astro';
 import FacenetTriplet from './FacenetTriplet.astro';
 import BertMask from './BertMask.astro';
 import PrmSteps from './PrmSteps.astro';
+import Qwen2vlResolution from './Qwen2vlResolution.astro';
+import UnetSkip from './UnetSkip.astro';
+import DdpmDiffusion from './DdpmDiffusion.astro';
+import BahdanauAlign from './BahdanauAlign.astro';
+import TabpfnIcl from './TabpfnIcl.astro';
+import T5TextToText from './T5TextToText.astro';
+import SelfConsistency from './SelfConsistency.astro';
+import GinMultiset from './GinMultiset.astro';
+import DoubleDescent from './DoubleDescent.astro';
+import PpoClip from './PpoClip.astro';
 import YoloGrid from './YoloGrid.astro';
 import ClipGrid from './ClipGrid.astro';
 import FisherLda from './FisherLda.astro';
@@ -64,7 +74,7 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   gat: {
     C: GatAttention,
     needs: 'karate-club',
-    caption: 'Node 9 of Zachary\'s Karate Club and its five immediate neighbors (three in its own faction, two in the other). GCN assigns fixed weights 1/√((dᵢ+1)(dⱼ+1)) from node degrees alone; GAT learns softmax attention weights αᵢⱼ from node features, focusing on informative neighbors.',
+    caption: 'Node 9 of Zachary\'s Karate Club and its five immediate neighbors (three in its own faction, two in the other). GCN assigns fixed weights 1/√((dᵢ+1)(dⱼ+1)) from node degrees alone; GAT learns feature-dependent softmax attention weights αᵢⱼ (shown illustratively here) to focus on informative neighbors.',
   },
   facenet: {
     C: FacenetTriplet,
@@ -79,7 +89,54 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string }> = {
   'lets-verify': {
     C: PrmSteps,
     needs: 'prm800k',
-    caption: 'A real four-step GPT-4 solution from PRM800K. Outcome supervision (ORM) gives only a single ✗ at the end, whereas process supervision (PRM) grades every step—rewarding the three valid logarithm steps and pinpointing the exact algebra slip in Step 4.',
+    caption: 'A real multi-step GPT-4 solution from PRM800K. Outcome supervision (ORM) gives only a single ✗ at the end, whereas process supervision (PRM) grades every intermediate step—rewarding the valid reasoning steps and pinpointing the exact step where the error occurs.',
+  },
+  'qwen2-vl': {
+    C: Qwen2vlResolution,
+    needs: 'docvqa',
+    caption: 'A real scanned DocVQA page under a standard fixed-square ViT versus Qwen2-VL\'s Naive Dynamic Resolution. Squashing a rectangular page to 224×224 blurs small print; keeping its native aspect ratio and merging 2×2 patches of 14×14 into 28×28 visual tokens with 2D M-RoPE preserves document legibility.',
+  },
+  unet: {
+    C: UnetSkip,
+    needs: 'cell-tracking-challenge',
+    caption: 'A live-cell microscopy frame and its gold-truth outline from the Cell Tracking Challenge. U-Net\'s contracting path captures broad context while horizontal skip connections copy fine spatial features straight across to the expanding path so touching cell borders stay sharp.',
+  },
+  ddpm: {
+    C: DdpmDiffusion,
+    needs: 'celeba',
+    caption: 'A CelebA face across the forward and reverse diffusion chains. The fixed forward process q(xₜ | xₜ₋₁) gradually corrupts the image into pure Gaussian noise x_T; DDPM trains a neural network ε_θ(xₜ, t) to predict and subtract that noise one step at a time to generate new images from static.',
+  },
+  'bahdanau-attention': {
+    C: BahdanauAlign,
+    needs: 'wmt14',
+    caption: 'An illustrative soft alignment matrix on a real English–German sentence pair from WMT14. Instead of compressing the whole source sentence into one fixed vector, Bahdanau attention computes a weighted context vector cᵢ = Σ αᵢⱼ hⱼ at every decoding step so each German word attends directly to the relevant English words.',
+  },
+  tabpfn: {
+    C: TabpfnIcl,
+    needs: 'openml-cc18',
+    caption: 'A real mini-table from OpenML-CC18 fed into TabPFN. Labeled training rows and an unlabeled query row enter a frozen Transformer together in a single forward pass—predicting class probabilities in context (illustrative posterior shown) with zero gradient updates or tuning on the dataset.',
+  },
+  t5: {
+    C: T5TextToText,
+    needs: 'wmt14',
+    caption: 'Real examples from datasets on this site cast into T5\'s unified text-to-text format. Prepending a short task prefix lets one encoder–decoder architecture, loss function, and decoding procedure handle translation, question answering, summarization, and classification alike.',
+  },
+  'self-consistency': {
+    C: SelfConsistency,
+    needs: 'gsm8k',
+    caption: 'A real GSM8K math word problem solved with self-consistency. Instead of trusting one greedy chain of thought, the model samples several diverse reasoning paths at positive temperature and takes a majority vote over their final answers—filtering out isolated arithmetic slips.',
+  },
+  gin: {
+    C: GinMultiset,
+    caption: 'Two pairs of non-isomorphic 1-hop graph neighborhoods. Max pooling sees only the set of unique neighbor features and Mean pooling sees only proportions, so both collapse distinct graphs into identical vectors; Sum pooling (GIN) is injective over multisets and matches the full power of the 1-WL isomorphism test.',
+  },
+  'deep-double-descent': {
+    C: DoubleDescent,
+    caption: 'Test and training error across model capacity. Classical statistics predicts a single U-shaped test curve, but modern neural networks exhibit a sharp peak near the interpolation threshold (where training error reaches zero) followed by a second descent to even lower test error in the overparameterized regime.',
+  },
+  ppo: {
+    C: PpoClip,
+    caption: 'PPO\'s clipped surrogate objective L^CLIP(θ) = min(r(θ)A, clip(r(θ), 1−ε, 1+ε)A) plotted against the probability ratio r(θ) = π_θ / π_old. Flattening the objective outside [1−ε, 1+ε] removes any incentive for destructive policy jumps—keeping updates stable with simple first-order SGD instead of TRPO\'s second-order KL constraint.',
   },
   yolo: {
     C: YoloGrid,

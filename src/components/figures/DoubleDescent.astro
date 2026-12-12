@@ -1,0 +1,84 @@
+---
+// Deep Double Descent: test error vs. model capacity showing the classical bias–variance U-curve,
+// the sharp peak at the interpolation threshold (where training error reaches zero), and the
+// second descent in the modern overparameterized regime.
+---
+<div class="ddd">
+  <svg viewBox="0 0 560 230" role="img" aria-label="Double descent curve showing test error falling then rising in the classical regime, peaking sharply at the interpolation threshold where training error hits zero, and falling a second time in the modern overparameterized regime">
+    {/* Regime background bands */}
+    <rect x="52" y="24" width="228" height="162" class="band classical" />
+    <rect x="280" y="24" width="256" height="162" class="band modern" />
+
+    {/* Regime headers */}
+    <text x="166" y="39" text-anchor="middle" class="rtitle">Classical regime</text>
+    <text x="166" y="51" text-anchor="middle" class="rsub">bias–variance U-curve</text>
+    <text x="408" y="39" text-anchor="middle" class="rtitle modern">Modern overparameterized regime</text>
+    <text x="408" y="51" text-anchor="middle" class="rsub">second descent</text>
+
+    {/* Axes */}
+    <line x1="52" y1="186" x2="538" y2="186" class="axis" />
+    <line x1="52" y1="24" x2="52" y2="186" class="axis" />
+    <text x="295" y="216" text-anchor="middle" class="axlbl">Model capacity (parameters / width) →</text>
+    <text x="18" y="106" text-anchor="middle" transform="rotate(-90 18 106)" class="axlbl">Error →</text>
+
+    {/* Interpolation threshold vertical line */}
+    <line x1="280" y1="24" x2="280" y2="186" class="thresh" />
+    <text x="280" y="200" text-anchor="middle" class="tlbl">Interpolation threshold</text>
+
+    {/* Training error curve: drops monotonically to 0 at interpolation threshold */}
+    <path
+      class="train"
+      d="M 60 88 C 110 132, 165 156, 225 174 C 254 182, 268 185, 280 185 L 530 185"
+    >
+      <title>Training error falls smoothly and hits zero at the interpolation threshold</title>
+    </path>
+
+    {/* Test error curve: classical U -> sharp peak at threshold -> second descent */}
+    <path
+      class="test"
+      d="M 60 76 C 98 122, 134 148, 168 148 C 204 148, 240 128, 266 72 C 274 54, 278 46, 280 46 C 283 46, 289 62, 302 92 C 324 138, 366 158, 434 166 C 474 170, 504 172, 530 173"
+    >
+      <title>Test error peaks near interpolation, then descends again to a lower error as capacity grows</title>
+    </path>
+
+    {/* Key annotations */}
+    <circle cx="168" cy="148" r="3.5" class="pt" />
+    <text x="168" y="164" text-anchor="middle" class="note">classical sweet spot</text>
+
+    <circle cx="280" cy="46" r="4" class="pt peak" />
+    <text x="290" y="64" class="note peak">critical peak</text>
+
+    <circle cx="486" cy="171" r="3.5" class="pt good" />
+    <text x="466" y="156" text-anchor="middle" class="note good">lower test error</text>
+
+    {/* Inline curve legend */}
+    <g transform="translate(396, 68)">
+      <line x1="0" y1="0" x2="20" y2="0" class="test" />
+      <text x="26" y="3.5" class="leg">Test error</text>
+      <line x1="0" y1="16" x2="20" y2="16" class="train" />
+      <text x="26" y="19.5" class="leg muted">Training error</text>
+    </g>
+  </svg>
+</div>
+<style>
+  .ddd svg { width: 100%; max-width: 600px; height: auto; display: block; }
+  .band.classical { fill: color-mix(in srgb, var(--muted) 6%, transparent); }
+  .band.modern { fill: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .axis { stroke: var(--border); stroke-width: 1.4; }
+  .axlbl { fill: var(--muted); font-size: 10px; font-weight: 600; }
+  .rtitle { fill: var(--text); font-size: 10.5px; font-weight: 700; }
+  .rtitle.modern { fill: var(--accent); }
+  .rsub { fill: var(--muted); font-size: 9px; }
+  .thresh { stroke: var(--neg); stroke-width: 1.3; stroke-dasharray: 4 3; stroke-opacity: 0.75; }
+  .tlbl { fill: var(--neg); font-size: 9.5px; font-weight: 600; }
+  .train { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 3.5; }
+  .test { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+  .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 1.4; }
+  .pt.peak { fill: var(--neg); }
+  .pt.good { fill: var(--pos); }
+  .note { fill: var(--muted); font-size: 9px; font-weight: 600; }
+  .note.peak { fill: var(--neg); }
+  .note.good { fill: var(--pos); }
+  .leg { fill: var(--text); font-size: 9.5px; font-weight: 600; }
+  .leg.muted { fill: var(--muted); font-weight: 500; }
+</style>
