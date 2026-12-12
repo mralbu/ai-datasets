@@ -1,0 +1,162 @@
+---
+// BiDAF (Bi-Directional Attention Flow): real SQuAD question + passage sentence with the
+// word-to-word similarity matrix S_tj illustrating Context-to-Query (C2Q) and Query-to-Context
+// (Q2C) attention converging on the predicted answer span.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('squad');
+const row = s?.rows.find((r) => {
+  const ans = r.row.answers?.text?.[0];
+  const start = r.row.answers?.answer_start?.[0];
+  return typeof ans === 'string' && typeof start === 'number' && start < 140;
+})?.row;
+
+const question = String(row?.question ?? '').trim();
+const context = String(row?.context ?? '');
+const ansText = String(row?.answers?.text?.[0] ?? '');
+const ansStart = Number(row?.answers?.answer_start?.[0] ?? 0);
+
+// Extract the single sentence containing the answer span, then keep a concise window around it.
+const sentEnd = context.indexOf('.', ansStart + ansText.length);
+const sent = context.slice(0, sentEnd > 0 ? sentEnd + 1 : 140).trim();
+
+const tokenize = (t: string) =>
+  t
+    .replace(/[?.,!()"']/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+const qTokens = tokenize(question).slice(0, 9);
+const fullCtx = tokenize(sent);
+const ansTokens = tokenize(ansText);
+
+// Find where ansTokens starts inside fullCtx.
+const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+let ansIdx = fullCtx.findIndex((w, i) =>
+  ansTokens.every((at, k) => norm(fullCtx[i + k] ?? '') === norm(at)),
+);
+if (ansIdx < 0) ansIdx = Math.min(3, Math.max(0, fullCtx.length - 1));
+
+// Slice a 10-token window of the passage that includes the answer span cleanly.
+const winStart = Math.max(0, ansIdx - 4);
+const ctxTokens = fullCtx.slice(winStart, winStart + 10);
+const spanStart = ansIdx - winStart;
+const spanEnd = Math.min(ctxTokens.length - 1, spanStart + Math.max(1, ansTokens.length) - 1);
+
+// Illustrative word-by-word similarity matrix S[c][q]: high on matching words and answer-adjacent cues.
+const STOP = new Set(['of', 'the', 'in', 'a', 'an', 'to', 'and', 'were', 'was', 'is', 'as', 'there']);
+const simMatrix = ctxTokens.map((cw, ci) => {
+  const cn = norm(cw);
+  const inSpan = ci >= spanStart && ci <= spanEnd;
+  const nearSpan = !inSpan && (ci === spanStart - 1 || ci === spanEnd + 1);
+  return qTokens.map((qw, qi) => {
+    const qn = norm(qw);
+    if (cn && cn === qn && !STOP.has(cn)) return 0.94;
+    if (cn && qn && (cn.startsWith(qn.slice(0, 4)) || qn.startsWith(cn.slice(0, 4))) && cn.length >= 4 && qn.length >= 4) return 0.78;
+    if (inSpan && (qi <= 2 || /^(how|many|what|which|where|when|who)$/i.test(qn))) return 0.88;
+    if (nearSpan && (qi <= 3 || !STOP.has(qn))) return 0.42;
+    return 0.10 + ((ci * 7 + qi * 11) % 5) * 0.03;
+  });
+});
+
+// Q2C importance per context token = max similarity across query words.
+const q2c = simMatrix.map((r) => Math.max(...r));
+---
+{row && ctxTokens.length > 0 && qTokens.length > 0 && (
+  <div class="bidaf" role="region" aria-label={`BiDAF bidirectional attention on a SQuAD question and passage: Context-to-Query and Query-to-Context attention highlight the answer span "${ansText}"`}>
+    <div class="mat-wrap">
+      <div class="head">Word-to-word similarity <code>S<sub>tj</sub></code> <span class="muted">(SQuAD)</span></div>
+      <div class="grid" style={`grid-template-columns: 62px repeat(${ctxTokens.length}, minmax(26px, 1fr));`}>
+        <span class="corner">Q \ C</span>
+        {ctxTokens.map((cw, ci) => (
+          <span class:list={['clbl', { ans: ci >= spanStart && ci <= spanEnd }]} title={cw}>{cw}</span>
+        ))}
+        {qTokens.map((qw, qi) => (
+          <>
+            <span class="qlbl" title={qw}>{qw}</span>
+            {ctxTokens.map((cw, ci) => {
+              const v = simMatrix[ci][qi];
+              const pct = Math.round(v * 82);
+              return (
+                <span
+                  class:list={['cell', { hi: v >= 0.75 }]}
+                  style={`background: color-mix(in srgb, var(--c-text) ${pct}%, var(--surface))`}
+                  title={`sim("${cw}", "${qw}") ≈ ${v.toFixed(2)}`}
+                />
+              );
+            })}
+          </>
+        ))}
+        <span class="qlbl q2c-lbl">Q2C max</span>
+        {q2c.map((v, ci) => (
+          <span
+            class:list={['bar-cell', { ans: ci >= spanStart && ci <= spanEnd }]}
+            title={`Query-to-Context weight for "${ctxTokens[ci]}": ${v.toFixed(2)}`}
+          >
+            <i style={`height: ${Math.round(v * 100)}%`} />
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="flow-card">
+        <div class="fhead">Two-way attention flow</div>
+        <ul>
+          <li><strong>C2Q (rows):</strong> each passage word attends to the most relevant question words.</li>
+          <li><strong>Q2C (columns):</strong> highlights passage words closest to any question word.</li>
+        </ul>
+      </div>
+      <div class="span-card">
+        <div class="fhead">Predicted answer span</div>
+        <div class="passage">
+          {ctxTokens.map((w, ci) => (
+            <span class:list={['pw', { hit: ci >= spanStart && ci <= spanEnd }]}>{w}</span>
+          ))}
+        </div>
+        <div class="ans-meta muted">Start/End pointers → <strong>{ansText}</strong></div>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .bidaf { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; }
+  .mat-wrap { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 280px; overflow-x: auto; }
+  .head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .grid { display: grid; gap: 2px; align-items: center; }
+  .corner { font-size: 0.64rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; text-align: right; padding-right: 6px; }
+  .clbl {
+    font-size: 0.64rem; font-family: ui-monospace, Menlo, monospace; color: var(--muted);
+    writing-mode: vertical-rl; transform: rotate(180deg); height: 52px;
+    display: flex; align-items: center; justify-content: flex-start; overflow: hidden;
+  }
+  .clbl.ans { color: var(--c-text); font-weight: 800; }
+  .qlbl {
+    font-size: 0.68rem; font-family: ui-monospace, Menlo, monospace; color: var(--text);
+    text-align: right; padding-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .q2c-lbl { color: var(--accent); font-weight: 700; margin-top: 4px; }
+  .cell { height: 18px; border-radius: 3px; border: 1px solid var(--border); }
+  .cell.hi { border-color: color-mix(in srgb, var(--c-text) 75%, transparent); }
+  .bar-cell {
+    height: 22px; margin-top: 4px; display: flex; align-items: flex-end; justify-content: center;
+    background: var(--code-bg); border-radius: 3px; padding: 2px; border: 1px solid var(--border);
+  }
+  .bar-cell i { display: block; width: 100%; border-radius: 2px; background: var(--accent); opacity: 0.7; }
+  .bar-cell.ans i { background: var(--c-text); opacity: 1; }
+
+  .side { display: flex; flex-direction: column; gap: 10px; width: min(230px, 100%); flex: none; }
+  .flow-card, .span-card {
+    padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .fhead { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+  .flow-card ul { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+  .flow-card strong { color: var(--text); }
+  .passage { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.74rem; line-height: 1.4; }
+  .pw { padding: 1px 4px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .pw.hit { background: color-mix(in srgb, var(--c-text) 18%, var(--surface)); border-color: var(--c-text); color: var(--c-text); font-weight: 700; }
+  .ans-meta { font-size: 0.72rem; }
+  .ans-meta strong { color: var(--text); }
+</style>

@@ -1,0 +1,101 @@
+---
+// Recurrent Depth (Huginn, Geiping et al., 2025): contrasts scaling test-time compute by
+// generating long chains of explicit English tokens (fixed depth L per token) against looping
+// a shared Transformer core block r times in continuous latent space before emitting a token.
+---
+<div class="rdepth" role="region" aria-label="Recurrent Depth versus Chain of Thought: Chain of Thought scales compute horizontally by emitting many English tokens at fixed depth, while Recurrent Depth loops a shared Transformer block in latent space">
+  <div class="panel">
+    <div class="head">Explicit Chain-of-Thought <span class="pill">horizontal tokens</span></div>
+    <div class="cot-box">
+      <div class="tok-row">
+        {['Let', 'x', '=', '…', 'so', '2x', '…', '→', '42'].map((t, i) => (
+          <div class:list={['col-tok', { final: i === 8 }]}>
+            <span class="stack" aria-hidden="true">
+              <i /><i /><i />
+            </span>
+            <code>{t}</code>
+          </div>
+        ))}
+      </div>
+      <p class="note muted">Fixed depth <code>L</code> per token · must commit to discrete text at every step.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="head">Recurrent Depth (Huginn) <span class="pill hi">vertical latent loops</span></div>
+    <svg viewBox="0 0 296 138" role="img" aria-label="Prelude feeds a shared recurrent core block looped r times in latent space before the coda emits an output token; easy tokens use few loops while hard tokens loop many times">
+      <defs>
+        <marker id="rd-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
+        </marker>
+        <marker id="rd-loop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--c-llm)" />
+        </marker>
+      </defs>
+
+      {/* Prelude */}
+      <rect x="10" y="54" width="54" height="34" rx="6" class="box" />
+      <text x="37" y="74" text-anchor="middle" class="blbl">Prelude</text>
+      <line x1="64" y1="71" x2="88" y2="71" class="fw" marker-end="url(#rd-arr)" />
+
+      {/* Shared Recurrent Core */}
+      <rect x="90" y="48" width="96" height="46" rx="7" class="core" />
+      <text x="138" y="68" text-anchor="middle" class="blbl hi">Shared Core</text>
+      <text x="138" y="81" text-anchor="middle" class="sub">s<tspan baseline-shift="sub" font-size="6.5">i</tspan> = R(s<tspan baseline-shift="sub" font-size="6.5">i−1</tspan>, e)</text>
+
+      {/* Latent recurrence loop arrow */}
+      <path d="M 164 48 C 164 16, 112 16, 112 46" class="loop" marker-end="url(#rd-loop)" />
+      <text x="138" y="14" text-anchor="middle" class="llbl">loop r times in latent space</text>
+
+      {/* Coda */}
+      <line x1="186" y1="71" x2="210" y2="71" class="fw" marker-end="url(#rd-arr)" />
+      <rect x="212" y="54" width="46" height="34" rx="6" class="box" />
+      <text x="235" y="74" text-anchor="middle" class="blbl">Coda</text>
+      <line x1="258" y1="71" x2="274" y2="71" class="fw" marker-end="url(#rd-arr)" />
+      <text x="284" y="74" text-anchor="middle" class="out-tok">42</text>
+
+      {/* Adaptive depth badges */}
+      <text x="148" y="114" text-anchor="middle" class="sub">Easy token: <tspan class="hi-t">r = 2 loops</tspan> · Hard reasoning step: <tspan class="hi-t">r = 32+ loops</tspan></text>
+      <text x="148" y="128" text-anchor="middle" class="sub">Arbitrary test-time depth without extra English tokens</text>
+    </svg>
+  </div>
+</div>
+<style>
+  .rdepth { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: stretch; }
+  .panel { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 245px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill {
+    font-size: 0.67rem; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--muted);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .pill.hi { background: color-mix(in srgb, var(--c-llm) 15%, transparent); border-color: transparent; color: var(--c-llm); }
+
+  .cot-box {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1;
+    padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .tok-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 5px; }
+  .col-tok { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .stack { display: flex; flex-direction: column; gap: 2px; }
+  .stack i { display: block; width: 22px; height: 9px; border-radius: 2px; background: var(--surface); border: 1px solid var(--border); }
+  .col-tok.final .stack i { border-color: var(--pos); background: color-mix(in srgb, var(--pos) 14%, var(--surface)); }
+  .col-tok code { font-size: 0.68rem; color: var(--muted); }
+  .col-tok.final code { color: var(--pos); font-weight: 700; }
+  .note { margin: 0; font-size: 0.73rem; line-height: 1.35; }
+
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.3; }
+  .core { fill: color-mix(in srgb, var(--c-llm) 13%, var(--surface)); stroke: var(--c-llm); stroke-width: 1.8; }
+  .fw { stroke: var(--muted); stroke-width: 1.3; }
+  .loop { fill: none; stroke: var(--c-llm); stroke-width: 2; stroke-dasharray: 4 2.5; }
+  .blbl { font-size: 9px; font-weight: 700; fill: var(--text); }
+  .blbl.hi { fill: var(--c-llm); }
+  .llbl { font-size: 8.5px; font-weight: 700; fill: var(--c-llm); }
+  .sub { font-size: 7.8px; fill: var(--muted); }
+  .hi-t { fill: var(--c-llm); font-weight: 700; }
+  .out-tok { font-size: 10px; font-weight: 800; fill: var(--pos); font-family: ui-monospace, Menlo, monospace; }
+</style>

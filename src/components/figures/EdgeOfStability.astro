@@ -1,0 +1,96 @@
+---
+// Edge of Stability (Cohen et al., 2021): two synchronized plots showing progressive sharpening
+// of the Hessian top eigenvalue λ_max up to the stability threshold 2/η, followed by oscillation
+// right at 2/η while training loss continues descending non-monotonically.
+
+// Generate clean deterministic curves across 60 steps (transition around step 22).
+const N = 60;
+const W = 440;
+const padL = 44;
+const padR = 16;
+
+const xOf = (i: number) => padL + (i / (N - 1)) * (W - padL - padR);
+
+// Top plot: Sharpness λ_max (threshold 2/η at y = 42, baseline at y = 92).
+const threshY = 42;
+const sharpPts = Array.from({ length: N }, (_, i) => {
+  let y: number;
+  if (i <= 21) {
+    // Progressive sharpening: smooth rise from low sharpness (86) up to 2/η (42).
+    const t = i / 21;
+    y = 86 - 44 * Math.pow(t, 1.35);
+  } else {
+    // Edge of Stability: hovers tightly around 2/η with small bounded oscillations.
+    const k = i - 21;
+    y = threshY + Math.sin(k * 1.35) * 4.5 + Math.cos(k * 0.6) * 2.5 - 1.5;
+  }
+  return `${xOf(i).toFixed(1)},${y.toFixed(1)}`;
+}).join(' ');
+
+// Bottom plot: Training loss L(θ) (top = 18, bottom = 92).
+const lossPts = Array.from({ length: N }, (_, i) => {
+  let y: number;
+  if (i <= 21) {
+    const t = i / 21;
+    y = 20 + 40 * (1 - Math.exp(-2.4 * t));
+  } else {
+    const k = i - 21;
+    const base = 56.5 + 28 * (1 - Math.exp(-0.045 * k));
+    // Non-monotonic sawtooth spikes right at the stability boundary, yet trending downward.
+    const osc = Math.sin(k * 1.35 + 0.4) * (5.2 * Math.exp(-0.015 * k));
+    y = base - osc;
+  }
+  return `${xOf(i).toFixed(1)},${y.toFixed(1)}`;
+}).join(' ');
+
+const splitX = xOf(21);
+---
+<div class="eos" role="region" aria-label="Edge of Stability: sharpness climbs to the 2 over eta threshold and oscillates around it while training loss keeps decreasing non-monotonically">
+  <svg viewBox={`0 0 ${W} 214`} role="img" aria-label="Stacked plots of Hessian sharpness and training loss over gradient descent steps">
+    {/* Vertical divider at onset of Edge of Stability */}
+    <rect x={splitX} y="14" width={W - padR - splitX} height="176" class="eos-zone" />
+    <line x1={splitX} y1="14" x2={splitX} y2="190" class="split" />
+
+    {/* Phase labels */}
+    <text x={(padL + splitX) / 2} y="24" text-anchor="middle" class="phase">Progressive sharpening</text>
+    <text x={(splitX + W - padR) / 2} y="24" text-anchor="middle" class="phase hi">Edge of Stability (sharpness ≈ 2/η)</text>
+
+    {/* TOP PLOT: Sharpness */}
+    <line x1={padL} y1="98" x2={W - padR} y2="98" class="axis" />
+    <line x1={padL} y1="28" x2={padL} y2="98" class="axis" />
+    <line x1={padL} y1={threshY} x2={W - padR} y2={threshY} class="thresh" />
+    <text x={padL - 5} y={threshY + 3} text-anchor="end" class="tlbl">2/η</text>
+    <polyline points={sharpPts} class="curve sharp" />
+    <text x="14" y="65" text-anchor="middle" transform="rotate(-90 14 65)" class="axlbl">Sharpness λ<tspan baseline-shift="sub" font-size="6.5">max</tspan></text>
+
+    {/* BOTTOM PLOT: Training loss (shifted down by 102) */}
+    <g transform="translate(0, 102)">
+      <line x1={padL} y1="88" x2={W - padR} y2="88" class="axis" />
+      <line x1={padL} y1="12" x2={padL} y2="88" class="axis" />
+      <polyline points={lossPts} class="curve loss" />
+      <text x="14" y="52" text-anchor="middle" transform="rotate(-90 14 52)" class="axlbl">Train loss</text>
+      <text x={W - padR - 4} y="66" text-anchor="end" class="note-lbl">non-monotonic, yet keeps falling</text>
+    </g>
+
+    <text x={(padL + W - padR) / 2} y="206" text-anchor="middle" class="axlbl">Gradient descent steps (fixed step size η)</text>
+  </svg>
+</div>
+<style>
+  .eos { width: min(560px, 100%); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .eos-zone { fill: color-mix(in srgb, var(--c-foundations) 7%, transparent); }
+  .split { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .axis { stroke: var(--muted); stroke-width: 1.1; stroke-opacity: 0.65; }
+  .thresh { stroke: var(--neg); stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .curve { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .curve.sharp { stroke: var(--c-foundations); }
+  .curve.loss { stroke: var(--accent); }
+  .phase { font-size: 8.5px; font-weight: 600; fill: var(--muted); }
+  .phase.hi { fill: var(--c-foundations); }
+  .tlbl { font-size: 9px; font-weight: 700; fill: var(--neg); font-family: ui-monospace, Menlo, monospace; }
+  .axlbl { font-size: 8.8px; font-weight: 600; fill: var(--muted); }
+  .note-lbl { font-size: 8px; fill: var(--accent); font-style: italic; }
+</style>

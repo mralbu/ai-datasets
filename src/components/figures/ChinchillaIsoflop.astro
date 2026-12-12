@@ -1,0 +1,84 @@
+---
+// Chinchilla (Hoffmann et al., 2022): IsoFLOP curves across four fixed compute budgets.
+// Each curve sweeps model size N at a constant FLOP budget C ≈ 6ND; the parabolic minima trace
+// the compute-optimal frontier (N_opt ∝ C^0.5, D_opt ≈ 20N), contrasting with Kaplan's steeper
+// parameter-heavy allocation (N_opt ∝ C^0.73).
+
+const W = 450;
+const H = 200;
+const padL = 44;
+const padR = 20;
+const padT = 18;
+const padB = 34;
+
+// Four IsoFLOP U-curves (smaller y = higher loss; minima at the bottom of each U).
+const valleys = [
+  { label: 'C₁', cx: 122, minY: 72, spread: 58, color: 'var(--muted)' },
+  { label: 'C₂', cx: 186, minY: 96, spread: 62, color: 'var(--c-vision)' },
+  { label: 'C₃', cx: 250, minY: 120, spread: 66, color: 'var(--c-llm)' },
+  { label: 'C₄', cx: 314, minY: 144, spread: 70, color: 'var(--pos)' },
+];
+
+const valleyPts = (cx: number, minY: number, spread: number) => {
+  const pts: string[] = [];
+  for (let k = -10; k <= 10; k++) {
+    const u = k / 10;
+    const x = cx + u * spread;
+    const y = minY - 40 * u * u; // smaller y = higher loss on both sides of minimum
+    if (x >= padL + 4 && x <= W - padR - 4 && y >= padT) {
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+  }
+  return pts.join(' ');
+};
+
+const frontierPts = valleys.map((v) => `${v.cx},${v.minY}`).join(' ');
+---
+<div class="chin" role="region" aria-label="Chinchilla IsoFLOP curves plotting training loss against model parameters for four fixed compute budgets, showing compute-optimal minima along D approximately 20 N">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Four U-shaped IsoFLOP curves whose minima form the Chinchilla compute-optimal frontier">
+    {/* Axes */}
+    <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} class="axis" />
+    <line x1={padL} y1={padT} x2={padL} y2={H - padB} class="axis" />
+
+    {/* Kaplan parameter-heavy trajectory (dashed) for contrast */}
+    <line x1="122" y1="72" x2="392" y2="132" class="kaplan" />
+    <text x="394" y="128" text-anchor="end" class="klbl">Kaplan-style (undertrained)</text>
+
+    {/* IsoFLOP U-curves */}
+    {valleys.map((v) => (
+      <g>
+        <polyline points={valleyPts(v.cx, v.minY, v.spread)} fill="none" stroke={v.color} stroke-width="2" stroke-linecap="round" />
+        <text x={v.cx + v.spread * 0.72} y={v.minY - 26} class="clbl" fill={v.color}>{v.label}</text>
+      </g>
+    ))}
+
+    {/* Chinchilla optimal frontier connecting minima */}
+    <polyline points={frontierPts} class="frontier" />
+    {valleys.map((v) => (
+      <circle cx={v.cx} cy={v.minY} r="4.2" fill={v.color} class="dot">
+        <title>{v.label} compute-optimal minimum (D ≈ 20 × N)</title>
+      </circle>
+    ))}
+
+    <text x="230" y="156" class="flbl">Chinchilla frontier: N ∝ C⁰·⁵, D ≈ 20 N</text>
+
+    {/* Axis labels */}
+    <text x={(padL + W - padR) / 2} y={H - 10} text-anchor="middle" class="axlbl">Model parameters N (log scale)</text>
+    <text x="15" y={(padT + H - padB) / 2} text-anchor="middle" transform={`rotate(-90 15 ${(padT + H - padB) / 2})`} class="axlbl">Validation loss</text>
+  </svg>
+</div>
+<style>
+  .chin { width: min(540px, 100%); }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .axis { stroke: var(--muted); stroke-width: 1.1; stroke-opacity: 0.7; }
+  .frontier { fill: none; stroke: var(--pos); stroke-width: 2.2; stroke-dasharray: 5 3; }
+  .kaplan { stroke: var(--neg); stroke-width: 1.5; stroke-dasharray: 3 3; stroke-opacity: 0.8; }
+  .dot { stroke: var(--surface); stroke-width: 1.5; }
+  .clbl { font-size: 8.5px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .flbl { font-size: 9px; font-weight: 700; fill: var(--pos); }
+  .klbl { font-size: 8px; fill: var(--neg); font-style: italic; }
+  .axlbl { font-size: 9px; font-weight: 600; fill: var(--muted); }
+</style>

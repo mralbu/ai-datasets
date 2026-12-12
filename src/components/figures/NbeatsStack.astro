@@ -1,0 +1,190 @@
+---
+// N-BEATS: doubly residual stacking (backcast subtraction + forecast summation) illustrated
+// on a real M4 monthly series. Block 1 fits a polynomial trend backcast/forecast; subtracting
+// the backcast leaves a detrended residual for Block 2 (seasonality), and the two partial
+// forecasts sum to the final prediction.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('m4');
+const row =
+  s?.rows.find((r) => r.config === 'm4_monthly' && Array.isArray(r.row.target) && r.row.target.length >= 48) ??
+  s?.rows.find((r) => Array.isArray(r.row.target) && r.row.target.length >= 48);
+
+const raw = (row?.row.target as number[] | undefined) ?? [];
+const seriesId = (row?.row.id as string | undefined) ?? 'M4';
+
+// Use the last 48 months: 36 look-back + 12 horizon.
+const L = 36;
+const H = 12;
+const slice = raw.length >= L + H ? raw.slice(-(L + H)) : [];
+const hist = slice.slice(0, L);
+const fut = slice.slice(L);
+
+// Block 1 (Trend): fit degree-1 linear trend on the 36-step look-back window.
+let trendBack: number[] = [];
+let trendFore: number[] = [];
+let resid: number[] = [];
+let seasBack: number[] = [];
+let seasFore: number[] = [];
+let sumFore: number[] = [];
+
+if (hist.length === L) {
+  const meanX = (L - 1) / 2;
+  const meanY = hist.reduce((a, b) => a + b, 0) / L;
+  let num = 0;
+  let den = 0;
+  for (let t = 0; t < L; t++) {
+    num += (t - meanX) * (hist[t] - meanY);
+    den += (t - meanX) ** 2;
+  }
+  const slope = den > 0 ? num / den : 0;
+  const intercept = meanY - slope * meanX;
+  trendBack = Array.from({ length: L }, (_, t) => intercept + slope * t);
+  trendFore = Array.from({ length: H }, (_, k) => intercept + slope * (L + k));
+
+  // Subtract Block 1 backcast from input → residual fed to Block 2.
+  resid = hist.map((y, t) => y - trendBack[t]);
+
+  // Block 2 (Seasonality): fit 12-month harmonic (k = 1, 2) to the residual.
+  const fitHarmonic = (ys: number[]) => {
+    const coeffs: { k: number; a: number; b: number }[] = [];
+    for (const k of [1, 2]) {
+      let a = 0;
+      let b = 0;
+      for (let t = 0; t < ys.length; t++) {
+        const ang = (2 * Math.PI * k * t) / 12;
+        a += ys[t] * Math.cos(ang);
+        b += ys[t] * Math.sin(ang);
+      }
+      coeffs.push({ k, a: (2 * a) / ys.length, b: (2 * b) / ys.length });
+    }
+    return (t: number) =>
+      coeffs.reduce(
+        (acc, c) => acc + c.a * Math.cos((2 * Math.PI * c.k * t) / 12) + c.b * Math.sin((2 * Math.PI * c.k * t) / 12),
+        0,
+      );
+  };
+  const seasFn = fitHarmonic(resid);
+  seasBack = Array.from({ length: L }, (_, t) => seasFn(t));
+  seasFore = Array.from({ length: H }, (_, k) => seasFn(L + k));
+  sumFore = trendFore.map((v, k) => v + seasFore[k]);
+}
+
+// Helper to turn an array into SVG polyline points inside a box.
+const W = 230;
+const PH = 82;
+const padL = 10;
+const padR = 10;
+const padT = 10;
+const padB = 12;
+const splitX = padL + ((L - 1) / (L + H - 1)) * (W - padL - padR);
+
+const allMain = [...hist, ...fut, ...trendBack, ...trendFore, ...sumFore];
+const minMain = allMain.length ? Math.min(...allMain) : 0;
+const maxMain = allMain.length ? Math.max(...allMain) : 1;
+const spanMain = maxMain - minMain || 1;
+
+const allRes = [...resid, ...seasBack, ...seasFore];
+const maxAbsRes = allRes.length ? Math.max(...allRes.map((v) => Math.abs(v))) : 1;
+
+const toX = (t: number) => padL + (t / (L + H - 1)) * (W - padL - padR);
+const toYMain = (v: number) => padT + (1 - (v - minMain) / spanMain) * (PH - padT - padB);
+const toYRes = (v: number) => padT + (0.5 - (v / (maxAbsRes * 2.2))) * (PH - padT - padB);
+
+const pts = (arr: number[], offset: number, yFn: (v: number) => number) =>
+  arr.map((v, i) => `${toX(offset + i).toFixed(1)},${yFn(v).toFixed(1)}`).join(' ');
+---
+{hist.length === L && (
+  <div class="nbeats" role="region" aria-label={`N-BEATS doubly residual stacking on M4 monthly series ${seriesId}: Block 1 removes the trend backcast, Block 2 models the seasonal residual, and both partial forecasts add up`}>
+    <div class="col">
+      <div class="card-p">
+        <div class="head">Block 1 · Trend <span class="badge b1">backcast &amp; forecast</span></div>
+        <svg viewBox={`0 0 ${W} ${PH}`} role="img" aria-label="Original M4 look-back series with Block 1 linear trend backcast and forecast">
+          <line class="split" x1={splitX} y1="6" x2={splitX} y2={PH - 6} />
+          <polyline class="raw" points={pts(hist, 0, toYMain)} />
+          <polyline class="b1-back" points={pts(trendBack, 0, toYMain)} />
+          <polyline class="b1-fore" points={pts(trendFore, L, toYMain)} />
+          <text class="lbl" x="14" y="16">look-back (36m)</text>
+          <text class="lbl" x={splitX + 5} y="16">ŷ₁</text>
+        </svg>
+        <div class="sub muted">Subtract backcast: <code>x₂ = x₁ − x̂₁</code></div>
+      </div>
+
+      <div class="minus" aria-hidden="true">↓ residual (detrended)</div>
+
+      <div class="card-p">
+        <div class="head">Block 2 · Seasonality <span class="badge b2">on residual</span></div>
+        <svg viewBox={`0 0 ${W} ${PH}`} role="img" aria-label="Detrended residual series with Block 2 harmonic seasonal backcast and forecast">
+          <line class="zero" x1={padL} y1={toYRes(0)} x2={W - padR} y2={toYRes(0)} />
+          <line class="split" x1={splitX} y1="6" x2={splitX} y2={PH - 6} />
+          <polyline class="raw" points={pts(resid, 0, toYRes)} />
+          <polyline class="b2-back" points={pts(seasBack, 0, toYRes)} />
+          <polyline class="b2-fore" points={pts(seasFore, L, toYRes)} />
+          <text class="lbl" x="14" y="16">residual x₂</text>
+          <text class="lbl" x={splitX + 5} y="16">ŷ₂</text>
+        </svg>
+        <div class="sub muted">Isolates 12-month oscillation once trend is removed</div>
+      </div>
+    </div>
+
+    <div class="plus-arr" aria-hidden="true">
+      <span class="op">ŷ₁ + ŷ₂</span>
+      <span class="arr">→</span>
+    </div>
+
+    <div class="card-p final">
+      <div class="head">Combined forecast <span class="badge sum">M4 · {seriesId}</span></div>
+      <svg viewBox={`0 0 ${W} ${PH + 24}`} role="img" aria-label="Final N-BEATS forecast summing trend and seasonality against the actual 12-month horizon">
+        <line class="split" x1={splitX} y1="8" x2={splitX} y2={PH + 16} />
+        <polyline class="raw" points={pts(hist, 0, (v) => toYMain(v) + 12)} />
+        <polyline class="actual" points={pts(fut, L, (v) => toYMain(v) + 12)} />
+        <polyline class="sum-fore" points={pts(sumFore, L, (v) => toYMain(v) + 12)} />
+        <text class="lbl" x="14" y="18">history</text>
+        <text class="lbl hi" x={splitX + 5} y="18">ŷ₁ + ŷ₂</text>
+      </svg>
+      <div class="legend">
+        <span><i class="sw sum"></i>Summed forecast</span>
+        <span><i class="sw act"></i>Actual 12m</span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .nbeats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .col { display: flex; flex-direction: column; gap: 6px; width: min(260px, 100%); }
+  .card-p {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .card-p.final { width: min(265px, 100%); flex: 1; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.76rem; font-weight: 600; color: var(--text); }
+  .badge { font-size: 0.65rem; font-weight: 600; padding: 1px 6px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .badge.b1 { background: color-mix(in srgb, var(--c-tabular) 15%, transparent); color: var(--c-tabular); }
+  .badge.b2 { background: color-mix(in srgb, var(--c-timeseries) 16%, transparent); color: var(--c-timeseries); }
+  .badge.sum { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  svg { width: 100%; height: auto; display: block; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); }
+  .split { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+  .zero { stroke: var(--border); stroke-width: 0.8; }
+  .raw { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-opacity: 0.85; }
+  .b1-back { fill: none; stroke: var(--c-tabular); stroke-width: 1.8; stroke-dasharray: 4 2; }
+  .b1-fore { fill: none; stroke: var(--c-tabular); stroke-width: 2.2; }
+  .b2-back { fill: none; stroke: var(--c-timeseries); stroke-width: 1.6; stroke-dasharray: 4 2; }
+  .b2-fore { fill: none; stroke: var(--c-timeseries); stroke-width: 2.2; }
+  .actual { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .sum-fore { fill: none; stroke: var(--pos); stroke-width: 2.3; }
+  .lbl { font-size: 8.5px; fill: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .lbl.hi { fill: var(--pos); font-weight: 700; }
+
+  .sub { font-size: 0.7rem; }
+  .minus { text-align: center; font-size: 0.71rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .plus-arr { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+  .plus-arr .op { font-size: 0.72rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace; color: var(--pos); }
+  .plus-arr .arr { font-size: 1.2rem; }
+  .legend { display: flex; gap: 12px; font-size: 0.71rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 12px; height: 2.5px; border-radius: 2px; }
+  .sw.sum { background: var(--pos); }
+  .sw.act { border-top: 2px dashed var(--muted); height: 0; }
+  @media (max-width: 560px) { .plus-arr { display: none; } }
+</style>

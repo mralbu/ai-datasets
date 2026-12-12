@@ -1,0 +1,105 @@
+---
+// PSPNet (Pyramid Scene Parsing Network): a real Cityscapes street scene pooled at four
+// spatial scales (1×1, 2×2, 3×3, 6×6) in parallel, upsampled, and concatenated with local
+// features so every pixel uses whole-scene context to resolve ambiguity.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('cityscapes');
+const img = s?.rows.find((r) => r.row.image?.src)?.row.image as
+  | { src: string; width: number; height: number }
+  | undefined;
+
+const W = img?.width ?? 2048;
+const H = img?.height ?? 1024;
+
+const scales = [
+  { n: 1, label: '1×1', desc: 'whole scene', color: 'var(--c-foundations)' },
+  { n: 2, label: '2×2', desc: 'quadrants', color: 'var(--c-tabular)' },
+  { n: 3, label: '3×3', desc: 'mid-scale', color: 'var(--c-vision)' },
+  { n: 6, label: '6×6', desc: 'fine regions', color: 'var(--c-text)' },
+];
+---
+{img && (
+  <div class="psp" role="region" aria-label="PSPNet Pyramid Pooling Module on a Cityscapes street scene: feature maps are average-pooled into 1 by 1, 2 by 2, 3 by 3, and 6 by 6 grids in parallel, then upsampled and concatenated">
+    <div class="src">
+      <div class="head">Cityscapes input</div>
+      <svg class="scene" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Original Cityscapes street scene">
+        <image href={url(img.src)} width={W} height={H} />
+      </svg>
+      <div class="meta muted">Dilated ResNet feature map</div>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <div class="pyramid">
+      <div class="head">Pyramid Pooling Module (4 parallel scales)</div>
+      <div class="grids">
+        {scales.map((sc) => (
+          <div class="gcard">
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cityscapes scene divided into a ${sc.label} average-pooling grid (${sc.desc})`}>
+              <image href={url(img.src)} width={W} height={H} />
+              <rect x="0" y="0" width={W} height={H} fill={sc.color} fill-opacity="0.16" />
+              {Array.from({ length: sc.n - 1 }, (_, i) => (
+                <>
+                  <line x1={((i + 1) * W) / sc.n} y1="0" x2={((i + 1) * W) / sc.n} y2={H} stroke={sc.color} stroke-width="26" stroke-opacity="0.92" />
+                  <line x1="0" y1={((i + 1) * H) / sc.n} x2={W} y2={((i + 1) * H) / sc.n} stroke={sc.color} stroke-width="26" stroke-opacity="0.92" />
+                </>
+              ))}
+              <rect x="13" y="13" width={W - 26} height={H - 26} fill="none" stroke={sc.color} stroke-width="26" />
+            </svg>
+            <div class="glbl">
+              <span class="tag-bin" style={`color:${sc.color};border-color:${sc.color}`}>{sc.label}</span>
+              <span class="muted">{sc.desc}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <div class="fuse">
+      <div class="fbox">
+        <strong>1×1 Conv + Upsample</strong>
+        <span class="muted">concat with local features</span>
+        <span class="pill">global + local context</span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .psp { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .src { display: flex; flex-direction: column; gap: 6px; width: min(170px, 100%); flex: none; }
+  .scene { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .meta { font-size: 0.72rem; }
+  .arrow { font-size: 1.2rem; color: var(--muted); }
+
+  .pyramid { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 240px; }
+  .grids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gcard {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 6px; border-radius: 7px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .gcard svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .glbl { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.7rem; }
+  .tag-bin {
+    font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.68rem;
+    padding: 0 5px; border-radius: 4px; border: 1px solid;
+  }
+
+  .fuse { flex: none; }
+  .fbox {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+    padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--c-vision);
+    background: color-mix(in srgb, var(--c-vision) 9%, var(--surface));
+    font-size: 0.76rem; max-width: 155px;
+  }
+  .fbox .muted { font-size: 0.7rem; }
+  .pill {
+    margin-top: 2px; font-size: 0.67rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface); border: 1px solid color-mix(in srgb, var(--c-vision) 40%, var(--border));
+    color: var(--c-vision);
+  }
+  @media (max-width: 560px) { .arrow { display: none; } }
+</style>

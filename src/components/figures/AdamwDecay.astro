@@ -1,0 +1,101 @@
+---
+// AdamW (Decoupled Weight Decay Regularization): compares how Adam + L2 penalty scales the
+// decay term by 1/√v_i (barely shrinking large-gradient weights) against AdamW's decoupled
+// weight decay, which shrinks every coordinate uniformly toward the origin.
+---
+<div class="adamw" role="region" aria-label="Adam with L2 regularization versus AdamW decoupled weight decay across a large-gradient weight w1 and a small-gradient weight w2">
+  <div class="panel">
+    <div class="head">Adam + L2 <span class="pill warn">coupled to 1/√v</span></div>
+    <svg viewBox="0 0 248 166" role="img" aria-label="2D weight space where Adam plus L2 shrinks the small-gradient weight w2 strongly but barely shrinks the large-gradient weight w1">
+      <defs>
+        <marker id="aw-neg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--neg)" />
+        </marker>
+        <marker id="aw-ref" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
+        </marker>
+      </defs>
+
+      {/* Axes & origin */}
+      <line x1="34" y1="132" x2="226" y2="132" class="axis" />
+      <line x1="34" y1="20" x2="34" y2="132" class="axis" />
+      <circle cx="34" cy="132" r="3" class="orig" />
+      <text x="27" y="143" text-anchor="end" class="tick">0</text>
+
+      {/* Weight point w = (w1, w2) */}
+      <line x1="176" y1="44" x2="34" y2="132" class="ideal" />
+      <circle cx="176" cy="44" r="4.5" class="wpt" />
+      <text x="184" y="42" class="wlbl">w</text>
+
+      {/* Coupled L2 decay vector: tiny horizontal shrinkage (large v1), huge vertical shrinkage (small v2) */}
+      <line x1="176" y1="44" x2="160" y2="108" class="vec warn" marker-end="url(#aw-neg)" />
+      <text x="174" y="88" class="vlbl warn">−λw / √v</text>
+      <text x="174" y="100" class="sub">skewed off origin</text>
+
+      {/* Component annotations */}
+      <text x="130" y="148" text-anchor="middle" class="axlbl">w<tspan baseline-shift="sub" font-size="6.5">1</tspan> (large √v<tspan baseline-shift="sub" font-size="6.5">1</tspan> → tiny decay)</text>
+      <text x="14" y="76" text-anchor="middle" transform="rotate(-90 14 76)" class="axlbl">w<tspan baseline-shift="sub" font-size="6.5">2</tspan> (small √v<tspan baseline-shift="sub" font-size="6.5">2</tspan>)</text>
+    </svg>
+    <p class="note muted">Large-gradient weights get divided by a huge <code>√v₁</code> and barely decay.</p>
+  </div>
+
+  <div class="panel">
+    <div class="head">AdamW <span class="pill ok">decoupled decay</span></div>
+    <svg viewBox="0 0 248 166" role="img" aria-label="2D weight space where AdamW applies uniform weight decay directly toward the origin independent of gradient scale">
+      <defs>
+        <marker id="aw-pos" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--pos)" />
+        </marker>
+      </defs>
+
+      {/* Axes & origin */}
+      <line x1="34" y1="132" x2="226" y2="132" class="axis" />
+      <line x1="34" y1="20" x2="34" y2="132" class="axis" />
+      <circle cx="34" cy="132" r="3" class="orig" />
+      <text x="27" y="143" text-anchor="end" class="tick">0</text>
+
+      {/* Ideal radial ray to origin */}
+      <line x1="176" y1="44" x2="34" y2="132" class="ideal" />
+      <circle cx="176" cy="44" r="4.5" class="wpt" />
+      <text x="184" y="42" class="wlbl">w</text>
+
+      {/* Uniform decoupled decay straight toward origin */}
+      <line x1="176" y1="44" x2="112" y2="84" class="vec ok" marker-end="url(#aw-pos)" />
+      <text x="150" y="88" class="vlbl ok">−η λ w</text>
+      <text x="150" y="100" class="sub">straight to origin</text>
+
+      {/* Component annotations */}
+      <text x="130" y="148" text-anchor="middle" class="axlbl">w<tspan baseline-shift="sub" font-size="6.5">1</tspan> (uniform shrinkage)</text>
+      <text x="14" y="76" text-anchor="middle" transform="rotate(-90 14 76)" class="axlbl">w<tspan baseline-shift="sub" font-size="6.5">2</tspan> (uniform shrinkage)</text>
+    </svg>
+    <p class="note muted">Decays <code>w</code> directly, independent of <code>√v</code> and the Adam gradient step.</p>
+  </div>
+</div>
+<style>
+  .adamw { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(272px, 100%); flex: 1; min-width: 230px; }
+  .head { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill { font-size: 0.67rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .axis { stroke: var(--muted); stroke-width: 1.1; stroke-opacity: 0.65; }
+  .orig { fill: var(--muted); }
+  .ideal { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: 0.55; }
+  .wpt { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+  .wlbl { font-size: 10px; font-weight: 700; fill: var(--text); font-style: italic; }
+  .vec { stroke-width: 2.4; stroke-linecap: round; }
+  .vec.warn { stroke: var(--neg); }
+  .vec.ok { stroke: var(--pos); }
+  .vlbl { font-size: 9px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .vlbl.warn { fill: var(--neg); }
+  .vlbl.ok { fill: var(--pos); }
+  .sub { font-size: 7.8px; fill: var(--muted); }
+  .tick { font-size: 8.5px; fill: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .axlbl { font-size: 8.2px; font-weight: 600; fill: var(--muted); }
+  .note { margin: 0; font-size: 0.74rem; line-height: 1.35; }
+</style>

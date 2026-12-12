@@ -41,11 +41,26 @@ import YuleAr2 from './YuleAr2.astro';
 import BoxJenkinsAirline from './BoxJenkinsAirline.astro';
 import PatchTstPatches from './PatchTstPatches.astro';
 import ChronosTokens from './ChronosTokens.astro';
+import DinoCrops from './DinoCrops.astro';
+import MaskRcnnAlign from './MaskRcnnAlign.astro';
+import SamPrompts from './SamPrompts.astro';
+import PspnetPyramid from './PspnetPyramid.astro';
+import FtTransformerTokens from './FtTransformerTokens.astro';
+import NbeatsStack from './NbeatsStack.astro';
+import GraphormerBias from './GraphormerBias.astro';
+import PaligemmaMask from './PaligemmaMask.astro';
+import BidafAttention from './BidafAttention.astro';
+import VaeReparam from './VaeReparam.astro';
+import EdgeOfStability from './EdgeOfStability.astro';
+import MuonOrtho from './MuonOrtho.astro';
+import AdamwDecay from './AdamwDecay.astro';
+import ChinchillaIsoflop from './ChinchillaIsoflop.astro';
+import RecurrentDepth from './RecurrentDepth.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
 // `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
 // so the card is left out too.
-const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' ? vitSample()?.label : undefined;
+const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' || p.id === 'dino' ? vitSample()?.label : undefined;
 const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
 const FIGURES: Record<string, { C: any; caption: string; needs?: string | string[] }> = {
   vit: {
@@ -222,6 +237,75 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   chronos: {
     C: ChronosTokens,
     caption: 'The last 512 readings (five and a third days at 15-minute steps, up to 1 January 2015) of one client in the Electricity data, which is in Chronos\'s training corpus; 512 is also its context length. Each reading is divided by the mean absolute value of the context and put in one of 4,094 equal bins from −15 to 15, and the bin number is the token: the line reads in kW on the left and in tokens on the right. A standard T5 model is then trained on such sequences with the usual next-token loss. Token numbers follow equation (1) of the paper; the released code shifts them to make room for PAD and EOS. Hover for a reading.',
+  },
+  dino: {
+    C: DinoCrops,
+    needs: 'imagenet',
+    caption: `The same ImageNet photo${vitPhrase} cut into two large global crops and four smaller local crops. DINO feeds only the global views to a momentum-updated teacher ViT (centered and sharpened, stop-gradient) and all views to the student ViT, matching them with cross-entropy—forcing local views to predict global semantics with no negative pairs.`,
+  },
+  'mask-rcnn': {
+    C: MaskRcnnAlign,
+    needs: 'coco',
+    caption: 'A real MS COCO object under RoIPool versus RoIAlign. RoIPool rounds the continuous bounding box and bin edges onto integer feature-map cells, introducing pixel shifts that blur object masks; RoIAlign keeps exact floating-point coordinates and samples four regular points per bin via bilinear interpolation so predicted masks stay pixel-aligned.',
+  },
+  sam: {
+    C: SamPrompts,
+    needs: 'coco',
+    caption: 'Promptable segmentation on a real MS COCO photo. Because a single click can legitimately mean a sub-part, a part, or the whole object, SAM encodes the image once with a ViT and predicts three nested candidate masks (illustrative regions and IoU scores shown) simultaneously in ~50 ms.',
+  },
+  pspnet: {
+    C: PspnetPyramid,
+    needs: 'cityscapes',
+    caption: 'A real Cityscapes street scene pooled at four spatial scales (1×1, 2×2, 3×3 and 6×6) in PSPNet\'s Pyramid Pooling Module. Compressing, upsampling and concatenating these multi-scale pooled maps with local backbone features lets every pixel draw on whole-scene context to resolve local ambiguity.',
+  },
+  'ft-transformer': {
+    C: FtTransformerTokens,
+    needs: 'openml-cc18',
+    caption: 'A real row from OpenML-CC18 tokenized by FT-Transformer—the tabular counterpart to ViT. Each numerical column is scaled by a learned vector (x·W + b) and each categorical column looks up an embedding; prepending [CLS] lets a plain Transformer attend across columns and predict from [CLS].',
+  },
+  'n-beats': {
+    C: NbeatsStack,
+    needs: 'm4',
+    caption: 'A real M4 monthly series decomposed by N-BEATS\'s doubly residual stacking. Block 1 fits a trend backcast and forecast; subtracting the backcast leaves a detrended residual for Block 2 (seasonality), and the blocks\' partial forecasts sum to the final 12-month prediction.',
+  },
+  graphormer: {
+    C: GraphormerBias,
+    needs: 'zinc',
+    caption: 'A real ZINC molecule and its pairwise shortest-path distance (SPD) matrix. Instead of restricting nodes to 1-hop message passing, Graphormer runs global self-attention over all atoms while injecting node degrees (centrality), shortest-path distance biases b<sub>φ(i,j)</sub>, and bond features averaged along the shortest path.',
+  },
+  paligemma: {
+    C: PaligemmaMask,
+    needs: 'vqa-v2',
+    caption: 'A real VQA v2 image–question–answer example under PaliGemma\'s Prefix-LM attention mask. Image tokens from SigLIP and the question prompt attend to each other bidirectionally across the full prefix block, while causal masking applies only to the generated answer suffix.',
+  },
+  bidaf: {
+    C: BidafAttention,
+    needs: 'squad',
+    caption: 'An illustrative word-to-word similarity matrix S<sub>tj</sub> on a real SQuAD question and passage. BiDAF computes attention in both directions—Context-to-Query (rows) and Query-to-Context (columns)—and keeps the full attended sequence so the output layer can point directly to the answer span.',
+  },
+  vae: {
+    C: VaeReparam,
+    caption: 'The Variational Autoencoder reparameterization trick. Sampling z ~ N(μ, σ²) directly places a stochastic node between the encoder and decoder, blocking backpropagation; rewriting z = μ + σ ⊙ ε pulls independent noise ε ~ N(0, I) in from the side so gradients flow cleanly into μ and σ.',
+  },
+  'edge-of-stability': {
+    C: EdgeOfStability,
+    caption: 'Illustrative dynamics of full-batch gradient descent at fixed step size η. Hessian sharpness λ<sub>max</sub> climbs during progressive sharpening until it hits 2/η—the textbook stability limit—then oscillates right along the Edge of Stability while training loss continues to drop non-monotonically.',
+  },
+  muon: {
+    C: MuonOrtho,
+    caption: 'Raw momentum updates are typically dominated by a few large singular values (anisotropic). Muon applies five cheap Newton–Schulz iterations to replace each weight matrix\'s momentum M = UΣVᵀ with the nearest orthogonal matrix ≈ UVᵀ, equalizing singular values near 1 so every useful direction takes an equal step.',
+  },
+  adamw: {
+    C: AdamwDecay,
+    caption: 'Coupled L2 regularization versus decoupled weight decay in Adam. Adding an L2 term to the loss divides its gradient by √v<sub>i</sub>, so weights with large historical gradients barely decay; AdamW shrinks w directly (−ηλw) toward the origin, uniformly across coordinates and decoupled from Adam\'s adaptive step.',
+  },
+  chinchilla: {
+    C: ChinchillaIsoflop,
+    caption: 'Illustrative IsoFLOP curves sweeping model size N at four fixed compute budgets C ≈ 6ND. Each compute budget forms a U-shaped valley whose minimum lies along the Chinchilla compute-optimal frontier (N ∝ C<sup>0.5</sup>, D ≈ 20N)—scaling parameters and tokens equally rather than undertraining huge models.',
+  },
+  'recurrent-depth': {
+    C: RecurrentDepth,
+    caption: 'Explicit Chain-of-Thought versus Recurrent Depth (Huginn). Chain-of-Thought scales test-time compute horizontally by emitting discrete English tokens at fixed depth L; Recurrent Depth loops a shared Transformer core r times in continuous latent space—spending more iterations on hard tokens without generating extra text.',
   },
 };
 const entry = FIGURES[p.id];

@@ -1,0 +1,157 @@
+---
+// SAM (Segment Anything): promptable segmentation on a real MS COCO image.
+// One image encoding is reused for any prompt (click or box); for an ambiguous single click,
+// SAM simultaneously predicts three nested valid masks (sub-part, part, whole) with IoU scores.
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const labelNames = s ? classNames(s, 'objects', 'label') : [];
+const names = labelNames.length > 0 ? labelNames : (s ? classNames(s, 'objects', 'category') : []);
+type Obj = { bbox: number[][]; label?: number[]; category?: number[] };
+
+let pickedImg: { src: string; width: number; height: number } | undefined;
+let pickedBox: number[] | undefined;
+let pickedName = 'object';
+
+if (s) {
+  // Prefer a second distinct COCO image (or the first good one with a prominent subject).
+  const matches: { im: { src: string; width: number; height: number }; b: number[]; name: string }[] = [];
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox?.length) continue;
+    const labels = o.label ?? o.category ?? [];
+    const idx = o.bbox.findIndex((b) => {
+      const frac = (b[2] * b[3]) / (im.width! * im.height!);
+      return frac >= 0.14 && frac <= 0.55 && b[2] >= 90 && b[3] >= 90;
+    });
+    if (idx >= 0) {
+      matches.push({
+        im: im as { src: string; width: number; height: number },
+        b: o.bbox[idx],
+        name: names[labels[idx]] ?? 'object',
+      });
+    }
+  }
+  const chosen = matches[1] ?? matches[0];
+  if (chosen) {
+    pickedImg = chosen.im;
+    pickedBox = chosen.b;
+    pickedName = chosen.name;
+  }
+}
+
+const W = pickedImg?.width ?? 1;
+const H = pickedImg?.height ?? 1;
+const [bx, by, bw, bh] = pickedBox ?? [0, 0, 100, 100];
+// Click point placed near upper-center of the subject where sub-part / part / whole overlap.
+const px = bx + bw * 0.48;
+const py = by + bh * 0.42;
+
+const masks = [
+  {
+    level: 'Sub-part',
+    iou: '0.84',
+    color: 'var(--c-tabular)',
+    cx: px,
+    cy: py,
+    rx: bw * 0.17,
+    ry: bh * 0.15,
+  },
+  {
+    level: 'Part',
+    iou: '0.91',
+    color: 'var(--c-llm)',
+    cx: bx + bw * 0.50,
+    cy: by + bh * 0.46,
+    rx: bw * 0.34,
+    ry: bh * 0.30,
+  },
+  {
+    level: `Whole (${pickedName})`,
+    iou: '0.96',
+    color: 'var(--c-vision)',
+    cx: bx + bw * 0.50,
+    cy: by + bh * 0.50,
+    rx: bw * 0.48,
+    ry: bh * 0.48,
+  },
+];
+---
+{pickedImg && pickedBox && (
+  <div class="sam" role="region" aria-label={`SAM promptable segmentation on a COCO ${pickedName}: a single ambiguous click point predicts three nested masks (sub-part, part, and whole object) from one cached image embedding`}>
+    <div class="prompt-panel">
+      <div class="head">1. Click prompt <span class="pill">ambiguous</span></div>
+      <svg class="img-box" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`COCO photo with a single foreground click prompt placed on ${pickedName}`}>
+        <image href={url(pickedImg.src)} width={W} height={H} />
+        <circle cx={px} cy={py} r={Math.max(10, W / 34)} class="pulse" />
+        <circle cx={px} cy={py} r={Math.max(5, W / 64)} class="click-dot">
+          <title>Foreground point prompt (x, y)</title>
+        </circle>
+      </svg>
+      <div class="meta muted">ViT encodes image once → decoder answers prompts in ~50 ms</div>
+    </div>
+
+    <div class="arrow" aria-hidden="true">→</div>
+
+    <div class="out-panel">
+      <div class="head">2. Three nested masks predicted simultaneously</div>
+      <div class="tri">
+        {masks.map((m) => (
+          <div class="mcard">
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${m.level} candidate mask with predicted IoU ${m.iou}`}>
+              <image href={url(pickedImg.src)} width={W} height={H} />
+              <ellipse
+                cx={m.cx}
+                cy={m.cy}
+                rx={m.rx}
+                ry={m.ry}
+                fill={m.color}
+                fill-opacity="0.38"
+                stroke={m.color}
+                stroke-width={Math.max(3, W / 110)}
+              />
+              <circle cx={px} cy={py} r={Math.max(4, W / 72)} class="click-dot" />
+            </svg>
+            <div class="mlbl">
+              <strong>{m.level}</strong>
+              <span class="iou">IoU {m.iou}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="meta muted">Also accepts box or rough mask prompts · trained on SA-1B (1.1B masks)</div>
+    </div>
+  </div>
+)}
+<style>
+  .sam { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .prompt-panel { display: flex; flex-direction: column; gap: 6px; width: min(195px, 100%); flex: none; }
+  .out-panel { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 260px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill {
+    font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .img-box { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .pulse { fill: color-mix(in srgb, var(--pos) 32%, transparent); stroke: var(--pos); stroke-width: 2; }
+  .click-dot { fill: var(--pos); stroke: #fff; stroke-width: 2; }
+  .arrow { font-size: 1.25rem; color: var(--muted); }
+
+  .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mcard {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .mcard svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .mlbl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px; font-size: 0.71rem; }
+  .mlbl strong { color: var(--text); }
+  .iou { font-family: ui-monospace, Menlo, monospace; color: var(--muted); font-size: 0.68rem; }
+  .meta { font-size: 0.73rem; line-height: 1.35; }
+  @media (max-width: 560px) {
+    .arrow { display: none; }
+    .tri { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+// DINO: multi-crop self-distillation on the same ImageNet photo used by ViT/MAE/Swin.
+// Two large global crops go to the momentum teacher (stop-grad, centered & sharpened);
+// both global and small local crops go to the student, which matches the teacher's distribution
+// via cross-entropy with no negative pairs.
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const sample = vitSample();
+const img = sample?.row.row.image as { src: string; width: number; height: number } | undefined;
+const label = sample?.label ?? 'ImageNet photo';
+
+// Crop rectangles in image coordinates (2 large global crops >50% area, 4 small local crops).
+const W = img?.width ?? 256;
+const H = img?.height ?? 256;
+const minS = Math.min(W, H);
+
+const globalCrops = [
+  { id: 'G1', x: Math.round(W * 0.06), y: Math.round(H * 0.08), s: Math.round(minS * 0.78) },
+  { id: 'G2', x: Math.round(W - minS * 0.74 - W * 0.05), y: Math.round(H - minS * 0.74 - H * 0.06), s: Math.round(minS * 0.74) },
+];
+
+const localCrops = [
+  { id: 'L1', x: Math.round(W * 0.24), y: Math.round(H * 0.16), s: Math.round(minS * 0.34) },
+  { id: 'L2', x: Math.round(W * 0.46), y: Math.round(H * 0.28), s: Math.round(minS * 0.32) },
+  { id: 'L3', x: Math.round(W * 0.28), y: Math.round(H * 0.48), s: Math.round(minS * 0.32) },
+  { id: 'L4', x: Math.round(W * 0.50), y: Math.round(H * 0.54), s: Math.round(minS * 0.30) },
+];
+---
+{img && (
+  <div class="dino" role="region" aria-label={`DINO multi-crop self-distillation on an ImageNet photo (${label}): two global crops feed the momentum teacher while global and local crops feed the student`}>
+    <div class="src">
+      <div class="subhead">Multi-crop views</div>
+      <svg class="base" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`ImageNet photo of ${label} with two global crop boxes and four smaller local crop boxes`}>
+        <image href={url(img.src)} width={W} height={H} />
+        {globalCrops.map((c) => (
+          <rect class="box g" x={c.x} y={c.y} width={c.s} height={c.s}>
+            <title>Global crop {c.id} (&gt;50% of image)</title>
+          </rect>
+        ))}
+        {localCrops.map((c) => (
+          <rect class="box l" x={c.x} y={c.y} width={c.s} height={c.s}>
+            <title>Local crop {c.id} (small detail view)</title>
+          </rect>
+        ))}
+      </svg>
+      <div class="legend">
+        <span><i class="sw g"></i>Global (2)</span>
+        <span><i class="sw l"></i>Local (4)</span>
+      </div>
+    </div>
+
+    <div class="branches">
+      <div class="branch teacher">
+        <div class="bhead">
+          <strong>Teacher ViT</strong>
+          <span class="pill t">EMA · stop-grad</span>
+        </div>
+        <div class="thumbs">
+          {globalCrops.map((c) => (
+            <span class="th g" title={`Global crop ${c.id} → Teacher`}>
+              <svg viewBox={`${c.x} ${c.y} ${c.s} ${c.s}`} width="44" height="44" aria-hidden="true">
+                <image href={url(img.src)} width={W} height={H} />
+              </svg>
+              <small>{c.id}</small>
+            </span>
+          ))}
+          <span class="note muted">global views only</span>
+        </div>
+        <div class="out">
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="op">center &amp; sharpen</span>
+          <span class="arr" aria-hidden="true">→</span>
+          <code>P<sub>t</sub></code>
+        </div>
+      </div>
+
+      <div class="loss-row">
+        <span class="loss-pill">Cross-entropy <code>H(P<sub>t</sub>, P<sub>s</sub>)</code> · local views predict global</span>
+        <span class="muted ema-note">↑ EMA weight update (no negative pairs)</span>
+      </div>
+
+      <div class="branch student">
+        <div class="bhead">
+          <strong>Student ViT</strong>
+          <span class="pill s">gradient updates</span>
+        </div>
+        <div class="thumbs">
+          {globalCrops.map((c) => (
+            <span class="th g" title={`Global crop ${c.id} → Student`}>
+              <svg viewBox={`${c.x} ${c.y} ${c.s} ${c.s}`} width="44" height="44" aria-hidden="true">
+                <image href={url(img.src)} width={W} height={H} />
+              </svg>
+              <small>{c.id}</small>
+            </span>
+          ))}
+          {localCrops.map((c) => (
+            <span class="th l" title={`Local crop ${c.id} → Student`}>
+              <svg viewBox={`${c.x} ${c.y} ${c.s} ${c.s}`} width="34" height="34" aria-hidden="true">
+                <image href={url(img.src)} width={W} height={H} />
+              </svg>
+              <small>{c.id}</small>
+            </span>
+          ))}
+        </div>
+        <div class="out">
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="op">softmax</span>
+          <span class="arr" aria-hidden="true">→</span>
+          <code>P<sub>s</sub></code>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .dino { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+  .src { display: flex; flex-direction: column; gap: 6px; width: min(176px, 100%); flex: none; }
+  .subhead { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .base { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .box { fill: none; stroke-width: 3; }
+  .box.g { stroke: var(--c-vision); }
+  .box.l { stroke: var(--c-tabular); stroke-dasharray: 5 3; stroke-width: 2.5; }
+  .legend { display: flex; gap: 12px; font-size: 0.72rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 2px solid; }
+  .sw.g { border-color: var(--c-vision); }
+  .sw.l { border-color: var(--c-tabular); border-style: dashed; }
+
+  .branches { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 260px; }
+  .branch {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .branch.teacher { border-left: 3px solid var(--c-vision); }
+  .branch.student { border-left: 3px solid var(--c-tabular); }
+  .bhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.8rem; }
+  .pill {
+    font-size: 0.69rem; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .pill.t { background: color-mix(in srgb, var(--c-vision) 15%, transparent); color: var(--c-vision); }
+  .pill.s { background: color-mix(in srgb, var(--c-tabular) 15%, transparent); color: var(--c-tabular); }
+
+  .thumbs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 7px; }
+  .th { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+  .th svg { border-radius: 4px; display: block; }
+  .th.g svg { outline: 1.5px solid var(--c-vision); }
+  .th.l svg { outline: 1.5px dashed var(--c-tabular); }
+  .th small { font-size: 0.66rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .note { font-size: 0.72rem; align-self: center; margin-left: 4px; }
+
+  .out { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+  .op { padding: 2px 7px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 0.72rem; }
+  .out code { font-weight: 700; color: var(--text); }
+  .arr { color: var(--muted); }
+
+  .loss-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    padding: 0 4px; font-size: 0.74rem;
+  }
+  .loss-pill {
+    padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    background: color-mix(in srgb, var(--pos) 13%, transparent); color: var(--pos);
+  }
+  .ema-note { font-size: 0.72rem; }
+</style>

@@ -1,0 +1,213 @@
+---
+// Graphormer: structural encodings on a real ZINC molecular graph.
+// Shows the molecule with a highlighted shortest path between two atoms u and v, alongside
+// the real pairwise shortest-path distance (SPD) matrix for a compact subset of atoms—illustrating
+// centrality (degree), spatial (shortest-path distance), and edge-along-path attention biases.
+import { getSamples } from '../../lib/data';
+
+interface GNode { id: number; label?: string; deg: number; x: number; y: number }
+interface GEdge { s: number; t: number; kind?: string }
+interface GraphData { nodes: GNode[]; edges: GEdge[] }
+
+const s = getSamples('zinc');
+// Pick the smallest ZINC molecule for a crisp graph layout.
+const g = s?.rows
+  .map((r) => r.row._graph as GraphData | undefined)
+  .filter((x): x is GraphData => Boolean(x?.nodes?.length && x?.edges?.length))
+  .sort((a, b) => a.nodes.length - b.nodes.length)[0];
+
+const N = g?.nodes.length ?? 0;
+const adj: number[][] = Array.from({ length: N }, () => []);
+const edgeKind = new Map<string, string>();
+if (g) {
+  for (const e of g.edges) {
+    adj[e.s].push(e.t);
+    adj[e.t].push(e.s);
+    const k = e.kind ?? 'single';
+    edgeKind.set(`${e.s}-${e.t}`, k);
+    edgeKind.set(`${e.t}-${e.s}`, k);
+  }
+}
+
+// Compute exact all-pairs shortest-path distances & parent pointers via BFS.
+const dist: number[][] = Array.from({ length: N }, () => Array(N).fill(99));
+const parent: number[][] = Array.from({ length: N }, () => Array(N).fill(-1));
+for (let src = 0; src < N; src++) {
+  dist[src][src] = 0;
+  const q = [src];
+  for (let qi = 0; qi < q.length; qi++) {
+    const u = q[qi];
+    for (const v of adj[u]) {
+      if (dist[src][v] > dist[src][u] + 1) {
+        dist[src][v] = dist[src][u] + 1;
+        parent[src][v] = u;
+        q.push(v);
+      }
+    }
+  }
+}
+
+// Pick a clean pair (u, v) at shortest-path distance 3 (or 4) near the middle of the molecule.
+let uIdx = 0;
+let vIdx = Math.min(3, N - 1);
+outer: for (let dTarget of [3, 4, 2]) {
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) {
+      if (dist[i][j] === dTarget && (g?.nodes[i].deg ?? 0) >= 2 && (g?.nodes[j].deg ?? 0) >= 2) {
+        uIdx = i;
+        vIdx = j;
+        break outer;
+      }
+    }
+  }
+}
+
+// Reconstruct shortest path from uIdx to vIdx.
+const pathNodes: number[] = [];
+if (N > 0) {
+  let cur = vIdx;
+  while (cur !== -1 && cur !== uIdx) {
+    pathNodes.push(cur);
+    cur = parent[uIdx][cur];
+  }
+  pathNodes.push(uIdx);
+  pathNodes.reverse();
+}
+const pathNodeSet = new Set(pathNodes);
+const pathEdgeSet = new Set<string>();
+const pathBonds: string[] = [];
+for (let i = 0; i < pathNodes.length - 1; i++) {
+  const a = pathNodes[i];
+  const b = pathNodes[i + 1];
+  pathEdgeSet.add(`${a}-${b}`);
+  pathEdgeSet.add(`${b}-${a}`);
+  pathBonds.push(edgeKind.get(`${a}-${b}`) ?? 'single');
+}
+
+// Build a 6-node subset starting with the shortest-path nodes for a readable 6×6 SPD matrix.
+const subNodes: number[] = [...pathNodes];
+for (let i = 0; i < N && subNodes.length < 6; i++) {
+  if (!subNodes.includes(i) && dist[uIdx][i] <= 2) subNodes.push(i);
+}
+for (let i = 0; i < N && subNodes.length < 6; i++) {
+  if (!subNodes.includes(i)) subNodes.push(i);
+}
+
+const VW = 240;
+const VH = 176;
+const pad = 22;
+const pos = (n: GNode) => ({ x: pad + n.x * (VW - 2 * pad), y: pad + n.y * (VH - 2 * pad) });
+const spdDist = N > 0 ? dist[uIdx][vIdx] : 0;
+---
+{g && N > 0 && (
+  <div class="gm" role="region" aria-label={`Graphormer structural encodings on a real ${N}-atom ZINC molecule: highlights the shortest path of ${spdDist} hops between atom ${uIdx} and atom ${vIdx} alongside the shortest-path distance matrix`}>
+    <div class="mol-panel">
+      <div class="head">ZINC molecule ({N} atoms) · shortest path <code>u → v</code></div>
+      <svg class="mol" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`ZINC molecular graph with ${N} atoms and a highlighted ${spdDist}-hop shortest path between atoms ${uIdx} and ${vIdx}`}>
+        {g.edges.map((e) => {
+          const a = pos(g.nodes[e.s]);
+          const b = pos(g.nodes[e.t]);
+          const onPath = pathEdgeSet.has(`${e.s}-${e.t}`);
+          return (
+            <line
+              class:list={['edge', { on: onPath, dbl: e.kind === 'double' }]}
+              x1={a.x.toFixed(1)}
+              y1={a.y.toFixed(1)}
+              x2={b.x.toFixed(1)}
+              y2={b.y.toFixed(1)}
+            />
+          );
+        })}
+        {g.nodes.map((n, idx) => {
+          const p = pos(n);
+          const isEnd = idx === uIdx || idx === vIdx;
+          const onPath = pathNodeSet.has(idx);
+          return (
+            <g>
+              <circle class:list={['node', { end: isEnd, path: onPath && !isEnd }]} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={isEnd ? 10 : onPath ? 8.5 : 7}>
+                <title>Atom {idx} ({n.label ?? 'C'}), degree = {n.deg}</title>
+              </circle>
+              <text class:list={['nlbl', { end: isEnd }]} x={p.x.toFixed(1)} y={(p.y + 3).toFixed(1)} text-anchor="middle">
+                {idx === uIdx ? 'u' : idx === vIdx ? 'v' : (n.label ?? 'C')}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div class="sub muted">
+        Path: <code>{pathNodes.map((i) => `${g.nodes[i].label ?? 'C'}${i}`).join(' — ')}</code> ({spdDist} hops · {pathBonds.join(', ')})
+      </div>
+    </div>
+
+    <div class="mat-panel">
+      <div class="head">Spatial bias <code>b<sub>φ(i,j)</sub></code> · SPD matrix</div>
+      <div class="mat-grid" style={`grid-template-columns: 24px repeat(${subNodes.length}, 26px);`}>
+        <span class="corner"></span>
+        {subNodes.map((id) => (
+          <span class:list={['ax', { hi: id === uIdx || id === vIdx }]}>
+            {id === uIdx ? 'u' : id === vIdx ? 'v' : id}
+          </span>
+        ))}
+        {subNodes.map((ri) => (
+          <>
+            <span class:list={['ax', { hi: ri === uIdx || ri === vIdx }]}>
+              {ri === uIdx ? 'u' : ri === vIdx ? 'v' : ri}
+            </span>
+            {subNodes.map((ci) => {
+              const d = dist[ri][ci];
+              const isUV = (ri === uIdx && ci === vIdx) || (ri === vIdx && ci === uIdx);
+              const op = Math.max(0.12, 0.72 - d * 0.14);
+              return (
+                <span
+                  class:list={['cell', { uv: isUV, self: d === 0 }]}
+                  style={d > 0 ? `background: color-mix(in srgb, var(--c-graphs) ${Math.round(op * 100)}%, var(--surface))` : undefined}
+                  title={`Shortest-path distance(${ri}, ${ci}) = ${d}`}
+                >
+                  {d}
+                </span>
+              );
+            })}
+          </>
+        ))}
+      </div>
+      <ul class="biases">
+        <li><strong>Centrality:</strong> add degree embedding <code>z<sub>deg(u)={g.nodes[uIdx].deg}</sub></code></li>
+        <li><strong>Spatial:</strong> add learned bias <code>b<sub>{spdDist}</sub></code> to attention logit</li>
+        <li><strong>Edge:</strong> average bond embeddings along <code>u → v</code></li>
+      </ul>
+    </div>
+  </div>
+)}
+<style>
+  .gm { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+  .mol-panel { display: flex; flex-direction: column; gap: 6px; width: min(255px, 100%); flex: none; }
+  .mat-panel { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 220px; }
+  .head { font-size: 0.77rem; font-weight: 600; color: var(--text); }
+  .mol {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .edge { stroke: var(--muted); stroke-opacity: 0.45; stroke-width: 1.8; }
+  .edge.dbl { stroke-width: 2.8; }
+  .edge.on { stroke: var(--c-graphs); stroke-opacity: 1; stroke-width: 3.6; }
+  .node { fill: var(--surface); stroke: var(--muted); stroke-width: 1.4; }
+  .node.path { fill: color-mix(in srgb, var(--c-graphs) 25%, var(--surface)); stroke: var(--c-graphs); stroke-width: 2; }
+  .node.end { fill: var(--c-graphs); stroke: var(--surface); stroke-width: 2; }
+  .nlbl { font-size: 7.5px; font-weight: 700; fill: var(--text); font-family: ui-monospace, Menlo, monospace; }
+  .nlbl.end { fill: #fff; font-size: 8.5px; }
+  .sub { font-size: 0.71rem; }
+
+  .mat-grid { display: grid; gap: 3px; align-items: center; justify-items: center; width: fit-content; }
+  .ax { font-size: 0.68rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-weight: 600; }
+  .ax.hi { color: var(--c-graphs); font-weight: 800; }
+  .cell {
+    width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 4px; font-size: 0.72rem; font-family: ui-monospace, Menlo, monospace;
+    color: var(--text); border: 1px solid var(--border);
+  }
+  .cell.self { background: var(--code-bg); color: var(--muted); }
+  .cell.uv { outline: 2px solid var(--accent); font-weight: 800; }
+
+  .biases { margin: 2px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 0.73rem; color: var(--muted); }
+  .biases strong { color: var(--text); }
+</style>

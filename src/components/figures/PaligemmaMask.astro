@@ -1,0 +1,126 @@
+---
+// PaliGemma: Prefix-LM attention mask on a real VQA v2 image + question + answer.
+// Image tokens (from SigLIP) and text prompt tokens attend to each other bidirectionally
+// (full prefix block), while generated answer tokens use causal masking only over the suffix.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('vqa-v2');
+const pick =
+  s?.rows
+    .map((r) => r.row)
+    .find((r) => {
+      const q = String(r.question ?? '');
+      const a = String(r.multiple_choice_answer ?? '');
+      return r.image?.src && q.length >= 14 && q.length <= 48 && a.length >= 2 && a.length <= 16;
+    }) ?? s?.rows.find((r) => r.row.image?.src)?.row;
+
+const img = pick?.image as { src: string; width: number; height: number } | undefined;
+const question = String(pick?.question ?? 'What is shown?');
+const answer = String(pick?.multiple_choice_answer ?? 'yes');
+
+const qWords = question
+  .replace(/[?.,!]/g, '')
+  .trim()
+  .split(/\s+/)
+  .slice(0, 4);
+const ansWords = answer.trim().split(/\s+/).slice(0, 2);
+
+interface Tok { label: string; kind: 'img' | 'prompt' | 'ans' }
+const tokens: Tok[] = [
+  { label: 'img₁', kind: 'img' },
+  { label: 'img₂', kind: 'img' },
+  { label: 'img₃', kind: 'img' },
+  ...qWords.map((w) => ({ label: w.length > 7 ? `${w.slice(0, 6)}…` : w, kind: 'prompt' as const })),
+  { label: '<bos>', kind: 'ans' },
+  ...ansWords.map((w) => ({ label: w.length > 7 ? `${w.slice(0, 6)}…` : w, kind: 'ans' as const })),
+  { label: '<eos>', kind: 'ans' },
+];
+const prefixLen = tokens.filter((t) => t.kind !== 'ans').length;
+---
+{img && (
+  <div class="pali" role="region" aria-label={`PaliGemma prefix-LM attention mask on a VQA v2 example: image tokens and question tokens attend bidirectionally, while answer tokens use causal attention`}>
+    <div class="ex">
+      <div class="head">VQA v2 input + answer</div>
+      <div class="img-wrap">
+        <img src={url(img.src)} alt={`VQA v2 photo for question: ${question}`} loading="lazy" />
+      </div>
+      <div class="qa">
+        <div><span class="pill pr">Prefix</span> <span>{question}</span></div>
+        <div><span class="pill an">Target</span> <strong>{answer}</strong></div>
+      </div>
+    </div>
+
+    <div class="mask-panel">
+      <div class="head">Prefix-LM attention mask <span class="muted">(row attends to col)</span></div>
+      <div class="grid" style={`grid-template-columns: 46px repeat(${tokens.length}, 22px);`}>
+        <span></span>
+        {tokens.map((t) => (
+          <span class:list={['col-lbl', t.kind]} title={t.label}>{t.label}</span>
+        ))}
+        {tokens.map((rowT, r) => (
+          <>
+            <span class:list={['row-lbl', rowT.kind]} title={rowT.label}>{rowT.label}</span>
+            {tokens.map((colT, c) => {
+              const canAttend = r < prefixLen ? c < prefixLen : c <= r;
+              const isBi = r < prefixLen && c < prefixLen;
+              return (
+                <span
+                  class:list={['cell', { on: canAttend, bi: isBi, caus: canAttend && !isBi }]}
+                  title={`${rowT.label} → ${colT.label}: ${canAttend ? (isBi ? 'bidirectional prefix' : 'causal suffix') : 'masked'}`}
+                />
+              );
+            })}
+          </>
+        ))}
+      </div>
+      <div class="legend">
+        <span><i class="sw bi"></i>Full bidirectional (image + prompt)</span>
+        <span><i class="sw caus"></i>Causal (answer only)</span>
+        <span><i class="sw off"></i>Masked</span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .pali { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+  .ex { display: flex; flex-direction: column; gap: 8px; width: min(200px, 100%); flex: none; }
+  .head { font-size: 0.77rem; font-weight: 600; color: var(--text); }
+  .img-wrap { border-radius: 6px; overflow: hidden; border: 1px solid var(--border); background: var(--code-bg); }
+  .img-wrap img { width: 100%; height: 132px; object-fit: cover; display: block; }
+  .qa { display: flex; flex-direction: column; gap: 5px; font-size: 0.75rem; line-height: 1.35; }
+  .pill {
+    display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+    font-family: ui-monospace, Menlo, monospace; margin-right: 4px;
+  }
+  .pill.pr { background: color-mix(in srgb, var(--c-vision) 15%, transparent); color: var(--c-vision); }
+  .pill.an { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  .mask-panel { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 260px; overflow-x: auto; }
+  .grid { display: grid; gap: 2px; align-items: center; width: fit-content; }
+  .col-lbl {
+    font-size: 0.62rem; font-family: ui-monospace, Menlo, monospace; text-align: center;
+    writing-mode: vertical-rl; transform: rotate(180deg); height: 42px; overflow: hidden;
+    display: flex; align-items: center; justify-content: flex-start;
+  }
+  .row-lbl {
+    font-size: 0.65rem; font-family: ui-monospace, Menlo, monospace; text-align: right;
+    padding-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .col-lbl.img, .row-lbl.img { color: var(--c-vision); font-weight: 700; }
+  .col-lbl.prompt, .row-lbl.prompt { color: var(--text); }
+  .col-lbl.ans, .row-lbl.ans { color: var(--pos); font-weight: 700; }
+
+  .cell {
+    width: 22px; height: 20px; border-radius: 3px;
+    background: var(--code-bg); border: 1px solid var(--border);
+  }
+  .cell.bi { background: color-mix(in srgb, var(--c-vision) 68%, var(--surface)); border-color: color-mix(in srgb, var(--c-vision) 78%, transparent); }
+  .cell.caus { background: color-mix(in srgb, var(--pos) 68%, var(--surface)); border-color: color-mix(in srgb, var(--pos) 78%, transparent); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.71rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border); }
+  .sw.bi { background: color-mix(in srgb, var(--c-vision) 68%, var(--surface)); }
+  .sw.caus { background: color-mix(in srgb, var(--pos) 68%, var(--surface)); }
+  .sw.off { background: var(--code-bg); }
+</style>

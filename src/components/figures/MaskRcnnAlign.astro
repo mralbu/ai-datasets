@@ -1,0 +1,178 @@
+---
+// Mask R-CNN: RoIPool vs. RoIAlign on a real MS COCO object.
+// RoIPool rounds the continuous bounding box and bin edges onto integer feature-map cells,
+// introducing pixel misalignment; RoIAlign keeps exact floating-point coordinates and samples
+// 4 regular points per bin via bilinear interpolation so pixel masks stay aligned.
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const labelNames = s ? classNames(s, 'objects', 'label') : [];
+const names = labelNames.length > 0 ? labelNames : (s ? classNames(s, 'objects', 'category') : []);
+type Obj = { bbox: number[][]; label?: number[]; category?: number[] };
+
+// Pick a COCO photo with a clear, moderately sized object (12%–48% of image area).
+let pickedImg: { src: string; width: number; height: number } | undefined;
+let pickedBox: number[] | undefined;
+let pickedName = 'object';
+
+if (s) {
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox?.length) continue;
+    const labels = o.label ?? o.category ?? [];
+    const idx = o.bbox.findIndex((b) => {
+      const frac = (b[2] * b[3]) / (im.width! * im.height!);
+      return frac >= 0.10 && frac <= 0.48 && b[2] >= 80 && b[3] >= 80;
+    });
+    if (idx >= 0) {
+      pickedImg = im as { src: string; width: number; height: number };
+      pickedBox = o.bbox[idx];
+      pickedName = names[labels[idx]] ?? 'object';
+      break;
+    }
+  }
+}
+
+// Compute a square-ish crop around the object for the RoIPool vs RoIAlign feature-grid comparison.
+const W = pickedImg?.width ?? 1;
+const H = pickedImg?.height ?? 1;
+const bx = pickedBox?.[0] ?? 0;
+const by = pickedBox?.[1] ?? 0;
+const bw = pickedBox?.[2] ?? 100;
+const bh = pickedBox?.[3] ?? 100;
+
+const pad = Math.max(bw, bh) * 0.22;
+const cropX = Math.max(0, bx - pad);
+const cropY = Math.max(0, by - pad);
+const cropW = Math.min(W - cropX, bw + pad * 2);
+const cropH = Math.min(H - cropY, bh + pad * 2);
+
+// Feature-map grid in normalized 160×160 viewBox: 5×5 integer cells (cell = 32 px).
+const G = 160;
+const CELLS = 5;
+const CS = G / CELLS; // 32
+
+// Map the continuous RoI box into a slightly fractional position on the 5×5 grid to illustrate quantization.
+const roi = { x: 24, y: 20, w: 108, h: 112 }; // fractional in cell units (0.75..4.125, 0.625..4.125)
+const snap = {
+  x: Math.round(roi.x / CS) * CS, // 32 (cell 1)
+  y: Math.round(roi.y / CS) * CS, // 32 (cell 1)
+  w: Math.round(roi.w / CS) * CS, // 96 (3 cells)
+  h: Math.round(roi.h / CS) * CS, // 96 (3 cells)
+};
+
+// RoIAlign 2×2 bins with 4 exact bilinear sample points per bin.
+const samplePts: { x: number; y: number }[] = [];
+for (let br = 0; br < 2; br++) {
+  for (let bc = 0; bc < 2; bc++) {
+    const x0 = roi.x + (bc * roi.w) / 2;
+    const y0 = roi.y + (br * roi.h) / 2;
+    const bw2 = roi.w / 2;
+    const bh2 = roi.h / 2;
+    for (const fy of [0.25, 0.75]) {
+      for (const fx of [0.25, 0.75]) {
+        samplePts.push({ x: x0 + fx * bw2, y: y0 + fy * bh2 });
+      }
+    }
+  }
+}
+---
+{pickedImg && pickedBox && (
+  <div class="mrcnn" role="region" aria-label={`Mask R-CNN RoIPool versus RoIAlign on a COCO ${pickedName}: RoIPool quantizes the bounding box to integer feature-map cells while RoIAlign samples at exact floating-point coordinates via bilinear interpolation`}>
+    <div class="ctx">
+      <div class="head">Detected RoI · <code>{pickedName}</code></div>
+      <svg class="photo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`COCO photo with a bounding box around ${pickedName}`}>
+        <image href={url(pickedImg.src)} width={W} height={H} />
+        <rect
+          x={bx}
+          y={by}
+          width={bw}
+          height={bh}
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width={Math.max(3, W / 120)}
+        />
+      </svg>
+    </div>
+
+    <div class="compare">
+      <div class="panel">
+        <div class="head">RoIPool <span class="pill warn">quantized</span></div>
+        <svg class="grid" viewBox={`0 0 ${G} ${G}`} role="img" aria-label="RoIPool snaps the continuous RoI box onto integer feature-map grid lines, shifting the pooled features off the object boundary">
+          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} opacity="0.48" />
+          {/* 5x5 integer feature-map grid */}
+          {Array.from({ length: CELLS + 1 }, (_, i) => (
+            <>
+              <line class="fgrid" x1={i * CS} y1="0" x2={i * CS} y2={G} />
+              <line class="fgrid" x1="0" y1={i * CS} x2={G} y2={i * CS} />
+            </>
+          ))}
+          {/* Original continuous RoI (dashed) */}
+          <rect class="orig-roi" x={roi.x} y={roi.y} width={roi.w} height={roi.h} />
+          {/* Snapped integer RoI */}
+          <rect class="snap-roi" x={snap.x} y={snap.y} width={snap.w} height={snap.h} />
+          {/* Uneven 2x2 snapped bin split (1 cell vs 2 cells) */}
+          <line class="bin warn" x1={snap.x + CS} y1={snap.y} x2={snap.x + CS} y2={snap.y + snap.h} />
+          <line class="bin warn" x1={snap.x} y1={snap.y + CS} x2={snap.x + snap.w} y2={snap.y + CS} />
+          {/* Drift indicator at top-left corner */}
+          <line class="shift" x1={roi.x} y1={roi.y} x2={snap.x} y2={snap.y} />
+          <circle cx={roi.x} cy={roi.y} r="2.8" class="dot-orig" />
+          <circle cx={snap.x} cy={snap.y} r="3.2" class="dot-warn" />
+        </svg>
+        <p class="note muted">Rounds box &amp; bin edges to integer cells — mask edges drift.</p>
+      </div>
+
+      <div class="panel">
+        <div class="head">RoIAlign <span class="pill ok">bilinear</span></div>
+        <svg class="grid" viewBox={`0 0 ${G} ${G}`} role="img" aria-label="RoIAlign preserves exact floating-point RoI coordinates and samples four bilinear points inside each of the four equal bins">
+          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} opacity="0.48" />
+          {/* 5x5 integer feature-map grid */}
+          {Array.from({ length: CELLS + 1 }, (_, i) => (
+            <>
+              <line class="fgrid" x1={i * CS} y1="0" x2={i * CS} y2={G} />
+              <line class="fgrid" x1="0" y1={i * CS} x2={G} y2={i * CS} />
+            </>
+          ))}
+          {/* Exact continuous RoI */}
+          <rect class="exact-roi" x={roi.x} y={roi.y} width={roi.w} height={roi.h} />
+          {/* Exact equal 2x2 bins */}
+          <line class="bin ok" x1={roi.x + roi.w / 2} y1={roi.y} x2={roi.x + roi.w / 2} y2={roi.y + roi.h} />
+          <line class="bin ok" x1={roi.x} y1={roi.y + roi.h / 2} x2={roi.x + roi.w} y2={roi.y + roi.h / 2} />
+          {/* 4 bilinear sample points per bin */}
+          {samplePts.map((pt) => (
+            <circle cx={pt.x} cy={pt.y} r="3" class="sample-pt">
+              <title>Bilinearly interpolated sample point (no integer rounding)</title>
+            </circle>
+          ))}
+        </svg>
+        <p class="note muted">No rounding: samples 4 exact points per bin → crisp pixel masks.</p>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .mrcnn { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; }
+  .ctx { display: flex; flex-direction: column; gap: 6px; width: min(170px, 100%); flex: none; }
+  .photo { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .compare { display: flex; flex-wrap: wrap; gap: 14px 18px; flex: 1; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(188px, 100%); }
+  .head { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill { font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .grid { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); background: var(--code-bg); }
+  .fgrid { stroke: var(--text); stroke-opacity: 0.28; stroke-width: 0.9; }
+  .orig-roi { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .snap-roi { fill: color-mix(in srgb, var(--neg) 18%, transparent); stroke: var(--neg); stroke-width: 2.2; }
+  .exact-roi { fill: color-mix(in srgb, var(--pos) 14%, transparent); stroke: var(--pos); stroke-width: 2.2; }
+  .bin { stroke-width: 1.4; }
+  .bin.warn { stroke: var(--neg); stroke-dasharray: 3 2; }
+  .bin.ok { stroke: var(--pos); }
+  .shift { stroke: var(--neg); stroke-width: 1.8; }
+  .dot-orig { fill: var(--accent); }
+  .dot-warn { fill: var(--neg); stroke: var(--surface); stroke-width: 1; }
+  .sample-pt { fill: var(--pos); stroke: var(--surface); stroke-width: 1.1; }
+  .note { margin: 0; font-size: 0.73rem; line-height: 1.35; }
+</style>

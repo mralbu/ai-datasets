@@ -1,0 +1,132 @@
+---
+// FT-Transformer (Feature Tokenizer + Transformer): the tabular counterpart to ViT.
+// Takes one real row from OpenML-CC18 (adult), turns each numerical column into a vector via
+// x·W + b and each categorical column via embedding lookup, prepends [CLS], and runs a plain
+// Transformer over the resulting feature tokens.
+import { featuresFor, getSamples } from '../../lib/data';
+
+const s = getSamples('openml-cc18');
+const rowObj =
+  s?.rows.find((r) => r.config === 'adult') ??
+  s?.rows.find((r) => r.config === 'credit-g') ??
+  s?.rows[0];
+
+const feats = s && rowObj ? featuresFor(s, rowObj) : [];
+const isNum = (dtype?: string) => Boolean(dtype && /^(int|float|uint)/i.test(dtype));
+
+// Pick 2 numerical and 2 categorical feature columns (skipping the target column).
+const TARGETS = new Set(['income_bracket', 'credit_risk_classification', 'diabetes_diagnosis']);
+const numCols = feats.filter((f) => !TARGETS.has(f.name) && isNum(f.type?.dtype)).slice(0, 2);
+const catCols = feats.filter((f) => !TARGETS.has(f.name) && !isNum(f.type?.dtype)).slice(0, 2);
+const cols = [...numCols, ...catCols].slice(0, 4);
+
+const fmtCol = (name: string) => {
+  const short = name
+    .replace(/_(years|months|dem|status|level|sector|bracket)$/g, '')
+    .replace(/_/g, ' ');
+  return short.length > 14 ? `${short.slice(0, 13)}…` : short;
+};
+
+const fmtVal = (v: unknown) => {
+  if (v === null || v === undefined) return '∅';
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  const str = String(v).replace(/_/g, ' ');
+  return str.length > 13 ? `${str.slice(0, 12).trimEnd()}…` : str;
+};
+
+const tokens = rowObj
+  ? cols.map((f, i) => ({
+      idx: i + 1,
+      rawName: f.name,
+      name: fmtCol(f.name),
+      val: fmtVal(rowObj.row[f.name]),
+      num: isNum(f.type?.dtype),
+    }))
+  : [];
+---
+{rowObj && tokens.length > 0 && (
+  <div class="ftt" role="region" aria-label={`FT-Transformer feature tokenizer on a real ${rowObj.config ?? 'OpenML-CC18'} row: numerical columns use linear scaling and categorical columns use lookup embeddings to form tokens alongside [CLS] for a standard Transformer`}>
+    <div class="row-card">
+      <div class="rhead">
+        <span>OpenML-CC18 · <code>{rowObj.config}</code></span>
+        <span class="muted">1 table row</span>
+      </div>
+      <div class="cells">
+        {tokens.map((t) => (
+          <div class:list={['cell', t.num ? 'num' : 'cat']} title={`${t.rawName} = ${t.val}`}>
+            <span class="cname">{t.name}</span>
+            <strong class="cval">{t.val}</strong>
+            <span class="ctype">{t.num ? 'num' : 'cat'}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="arr" aria-hidden="true">→</div>
+
+    <div class="seq-wrap">
+      <div class="shead">Feature Tokenizer → sequence of d-dim tokens</div>
+      <div class="seq">
+        <div class="tok cls">
+          <strong>[CLS]</strong>
+          <small>learned</small>
+        </div>
+        {tokens.map((t) => (
+          <div class:list={['tok', t.num ? 'num' : 'cat']}>
+            <span class="tname">{t.name}</span>
+            <code>{t.num ? `${t.val}·W${t.idx}+b` : `E${t.idx}[${t.val}]`}</code>
+            <small>{t.num ? 'linear' : 'lookup'}</small>
+          </div>
+        ))}
+      </div>
+      <div class="foot">
+        <span class="arrow-txt">→ Standard Transformer encoder → predict from <code>[CLS]</code></span>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .ftt { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .row-card {
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    overflow: hidden; flex: none; max-width: 100%;
+  }
+  .rhead {
+    display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px;
+    background: var(--code-bg); border-bottom: 1px solid var(--border);
+    font-size: 0.74rem; font-weight: 600;
+  }
+  .cells { display: flex; flex-wrap: wrap; }
+  .cell {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px 10px;
+    border-right: 1px solid var(--border); min-width: 78px;
+  }
+  .cell:last-child { border-right: 0; }
+  .cname { font-size: 0.68rem; color: var(--muted); }
+  .cval { font-size: 0.78rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .ctype {
+    width: fit-content; margin-top: 2px; font-size: 0.63rem; font-weight: 700;
+    padding: 0 5px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace;
+  }
+  .cell.num .ctype { background: color-mix(in srgb, var(--c-tabular) 16%, transparent); color: var(--c-tabular); }
+  .cell.cat .ctype { background: color-mix(in srgb, var(--c-llm) 15%, transparent); color: var(--c-llm); }
+
+  .arr { font-size: 1.2rem; color: var(--muted); }
+  .seq-wrap { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 240px; }
+  .shead { font-size: 0.76rem; font-weight: 600; color: var(--text); }
+  .seq { display: flex; flex-wrap: wrap; align-items: stretch; gap: 7px; }
+  .tok {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    padding: 6px 8px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--code-bg);
+    font-size: 0.7rem;
+  }
+  .tok.cls { border-style: dashed; border-color: var(--accent); align-items: center; padding: 6px 10px; }
+  .tok.cls strong { font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; color: var(--text); }
+  .tok.num { border-color: var(--c-tabular); }
+  .tok.cat { border-color: var(--c-llm); }
+  .tname { font-size: 0.66rem; color: var(--muted); }
+  .tok code { font-size: 0.68rem; color: var(--text); font-weight: 600; }
+  .tok small { font-size: 0.64rem; color: var(--muted); }
+  .foot { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  @media (max-width: 560px) { .arr { display: none; } }
+</style>

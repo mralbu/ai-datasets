@@ -1,0 +1,154 @@
+---
+// VAE (Variational Autoencoder): the reparameterization trick.
+// Left: sampling z ~ N(μ, σ²) directly puts a stochastic node on the path from encoder to
+// decoder, blocking backpropagation. Right: rewriting z = μ + σ ⊙ ε pulls the randomness
+// ε ~ N(0, I) in from the side so gradients flow deterministically straight into μ and σ.
+import { getSamples, url } from '../../lib/data';
+
+const mnist = getSamples('mnist');
+const digit = mnist?.rows.find((r) => r.row.image?.src)?.row.image as { src: string } | undefined;
+---
+<div class="vae" role="region" aria-label="VAE reparameterization trick: comparing a blocked stochastic sampling node z sampled from N(mu, sigma squared) against the reparameterized form z = mu + sigma times epsilon where gradients flow cleanly">
+  <div class="panel">
+    <div class="head">Direct sampling <span class="pill warn">blocks gradients</span></div>
+    <svg viewBox="0 0 270 156" role="img" aria-label="Computation graph where sampling z from N(mu, sigma squared) blocks the backward gradient arrow">
+      <defs>
+        <marker id="vae-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
+        </marker>
+        <marker id="vae-grad-x" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--neg)" />
+        </marker>
+      </defs>
+
+      {/* Encoder */}
+      <rect x="10" y="54" width="54" height="40" rx="6" class="box" />
+      <text x="37" y="72" text-anchor="middle" class="blbl">Encoder</text>
+      <text x="37" y="84" text-anchor="middle" class="sub">q<tspan baseline-shift="sub" font-size="6.5">φ</tspan>(z|x)</text>
+
+      {/* mu & sigma */}
+      <line x1="64" y1="64" x2="88" y2="50" class="fw" marker-end="url(#vae-arr)" />
+      <line x1="64" y1="84" x2="88" y2="98" class="fw" marker-end="url(#vae-arr)" />
+      <rect x="90" y="34" width="32" height="26" rx="5" class="param" />
+      <text x="106" y="51" text-anchor="middle" class="math">μ</text>
+      <rect x="90" y="88" width="32" height="26" rx="5" class="param" />
+      <text x="106" y="105" text-anchor="middle" class="math">σ</text>
+
+      {/* Stochastic z node */}
+      <line x1="122" y1="47" x2="149" y2="66" class="fw" marker-end="url(#vae-arr)" />
+      <line x1="122" y1="101" x2="149" y2="82" class="fw" marker-end="url(#vae-arr)" />
+      <circle cx="168" cy="74" r="20" class="stoch" />
+      <text x="168" y="72" text-anchor="middle" class="blbl warn">z</text>
+      <text x="168" y="83" text-anchor="middle" class="sub warn">~N(μ,σ²)</text>
+
+      {/* Decoder */}
+      <line x1="188" y1="74" x2="206" y2="74" class="fw" marker-end="url(#vae-arr)" />
+      <rect x="208" y="54" width="52" height="40" rx="6" class="box" />
+      <text x="234" y="72" text-anchor="middle" class="blbl">Decoder</text>
+      <text x="234" y="84" text-anchor="middle" class="sub">p<tspan baseline-shift="sub" font-size="6.5">θ</tspan>(x|z)</text>
+
+      {/* Blocked backward gradient */}
+      <path d="M 228 102 C 216 124, 196 126, 182 104" class="grad warn" marker-end="url(#vae-grad-x)" />
+      <text x="168" y="132" text-anchor="middle" class="glbl warn">✗ cannot differentiate</text>
+      <text x="168" y="144" text-anchor="middle" class="sub">through random sampling</text>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="head">Reparameterized <span class="pill ok">gradients flow</span></div>
+    <svg viewBox="0 0 270 156" role="img" aria-label="Reparameterized VAE graph where independent noise epsilon enters from above so gradients backpropagate cleanly from decoder through z = mu + sigma times epsilon into mu and sigma">
+      <defs>
+        <marker id="vae-arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
+        </marker>
+        <marker id="vae-grad-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="var(--pos)" />
+        </marker>
+      </defs>
+
+      {/* Independent noise epsilon from above */}
+      <circle cx="168" cy="21" r="15" class="eps" />
+      <text x="168" y="20" text-anchor="middle" class="math">ε</text>
+      <text x="220" y="24" text-anchor="middle" class="sub">~ N(0, I)</text>
+      <line x1="168" y1="36" x2="168" y2="52" class="fw" marker-end="url(#vae-arr2)" />
+
+      {/* Encoder */}
+      <rect x="10" y="54" width="54" height="40" rx="6" class="box" />
+      <text x="37" y="72" text-anchor="middle" class="blbl">Encoder</text>
+      <text x="37" y="84" text-anchor="middle" class="sub">q<tspan baseline-shift="sub" font-size="6.5">φ</tspan>(z|x)</text>
+
+      {/* mu & sigma */}
+      <line x1="64" y1="64" x2="88" y2="50" class="fw" marker-end="url(#vae-arr2)" />
+      <line x1="64" y1="84" x2="88" y2="98" class="fw" marker-end="url(#vae-arr2)" />
+      <rect x="90" y="34" width="32" height="26" rx="5" class="param ok" />
+      <text x="106" y="51" text-anchor="middle" class="math">μ</text>
+      <rect x="90" y="88" width="32" height="26" rx="5" class="param ok" />
+      <text x="106" y="105" text-anchor="middle" class="math">σ</text>
+
+      {/* Deterministic z node */}
+      <line x1="122" y1="47" x2="146" y2="66" class="fw" marker-end="url(#vae-arr2)" />
+      <line x1="122" y1="101" x2="146" y2="82" class="fw" marker-end="url(#vae-arr2)" />
+      <rect x="148" y="54" width="40" height="40" rx="6" class="det" />
+      <text x="168" y="71" text-anchor="middle" class="blbl ok">z</text>
+      <text x="168" y="83" text-anchor="middle" class="sub ok">μ + σ⊙ε</text>
+
+      {/* Decoder */}
+      <line x1="188" y1="74" x2="206" y2="74" class="fw" marker-end="url(#vae-arr2)" />
+      <rect x="208" y="54" width="52" height="40" rx="6" class="box" />
+      <text x="234" y="72" text-anchor="middle" class="blbl">Decoder</text>
+      <text x="234" y="84" text-anchor="middle" class="sub">p<tspan baseline-shift="sub" font-size="6.5">θ</tspan>(x|z)</text>
+
+      {/* Smooth backward gradient */}
+      <path d="M 228 102 C 195 134, 125 134, 52 102" class="grad ok" marker-end="url(#vae-grad-ok)" />
+      <text x="144" y="138" text-anchor="middle" class="glbl ok">✓ backprop flows straight to μ, σ, φ</text>
+    </svg>
+  </div>
+
+  {digit && (
+    <div class="mnist-note" title="Example MNIST digit reconstructed by a VAE">
+      <img src={url(digit.src)} alt="Sample MNIST digit" class="pixelated" width="32" height="32" loading="lazy" />
+      <span class="muted"><code>x → z → x̂</code> (MNIST) · trained with ELBO = recon − KL(q‖p)</span>
+    </div>
+  )}
+</div>
+<style>
+  .vae { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-start; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(295px, 100%); flex: 1; min-width: 245px; }
+  .head { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill { font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.4; }
+  .param { fill: var(--surface); stroke: var(--accent); stroke-width: 1.4; }
+  .param.ok { stroke: var(--pos); }
+  .stoch { fill: color-mix(in srgb, var(--neg) 14%, var(--surface)); stroke: var(--neg); stroke-width: 1.8; stroke-dasharray: 4 2; }
+  .det { fill: color-mix(in srgb, var(--pos) 13%, var(--surface)); stroke: var(--pos); stroke-width: 1.8; }
+  .eps { fill: color-mix(in srgb, var(--c-llm) 14%, var(--surface)); stroke: var(--c-llm); stroke-width: 1.5; stroke-dasharray: 3 2; }
+
+  .fw { stroke: var(--muted); stroke-width: 1.3; }
+  .grad { fill: none; stroke-width: 1.8; stroke-dasharray: 4 2.5; }
+  .grad.warn { stroke: var(--neg); }
+  .grad.ok { stroke: var(--pos); }
+
+  .blbl { font-size: 9px; font-weight: 700; fill: var(--text); }
+  .blbl.warn { fill: var(--neg); }
+  .blbl.ok { fill: var(--pos); }
+  .math { font-size: 11px; font-weight: 700; fill: var(--text); font-style: italic; }
+  .sub { font-size: 7.6px; fill: var(--muted); }
+  .sub.warn { fill: var(--neg); }
+  .sub.ok { fill: var(--pos); }
+  .glbl { font-size: 8.5px; font-weight: 700; }
+  .glbl.warn { fill: var(--neg); }
+  .glbl.ok { fill: var(--pos); }
+
+  .mnist-note {
+    flex-basis: 100%; display: flex; align-items: center; gap: 10px;
+    padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.76rem;
+  }
+  .mnist-note img { border-radius: 4px; border: 1px solid var(--border); flex: none; }
+</style>
