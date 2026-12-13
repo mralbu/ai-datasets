@@ -1,0 +1,256 @@
+{
+ "features": [
+  {
+   "name": "word_a",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "word_b",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "word_c",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  },
+  {
+   "name": "word_d",
+   "type": {
+    "_type": "Value",
+    "dtype": "string"
+   }
+  }
+ ],
+ "fetched_at": "2026-12-13T02:51:57+00:00",
+ "id": "word-analogies",
+ "num_rows_total": 19544,
+ "parts": [
+  {
+   "config": "default",
+   "features": [
+    {
+     "name": "word_a",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "word_b",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "word_c",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    },
+    {
+     "name": "word_d",
+     "type": {
+      "_type": "Value",
+      "dtype": "string"
+     }
+    }
+   ],
+   "num_rows_total": 19544,
+   "split": "train"
+  }
+ ],
+ "revision": "3fc0666c45d46d03a9bcd43f5e887dda2727328e",
+ "rows": [
+  {
+   "config": "default",
+   "row": {
+    "word_a": "enhance",
+    "word_b": "enhances",
+    "word_c": "think",
+    "word_d": "thinks"
+   },
+   "row_idx": 18782,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "describe",
+    "word_b": "describes",
+    "word_c": "increase",
+    "word_d": "increases"
+   },
+   "row_idx": 18710,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dakar",
+    "word_b": "Senegal",
+    "word_c": "Harare",
+    "word_d": "Zimbabwe"
+   },
+   "row_idx": 1841,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dhaka",
+    "word_b": "Bangladesh",
+    "word_c": "Havana",
+    "word_d": "Cuba"
+   },
+   "row_idx": 1918,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "enhance",
+    "word_b": "enhances",
+    "word_c": "say",
+    "word_d": "says"
+   },
+   "row_idx": 18771,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dakar",
+    "word_b": "Senegal",
+    "word_c": "Luanda",
+    "word_d": "Angola"
+   },
+   "row_idx": 1859,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dakar",
+    "word_b": "Senegal",
+    "word_c": "Kingston",
+    "word_d": "Jamaica"
+   },
+   "row_idx": 1852,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dhaka",
+    "word_b": "Bangladesh",
+    "word_c": "Doha",
+    "word_d": "Qatar"
+   },
+   "row_idx": 1910,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "eat",
+    "word_b": "eats",
+    "word_c": "find",
+    "word_d": "finds"
+   },
+   "row_idx": 18734,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dakar",
+    "word_b": "Senegal",
+    "word_c": "Funafuti",
+    "word_d": "Tuvalu"
+   },
+   "row_idx": 1837,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "eat",
+    "word_b": "eats",
+    "word_c": "go",
+    "word_d": "goes"
+   },
+   "row_idx": 18736,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "enhance",
+    "word_b": "enhances",
+    "word_c": "estimate",
+    "word_d": "estimates"
+   },
+   "row_idx": 18761,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "describe",
+    "word_b": "describes",
+    "word_c": "listen",
+    "word_d": "listens"
+   },
+   "row_idx": 18711,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Dakar",
+    "word_b": "Senegal",
+    "word_c": "Lima",
+    "word_d": "Peru"
+   },
+   "row_idx": 1855,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "describe",
+    "word_b": "describes",
+    "word_c": "see",
+    "word_d": "sees"
+   },
+   "row_idx": 18718,
+   "truncated": []
+  },
+  {
+   "config": "default",
+   "row": {
+    "word_a": "Copenhagen",
+    "word_b": "Denmark",
+    "word_c": "Maputo",
+    "word_d": "Mozambique"
+   },
+   "row_idx": 1827,
+   "truncated": []
+  }
+ ],
+ "source": {
+  "config": "default",
+  "hf": "tomasmcz/word2vec_analogy",
+  "split": "train"
+ }
+}

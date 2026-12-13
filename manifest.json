@@ -673,6 +673,13 @@
    "fetched_at": "2026-11-07T21:35:47+00:00",
    "rows": 18
   },
+  "word-analogies": {
+   "fingerprint": "ae812e395e64375e",
+   "hf": "tomasmcz/word2vec_analogy",
+   "revision": "3fc0666c45d46d03a9bcd43f5e887dda2727328e",
+   "fetched_at": "2026-12-13T02:51:57+00:00",
+   "rows": 16
+  },
   "zinc": {
    "fingerprint": "8a32701cf809fb3b",
    "hf": "graphs-datasets/ZINC",
