@@ -19,4 +19,4 @@ why: >-
   past states across windows and encoding relative token distances instead of fixed absolute
   positions (which later evolved into ALiBi and RoPE).
 datasets: [wikitext, lm1b]
-builds_on: [transformer, adaptive-inputs]
+builds_on: [transformer]
