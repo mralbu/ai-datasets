@@ -1,0 +1,21 @@
+title: Passage Re-ranking with BERT
+short: monoBERT
+year: 2019
+venue: arXiv 2019
+authors: Rodrigo Nogueira, Kyunghyun Cho
+category: text
+arxiv: "1901.04085"
+one_liner: Feed query and candidate passage together into BERT and nearly double BM25's ranking score on MS MARCO.
+idea: >-
+  Take the top 1,000 passages returned by fast BM25 keyword search, concatenate each query–passage
+  pair into BERT-Large so full cross-attention compares every query word against every passage
+  word, and train a single linear head on the [CLS] vector to predict relevance.
+result: >-
+  Lifted MS MARCO passage ranking MRR@10 from 0.184 (BM25) to 0.365 (+0.181), beating the previous
+  best neural ranker by nearly 7 points and dominating the TREC CAR benchmark as well.
+why: >-
+  Neural search had struggled for years to decisively beat classical BM25. monoBERT was information
+  retrieval's "BERT moment", proving cross-encoder Transformers were transformative for relevance
+  and sparking the search for faster architectures that could match it at first-stage scale.
+datasets: [ms-marco]
+builds_on: [bert]

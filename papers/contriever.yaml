@@ -1,0 +1,23 @@
+title: Unsupervised Dense Information Retrieval with Contrastive Learning
+short: Contriever
+year: 2021
+venue: TMLR 2022
+authors: Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, Edouard Grave
+category: text
+arxiv: "2112.09118"
+one_liner: Pretrain a dense retriever with MoCo-style contrastive learning on random document crops so it beats BM25 zero-shot across domains.
+idea: >-
+  Create positive pairs without any relevance labels by sampling two independent text spans from
+  the same Wikipedia or CCNet document, and train a BERT bi-encoder with a momentum queue of
+  negatives (adapted from vision's MoCo). The model learns general topical matching before ever
+  seeing a search query.
+result: >-
+  On the 15-dataset BEIR zero-shot retrieval suite (including Natural Questions and HotpotQA),
+  unsupervised Contriever outperformed BM25 on 11 of 15 datasets, and fine-tuning it on MS MARCO
+  produced a strong general-purpose dense retriever.
+why: >-
+  Supervised dense retrievers trained on MS MARCO often lost to BM25 on unfamiliar domains.
+  Contriever showed that unsupervised contrastive pretraining fixes domain shift and paved the way
+  for web-scale retrieval encoders like E5 and BGE.
+datasets: [ms-marco, natural-questions, hotpotqa]
+builds_on: [dpr, ance, moco]

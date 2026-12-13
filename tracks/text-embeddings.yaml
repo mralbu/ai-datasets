@@ -1,0 +1,35 @@
+title: Word and sentence embeddings
+categories: [text]
+one_liner: From static word vectors that solve analogies by arithmetic to general-purpose, truncatable sentence encoders.
+intro: >-
+  Dense text representations began with one vector per word: Word2Vec learned them fast from
+  context windows, GloVe factorized global co-occurrence counts, and fastText added character
+  subwords. Contextual Transformers needed new objectives to compare whole sentences: Sentence-BERT
+  and SimCSE shaped cosine geometry, E5 scaled contrastive pretraining to the web, and Matryoshka
+  made vectors shrinkable on demand.
+pwc: https://paperswithcode.co/tasks/sentence-embeddings
+links:
+  - title: "Jay Alammar: The Illustrated Word2Vec"
+    url: https://jalammar.github.io/illustrated-word2vec/
+  - title: "Lil'Log: Contrastive Representation Learning"
+    url: https://lilianweng.github.io/posts/2021-05-31-contrastive/
+  - title: "MTEB: Massive Text Embedding Benchmark"
+    url: https://huggingface.co/spaces/mteb/leaderboard
+datasets: [word-analogies, snli, ms-marco, glue, natural-questions, hotpotqa]
+steps:
+  - paper: word2vec
+    note: Showed shallow log-linear models over billions of words learn dense word vectors whose linear differences solve semantic and syntactic analogies.
+  - paper: glove
+    note: Word2Vec only scanned local windows; factorizing the global co-occurrence matrix directly tied vector differences to probability ratios and raised analogy accuracy.
+  - paper: fasttext
+    note: Word-level tables ignored spelling and failed on unseen words; summing character n-gram vectors captured morphology and embedded out-of-vocabulary words.
+  - paper: sentence-bert
+    standalone: true
+    note: Static vectors ignored context and raw BERT was slow and poorly aligned for search; Siamese fine-tuning produced fast, cosine-comparable sentence embeddings.
+  - paper: simcse
+    note: Sentence-BERT relied on labeled NLI pairs; passing each sentence through BERT twice with different dropout masks matched it via unsupervised contrastive learning.
+  - paper: e5
+    note: Small-scale training failed to generalize across tasks; weakly supervised contrastive pretraining on 270M web pairs beat BM25 zero-shot and unified embedding tasks.
+  - paper: matryoshka
+    standalone: true
+    note: Fixed high-dimensional vectors made large indexes expensive; supervising nested vector prefixes let a single model truncate embeddings to any budget at deployment.

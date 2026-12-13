@@ -1,0 +1,30 @@
+title: Language modeling before scale
+categories: [text]
+one_liner: From billion-word LSTM baselines to full-article benchmarks, decoder Transformers, relative positions and zero-shot web models.
+intro: >-
+  Before "LLM" meant web-scale chat models, language modeling was a perplexity race on fixed
+  corpora. Large LSTMs finally beat n-grams on LM1B; WikiText-103 restored full-article context;
+  AWD-LSTM pushed recurrence to its limit; decoder Transformers with adaptive embeddings and
+  Transformer-XL's relative positions crushed perplexity; and GPT-2 beat them all zero-shot.
+pwc: https://paperswithcode.co/tasks/language-modelling
+links:
+  - title: "Stephen Merity: Single Headed Attention RNN & Language Modeling Notes"
+    url: https://smerity.com/
+  - title: "Lil'Log: Attention? Attention!"
+    url: https://lilianweng.github.io/posts/2018-06-24-attention/
+datasets: [lm1b, wikitext, openwebtext]
+steps:
+  - paper: exploring-limits-lm
+    note: Scaled character-CNN LSTMs on LM1B to 23.7 perplexity, decisively beating statistical 5-gram language models at billion-word scale.
+  - paper: pointer-sentinel
+    standalone: true
+    note: LM1B shuffled sentences and hid document context; introducing full-article WikiText-103 plus a context-copying pointer set the new benchmark.
+  - paper: awd-lstm
+    note: Recurrent language models overfit heavily; DropConnect on recurrent weights and averaged SGD pushed plain LSTMs to their perplexity ceiling.
+  - paper: adaptive-inputs
+    note: Huge vocabularies wasted parameters on rare words; frequency-scaled input embeddings let a decoder-only Transformer slash WikiText-103 perplexity to 18.7.
+  - paper: transformer-xl
+    note: Fixed Transformer windows broke context at chunk boundaries; segment-level state caching and relative positional encodings dropped perplexity to 18.3.
+  - paper: gpt-2
+    standalone: true
+    note: Single-corpus benchmarks were nearly saturated; scaling a BPE Transformer on diverse web text beat specialized WikiText-103 models zero-shot at 17.5.

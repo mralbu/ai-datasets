@@ -1,0 +1,30 @@
+title: Information retrieval and reranking
+categories: [text]
+one_liner: From cross-encoder BERT rerankers on MS MARCO to late interaction, hard-negative mining, learned sparse search and zero-shot retrievers.
+intro: >-
+  Classical keyword search (BM25) held off neural models until BERT rerankers nearly doubled its
+  score on MS MARCO. Since cross-encoders were too slow to scan millions of documents, the field
+  built fast first-stage retrievers: single-vector bi-encoders, multi-vector late interaction,
+  index-mined hard negatives, learned sparse vectors, and unsupervised contrastive pretraining for
+  zero-shot search.
+pwc: https://paperswithcode.co/tasks/information-retrieval
+links:
+  - title: "Pretrained Transformers for Text Ranking: BERT and Beyond (Lin, Nogueira & Yates)"
+    url: https://arxiv.org/abs/2010.06467
+  - title: "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models"
+    url: https://arxiv.org/abs/2104.08663
+datasets: [ms-marco, squad, hotpotqa, natural-questions]
+steps:
+  - paper: monobert
+    note: Showed a BERT cross-encoder reranking BM25 candidates nearly doubled MS MARCO MRR@10, kicking off modern neural information retrieval.
+  - paper: dpr
+    standalone: true
+    note: Cross-encoders could not score millions of passages at query time; bi-encoders precomputed passage vectors for fast first-stage retrieval.
+  - paper: colbert
+    note: Compressing a whole passage to one vector lost fine-grained matches; storing per-token vectors with MaxSim late interaction recovered cross-encoder accuracy.
+  - paper: ance
+    note: In-batch and BM25 negatives were too easy for bi-encoders; asynchronously mining hard negatives from the retriever's own ANN index lifted dense accuracy.
+  - paper: splade
+    note: Dense vectors still missed exact rare terms and needed vector indexes; learned sparse vocabulary expansion brought neural quality to inverted indexes.
+  - paper: contriever
+    note: Supervised MS MARCO retrievers degraded on new domains; unsupervised contrastive pretraining on document crops made dense retrieval generalize zero-shot.

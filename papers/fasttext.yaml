@@ -1,0 +1,23 @@
+title: Enriching Word Vectors with Subword Information
+short: fastText
+year: 2016
+venue: TACL 2017
+authors: Piotr Bojanowski, Edouard Grave, Armand Joulin, Tomas Mikolov
+category: text
+arxiv: "1607.04606"
+one_liner: Represent every word as the sum of its character n-grams so rare and unseen words still get meaningful vectors.
+idea: >-
+  Extend Word2Vec's Skip-gram model by breaking each word into character n-grams of length 3 to 6
+  plus the whole word, and summing their vectors to form the word representation. Morphologically
+  rich words share prefixes, stems and suffixes, and completely unseen words can be embedded on the
+  fly from their character pieces.
+result: >-
+  Improved syntactic analogy accuracy on English word analogies over Skip-gram (74.9% vs 69.7%)
+  and delivered much larger gains on morphologically rich languages such as German, Czech and
+  Russian, as well as rare-word similarity benchmarks.
+why: >-
+  Word2Vec and GloVe treated every surface form as an atomic ID, throwing away spelling and
+  failing on out-of-vocabulary words. fastText showed subword sharing fixes both at almost no speed
+  cost, echoing the move toward subword tokenization that soon became universal in Transformers.
+datasets: [word-analogies]
+builds_on: [word2vec]

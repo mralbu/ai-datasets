@@ -1,0 +1,24 @@
+title: Text Embeddings by Weakly-Supervised Contrastive Pre-training
+short: E5
+year: 2022
+venue: arXiv 2022
+authors: Liang Wang, Nan Yang, Xiaolong Huang, Binxing Jiao, Linjun Yang, Daxin Jiang, Rangan Majumder, Furu Wei
+category: text
+arxiv: "2212.03533"
+one_liner: Pretrain a single text encoder with contrastive learning on hundreds of millions of mined web pairs to beat BM25 zero-shot.
+idea: >-
+  Curate 270 million noisy text pairs from the web (title–body, Reddit post–comment, StackExchange
+  question–answer) filtered by consistency, pretrain a BERT encoder with large-batch InfoNCE
+  contrastive loss, then fine-tune on small labeled retrieval and NLI datasets using simple
+  "query:" and "passage:" prefixes.
+result: >-
+  E5-base became the first embedding model to beat BM25 zero-shot on the BEIR retrieval benchmark
+  without seeing labeled retrieval data (43.4 vs 41.7 nDCG@10), and fine-tuned E5-large reached
+  62.2 average across 56 MTEB tasks including MS MARCO.
+why: >-
+  Before E5, teams trained separate embeddings for search, clustering and classification. E5
+  established the two-stage recipe—massive weakly supervised contrastive pretraining followed by
+  lightweight multi-task fine-tuning—used by modern general-purpose embedding models like BGE and
+  GTE.
+datasets: [ms-marco, natural-questions, hotpotqa, snli]
+builds_on: [simcse, sentence-bert, dpr]

@@ -1,0 +1,24 @@
+title: "GloVe: Global Vectors for Word Representation"
+short: GloVe
+year: 2014
+venue: EMNLP 2014
+authors: Jeffrey Pennington, Richard Socher, Christopher D. Manning
+category: text
+url: https://aclanthology.org/D14-1162/
+pdf: https://aclanthology.org/D14-1162.pdf
+one_liner: Factorize the global word–word co-occurrence matrix directly so vector differences encode ratios of probabilities.
+idea: >-
+  Instead of scanning local context windows one pair at a time like Word2Vec, count every
+  word–word co-occurrence across the entire corpus once and fit word vectors with weighted least
+  squares on the log co-occurrence counts. The objective explicitly ties dot products of vector
+  differences to ratios of co-occurrence probabilities.
+result: >-
+  Scored 75.0% on the Google Word Analogy benchmark (81.9% semantic, 69.3% syntactic) when trained
+  on 42 billion Common Crawl tokens, outperforming Skip-gram and CBOW at matching vector dimensions
+  and improving CoNLL-2003 named-entity recognition.
+why: >-
+  GloVe bridged two traditions in NLP: classical count-based matrix factorization (like LSA) and
+  predictive neural embeddings (Word2Vec). Its pretrained Wikipedia and Common Crawl vectors
+  became the default drop-in word table for LSTM readers and classifiers through the late 2010s.
+datasets: [word-analogies]
+builds_on: [word2vec]

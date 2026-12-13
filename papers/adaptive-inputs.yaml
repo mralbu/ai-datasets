@@ -1,0 +1,21 @@
+title: Adaptive Input Representations for Neural Language Modeling
+short: Adaptive Inputs
+year: 2018
+venue: ICLR 2019
+authors: Alexei Baevski, Michael Auli
+category: text
+arxiv: "1809.10853"
+one_liner: Give frequent words large embeddings and rare words small ones, letting a decoder-only Transformer shatter WikiText-103 records.
+idea: >-
+  Partition the vocabulary by frequency—just as Adaptive Softmax does at the output—and assign
+  larger embedding dimensions to frequent words and smaller ones (projected up linearly) to rare
+  words, tying input and output weights inside a deep decoder-only Transformer.
+result: >-
+  Cut WikiText-103 test perplexity by more than 10 points to 18.7 (and reached 23.02 on LM1B with a
+  single model), using far fewer embedding parameters than uniform-dimension tables.
+why: >-
+  Word-level language models wasted most of their parameters on rare tail words. Adaptive Inputs
+  proved a clean decoder-only Transformer could dominate document-level language modeling, paving
+  the way for Transformer-XL and modern decoder-only LLMs.
+datasets: [wikitext, lm1b]
+builds_on: [transformer, exploring-limits-lm, awd-lstm]

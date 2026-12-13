@@ -1,0 +1,22 @@
+title: "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
+short: Transformer-XL
+year: 2019
+venue: ACL 2019
+authors: Zihang Dai, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V. Le, Ruslan Salakhutdinov
+category: text
+arxiv: "1901.02860"
+one_liner: Cache previous segment hidden states and switch to relative positional encodings so Transformers carry context across windows.
+idea: >-
+  Standard Transformers split long documents into independent fixed-length chunks, losing all
+  context at every boundary. Transformer-XL caches hidden states from the previous segment (with
+  stop-gradient) so the next segment can attend back into them, and replaces absolute position
+  embeddings with relative positional encodings so attention stays consistent across segments.
+result: >-
+  Lowered WikiText-103 test perplexity to 18.3, cut LM1B single-model perplexity to 21.8, modeled
+  dependencies 450% longer than vanilla Transformers, and ran up to 1,800× faster at evaluation.
+why: >-
+  Transformer-XL introduced two ideas that became permanent fixtures of modern LLMs: reusing cached
+  past states across windows and encoding relative token distances instead of fixed absolute
+  positions (which later evolved into ALiBi and RoPE).
+datasets: [wikitext, lm1b]
+builds_on: [transformer, adaptive-inputs]

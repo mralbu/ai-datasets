@@ -1,0 +1,23 @@
+title: Matryoshka Representation Learning
+short: Matryoshka
+year: 2022
+venue: NeurIPS 2022
+authors: Aditya Kusupati, Gantavya Bhatt, Aniket Rege, Matthew Wallingford, Aditya Sinha, Vivek Ramanujan, William Howard-Snyder, Kaifeng Chen, Sham Kakade, Prateek Jain, Ali Farhadi
+category: text
+arxiv: "2205.13147"
+one_liner: Train one embedding vector whose prefixes are themselves valid embeddings, so you can shrink dimensions at query time.
+idea: >-
+  Apply the training loss simultaneously to nested prefixes of the representation vector—for
+  example the first 8, 16, 32, 64, …, up to full dimensionality—packing coarse semantic structure
+  into the earliest coordinates and finer details later. At deployment time, truncating a stored
+  vector trades accuracy for memory and speed with no retraining.
+result: >-
+  On ImageNet-1K and MS MARCO passage retrieval, Matryoshka embeddings matched full-dimensional
+  models while cutting retrieval embedding size up to 14×, and enabled coarse-to-fine shortlisting
+  that sped up large-scale search without losing recall.
+why: >-
+  Vector indexes at billion scale are memory-bound, yet every downstream app has a different
+  latency budget. Matryoshka training costs almost nothing extra and was rapidly adopted by OpenAI,
+  Nomic, Jina and open embedding models as the standard way to offer elastic vector sizes.
+datasets: [ms-marco, imagenet]
+builds_on: [bert, dpr]

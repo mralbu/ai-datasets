@@ -1,0 +1,23 @@
+title: "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation"
+short: GNMT
+year: 2016
+venue: arXiv 2016
+authors: Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V. Le, Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, Jeff Klingner, Apurva Shah, Melvin Johnson, Xiaobing Liu, Łukasz Kaiser, Stephan Gouws, Yoshikiyo Kato, Taku Kudo, Hideto Kazawa, Keith Stevens, George Kurian, Nishant Patil, Wei Wang, Cliff Young, Jason Smith, Jason Riesa, Alex Rudnick, Oriol Vinyals, Greg Corrado, Macduff Hughes, Jeffrey Dean
+category: text
+arxiv: "1609.08144"
+one_liner: Scale attention-based LSTMs with residual connections, WordPiece subwords and quantized inference to replace phrase-based Google Translate.
+idea: >-
+  Stack an 8-layer LSTM encoder and 8-layer decoder with residual shortcuts, WordPiece subword
+  segmentation, length-normalized beam search with a coverage penalty, and low-precision quantized
+  inference. Train with maximum likelihood followed by an RL objective that directly optimizes BLEU
+  across production-scale parallel corpora.
+result: >-
+  Reached 24.6 BLEU on WMT'14 English–German and 39.0 BLEU on WMT'14 English–French (41.2 with an
+  ensemble), cutting translation errors by roughly 60% compared to Google's production phrase-based
+  system on several major language pairs.
+why: >-
+  GNMT proved neural machine translation was not just a research benchmark win: it could beat
+  decades of hand-engineered statistical pipelines at internet latency and scale. Its WordPiece
+  subword tokenizer also carried straight into BERT two years later.
+datasets: [wmt14]
+builds_on: [seq2seq, bahdanau-attention, bpe-nmt]

@@ -1,0 +1,23 @@
+title: Efficient Estimation of Word Representations in Vector Space
+short: Word2Vec
+year: 2013
+venue: ICLR 2013 Workshop
+authors: Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean
+category: text
+arxiv: "1301.3781"
+one_liner: Learn dense word vectors in hours on billions of words, where vector arithmetic solves analogies.
+idea: >-
+  Drop the hidden layer of neural language models and train a shallow log-linear model to predict a
+  word from its surrounding window (CBOW) or the surrounding words from the center word (Skip-gram).
+  Removing non-linearities makes training orders of magnitude faster, so embeddings can be learned
+  from billions of tokens instead of millions.
+result: >-
+  Reached 65.6% accuracy on the new 19,544-question Google Word Analogy benchmark with Skip-gram
+  trained on 6 billion Google News words, far ahead of neural language model embeddings while
+  training in a fraction of a day on CPUs.
+why: >-
+  Word2Vec made pretrained word embeddings a standard starting layer for almost every NLP model of
+  the 2010s. Its famous linear structure (king - man + woman ≈ queen) gave the field an intuitive
+  picture of distributed representations and inspired graph and recommendation embeddings such as
+  DeepWalk.
+datasets: [word-analogies]

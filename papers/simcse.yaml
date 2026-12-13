@@ -1,0 +1,23 @@
+title: "SimCSE: Simple Contrastive Learning of Sentence Embeddings"
+short: SimCSE
+year: 2021
+venue: EMNLP 2021
+authors: Tianyu Gao, Xingcheng Yao, Danqi Chen
+category: text
+arxiv: "2104.08821"
+one_liner: Pass the same sentence through BERT twice with different dropout masks to get state-of-the-art sentence embeddings without labels.
+idea: >-
+  In unsupervised SimCSE, standard Transformer dropout acts as minimal data augmentation: encoding
+  a sentence twice creates a positive pair, while other sentences in the batch serve as negatives
+  in an InfoNCE loss. A supervised variant uses SNLI and MNLI entailment pairs as positives and
+  contradictions as hard negatives.
+result: >-
+  Unsupervised SimCSE-BERT reached 76.3 average Spearman correlation on seven STS benchmarks,
+  matching supervised Sentence-BERT without a single label; supervised SimCSE reached 81.6 (and
+  83.8 with RoBERTa-large).
+why: >-
+  SimCSE showed why raw BERT embeddings collapsed into a narrow cone (anisotropy) and proved that
+  contrastive learning flattens the space into a uniform hypersphere. Its clean InfoNCE recipe
+  became the standard training loss for modern text embedding models.
+datasets: [snli, glue]
+builds_on: [sentence-bert, bert]

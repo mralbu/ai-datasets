@@ -1,0 +1,23 @@
+title: "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"
+short: Sentence-BERT
+year: 2019
+venue: EMNLP 2019
+authors: Nils Reimers, Iryna Gurevych
+category: text
+arxiv: "1908.10084"
+one_liner: Fine-tune BERT in a Siamese twin setup so each sentence maps to one vector you can compare with cosine similarity.
+idea: >-
+  Cross-encoder BERT scores a pair of sentences accurately by attending across both, but finding
+  the closest pair among 10,000 sentences takes 50 million forward passes (~65 hours). Sentence-BERT
+  encodes each sentence independently with a shared BERT backbone and mean pooling, trained on SNLI
+  and MNLI pairs so cosine distance reflects semantic similarity.
+result: >-
+  Cut finding the most similar sentence pair in 10,000 sentences from 65 hours to 5 seconds while
+  lifting average Spearman correlation across seven STS benchmarks from 56.3 (raw BERT mean
+  pooling, worse than GloVe) to 76.6.
+why: >-
+  Out of the box, BERT's embeddings were poorly aligned for cosine search. Sentence-BERT turned
+  pretrained Transformers into practical, indexable sentence encoders and spawned the
+  sentence-transformers ecosystem used across semantic search and clustering.
+datasets: [snli, glue]
+builds_on: [bert]

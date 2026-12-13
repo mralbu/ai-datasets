@@ -1,0 +1,37 @@
+name: Google Word Analogy
+year: 2013
+modality: text
+task: Word analogy reasoning (evaluating static word embeddings)
+one_liner: "19,544 four-word analogies like king : queen :: man : woman—the benchmark that popularized vector arithmetic."
+creators: Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean (Google)
+size: 19,544 analogy questions (8,869 semantic, 10,675 syntactic) across 14 categories
+splits: { test: 19544 }
+input: "Three words (a, b, c) expressing the relation a is to b as c is to ?"
+labels: The fourth word d that completes the analogy
+license: Apache 2.0 (released with word2vec)
+paper:
+  title: Efficient Estimation of Word Representations in Vector Space
+  url: https://arxiv.org/abs/1301.3781
+homepage: https://code.google.com/archive/p/word2vec/
+why: >-
+  Word2Vec turned unsupervised word representations into a household NLP tool by
+  showing that linear arithmetic on learned vectors could solve analogies
+  ("Athens is to Greece as Baghdad is to Iraq"). This 19,544-question test set
+  became the standard yardstick for comparing static word embeddings—Word2Vec,
+  GloVe and fastText—before contextual encoders shifted attention to sentence
+  benchmarks like STS and GLUE.
+trivia:
+  - Semantic categories test capitals, currencies, city-in-state and family relations; syntactic categories test plurals, comparatives, verb tenses and nationalities.
+  - Accuracy is measured by finding the nearest vector to v(b) - v(a) + v(c) while excluding the three input words; skipping that exclusion makes accuracy look artificially worse.
+  - Because the analogies are mostly encyclopedic and English-only, later work noted that high analogy scores did not always predict downstream NLP performance.
+lineage:
+  - { name: GLUE, note: "2018, sentence-level understanding suite including STS-B", hf: nyu-mll/glue, id: glue }
+  - { name: SNLI, note: "2015, sentence-pair entailment used to train SBERT and SimCSE", hf: stanfordnlp/snli, id: snli }
+landmark_papers:
+  - { title: "Efficient Estimation of Word Representations in Vector Space (Word2Vec)", year: 2013, url: "https://arxiv.org/abs/1301.3781" }
+  - { title: "GloVe: Global Vectors for Word Representation", year: 2014, url: "https://aclanthology.org/D14-1162/" }
+  - { title: "Enriching Word Vectors with Subword Information (fastText)", year: 2016, url: "https://arxiv.org/abs/1607.04606" }
+source: { hf: tomasmcz/word2vec_analogy, config: default, split: train, n: 16, seed: 42 }
+display:
+  kind: table
+  columns: [word_a, word_b, word_c, word_d]
