@@ -1,0 +1,117 @@
+---
+// SigLIP vs. CLIP: uses the same 4 Flickr30k image–caption pairs as ClipGrid.astro,
+// contrasting CLIP's batch-coupled row/column softmax against SigLIP's independent
+// per-cell binary sigmoid (+1 on diagonal, -1 off-diagonal).
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('flickr30k');
+const pairs = (s?.rows ?? []).slice(0, 4).map((r, i) => ({
+  id: i + 1,
+  src: url(r.row.image.src),
+  caption: [...(r.row.caption as string[])].sort((a, b) => a.length - b.length)[0].trim().replace(/\s+\.$/, '.'),
+}));
+---
+{pairs.length === 4 && (
+  <div class="siglip" role="region" aria-label="Comparing CLIP batch-wide softmax loss against SigLIP independent pairwise sigmoid loss on four Flickr30k image-caption pairs">
+    <div class="panel">
+      <div class="head">
+        <span>CLIP · InfoNCE</span>
+        <span class="pill warn">batch softmax</span>
+      </div>
+      <div class="mat clip-mat" role="table" aria-label="CLIP 4 by 4 similarity matrix normalized across every row and column">
+        <div class="mrow" role="row">
+          <div class="corner" role="cell"></div>
+          {pairs.map((p) => (
+            <div class="thumb" role="columnheader"><img src={p.src} alt={`Flickr30k image ${p.id}`} loading="lazy" /></div>
+          ))}
+        </div>
+        {pairs.map((p, r) => (
+          <div class="mrow" role="row">
+            <div class="clbl" role="rowheader" title={p.caption}><code>T{p.id}</code></div>
+            {pairs.map((_, c) => (
+              <div
+                class:list={['cell', { match: r === c, coupled: r !== c }]}
+                role="cell"
+                title={r === c ? 'Positive pair: normalized against every other pair in the batch' : 'Negative in shared softmax denominator'}
+              >
+                {r === c ? 'pᵢᵢ' : '·'}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="note muted">Softmax normalizes every row &amp; column across the full batch (requires global all-gather).</p>
+    </div>
+
+    <div class="vs" aria-hidden="true">→</div>
+
+    <div class="panel">
+      <div class="head">
+        <span>SigLIP · Sigmoid</span>
+        <span class="pill ok">independent pairs</span>
+      </div>
+      <div class="mat sig-mat" role="table" aria-label="SigLIP 4 by 4 similarity matrix with independent +1 and -1 binary labels">
+        <div class="mrow" role="row">
+          <div class="corner" role="cell"></div>
+          {pairs.map((p) => (
+            <div class="thumb" role="columnheader"><img src={p.src} alt={`Flickr30k image ${p.id}`} loading="lazy" /></div>
+          ))}
+        </div>
+        {pairs.map((p, r) => (
+          <div class="mrow" role="row">
+            <div class="clbl" role="rowheader" title={p.caption}><code>T{p.id}</code></div>
+            {pairs.map((_, c) => (
+              <div
+                class:list={['cell sig', { pos: r === c, neg: r !== c }]}
+                role="cell"
+                title={r === c ? 'Independent binary target z = +1 (match)' : 'Independent binary target z = -1 (non-match)'}
+              >
+                {r === c ? '+1' : '−1'}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="note muted">Each cell is its own binary sigmoid <code>σ(zᵢⱼ(t·xᵢ·yⱼ + b))</code> — no global batch normalization.</p>
+    </div>
+  </div>
+)}
+<style>
+  .siglip { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 16px; }
+  .panel { display: flex; flex-direction: column; gap: 8px; width: min(260px, 100%); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .pill { font-size: 0.66rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  .mat {
+    --c: 48px;
+    display: grid; grid-template-columns: 28px repeat(4, var(--c)); grid-auto-rows: var(--c);
+    gap: 4px; padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .clip-mat { border-color: color-mix(in srgb, var(--neg) 40%, var(--border)); }
+  .sig-mat { border-color: color-mix(in srgb, var(--pos) 45%, var(--border)); }
+  .mrow { display: contents; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; }
+  .clbl { display: grid; place-items: center; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+  .cell {
+    display: grid; place-items: center; border-radius: 4px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; font-weight: 700;
+  }
+  .cell.match { background: var(--accent); color: #fff; }
+  .cell.coupled {
+    background: color-mix(in srgb, var(--neg) 10%, var(--surface));
+    color: var(--muted);
+    border: 1px dashed color-mix(in srgb, var(--neg) 35%, transparent);
+  }
+  .cell.sig.pos { background: var(--pos); color: #fff; }
+  .cell.sig.neg {
+    background: var(--surface); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .vs { align-self: center; font-size: 1.1rem; font-weight: 700; color: var(--muted); padding-top: 10px; }
+  .note { margin: 0; font-size: 0.72rem; line-height: 1.35; }
+  .note code { font-size: 0.68rem; }
+  @media (max-width: 600px) { .vs { display: none; } .mat { --c: 42px; } }
+</style>

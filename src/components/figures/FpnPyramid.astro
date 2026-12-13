@@ -1,0 +1,232 @@
+---
+// FPN (Feature Pyramid Networks): a real MS COCO photo with both a large and a small object,
+// paired with the bottom-up / top-down feature pyramid and lateral 1×1 connections showing
+// which pyramid level detects the small object (high-res P2) vs. the large object (coarse P4).
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const labelNames = s ? classNames(s, 'objects', 'label') : [];
+const names = labelNames.length > 0 ? labelNames : (s ? classNames(s, 'objects', 'category') : []);
+type Obj = { bbox: number[][]; label?: number[]; category?: number[] };
+
+interface Picked {
+  img: { src: string; width: number; height: number };
+  large: { box: number[]; name: string; pct: number };
+  small: { box: number[]; name: string; pct: number };
+}
+
+let pick: Picked | undefined;
+if (s) {
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox || o.bbox.length < 2) continue;
+    const labels = o.label ?? o.category ?? [];
+    const area = im.width * im.height;
+    const items = o.bbox.map((box, i) => ({
+      box,
+      name: names[labels[i]] ?? 'object',
+      pct: (box[2] * box[3]) / area,
+    }));
+    const large = items.find((x) => x.pct >= 0.25 && x.pct <= 0.75);
+    const small = items.find((x) => x !== large && x.pct >= 0.015 && x.pct <= 0.09 && x.box[2] >= 24 && x.box[3] >= 24);
+    if (large && small) {
+      pick = { img: im as { src: string; width: number; height: number }, large, small };
+      break;
+    }
+  }
+}
+
+const W = pick?.img.width ?? 1;
+const H = pick?.img.height ?? 1;
+const sw = Math.max(2.5, W / 160);
+---
+{pick && (
+  <div class="fpn" role="region" aria-label={`Feature Pyramid Network on a COCO photo with a large ${pick.large.name} and a small ${pick.small.name}: top-down upsampling plus lateral 1x1 connections give every scale strong semantics`}>
+    <div class="photo-col">
+      <div class="col-head">Input photo · 2 scales</div>
+      <svg class="photo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`COCO photo highlighting a large ${pick.large.name} and a small ${pick.small.name}`}>
+        <image href={url(pick.img.src)} width={W} height={H} />
+        <rect
+          x={pick.large.box[0]}
+          y={pick.large.box[1]}
+          width={pick.large.box[2]}
+          height={pick.large.box[3]}
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width={sw}
+          rx={sw}
+        />
+        <rect
+          x={pick.small.box[0]}
+          y={pick.small.box[1]}
+          width={pick.small.box[2]}
+          height={pick.small.box[3]}
+          fill="none"
+          stroke="var(--pos)"
+          stroke-width={sw}
+          rx={sw}
+        />
+        <g>
+          <rect
+            x={Math.max(4, pick.large.box[0])}
+            y={Math.max(4, pick.large.box[1])}
+            width={Math.min(W - 8, Math.max(84, (pick.large.name.length + 7) * (W / 46)))}
+            height={W / 20}
+            rx={4}
+            fill="var(--accent)"
+          />
+          <text
+            x={Math.max(4, pick.large.box[0]) + 6}
+            y={Math.max(4, pick.large.box[1]) + W / 27}
+            font-size={W / 32}
+            fill="#fff"
+            font-weight="700"
+            font-family="system-ui, sans-serif"
+          >
+            P4 · {pick.large.name}
+          </text>
+        </g>
+        <g>
+          <rect
+            x={Math.max(4, Math.min(W - 120, pick.small.box[0]))}
+            y={Math.max(4, pick.small.box[1] - W / 19)}
+            width={Math.min(W - 8, Math.max(84, (pick.small.name.length + 7) * (W / 46)))}
+            height={W / 20}
+            rx={4}
+            fill="var(--pos)"
+          />
+          <text
+            x={Math.max(4, Math.min(W - 120, pick.small.box[0])) + 6}
+            y={Math.max(4, pick.small.box[1] - W / 19) + W / 27}
+            font-size={W / 32}
+            fill="#fff"
+            font-weight="700"
+            font-family="system-ui, sans-serif"
+          >
+            P2 · {pick.small.name}
+          </text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i class="swatch lg"></i>Large ({Math.round(pick.large.pct * 100)}% area) → coarse <code>P4</code></span>
+        <span><i class="swatch sm"></i>Small ({Math.round(pick.small.pct * 100)}% area) → fine <code>P2</code></span>
+      </div>
+    </div>
+
+    <div class="pyr-col">
+      <div class="col-head">Bottom-up + Top-down with lateral 1×1 fusion</div>
+      <svg class="pyr" viewBox="0 0 380 226" role="img" aria-label="Bottom-up backbone C2, C3, C4 connected via 1x1 lateral connections and 2x top-down upsampling into fused pyramid levels P4, P3, P2">
+        <defs>
+          <marker id="fpn-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1.5 L6.5 4 L1 6.5 Z" fill="var(--muted)" />
+          </marker>
+          <marker id="fpn-arr-ac" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1.5 L6.5 4 L1 6.5 Z" fill="var(--accent)" />
+          </marker>
+        </defs>
+
+        {/* Column labels */}
+        <text x="72" y="16" class="hdr" text-anchor="middle">Bottom-up (ResNet)</text>
+        <text x="234" y="16" class="hdr" text-anchor="middle">Top-down (FPN)</text>
+        <text x="334" y="16" class="hdr" text-anchor="middle">Predict</text>
+
+        {/* Level 4 (top, coarse, strong semantics) */}
+        <rect x="44" y="34" width="56" height="28" rx="4" class="bu c4" />
+        <text x="72" y="52" class="lbl" text-anchor="middle">C4 · 1/16</text>
+
+        <line x1="102" y1="48" x2="196" y2="48" class="lat" marker-end="url(#fpn-arr)" />
+        <text x="150" y="42" class="tiny" text-anchor="middle">1×1 conv</text>
+
+        <rect x="204" y="34" width="60" height="28" rx="4" class="td p4" />
+        <text x="234" y="52" class="lbl-td" text-anchor="middle">P4</text>
+
+        <line x1="266" y1="48" x2="294" y2="48" class="out-lg" marker-end="url(#fpn-arr-ac)" />
+        <rect x="300" y="34" width="74" height="28" rx="4" class="pred lg" />
+        <text x="337" y="46" class="plbl" text-anchor="middle">large obj</text>
+        <text x="337" y="57" class="psub" text-anchor="middle">{pick.large.name}</text>
+
+        {/* Up arrow C3 -> C4 and Down arrow P4 -> P3 */}
+        <line x1="72" y1="98" x2="72" y2="66" class="vert" marker-end="url(#fpn-arr)" />
+        <line x1="234" y1="64" x2="234" y2="94" class="vert-td" marker-end="url(#fpn-arr-ac)" />
+        <text x="244" y="83" class="tiny-ac">2× up</text>
+
+        {/* Level 3 (middle) */}
+        <rect x="30" y="100" width="84" height="32" rx="4" class="bu c3" />
+        <text x="72" y="120" class="lbl" text-anchor="middle">C3 · 1/8</text>
+
+        <line x1="116" y1="116" x2="178" y2="116" class="lat" marker-end="url(#fpn-arr)" />
+        <circle cx="186" cy="116" r="8" class="plus" />
+        <text x="186" y="120" class="plustxt" text-anchor="middle">+</text>
+
+        <rect x="196" y="100" width="76" height="32" rx="4" class="td p3" />
+        <text x="234" y="120" class="lbl-td" text-anchor="middle">P3</text>
+
+        <line x1="274" y1="116" x2="294" y2="116" class="lat" marker-end="url(#fpn-arr)" />
+        <rect x="300" y="102" width="74" height="28" rx="4" class="pred mid" />
+        <text x="337" y="120" class="plbl muted" text-anchor="middle">mid objs</text>
+
+        {/* Up arrow C2 -> C3 and Down arrow P3 -> P2 */}
+        <line x1="72" y1="168" x2="72" y2="136" class="vert" marker-end="url(#fpn-arr)" />
+        <line x1="234" y1="134" x2="234" y2="164" class="vert-td" marker-end="url(#fpn-arr-ac)" />
+        <text x="244" y="153" class="tiny-ac">2× up</text>
+
+        {/* Level 2 (bottom, fine, now semantically strong!) */}
+        <rect x="14" y="170" width="116" height="36" rx="4" class="bu c2" />
+        <text x="72" y="186" class="lbl" text-anchor="middle">C2 · 1/4 res</text>
+        <text x="72" y="199" class="sub" text-anchor="middle">sharp, low-level</text>
+
+        <line x1="132" y1="188" x2="164" y2="188" class="lat" marker-end="url(#fpn-arr)" />
+        <circle cx="172" cy="188" r="8" class="plus" />
+        <text x="172" y="192" class="plustxt" text-anchor="middle">+</text>
+
+        <rect x="182" y="170" width="104" height="36" rx="4" class="td p2" />
+        <text x="234" y="186" class="lbl-td" text-anchor="middle">P2 · 1/4 res</text>
+        <text x="234" y="199" class="sub-td" text-anchor="middle">sharp + semantic</text>
+
+        <line x1="288" y1="188" x2="296" y2="188" class="out-sm" />
+        <rect x="300" y="172" width="74" height="32" rx="4" class="pred sm" />
+        <text x="337" y="186" class="plbl sm" text-anchor="middle">small obj</text>
+        <text x="337" y="198" class="psub" text-anchor="middle">{pick.small.name}</text>
+      </svg>
+    </div>
+  </div>
+)}
+<style>
+  .fpn { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+  .photo-col { display: flex; flex-direction: column; gap: 6px; width: min(230px, 100%); flex: none; }
+  .pyr-col { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: min(320px, 100%); max-width: 440px; }
+  .col-head { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .photo { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .legend { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .swatch.lg { background: var(--accent); }
+  .swatch.sm { background: var(--pos); }
+  .pyr { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); background: var(--code-bg); }
+  .hdr { font-size: 9.5px; font-weight: 700; fill: var(--muted); font-family: system-ui, sans-serif; }
+  .bu { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+  .c4 { stroke-width: 1.5; stroke: color-mix(in srgb, var(--text) 40%, var(--border)); }
+  .td { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); stroke-width: 1.4; }
+  .p2 { fill: color-mix(in srgb, var(--pos) 15%, var(--surface)); stroke: var(--pos); stroke-width: 1.6; }
+  .lbl { font-size: 10px; font-weight: 600; fill: var(--text); font-family: ui-monospace, Menlo, monospace; }
+  .lbl-td { font-size: 10.5px; font-weight: 700; fill: var(--text); font-family: ui-monospace, Menlo, monospace; }
+  .sub { font-size: 8.5px; fill: var(--muted); font-family: system-ui, sans-serif; }
+  .sub-td { font-size: 8.5px; fill: var(--pos); font-weight: 600; font-family: system-ui, sans-serif; }
+  .tiny { font-size: 8.5px; fill: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .tiny-ac { font-size: 8.5px; fill: var(--accent); font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .lat, .vert { stroke: var(--muted); stroke-width: 1.2; }
+  .vert-td { stroke: var(--accent); stroke-width: 1.5; }
+  .out-lg { stroke: var(--accent); stroke-width: 1.5; }
+  .out-sm { stroke: var(--pos); stroke-width: 1.8; }
+  .plus { fill: var(--surface); stroke: var(--accent); stroke-width: 1.2; }
+  .plustxt { font-size: 11px; font-weight: 700; fill: var(--accent); font-family: system-ui, sans-serif; }
+  .pred { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+  .pred.lg { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+  .pred.sm { stroke: var(--pos); fill: color-mix(in srgb, var(--pos) 12%, var(--surface)); }
+  .plbl { font-size: 9.5px; font-weight: 700; fill: var(--accent); font-family: system-ui, sans-serif; }
+  .plbl.sm { fill: var(--pos); }
+  .plbl.muted { fill: var(--muted); font-weight: 600; }
+  .psub { font-size: 8.5px; fill: var(--text); font-family: ui-monospace, Menlo, monospace; }
+</style>

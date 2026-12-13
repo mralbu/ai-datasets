@@ -1,0 +1,122 @@
+---
+// DPR (Dense Passage Retrieval): contrasts lexical BM25 matching against dense bi-encoder
+// retrieval on a real Natural Questions example where the query uses different phrasing
+// ("hcl") from the Wikipedia passage's title and answer span ("Gastric acid", "digestion").
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('natural-questions');
+const rows = s?.rows ?? [];
+
+// Prefer the "hcl in the stomach" -> "Gastric acid" row where the lexical gap is unmistakable.
+const preferred = rows.find((r) => {
+  const q = r.row.questions?.[0]?.input_text as string | undefined;
+  return q && q.toLowerCase().includes('hcl');
+});
+const fallback = rows.find((r) => r.row.questions?.[0]?.input_text && r.row.contexts && r.row.name);
+const row = (preferred ?? fallback)?.row;
+
+const question = (row?.questions?.[0]?.input_text as string | undefined)?.trim();
+const title = (row?.name as string | undefined)?.trim() ?? 'Wikipedia';
+const rawCtx = ((row?.contexts as string | undefined) ?? '').replace(/\s+/g, ' ').trim();
+const snippet = rawCtx.length > 185 ? rawCtx.slice(0, 185).replace(/\s+\S*$/, '') + '…' : rawCtx;
+const ans = (row?.answers?.[0]?.span_text as string | undefined)?.trim();
+---
+{question && snippet && (
+  <div class="dpr" role="region" aria-label={`Dense Passage Retrieval versus BM25 on a Natural Questions query "${question}" matched to Wikipedia article "${title}"`}>
+    <div class="inputs">
+      <div class="card-in">
+        <span class="lbl">Query <code>q</code> · Natural Questions</span>
+        <p class="q">“{question}?”</p>
+      </div>
+      <div class="card-in">
+        <span class="lbl">Gold passage <code>p⁺</code> · Wikipedia: <strong>{title}</strong></span>
+        <p class="p">{snippet}</p>
+        {ans && <div class="ans-tag">Answer span: <code>{ans.length > 68 ? ans.slice(0, 68) + '…' : ans}</code></div>}
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="method warn">
+        <div class="mhead">
+          <span>BM25 (lexical overlap)</span>
+          <span class="pill warn">sparse · brittle</span>
+        </div>
+        <div class="tok-row">
+          <span class="t miss">role</span>
+          <span class="t weak">hcl</span>
+          <span class="t hit">stomach</span>
+          <span class="vs-lbl">vs.</span>
+          <span class="t miss">Gastric acid</span>
+          <span class="t miss">digestion</span>
+        </div>
+        <p class="note muted">Scores exact word overlap only — misses synonyms and paraphrases unless the exact keywords appear.</p>
+      </div>
+
+      <div class="method ok">
+        <div class="mhead">
+          <span>DPR (dense bi-encoder)</span>
+          <span class="pill ok">E<sub>Q</sub>(q) · E<sub>P</sub>(p)</span>
+        </div>
+        <svg class="vec" viewBox="0 0 260 76" role="img" aria-label="Dual BERT encoders mapping the query and gold passage to nearby vectors in 768-dimensional embedding space, far from negative passages">
+          {/* Embedding space scatter */}
+          <rect x="2" y="2" width="256" height="72" rx="6" class="space" />
+          {/* Negative passages far away */}
+          <circle cx="42" cy="22" r="4.5" class="neg" />
+          <text x="51" y="25" class="vlbl muted">p⁻ (unrelated)</text>
+          <circle cx="58" cy="54" r="4.5" class="neg" />
+          <text x="67" y="57" class="vlbl muted">p⁻ (hard neg)</text>
+
+          {/* Positive cluster */}
+          <circle cx="204" cy="38" r="24" class="cluster" />
+          <line x1="191" y1="32" x2="216" y2="44" class="sim-line" />
+          <circle cx="191" cy="32" r="5" class="qdot" />
+          <text x="172" y="22" class="vlbl ac">E_Q(q)</text>
+          <circle cx="216" cy="44" r="5" class="pdot" />
+          <text x="200" y="61" class="vlbl ok">E_P(p⁺)</text>
+        </svg>
+        <p class="note muted">Two BERT encoders map query &amp; passage into 768-d vectors; nearest-neighbor search retrieves by meaning.</p>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .dpr { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+  .inputs { display: grid; grid-template-columns: minmax(190px, 0.9fr) minmax(240px, 1.4fr); gap: 10px; }
+  @media (max-width: 600px) { .inputs { grid-template-columns: 1fr; } }
+  .card-in { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg); display: flex; flex-direction: column; gap: 5px; }
+  .lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+  .lbl code { font-size: 0.72rem; color: var(--accent); }
+  .q { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--text); }
+  .p { margin: 0; font-size: 0.76rem; line-height: 1.42; color: var(--text); }
+  .ans-tag { font-size: 0.7rem; color: var(--muted); }
+  .ans-tag code { color: var(--pos); font-size: 0.69rem; }
+
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .method { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+  .method.warn { border-color: color-mix(in srgb, var(--neg) 40%, var(--border)); }
+  .method.ok { border-color: color-mix(in srgb, var(--pos) 45%, var(--border)); }
+  .mhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--text); }
+  .pill { font-size: 0.66rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  .tok-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 8px; border-radius: 6px; background: var(--code-bg); }
+  .t { font-size: 0.72rem; font-family: ui-monospace, Menlo, monospace; padding: 2px 6px; border-radius: 4px; }
+  .t.miss { background: color-mix(in srgb, var(--neg) 12%, var(--surface)); color: var(--neg); text-decoration: line-through; }
+  .t.weak { background: var(--mark); color: var(--text); }
+  .t.hit { background: color-mix(in srgb, var(--pos) 15%, var(--surface)); color: var(--pos); font-weight: 600; }
+  .vs-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+  .vec { width: 100%; height: auto; display: block; }
+  .space { fill: var(--code-bg); stroke: var(--border); stroke-width: 1; }
+  .cluster { fill: color-mix(in srgb, var(--pos) 12%, transparent); stroke: var(--pos); stroke-width: 1; stroke-dasharray: 4 3; }
+  .sim-line { stroke: var(--pos); stroke-width: 1.8; }
+  .qdot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; }
+  .pdot { fill: var(--pos); stroke: var(--surface); stroke-width: 1.2; }
+  .neg { fill: var(--muted); opacity: 0.55; }
+  .vlbl { font-size: 9px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .vlbl.ac { fill: var(--accent); }
+  .vlbl.ok { fill: var(--pos); }
+  .vlbl.muted { fill: var(--muted); font-weight: 500; }
+  .note { margin: 0; font-size: 0.72rem; line-height: 1.35; }
+</style>

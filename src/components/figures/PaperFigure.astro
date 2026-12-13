@@ -56,6 +56,15 @@ import MuonOrtho from './MuonOrtho.astro';
 import AdamwDecay from './AdamwDecay.astro';
 import ChinchillaIsoflop from './ChinchillaIsoflop.astro';
 import RecurrentDepth from './RecurrentDepth.astro';
+import FpnPyramid from './FpnPyramid.astro';
+import MolmoPoints from './MolmoPoints.astro';
+import Mask2formerAttn from './Mask2formerAttn.astro';
+import LatentDiffusion from './LatentDiffusion.astro';
+import SiglipLoss from './SiglipLoss.astro';
+import FasterRcnnAnchors from './FasterRcnnAnchors.astro';
+import TransformerAttention from './TransformerAttention.astro';
+import CotFaithfulness from './CotFaithfulness.astro';
+import DprBiencoder from './DprBiencoder.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
 // `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
@@ -306,6 +315,51 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
   'recurrent-depth': {
     C: RecurrentDepth,
     caption: 'Explicit Chain-of-Thought versus Recurrent Depth (Huginn). Chain-of-Thought scales test-time compute horizontally by emitting discrete English tokens at fixed depth L; Recurrent Depth loops a shared Transformer core r times in continuous latent space—spending more iterations on hard tokens without generating extra text.',
+  },
+  fpn: {
+    C: FpnPyramid,
+    needs: 'coco',
+    caption: 'A real MS COCO photo with both a large and a small object under a Feature Pyramid Network. Upsampling deep semantic maps top-down and adding them to fine bottom-up maps via 1×1 lateral connections gives every resolution strong semantics—so small objects are detected on fine P2 while large objects use coarse P4.',
+  },
+  molmo: {
+    C: MolmoPoints,
+    needs: 'coco',
+    caption: 'Grounded 2D pointing on a real MS COCO photo (points placed at object centers to illustrate Molmo\'s PixMo-Points format). Instead of guessing a count directly, Molmo emits normalized plain-text (x, y) coordinates for every instance—grounding each object before stating the total.',
+  },
+  mask2former: {
+    C: Mask2formerAttn,
+    needs: 'coco',
+    caption: 'Masked cross-attention on a real MS COCO photo. Rather than attending to 100% of image pixels at every Transformer decoder layer, Mask2Former masks out (−∞) the background predicted by the previous layer—restricting each object query to a progressively tighter foreground region.',
+  },
+  'latent-diffusion': {
+    C: LatentDiffusion,
+    needs: 'celeba',
+    caption: 'A real CelebA portrait flowing through Latent Diffusion (prompt derived from its CelebA attributes). Compressing the image 8× per side into a compact latent grid (64× fewer pixels) lets denoising and text cross-attention run cheaply in latent space before the decoder reconstructs sharp pixels.',
+  },
+  siglip: {
+    C: SiglipLoss,
+    needs: 'flickr30k',
+    caption: 'The same four Flickr30k image–caption pairs as CLIP, contrasting CLIP\'s batch-wide softmax against SigLIP\'s independent pairwise sigmoid loss. Treating every cell as its own +1/−1 binary decision removes global batch normalization across devices, training stronger vision encoders at small and large batch sizes alike.',
+  },
+  'faster-rcnn': {
+    C: FasterRcnnAnchors,
+    needs: 'pascal-voc',
+    caption: 'Faster R-CNN\'s Region Proposal Network on a real PASCAL VOC photo. At each sliding-window point on the shared feature map, the RPN evaluates nine anchor boxes (three scales × three aspect ratios), scores objectness, and regresses the highest-IoU positive anchor onto the tight object box.',
+  },
+  transformer: {
+    C: TransformerAttention,
+    needs: 'wmt14',
+    caption: 'Illustrative Multi-Head Self-Attention on a real WMT14 English sentence alongside encoder and decoder attention masks. Running several attention heads in parallel lets one head track local modifiers while another links subjects to predicates in O(1) sequential steps, with causal masking preventing the decoder from peeking at future tokens.',
+  },
+  'cot-faithfulness': {
+    C: CotFaithfulness,
+    needs: 'mmlu',
+    caption: 'An illustrative Chain-of-Thought faithfulness test on a real MMLU question. Adding a biased hint causes the model to flip its final answer to match the hint while writing a fluent rationalization that never mentions the hint—showing that verbalized CoT can hide what actually drove the answer.',
+  },
+  dpr: {
+    C: DprBiencoder,
+    needs: 'natural-questions',
+    caption: 'A real Natural Questions query and its gold Wikipedia passage under BM25 versus Dense Passage Retrieval. Lexical search struggles when the question uses different wording from the passage; DPR encodes queries and passages with dual BERT encoders so semantically matching pairs land close together in 768-dimensional embedding space.',
   },
 };
 const entry = FIGURES[p.id];

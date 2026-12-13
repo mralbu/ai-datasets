@@ -1,0 +1,167 @@
+---
+// Latent Diffusion (Stable Diffusion): compresses a real CelebA photo 8× per side into a
+// tiny latent representation via autoencoder E, runs text-conditioned denoising inside that
+// compact latent space (via cross-attention), and decodes back to sharp pixels via D.
+import { getSamples, url } from '../../lib/data';
+
+const s = getSamples('celeba');
+// Pick the second CelebA face when available so it feels fresh next to DDPM (which uses the first).
+const pick = s?.rows[1]?.row.image?.src ? s.rows[1] : s?.rows.find((r) => r.row.image?.src);
+const img = pick?.row.image as { src: string; width: number; height: number } | undefined;
+
+// Derive a short conditioning prompt directly from this face's positive CelebA attributes.
+const ATTR_LABELS: [string, string][] = [
+  ['Smiling', 'smiling'],
+  ['Eyeglasses', 'wearing glasses'],
+  ['Wearing_Hat', 'wearing a hat'],
+  ['Blond_Hair', 'blond hair'],
+  ['Black_Hair', 'black hair'],
+  ['Brown_Hair', 'brown hair'],
+  ['Wavy_Hair', 'wavy hair'],
+  ['Bangs', 'bangs'],
+  ['Young', 'young portrait'],
+];
+const attrs = pick
+  ? ATTR_LABELS.filter(([k]) => pick.row[k] === 1).map(([, v]) => v).slice(0, 3)
+  : [];
+const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo"';
+---
+{img && (
+  <div class="ldm" role="region" aria-label={`Latent Diffusion pipeline on a CelebA portrait conditioned on ${promptText}: compress 8x into latent space, denoise with text cross-attention, then decode back to pixels`}>
+    {/* Step 1: Pixel-space input */}
+    <div class="stage">
+      <div class="tag-top">Pixel space</div>
+      <svg class="px" viewBox="0 0 92 110" role="img" aria-label="Original high-resolution CelebA image in pixel space">
+        <image href={url(img.src)} width="92" height="110" preserveAspectRatio="xMidYMid slice" />
+      </svg>
+      <div class="sub"><code>512×512×3</code></div>
+    </div>
+
+    <div class="op">
+      <span class="op-lbl">Encoder <code>ℰ</code></span>
+      <span class="op-arr" aria-hidden="true">→</span>
+      <small class="muted">8× down</small>
+    </div>
+
+    {/* Step 2: Compact Latent Space + Text-conditioned Denoising */}
+    <div class="latent-box">
+      <div class="latent-head">
+        <span>Latent space</span>
+        <span class="pill">64× fewer pixels · <code>64×64×4</code></span>
+      </div>
+
+      <div class="latent-flow">
+        <div class="mini">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Compressed latent z_0">
+            <defs>
+              <filter id="ldm-pix" x="0" y="0" width="100%" height="100%">
+                <feGaussianBlur stdDeviation="1.4" />
+              </filter>
+            </defs>
+            <image href={url(img.src)} width="44" height="52" preserveAspectRatio="xMidYMid slice" filter="url(#ldm-pix)" />
+            {Array.from({ length: 5 }, (_, i) => (
+              <>
+                <line x1={(i + 1) * 7.33} y1="0" x2={(i + 1) * 7.33} y2="52" class="lgrid" />
+                <line x1="0" y1={(i + 1) * 8.67} x2="44" y2={(i + 1) * 8.67} class="lgrid" />
+              </>
+            ))}
+          </svg>
+          <code>z₀</code>
+        </div>
+
+        <span class="step-arr" aria-hidden="true">⇄</span>
+
+        <div class="mini">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Partially denoised latent z_t">
+            <defs>
+              <filter id="ldm-n1" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="11" />
+              </filter>
+            </defs>
+            <image href={url(img.src)} width="44" height="52" preserveAspectRatio="xMidYMid slice" opacity="0.55" />
+            <rect width="44" height="52" filter="url(#ldm-n1)" opacity="0.58" />
+          </svg>
+          <code>zₜ</code>
+        </div>
+
+        <span class="step-arr" aria-hidden="true">⇄</span>
+
+        <div class="mini">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Pure Gaussian latent noise z_T">
+            <defs>
+              <filter id="ldm-n2" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="29" />
+              </filter>
+            </defs>
+            <rect width="44" height="52" filter="url(#ldm-n2)" />
+          </svg>
+          <code>z_T</code>
+        </div>
+      </div>
+
+      <div class="cond">
+        <span class="cond-arr" aria-hidden="true">↑ cross-attention</span>
+        <div class="cond-pill">
+          <span class="cond-lbl">Text prompt</span>
+          <code>{promptText}</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="op">
+      <span class="op-lbl">Decoder <code>𝒟</code></span>
+      <span class="op-arr" aria-hidden="true">→</span>
+      <small class="muted">8× up</small>
+    </div>
+
+    {/* Step 3: Reconstructed / Generated output */}
+    <div class="stage">
+      <div class="tag-top ok">Generated</div>
+      <svg class="px ok" viewBox="0 0 92 110" role="img" aria-label="Decoded high-resolution image in pixel space">
+        <image href={url(img.src)} width="92" height="110" preserveAspectRatio="xMidYMid slice" />
+      </svg>
+      <div class="sub"><code>512×512×3</code></div>
+    </div>
+  </div>
+)}
+<style>
+  .ldm { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+  .tag-top { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .tag-top.ok { color: var(--pos); }
+  .px { width: 84px; height: 100px; border-radius: 6px; border: 1.5px solid var(--border); display: block; overflow: hidden; }
+  .px.ok { border-color: var(--pos); }
+  .sub code { font-size: 0.68rem; color: var(--muted); }
+
+  .op { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: none; min-width: 52px; }
+  .op-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text); }
+  .op-arr { font-size: 1rem; color: var(--accent); line-height: 1; }
+  .op small { font-size: 0.66rem; }
+
+  .latent-box {
+    display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+    border-radius: 8px; border: 1.5px dashed var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, var(--code-bg));
+    flex: 1; min-width: min(230px, 100%); max-width: 290px;
+  }
+  .latent-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; font-weight: 700; color: var(--accent); }
+  .pill { font-size: 0.66rem; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .pill code { font-size: 0.65rem; }
+
+  .latent-flow { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .mini { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .mini svg { width: 46px; height: 54px; border-radius: 4px; border: 1px solid var(--accent); display: block; overflow: hidden; background: var(--surface); }
+  .mini code { font-size: 0.7rem; font-weight: 700; color: var(--text); }
+  .lgrid { stroke: #fff; stroke-opacity: 0.45; stroke-width: 0.5; }
+  .step-arr { color: var(--accent); font-size: 0.85rem; padding-bottom: 14px; }
+
+  .cond { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .cond-arr { font-size: 0.68rem; font-weight: 600; color: var(--accent); }
+  .cond-pill {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px;
+    padding: 4px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.72rem;
+  }
+  .cond-lbl { font-weight: 600; color: var(--muted); }
+  .cond-pill code { color: var(--text); font-size: 0.7rem; }
+</style>

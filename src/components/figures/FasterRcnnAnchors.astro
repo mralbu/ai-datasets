@@ -1,0 +1,149 @@
+---
+// Faster R-CNN: Region Proposal Network (RPN) anchor boxes on a real PASCAL VOC image.
+// At each sliding-window position on the feature map, the RPN evaluates k = 9 anchor boxes
+// (3 scales × 3 aspect ratios), scores objectness, and regresses the best-matching anchor
+// onto the object's true bounding box.
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('pascal-voc');
+const names = s ? classNames(s, 'objects', 'category') : [];
+type Obj = { bbox: number[][]; category: number[] };
+
+let img: { src: string; width: number; height: number } | undefined;
+let box: number[] | undefined;
+let objName = 'object';
+
+if (s) {
+  // Pick a VOC photo with a clean, moderately sized object (12%–48% of image area) well away from edges.
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox?.length) continue;
+    const idx = o.bbox.findIndex((b) => {
+      const frac = (b[2] * b[3]) / (im.width! * im.height!);
+      const cx = b[0] + b[2] / 2;
+      const cy = b[1] + b[3] / 2;
+      return frac >= 0.12 && frac <= 0.48
+        && cx > im.width! * 0.25 && cx < im.width! * 0.75
+        && cy > im.height! * 0.25 && cy < im.height! * 0.75;
+    });
+    if (idx >= 0) {
+      img = im as { src: string; width: number; height: number };
+      box = o.bbox[idx];
+      objName = names[o.category[idx]] ?? 'object';
+      break;
+    }
+  }
+}
+
+const W = img?.width ?? 1;
+const H = img?.height ?? 1;
+const bx = box?.[0] ?? 0;
+const by = box?.[1] ?? 0;
+const bw = box?.[2] ?? 100;
+const bh = box?.[3] ?? 100;
+// Place the RPN sliding-window center slightly offset from the true center so regression is visible.
+const ax = bx + bw * 0.46;
+const ay = by + bh * 0.47;
+
+// Build 9 canonical anchors (3 scales × 3 aspect ratios: 1:2, 1:1, 2:1) around (ax, ay).
+const baseSide = Math.sqrt(bw * bh);
+const SCALES = [0.58, 1.0, 1.42];
+const RATIOS = [0.5, 1.0, 2.0]; // w/h
+
+function iou(a: [number, number, number, number], b: number[]) {
+  const x1 = Math.max(a[0], b[0]);
+  const y1 = Math.max(a[1], b[1]);
+  const x2 = Math.min(a[0] + a[2], b[0] + b[2]);
+  const y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+  const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+  const union = a[2] * a[3] + b[2] * b[3] - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+const anchors = SCALES.flatMap((sc) =>
+  RATIOS.map((ar) => {
+    const aw = baseSide * sc * Math.sqrt(ar);
+    const ah = (baseSide * sc) / Math.sqrt(ar);
+    const rect: [number, number, number, number] = [ax - aw / 2, ay - ah / 2, aw, ah];
+    return { rect, sc, ar, score: box ? iou(rect, box) : 0 };
+  }),
+);
+const bestIdx = anchors.reduce((best, cur, i) => (cur.score > anchors[best].score ? i : best), 0);
+const best = anchors[bestIdx];
+---
+{img && box && best && (
+  <div class="frcnn" role="region" aria-label={`Faster R-CNN Region Proposal Network anchor boxes on a PASCAL VOC ${objName}: 9 anchors at one feature-map point, selecting the highest-IoU positive anchor and regressing it onto the object`}>
+    <div class="panel">
+      <div class="head">1. Nine anchors at one RPN point <span class="pill">3 scales × 3 ratios</span></div>
+      <svg class="photo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`PASCAL VOC ${objName} with 9 RPN anchor boxes centered on the object, highlighting the best-matching anchor`}>
+        <image href={url(img.src)} width={W} height={H} />
+        {anchors.map((a, i) => i !== bestIdx && (
+          <rect
+            x={a.rect[0]}
+            y={a.rect[1]}
+            width={a.rect[2]}
+            height={a.rect[3]}
+            class="anc"
+          />
+        ))}
+        {/* Best-matching positive anchor */}
+        <rect
+          x={best.rect[0]}
+          y={best.rect[1]}
+          width={best.rect[2]}
+          height={best.rect[3]}
+          class="anc-best"
+        >
+          <title>Positive anchor (IoU {(best.score * 100).toFixed(0)}%)</title>
+        </rect>
+        <circle cx={ax} cy={ay} r={Math.max(4.5, W / 90)} class="dot" />
+      </svg>
+    </div>
+
+    <div class="arr" aria-hidden="true">→</div>
+
+    <div class="panel">
+      <div class="head">2. Regressed proposal <span class="pill ok">IoU {(best.score * 100).toFixed(0)}% → fit</span></div>
+      <svg class="photo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Positive anchor regressed onto the tight bounding box of the ${objName}`}>
+        <image href={url(img.src)} width={W} height={H} />
+        {/* Original positive anchor (dashed) */}
+        <rect
+          x={best.rect[0]}
+          y={best.rect[1]}
+          width={best.rect[2]}
+          height={best.rect[3]}
+          class="anc-ghost"
+        />
+        {/* Tight regressed box */}
+        <rect
+          x={bx}
+          y={by}
+          width={bw}
+          height={bh}
+          class="reg-box"
+        />
+        <rect x={Math.max(4, bx)} y={Math.max(4, by)} width={Math.max(76, (objName.length + 3) * (W / 44))} height={W / 20} rx="4" fill="var(--pos)" />
+        <text x={Math.max(4, bx) + 6} y={Math.max(4, by) + W / 27} font-size={W / 30} fill="#fff" font-weight="700" font-family="system-ui, sans-serif">
+          {objName}
+        </text>
+      </svg>
+    </div>
+  </div>
+)}
+<style>
+  .frcnn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+  .panel { display: flex; flex-direction: column; gap: 6px; width: min(285px, 100%); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.76rem; font-weight: 600; color: var(--text); flex-wrap: wrap; }
+  .pill { font-size: 0.66rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .photo { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .anc { fill: none; stroke: #fff; stroke-opacity: 0.55; stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .anc-best { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 3; }
+  .anc-ghost { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; stroke-opacity: 0.85; }
+  .reg-box { fill: color-mix(in srgb, var(--pos) 14%, transparent); stroke: var(--pos); stroke-width: 3.2; }
+  .dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+  .arr { font-size: 1.1rem; font-weight: 700; color: var(--muted); padding-top: 16px; }
+  @media (max-width: 640px) { .arr { display: none; } }
+</style>

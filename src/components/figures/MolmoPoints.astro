@@ -1,0 +1,146 @@
+---
+// Molmo: grounded 2D pointing & counting on a real MS COCO image.
+// Molmo answers counting questions by emitting plain-text normalized (x, y) coordinates
+// for every instance before stating the final count, grounding its answer in the image.
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const labelNames = s ? classNames(s, 'objects', 'label') : [];
+const names = labelNames.length > 0 ? labelNames : (s ? classNames(s, 'objects', 'category') : []);
+type Obj = { bbox: number[][]; label?: number[]; category?: number[] };
+
+interface PointItem {
+  n: number;
+  cx: number;
+  cy: number;
+  xPct: string;
+  yPct: string;
+}
+
+let img: { src: string; width: number; height: number } | undefined;
+let targetClass = '';
+let points: PointItem[] = [];
+
+if (s) {
+  // Find a COCO photo with 3–5 distinct instances of the same class (ideal for grounded counting).
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox?.length) continue;
+    const labels = o.label ?? o.category ?? [];
+    const byClass = new Map<string, number[][]>();
+    o.bbox.forEach((b, i) => {
+      const nm = names[labels[i]] ?? '';
+      if (!nm) return;
+      const list = byClass.get(nm) ?? [];
+      list.push(b);
+      byClass.set(nm, list);
+    });
+    let best: [string, number[][]] | undefined;
+    for (const [nm, boxes] of byClass.entries()) {
+      if (boxes.length >= 3 && boxes.length <= 5) {
+        best = [nm, boxes];
+        break;
+      }
+    }
+    if (best) {
+      img = im as { src: string; width: number; height: number };
+      targetClass = best[0];
+      // Sort left-to-right so point numbers 1..N read naturally across the image.
+      const sorted = [...best[1]].sort((a, b) => (a[0] + a[2] / 2) - (b[0] + b[2] / 2));
+      points = sorted.map((b, i) => {
+        const cx = b[0] + b[2] / 2;
+        const cy = b[1] + b[3] / 2;
+        return {
+          n: i + 1,
+          cx,
+          cy,
+          xPct: ((cx / img!.width) * 100).toFixed(1),
+          yPct: ((cy / img!.height) * 100).toFixed(1),
+        };
+      });
+      break;
+    }
+  }
+}
+
+const W = img?.width ?? 1;
+const H = img?.height ?? 1;
+const plural = targetClass.endsWith('s') ? targetClass : `${targetClass}s`;
+const r = Math.max(10, W / 36);
+---
+{img && points.length > 0 && (
+  <div class="molmo" role="region" aria-label={`Molmo grounded 2D pointing on a COCO photo: locating ${points.length} ${plural} with plain-text coordinates`}>
+    <div class="photo-wrap">
+      <svg class="photo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`COCO photo with ${points.length} numbered 2D point markers placed on each ${targetClass}`}>
+        <image href={url(img.src)} width={W} height={H} />
+        {points.map((pt) => (
+          <g>
+            <circle cx={pt.cx} cy={pt.cy} r={r * 1.45} class="halo" />
+            <circle cx={pt.cx} cy={pt.cy} r={r} class="pin" />
+            <text
+              x={pt.cx}
+              y={pt.cy + r * 0.36}
+              font-size={r * 1.15}
+              text-anchor="middle"
+              class="pin-txt"
+            >
+              {pt.n}
+            </text>
+            <title>Point {pt.n}: x={pt.xPct}%, y={pt.yPct}%</title>
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <div class="io">
+      <div class="block">
+        <span class="role user">Prompt</span>
+        <p class="prompt">Point to every <strong>{targetClass}</strong> and count them.</p>
+      </div>
+
+      <div class="block">
+        <span class="role model">Molmo output (plain-text coordinates)</span>
+        <div class="coords" role="list" aria-label="Predicted normalized 2D coordinates">
+          <span class="tag-open">&lt;points</span>
+          {points.map((pt) => (
+            <span class="pt-chip" role="listitem">
+              <i class="num">{pt.n}</i>
+              <code>x{pt.n}="{pt.xPct}" y{pt.n}="{pt.yPct}"</code>
+            </span>
+          ))}
+          <span class="tag-open">alt="{points.length} {plural}"&gt;</span>
+        </div>
+        <p class="ans">There are <strong>{points.length}</strong> {plural} in this image.</p>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .molmo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+  .photo-wrap { width: min(290px, 100%); flex: none; }
+  .photo { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .halo { fill: var(--accent); fill-opacity: 0.28; stroke: #fff; stroke-width: 1.6; }
+  .pin { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+  .pin-txt { fill: #fff; font-weight: 800; font-family: system-ui, sans-serif; }
+
+  .io { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: min(240px, 100%); }
+  .block { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg); }
+  .role { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .role.model { color: var(--accent); }
+  .prompt, .ans { margin: 0; font-size: 0.84rem; color: var(--text); }
+  .coords { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; line-height: 1.4; }
+  .tag-open { color: var(--muted); }
+  .pt-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 6px 2px 3px; border-radius: 999px;
+    background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+  .pt-chip code { font-size: 0.72rem; color: var(--text); }
+  .num {
+    display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-style: normal; font-size: 0.68rem; font-weight: 700;
+    font-family: system-ui, sans-serif;
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+// Mask2Former: masked cross-attention on a real MS COCO image.
+// Unlike DETR (which attends to the entire image at every decoder layer), Mask2Former
+// restricts each object query's cross-attention to only the foreground region predicted
+// by the previous layer, tightening onto the target mask layer by layer.
+import { classNames, getSamples, url } from '../../lib/data';
+
+const s = getSamples('coco');
+const labelNames = s ? classNames(s, 'objects', 'label') : [];
+const names = labelNames.length > 0 ? labelNames : (s ? classNames(s, 'objects', 'category') : []);
+type Obj = { bbox: number[][]; label?: number[]; category?: number[] };
+
+let img: { src: string; width: number; height: number } | undefined;
+let box: number[] | undefined;
+let name = 'object';
+
+if (s) {
+  // Prefer a clean single-subject or prominent-subject COCO photo (15%–45% area).
+  for (const r of s.rows) {
+    const row = r.row;
+    const im = row.image as { src?: string; width?: number; height?: number } | undefined;
+    const o = row.objects as Obj | undefined;
+    if (!im?.src || !im.width || !im.height || !o?.bbox?.length) continue;
+    if (o.bbox.length > 2) continue;
+    const labels = o.label ?? o.category ?? [];
+    const idx = o.bbox.findIndex((b) => {
+      const frac = (b[2] * b[3]) / (im.width! * im.height!);
+      return frac >= 0.16 && frac <= 0.45 && b[2] >= 120 && b[3] >= 100;
+    });
+    if (idx >= 0) {
+      img = im as { src: string; width: number; height: number };
+      box = o.bbox[idx];
+      name = names[labels[idx]] ?? 'object';
+      break;
+    }
+  }
+}
+
+const W = img?.width ?? 1;
+const H = img?.height ?? 1;
+const bx = box?.[0] ?? 0;
+const by = box?.[1] ?? 0;
+const bw = box?.[2] ?? 100;
+const bh = box?.[3] ?? 100;
+const cx = bx + bw / 2;
+const cy = by + bh / 2;
+
+const STAGES = [
+  {
+    id: 'detr',
+    title: 'Standard cross-attn',
+    pill: '100% pixels',
+    pillCls: 'warn',
+    rx: W,
+    ry: H,
+    note: 'Query attends to every pixel — slow to focus on one object.',
+    dimBg: false,
+  },
+  {
+    id: 'l1',
+    title: 'Masked attn · Layer 1',
+    pill: 'coarse mask',
+    pillCls: 'mid',
+    rx: bw * 0.72,
+    ry: bh * 0.72,
+    note: 'Restricts attention to the rough foreground region (−∞ outside).',
+    dimBg: true,
+  },
+  {
+    id: 'l3',
+    title: 'Masked attn · Layer L',
+    pill: 'tight mask',
+    pillCls: 'ok',
+    rx: bw * 0.52,
+    ry: bh * 0.50,
+    note: 'Refined mask isolates only the target foreground pixels.',
+    dimBg: true,
+  },
+];
+---
+{img && box && (
+  <div class="m2f" role="region" aria-label={`Mask2Former masked cross-attention on a COCO ${name}: comparing full-image attention against progressively tightened foreground masks`}>
+    {STAGES.map((st, idx) => (
+      <>
+        {idx > 0 && <span class="arr" aria-hidden="true">{idx === 1 ? 'vs.' : '→'}</span>}
+        <div class="stage">
+          <div class="head">
+            <span>{st.title}</span>
+            <span class:list={['pill', st.pillCls]}>{st.pill}</span>
+          </div>
+          <svg class="frame" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${st.title} on COCO ${name}: ${st.note}`}>
+            <defs>
+              {st.dimBg && (
+                <mask id={`m2f-mask-${st.id}`}>
+                  <rect width={W} height={H} fill="#fff" />
+                  <ellipse cx={cx} cy={cy} rx={st.rx} ry={st.ry} fill="#000" />
+                </mask>
+              )}
+            </defs>
+            <image href={url(img.src)} width={W} height={H} />
+            {!st.dimBg ? (
+              /* Full-image attention grid overlay */
+              <g opacity="0.55">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <>
+                    <line x1={((i + 1) * W) / 6} y1="0" x2={((i + 1) * W) / 6} y2={H} stroke="var(--neg)" stroke-width={W / 240} stroke-dasharray="6 5" />
+                    <line x1="0" y1={((i + 1) * H) / 6} x2={W} y2={((i + 1) * H) / 6} stroke="var(--neg)" stroke-width={W / 240} stroke-dasharray="6 5" />
+                  </>
+                ))}
+                <rect x="2" y="2" width={W - 4} height={H - 4} fill="var(--neg)" fill-opacity="0.12" stroke="var(--neg)" stroke-width={W / 120} />
+              </g>
+            ) : (
+              /* Masked background (−∞) + highlighted attended foreground region */
+              <>
+                <rect width={W} height={H} fill="#0c0e14" fill-opacity="0.74" mask={`url(#m2f-mask-${st.id})`} />
+                <ellipse
+                  cx={cx}
+                  cy={cy}
+                  rx={st.rx}
+                  ry={st.ry}
+                  fill="none"
+                  stroke={st.id === 'l3' ? 'var(--pos)' : 'var(--accent)'}
+                  stroke-width={Math.max(3, W / 110)}
+                  stroke-dasharray={st.id === 'l1' ? '10 6' : undefined}
+                />
+              </>
+            )}
+          </svg>
+          <p class="note muted">{st.note}</p>
+        </div>
+      </>
+    ))}
+  </div>
+)}
+<style>
+  .m2f { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 10px; }
+  .stage { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: min(170px, 100%); max-width: 215px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--text); flex-wrap: wrap; }
+  .pill { font-size: 0.66rem; font-weight: 600; padding: 1px 6px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.mid { background: var(--accent-soft); color: var(--accent); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .frame { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .note { margin: 0; font-size: 0.72rem; line-height: 1.35; }
+  .arr { align-self: center; font-size: 0.85rem; font-weight: 700; color: var(--muted); padding-top: 8px; }
+  @media (max-width: 600px) { .arr { display: none; } }
+</style>
