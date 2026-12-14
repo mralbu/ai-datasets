@@ -18,6 +18,9 @@ import Qwen2vlResolution from './Qwen2vlResolution.astro';
 import UnetSkip from './UnetSkip.astro';
 import DdpmDiffusion from './DdpmDiffusion.astro';
 import BahdanauAlign from './BahdanauAlign.astro';
+import PfnPrior from './PfnPrior.astro';
+import TabiclScale from './TabiclScale.astro';
+import TabdptTarget from './TabdptTarget.astro';
 import TabpfnIcl from './TabpfnIcl.astro';
 import T5TextToText from './T5TextToText.astro';
 import SelfConsistency from './SelfConsistency.astro';
@@ -164,6 +167,20 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
     C: BahdanauAlign,
     needs: 'wmt14',
     caption: 'An illustrative soft alignment matrix on a real English–German sentence pair from WMT14. Instead of compressing the whole source sentence into one fixed vector, Bahdanau attention computes a weighted context vector c<sub>i</sub> = Σ α<sub>ij</sub> h<sub>j</sub> at every decoding step so each German word attends directly to the relevant English words.',
+  },
+  pfn: {
+    C: PfnPrior,
+    caption: 'A PFN learns to approximate Bayesian inference. Here Bayesian regression computes the reference prediction directly for fixed synthetic observations. The shaded band shows uncertainty about the underlying function under the selected prior.',
+  },
+  tabdpt: {
+    C: TabdptTarget,
+    needs: 'openml-cc18',
+    caption: 'Each column in this OpenML-CC18 diabetes sample defines a different task. Pedigree is a family history score and Count is the number of pregnancies. The bars show Euclidean distance after scaling each visible feature to its sample range. Shorter bars indicate closer examples. Reveal shows the recorded value.',
+  },
+  tabicl: {
+    C: TabiclScale,
+    needs: 'openml-cc18',
+    caption: 'The same OpenML-CC18 diabetes rows illustrate both designs. Pedigree is a family history score and Count is the number of pregnancies. The sliders estimate dense row comparisons per attention head in one layer, using d × n² versus n² for d features and n rows. This simplified calculation omits feature grouping, labels, column encoding and compression costs.',
   },
   tabpfn: {
     C: TabpfnIcl,

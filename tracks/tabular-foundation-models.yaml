@@ -1,32 +1,37 @@
 title: Tabular foundation models
 categories: [tabular]
-one_liner: From boosted trees that ruled Kaggle to Transformers pretrained on synthetic tables that fit a new dataset in one forward pass.
+one_liner: How Transformers pretrained on synthetic or real tables learned to challenge boosted trees using labelled rows as context.
 intro: >-
-  For years, tables were the one kind of data where deep learning did not win. Gradient-boosted
-  trees set the bar; tabular networks tried attention and Transformers and kept falling short of
-  tuned trees; then models pretrained on millions of synthetic tables learned to fit a new table in
-  one forward pass, and now lead on small and mid-sized tables.
+  For years, gradient-boosted trees dominated tabular prediction. Even Transformers trained
+  separately on each dataset struggled to beat them. Then researchers began pretraining models
+  across collections of synthetic or real tables. Given labelled examples from a new table,
+  these models can predict missing labels in a single forward pass.
 pwc: https://paperswithcode.co/tasks/tabular-learning
 links:
   - title: "Mindful Modeler: The state of Tabular Foundation Models (2026)"
     url: https://mindfulmodeler.substack.com/p/the-state-of-tabular-foundation-models
+  - title: "TALENT: Benchmarking tabular learning"
+    url: https://arxiv.org/abs/2407.00956
 datasets: [tabular-benchmark, openml-cc18, tabarena]
 steps:
   - paper: xgboost
     note: Boosted trees with second-order gradients, sparsity-aware splits and out-of-core training became fast enough to be the default model for tables.
-  - paper: tabnet
-    standalone: true
-    note: Deep networks lagged trees on tables; sparse attention choosing a few features per step beat boosted trees on Covertype, Poker Hand and Higgs.
   - paper: ft-transformer
     note: Each deep tabular model had its own benchmark; on shared ones a plain Transformer over per-column tokens led the networks, but tuned trees held on.
   - paper: grinsztajn-2022
     note: Comparisons still disagreed on whether networks had caught up; 45 curated datasets showed tuned trees ahead at every search budget, and explained why.
-  - paper: tabpfn
+  - paper: pfn
     standalone: true
-    note: Every model so far was fitted to each table; a Transformer pretrained on millions of synthetic tables classifies small new ones in one forward pass.
+    note: Across simulated tasks, a single Transformer learned to approximate Bayesian predictions from examples.
+  - paper: tabpfn
+    note: TabPFN applied that idea to tables, learning from synthetic datasets to classify rows in a small new table in one forward pass.
+  - paper: tabdpt
+    note: To capture relationships missing from simulations, TabDPT turned different columns into prediction targets and retrieved similar rows as context.
   - paper: tabpfn-v2
-    note: TabPFN handled only small numerical classification; a cell-level model trained on 100 million synthetic tables added regression, categories and missing values, beating 4-hour-tuned baselines.
+    note: TabPFN v2 scaled synthetic pretraining to 100 million tables and added regression, categorical features and missing values.
   - paper: tabicl
-    note: TabPFN v2's attention over every cell limited it to about 10,000 rows; compressing each row to one vector first scaled in-context learning to 100,000-row tables.
+    note: TabPFN v2 became expensive beyond 10,000 rows, so TabICL compressed each row into one vector before comparing rows, scaling classification to 100,000 rows.
   - paper: tabarena
-    note: Each paper still picked its own datasets and frozen baselines; a maintained, 51-table benchmark ranked TabPFN v2 first on the tables it fits.
+    note: TabArena compared models on 51 datasets under several tuning budgets, with TabPFN v2 leading on the 33 datasets it could handle in the original study.
+  - paper: tabicl-v2
+    note: TabICL v2 added regression and adjusted attention for longer contexts, letting a model pretrained on shorter tables handle a million rows.

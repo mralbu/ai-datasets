@@ -303,7 +303,7 @@ const papers = defineCollection({
     }),
 });
 
-// Curated reading tracks in /tracks: each follows the history of a field through 4–8 papers
+// Curated reading tracks in /tracks: each follows the history of a field through 4–10 papers
 // in editorial order (never re-sorted by year), with a page at /t/<id> and a filter on /timeline
 // (with its datasets woven in). Step 1's note says what it set up; every later note is
 // one sentence on what the previous step left open and what changed. The build warns when a note
@@ -331,7 +331,7 @@ const tracks = defineCollection({
         }),
       )
       .min(4, { message: 'A track needs at least 4 steps' })
-      .max(8, { message: 'A track has at most 8 steps; split it into two' }),
+      .max(10, { message: 'A track has at most 10 steps; split it into two' }),
   }),
 });
 

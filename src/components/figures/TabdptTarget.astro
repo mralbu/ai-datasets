@@ -1,0 +1,70 @@
+---
+import { columns, rows } from './tabular-example';
+const [first, query, last] = rows;
+const ranges = columns.map((_,i) => {
+  const values = rows.map(row=>row[i]);
+  return Math.max(...values)-Math.min(...values) || 1;
+});
+const neighbors = [first,last].map((row,i)=>({
+  row, name: i?'B':'A',
+  distances: columns.map((_,target)=>Math.sqrt(row.reduce((sum,x,j)=>
+    j===target ? sum : sum+((x-query[j])/ranges[j])**2,0)))
+}));
+---
+<div class="targets">
+  <strong>Which column should the model predict?</strong>
+  <table>
+    <thead><tr><th>Row</th>{columns.map((c,i)=><th><button aria-pressed={i===2}>{c}</button></th>)}</tr></thead>
+    <tbody>
+      {neighbors.map(({row,name,distances})=><tr data-distances={JSON.stringify(distances)}>
+        <th>{name}</th>{row.map(v=><td>{v}</td>)}
+      </tr>)}
+      <tr class="query"><th>Query</th>{query.map((v,i)=><td data-value={v}>{i===2?'?':v}</td>)}</tr>
+    </tbody>
+  </table>
+  <div class="bars">
+    {neighbors.map(({name})=><div>Row {name}<meter min="0" max={Math.sqrt(3)} aria-label={'Distance to row '+name}></meter><span></span></div>)}
+  </div>
+  <output aria-live="polite"></output>
+  <button class="reveal">Reveal value</button>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.targets')) {
+    const buttons = root.querySelectorAll('th button');
+    const reveal = root.querySelector<HTMLButtonElement>('.reveal')!;
+    const cells = root.querySelectorAll<HTMLElement>('.query td');
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-distances]')];
+    let target = 2, shown = false;
+    function update() {
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===target)));
+      cells.forEach((cell,i)=>cell.textContent=i===target && !shown ? '?' : cell.dataset.value!);
+      reveal.textContent = shown ? 'Hide value' : 'Reveal value';
+      const distances = rows.map(row=>JSON.parse(row.dataset.distances!)[target] as number);
+      const nearest = distances.indexOf(Math.min(...distances));
+      rows.forEach((row,i)=>{
+        row.classList.toggle('nearest',i===nearest);
+        root.querySelectorAll('meter')[i].value=distances[i];
+        root.querySelectorAll('.bars span')[i].textContent=distances[i].toFixed(2);
+      });
+      root.querySelectorAll('tr').forEach(row=>[...row.cells].forEach((c,i)=>c.classList.toggle('target',i===target+1)));
+      root.querySelector('output')!.value = 'Closest row for '+buttons[target].textContent+' prediction is '+rows[nearest].querySelector('th')!.textContent+'.';
+    }
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>{target=i; shown=false; update()}));
+    reveal.addEventListener('click',()=>{shown=!shown; update()});
+    update();
+  }
+</script>
+<style>
+  .targets {font-size:.86rem; font-variant-numeric:tabular-nums}
+  table {border-collapse:collapse; width:100%; margin:14px 0}
+  th,td {text-align:center; padding:9px 1px; border-bottom:1px solid var(--border)}
+  button {font-size:inherit; padding:6px 4px}
+  button[aria-pressed=true] {background:var(--accent);color:var(--surface)}
+  .nearest {color:var(--pos);font-weight:700}
+  .target {background:var(--accent-soft)}
+  .query td.target {color:var(--accent);font-weight:bold}
+  .bars div {display:flex; align-items:center; gap:12px}
+  meter {flex:1; height:18px}
+  output {display:inline-block; margin:12px 8px 0 0}
+  @media(max-width:480px){table{font-size:.75rem}}
+</style>

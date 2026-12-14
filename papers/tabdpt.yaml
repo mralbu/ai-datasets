@@ -1,0 +1,22 @@
+title: "TabDPT: Scaling Tabular Foundation Models on Real Data"
+short: TabDPT
+year: 2024
+venue: NeurIPS 2025
+authors: Junwei Ma, Valentin Thomas, Rasa Hosseinzadeh, Alex Labach, Jesse C. Cresswell, Keyvan Golestan, Guangwei Yu, Anthony L. Caterini, Maks Volkovs
+category: tabular
+arxiv: "2410.18164"
+one_liner: Turn columns of real tables into prediction tasks and retrieve similar rows to give the model relevant examples.
+idea: >-
+  Choose a column as the target and use the remaining columns as features. Changing the target
+  turns one real table into many supervised tasks without collecting new labels. For a query,
+  retrieve nearby rows and give their features and targets to the Transformer as context.
+result: >-
+  In the authors’ comparison, pretraining on real tables accelerated learning and improved
+  generalization to unseen tables. Prediction loss followed power laws as they increased model
+  size and training data. They evaluated classification on OpenML-CC18 and regression on OpenML-CTR23.
+why: >-
+  A synthetic generator can only reproduce relationships its designers know how to simulate.
+  TabDPT showed how to learn from relationships already present in real tables, even when the
+  tables have different columns and prediction targets.
+datasets: [openml-cc18]
+builds_on: [tabpfn]

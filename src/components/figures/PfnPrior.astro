@@ -1,0 +1,71 @@
+---
+const xs = [-.8, .25, .85, -.3, .58, -.55, 0, .98];
+const signal = (x: number) => .86 * Math.sin(Math.PI*x) + .24 * Math.cos(Math.PI*x);
+---
+<div class="prior">
+  <div class="controls">
+    <label>Prior <select><option>Linear</option><option>Quadratic</option><option selected>Periodic</option></select></label>
+    <label>Observations <input type="range" min="0" max="8" value="2" /><output>2</output></label>
+  </div>
+  <svg viewBox="0 0 520 248" role="img" aria-label="Posterior mean and 95% credible band for a function given the visible observations">
+    <defs><clipPath id="plot-area"><rect x="36" width="474" height="220"/></clipPath></defs>
+    {[-2,-1,0,1,2].map(y => <g>
+      <text x="27" y={115-y*48} text-anchor="end">{y}</text>
+      <line x1="36" x2="510" y1={110-y*48} y2={110-y*48} stroke="var(--border)"/>
+    </g>)}
+    {[-1,-.5,0,.5,1].map(x => <text x={273+x*234} y="240" text-anchor="middle">{x}</text>)}
+    <g clip-path="url(#plot-area)">
+      <path class="band" fill="var(--accent)" opacity=".15"/>
+      <path class="mean" stroke="var(--accent)" stroke-width="3" fill="none"/>
+      {xs.map((x,i) => <circle data-x={x} data-y={signal(x)} cx={273+x*234} cy={110-signal(x)*48} r="5" fill="var(--neg)" stroke="var(--surface)" visibility={i<2?'visible':'hidden'}/>)}
+    </g>
+  </svg>
+  <div class="key"><span>● Observed</span><span>━ Posterior mean</span><span>▧ 95% credible band</span></div>
+  <p>Reveal all eight points, then switch to a linear prior. Can a straight line explain the bend?</p>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.prior')) {
+    const select = root.querySelector('select')!;
+    const range = root.querySelector('input')!;
+    const dot = (a:number[], b:number[]) => a.reduce((s,v,i)=>s+v*b[i],0);
+    function draw() {
+      const basis = (x:number) => [[1,x],[1,x,x*x],[1,Math.sin(Math.PI*x),Math.cos(Math.PI*x)]][select.selectedIndex];
+      // Gaussian weights with independent N(0, 0.6²) priors. Condition on one point at a time.
+      const weights = basis(0).map(()=>0);
+      let covariance: number[][] = weights.map((_,i)=>weights.map((_,j)=>i===j ? 0.36 : 0));
+      const project = (v:number[]) => covariance.map(row=>dot(row,v));
+      root.querySelector('output')!.value = range.value;
+      root.querySelectorAll('circle').forEach((point,i)=>{
+        const visible = i < range.valueAsNumber;
+        point.setAttribute('visibility',visible?'visible':'hidden');
+        if (!visible) return;
+        const v = basis(Number(point.dataset.x));
+        const u = project(v);
+        const variance = dot(v,u) + .12**2;
+        const error = Number(point.dataset.y)-dot(weights,v);
+        u.forEach((a,j)=>weights[j]+=a*error/variance);
+        covariance = covariance.map((row,j)=>row.map((c,k)=>c-u[j]*u[k]/variance));
+      });
+      const curve = (z:number) => Array.from({length:121},(_,i)=>{
+        const x = i/60-1, v = basis(x);
+        const y = dot(weights,v)+z*Math.sqrt(dot(v,project(v)));
+        return (273+x*234)+','+(110-48*y).toFixed(2);
+      });
+      root.querySelector('.mean')!.setAttribute('d','M'+curve(0).join(' '));
+      root.querySelector('.band')!.setAttribute('d','M'+curve(1.96).concat(curve(-1.96).reverse()).join(' ')+'Z');
+    }
+    root.addEventListener('input',draw);
+    draw();
+  }
+</script>
+<style>
+  .controls,.key,label {display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; justify-content:space-between}
+  .prior {font-size:.85rem}
+  select {font:inherit; background:var(--surface); color:inherit; padding:6px; border:1px solid var(--border); border-radius:6px}
+  input {accent-color:var(--accent); width:110px}
+  svg {display:block; width:100%; margin:12px auto; max-width:620px}
+  text {fill:var(--muted); font-size:15px}
+  .key {justify-content:center; color:var(--accent)}
+  span:first-child {color:var(--neg)}
+  p {margin:.8rem 0 0}
+</style>

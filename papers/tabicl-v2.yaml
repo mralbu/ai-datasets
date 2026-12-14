@@ -1,0 +1,22 @@
+title: "TabICLv2: A better, faster, scalable, and open tabular foundation model"
+short: TabICL v2
+year: 2026
+venue: ICML 2026
+authors: Jingang Qu, David Holzmüller, Gaël Varoquaux, Marine Le Morvan
+category: tabular
+arxiv: "2602.11139"
+one_liner: TabICL adds regression and learns to use much longer tables than it saw during pretraining.
+idea: >-
+  As the number of rows grows, attention can spread its weight over too many examples.
+  TabICL v2 adjusts the scale of the scores before softmax to keep attention focused on
+  relevant rows. It also trains on a broader mix of synthetic tasks covering both continuous
+  and categorical targets.
+result: >-
+  The authors report that untuned TabICL v2 outperformed tuned and ensembled RealTabPFN-2.5
+  on average on TabArena and TALENT. They also demonstrated inference on tables with a million
+  rows using less than 50 GB of GPU memory.
+why: >-
+  Training on million-row tables would make each pretraining task expensive. Generalizing from
+  shorter examples lets the same model handle much larger datasets at prediction time.
+datasets: [tabarena]
+builds_on: [tabicl]

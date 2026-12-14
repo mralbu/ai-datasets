@@ -1,0 +1,24 @@
+title: Transformers Can Do Bayesian Inference
+short: PFN
+year: 2021
+venue: ICLR 2022
+authors: Samuel Müller, Noah Hollmann, Sebastian Pineda Arango, Josif Grabocka, Frank Hutter
+category: foundations
+arxiv: "2112.10510"
+one_liner: Train a Transformer on tasks sampled from a prior and it learns to approximate Bayesian predictions for new tasks.
+idea: >-
+  A prior describes which functions we expect to encounter. Sample a function, generate examples
+  from it and hide some labels. Train a Prior-Data Fitted Network (PFN) to predict those labels
+  from the visible examples. Across many such tasks, the prediction that minimizes expected log
+  loss is the Bayesian posterior predictive distribution under that prior.
+result: >-
+  PFNs closely reproduced Gaussian process predictions and sped up inference by more than 200
+  times in several experimental settings. The authors also tested priors over neural network
+  architectures on small classification tasks.
+why: >-
+  The expensive work happens during pretraining. Once trained, a PFN can use labelled examples
+  to make predictions in one forward pass. The choice of which tasks to simulate now shapes
+  how the model generalizes to a new table.
+datasets: []
+tested_on: Gaussian process regression, Bayesian neural networks, OpenML AutoML Benchmark tasks and Omniglot few-shot classification.
+builds_on: [transformer]

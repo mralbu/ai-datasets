@@ -24,4 +24,4 @@ why: >-
   fit tables, trained once on synthetic data. Its limits, small numerical datasets and
   classification only, set the agenda for the tabular foundation models that followed.
 datasets: [openml-cc18]
-builds_on: [transformer]
+builds_on: [pfn, transformer]

@@ -1,0 +1,54 @@
+---
+import { columns, rows } from './tabular-example';
+---
+<div class="scale-demo">
+  <div class="panels">
+    {['TabPFN v2','TabICL'].map((name,i)=><section>
+      <strong>{name}</strong>
+      <div>{i?'Compress each row':'Attend across both axes'}</div>
+      <table>
+        <thead><tr>{columns.map(c=><th>{c}</th>)}{i===1 && <th aria-label="Row vector"></th>}</tr></thead>
+        <tbody>{rows.map(row=><tr>{row.map(v=><td>{v}</td>)}{i===1 && <td class="vector">→ ◆</td>}</tr>)}</tbody>
+      </table>
+      <small>{i?'One vector per row':'One vector per cell'}</small>
+      <b></b> row attention scores
+    </section>)}
+  </div>
+  <div class="sliders">
+    <label>Rows <output></output><input type="range" min="0" max="4" value="2"/></label>
+    <label>Features <output></output><input type="range" min="4" max="100" value="20"/></label>
+  </div>
+  <p aria-live="polite"></p>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.scale-demo')) {
+    const [rows,cols] = root.querySelectorAll('input');
+    const format = (n:number)=>n.toLocaleString('en-US');
+    function update(){
+      const n = 10**(rows.valueAsNumber+1), d = cols.valueAsNumber;
+      rows.setAttribute('aria-valuetext',format(n)+' rows');
+      root.querySelectorAll('output').forEach((o,i)=>o.value=format(i?d:n));
+      root.querySelectorAll('b').forEach((b,i)=>b.textContent=format(n*n*(i?1:d)));
+      root.querySelector('p')!.textContent = 'For '+format(n)+' rows, TabICL compares rows once per layer. The cell model repeats that comparison across '+d+' features.';
+    }
+    root.addEventListener('input',update);
+    update();
+  }
+</script>
+<style>
+  .scale-demo {font-size:.83rem; font-variant-numeric:tabular-nums}
+  .panels,.sliders {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr)); gap:12px}
+  section {text-align:center; padding:12px 4px; background:var(--bg);border-radius:8px}
+  strong,b {display:block; font-size:1rem}
+  table {margin:10px auto; font-size:.75rem; border-spacing:3px}
+  td {background:var(--accent-soft); padding:5px; border-radius:4px}
+  section:first-child :is(tr:nth-child(2) td,td:nth-child(2)) {background:var(--accent);color:var(--surface)}
+  section:last-child td:not(.vector) {background:var(--code-bg)}
+  .vector {color:var(--accent);white-space:nowrap}
+  small {color:var(--muted)}
+  b {color:var(--accent); margin-top:8px}
+  .sliders {margin-top:16px}
+  input {width:100%;accent-color:var(--accent);display:block;margin:8px 0}
+  output {float:right;font-weight:bold}
+  p {margin:6px 0}
+</style>
