@@ -33,7 +33,7 @@ const ansTokens = tokenize(ansText);
 
 // Find where ansTokens starts inside fullCtx.
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
-let ansIdx = fullCtx.findIndex((w, i) =>
+let ansIdx = fullCtx.findIndex((_, i) =>
   ansTokens.every((at, k) => norm(fullCtx[i + k] ?? '') === norm(at)),
 );
 if (ansIdx < 0) ansIdx = Math.min(3, Math.max(0, fullCtx.length - 1));
@@ -104,8 +104,8 @@ const q2c = simMatrix.map((r) => Math.max(...r));
       <div class="flow-card">
         <div class="fhead">Two-way attention flow</div>
         <ul>
-          <li><strong>C2Q (rows):</strong> each passage word attends to the most relevant question words.</li>
-          <li><strong>Q2C (columns):</strong> highlights passage words closest to any question word.</li>
+          <li><strong>C2Q (down each column):</strong> each passage word attends to the most relevant question words.</li>
+          <li><strong>Q2C (max per column):</strong> highlights passage words closest to any question word.</li>
         </ul>
       </div>
       <div class="span-card">

@@ -67,7 +67,15 @@ if (s) {
 
 const W = img?.width ?? 1;
 const H = img?.height ?? 1;
-const plural = targetClass.endsWith('s') ? targetClass : `${targetClass}s`;
+const IRREGULAR_PLURALS: Record<string, string> = {
+  person: 'people',
+  sheep: 'sheep',
+  knife: 'knives',
+  mouse: 'mice',
+};
+const plural =
+  IRREGULAR_PLURALS[targetClass] ??
+  (/(?:s|sh|ch|x|z)$/.test(targetClass) ? `${targetClass}es` : `${targetClass}s`);
 const r = Math.max(10, W / 36);
 ---
 {img && points.length > 0 && (
@@ -123,7 +131,7 @@ const r = Math.max(10, W / 36);
   .photo { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
   .halo { fill: var(--accent); fill-opacity: 0.28; stroke: #fff; stroke-width: 1.6; }
   .pin { fill: var(--accent); stroke: #fff; stroke-width: 2; }
-  .pin-txt { fill: #fff; font-weight: 800; font-family: system-ui, sans-serif; }
+  .pin-txt { fill: var(--bg); font-weight: 800; font-family: system-ui, sans-serif; }
 
   .io { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: min(240px, 100%); }
   .block { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg); }
@@ -140,7 +148,7 @@ const r = Math.max(10, W / 36);
   .pt-chip code { font-size: 0.72rem; color: var(--text); }
   .num {
     display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--accent); color: #fff; font-style: normal; font-size: 0.68rem; font-weight: 700;
+    background: var(--accent); color: var(--bg); font-style: normal; font-size: 0.68rem; font-weight: 700;
     font-family: system-ui, sans-serif;
   }
 </style>

@@ -34,15 +34,15 @@ const valleyPts = (cx: number, minY: number, spread: number) => {
 
 const frontierPts = valleys.map((v) => `${v.cx},${v.minY}`).join(' ');
 ---
-<div class="chin" role="region" aria-label="Chinchilla IsoFLOP curves plotting training loss against model parameters for four fixed compute budgets, showing compute-optimal minima along D approximately 20 N">
+<div class="chin" role="region" aria-label="Chinchilla IsoFLOP curves plotting validation loss against model parameters for four fixed compute budgets, showing compute-optimal minima along D approximately 20 N">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Four U-shaped IsoFLOP curves whose minima form the Chinchilla compute-optimal frontier">
     {/* Axes */}
     <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} class="axis" />
     <line x1={padL} y1={padT} x2={padL} y2={H - padB} class="axis" />
 
     {/* Kaplan parameter-heavy trajectory (dashed) for contrast */}
-    <line x1="122" y1="72" x2="392" y2="132" class="kaplan" />
-    <text x="394" y="128" text-anchor="end" class="klbl">Kaplan-style (undertrained)</text>
+    <line x1="122" y1="72" x2="412" y2="102" class="kaplan" />
+    <text x="414" y="94" text-anchor="end" class="klbl">Kaplan-style (undertrained)</text>
 
     {/* IsoFLOP U-curves */}
     {valleys.map((v) => (

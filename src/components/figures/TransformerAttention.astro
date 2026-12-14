@@ -52,10 +52,11 @@ const head2: Arc[] = isPreferred
 
 // SVG layout for horizontal token strip with arcs above (Head 1) and below (Head 2).
 const N = tokens.length;
-const W = 540;
+const W = 620;
 const H = 166;
-const padX = 28;
+const padX = 32;
 const step = N > 1 ? (W - padX * 2) / (N - 1) : 0;
+const maxTokW = N > 1 ? Math.max(26, Math.min(54, step - 4)) : 54;
 const xOf = (i: number) => padX + i * step;
 const midY = 84;
 
@@ -111,7 +112,7 @@ const M = 5;
         {/* Token pills */}
         {tokens.map((tok, i) => {
           const x = xOf(i);
-          const w = Math.max(28, Math.min(54, tok.length * 6.2 + 10));
+          const w = Math.max(26, Math.min(maxTokW, tok.length * 5.8 + 10));
           return (
             <g>
               <rect x={x - w / 2} y={midY - 12} width={w} height="24" rx="5" class="tok-box" />

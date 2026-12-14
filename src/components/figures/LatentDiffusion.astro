@@ -34,7 +34,7 @@ const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo
       <svg class="px" viewBox="0 0 92 110" role="img" aria-label="Original high-resolution CelebA image in pixel space">
         <image href={url(img.src)} width="92" height="110" preserveAspectRatio="xMidYMid slice" />
       </svg>
-      <div class="sub"><code>512×512×3</code></div>
+      <div class="sub"><code>H×W×3</code></div>
     </div>
 
     <div class="op">
@@ -47,12 +47,12 @@ const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo
     <div class="latent-box">
       <div class="latent-head">
         <span>Latent space</span>
-        <span class="pill">64× fewer pixels · <code>64×64×4</code></span>
+        <span class="pill">64× fewer pixels · <code>(H/8)×(W/8)×4</code></span>
       </div>
 
       <div class="latent-flow">
         <div class="mini">
-          <svg viewBox="0 0 44 52" role="img" aria-label="Compressed latent z_0">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Encoded latent z_0">
             <defs>
               <filter id="ldm-pix" x="0" y="0" width="100%" height="100%">
                 <feGaussianBlur stdDeviation="1.4" />
@@ -66,28 +66,13 @@ const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo
               </>
             ))}
           </svg>
-          <code>z₀</code>
+          <code>z<sub>0</sub></code>
         </div>
 
-        <span class="step-arr" aria-hidden="true">⇄</span>
+        <span class="step-arr" aria-hidden="true">→</span>
 
         <div class="mini">
-          <svg viewBox="0 0 44 52" role="img" aria-label="Partially denoised latent z_t">
-            <defs>
-              <filter id="ldm-n1" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="11" />
-              </filter>
-            </defs>
-            <image href={url(img.src)} width="44" height="52" preserveAspectRatio="xMidYMid slice" opacity="0.55" />
-            <rect width="44" height="52" filter="url(#ldm-n1)" opacity="0.58" />
-          </svg>
-          <code>zₜ</code>
-        </div>
-
-        <span class="step-arr" aria-hidden="true">⇄</span>
-
-        <div class="mini">
-          <svg viewBox="0 0 44 52" role="img" aria-label="Pure Gaussian latent noise z_T">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Noisy latent z_T during diffusion and denoising">
             <defs>
               <filter id="ldm-n2" x="0" y="0" width="100%" height="100%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="29" />
@@ -95,7 +80,27 @@ const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo
             </defs>
             <rect width="44" height="52" filter="url(#ldm-n2)" />
           </svg>
-          <code>z_T</code>
+          <code>z<sub>T</sub></code>
+        </div>
+
+        <span class="step-arr" aria-hidden="true">→</span>
+
+        <div class="mini">
+          <svg viewBox="0 0 44 52" role="img" aria-label="Denoised latent z-hat_0 ready for decoding">
+            <defs>
+              <filter id="ldm-pix2" x="0" y="0" width="100%" height="100%">
+                <feGaussianBlur stdDeviation="1.2" />
+              </filter>
+            </defs>
+            <image href={url(img.src)} width="44" height="52" preserveAspectRatio="xMidYMid slice" filter="url(#ldm-pix2)" />
+            {Array.from({ length: 5 }, (_, i) => (
+              <>
+                <line x1={(i + 1) * 7.33} y1="0" x2={(i + 1) * 7.33} y2="52" class="lgrid" />
+                <line x1="0" y1={(i + 1) * 8.67} x2="44" y2={(i + 1) * 8.67} class="lgrid" />
+              </>
+            ))}
+          </svg>
+          <code>ẑ<sub>0</sub></code>
         </div>
       </div>
 
@@ -120,7 +125,7 @@ const promptText = attrs.length > 0 ? `"${attrs.join(', ')}"` : '"portrait photo
       <svg class="px ok" viewBox="0 0 92 110" role="img" aria-label="Decoded high-resolution image in pixel space">
         <image href={url(img.src)} width="92" height="110" preserveAspectRatio="xMidYMid slice" />
       </svg>
-      <div class="sub"><code>512×512×3</code></div>
+      <div class="sub"><code>H×W×3</code></div>
     </div>
   </div>
 )}

@@ -11,9 +11,6 @@
         <marker id="aw-neg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
           <path d="M0,1 L7,4 L0,7 Z" fill="var(--neg)" />
         </marker>
-        <marker id="aw-ref" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted)" />
-        </marker>
       </defs>
 
       {/* Axes & origin */}
@@ -29,8 +26,8 @@
 
       {/* Coupled L2 decay vector: tiny horizontal shrinkage (large v1), huge vertical shrinkage (small v2) */}
       <line x1="176" y1="44" x2="160" y2="108" class="vec warn" marker-end="url(#aw-neg)" />
-      <text x="174" y="88" class="vlbl warn">−λw / √v</text>
-      <text x="174" y="100" class="sub">skewed off origin</text>
+      <text x="166" y="88" class="vlbl warn">−ηλw / √v</text>
+      <text x="166" y="100" class="sub">skewed off origin</text>
 
       {/* Component annotations */}
       <text x="130" y="148" text-anchor="middle" class="axlbl">w<tspan baseline-shift="sub" font-size="6.5">1</tspan> (large √v<tspan baseline-shift="sub" font-size="6.5">1</tspan> → tiny decay)</text>

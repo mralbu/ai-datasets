@@ -99,13 +99,13 @@ const pairs = (s?.rows ?? []).slice(0, 4).map((r, i) => ({
     display: grid; place-items: center; border-radius: 4px;
     font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; font-weight: 700;
   }
-  .cell.match { background: var(--accent); color: #fff; }
+  .cell.match { background: var(--accent); color: var(--bg); }
   .cell.coupled {
     background: color-mix(in srgb, var(--neg) 10%, var(--surface));
     color: var(--muted);
     border: 1px dashed color-mix(in srgb, var(--neg) 35%, transparent);
   }
-  .cell.sig.pos { background: var(--pos); color: #fff; }
+  .cell.sig.pos { background: var(--pos); color: var(--bg); }
   .cell.sig.neg {
     background: var(--surface); color: var(--muted);
     border: 1px solid var(--border);

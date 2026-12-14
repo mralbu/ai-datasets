@@ -4,19 +4,41 @@
 // (full prefix block), while generated answer tokens use causal masking only over the suffix.
 import { getSamples, url } from '../../lib/data';
 
+function topAnswer(r: Record<string, any> | undefined): string {
+  if (!r) return '';
+  if (typeof r.multiple_choice_answer === 'string' && r.multiple_choice_answer.trim()) {
+    return r.multiple_choice_answer.trim();
+  }
+  const list = Array.isArray(r.answers) ? r.answers : [];
+  const counts = new Map<string, number>();
+  for (const item of list) {
+    const a = String(typeof item === 'string' ? item : (item?.answer ?? '')).trim();
+    if (a) counts.set(a, (counts.get(a) ?? 0) + 1);
+  }
+  let best = '';
+  let bestN = 0;
+  for (const [a, n] of counts) {
+    if (n > bestN) {
+      best = a;
+      bestN = n;
+    }
+  }
+  return best;
+}
+
 const s = getSamples('vqa-v2');
 const pick =
   s?.rows
     .map((r) => r.row)
     .find((r) => {
       const q = String(r.question ?? '');
-      const a = String(r.multiple_choice_answer ?? '');
+      const a = topAnswer(r);
       return r.image?.src && q.length >= 14 && q.length <= 48 && a.length >= 2 && a.length <= 16;
     }) ?? s?.rows.find((r) => r.row.image?.src)?.row;
 
 const img = pick?.image as { src: string; width: number; height: number } | undefined;
 const question = String(pick?.question ?? 'What is shown?');
-const answer = String(pick?.multiple_choice_answer ?? 'yes');
+const answer = topAnswer(pick) || 'yes';
 
 const qWords = question
   .replace(/[?.,!]/g, '')
@@ -30,8 +52,8 @@ const tokens: Tok[] = [
   { label: 'img₁', kind: 'img' },
   { label: 'img₂', kind: 'img' },
   { label: 'img₃', kind: 'img' },
+  { label: '<bos>', kind: 'prompt' },
   ...qWords.map((w) => ({ label: w.length > 7 ? `${w.slice(0, 6)}…` : w, kind: 'prompt' as const })),
-  { label: '<bos>', kind: 'ans' },
   ...ansWords.map((w) => ({ label: w.length > 7 ? `${w.slice(0, 6)}…` : w, kind: 'ans' as const })),
   { label: '<eos>', kind: 'ans' },
 ];

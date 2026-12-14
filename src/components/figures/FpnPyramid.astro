@@ -41,6 +41,10 @@ if (s) {
 const W = pick?.img.width ?? 1;
 const H = pick?.img.height ?? 1;
 const sw = Math.max(2.5, W / 160);
+const lgPillW = pick ? Math.min(W - 8, Math.max(84, (pick.large.name.length + 7) * (W / 46))) : 84;
+const lgPillX = pick ? Math.max(4, Math.min(W - lgPillW - 4, pick.large.box[0])) : 4;
+const smPillW = pick ? Math.min(W - 8, Math.max(84, (pick.small.name.length + 7) * (W / 46))) : 84;
+const smPillX = pick ? Math.max(4, Math.min(W - smPillW - 4, pick.small.box[0])) : 4;
 ---
 {pick && (
   <div class="fpn" role="region" aria-label={`Feature Pyramid Network on a COCO photo with a large ${pick.large.name} and a small ${pick.small.name}: top-down upsampling plus lateral 1x1 connections give every scale strong semantics`}>
@@ -70,18 +74,18 @@ const sw = Math.max(2.5, W / 160);
         />
         <g>
           <rect
-            x={Math.max(4, pick.large.box[0])}
+            x={lgPillX}
             y={Math.max(4, pick.large.box[1])}
-            width={Math.min(W - 8, Math.max(84, (pick.large.name.length + 7) * (W / 46)))}
+            width={lgPillW}
             height={W / 20}
             rx={4}
             fill="var(--accent)"
           />
           <text
-            x={Math.max(4, pick.large.box[0]) + 6}
+            x={lgPillX + 6}
             y={Math.max(4, pick.large.box[1]) + W / 27}
             font-size={W / 32}
-            fill="#fff"
+            fill="var(--bg)"
             font-weight="700"
             font-family="system-ui, sans-serif"
           >
@@ -90,18 +94,18 @@ const sw = Math.max(2.5, W / 160);
         </g>
         <g>
           <rect
-            x={Math.max(4, Math.min(W - 120, pick.small.box[0]))}
+            x={smPillX}
             y={Math.max(4, pick.small.box[1] - W / 19)}
-            width={Math.min(W - 8, Math.max(84, (pick.small.name.length + 7) * (W / 46)))}
+            width={smPillW}
             height={W / 20}
             rx={4}
             fill="var(--pos)"
           />
           <text
-            x={Math.max(4, Math.min(W - 120, pick.small.box[0])) + 6}
+            x={smPillX + 6}
             y={Math.max(4, pick.small.box[1] - W / 19) + W / 27}
             font-size={W / 32}
-            fill="#fff"
+            fill="var(--bg)"
             font-weight="700"
             font-family="system-ui, sans-serif"
           >
@@ -125,6 +129,9 @@ const sw = Math.max(2.5, W / 160);
           <marker id="fpn-arr-ac" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M1 1.5 L6.5 4 L1 6.5 Z" fill="var(--accent)" />
           </marker>
+          <marker id="fpn-arr-pos" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1.5 L6.5 4 L1 6.5 Z" fill="var(--pos)" />
+          </marker>
         </defs>
 
         {/* Column labels */}
@@ -147,45 +154,47 @@ const sw = Math.max(2.5, W / 160);
         <text x="337" y="46" class="plbl" text-anchor="middle">large obj</text>
         <text x="337" y="57" class="psub" text-anchor="middle">{pick.large.name}</text>
 
-        {/* Up arrow C3 -> C4 and Down arrow P4 -> P3 */}
+        {/* Up arrow C3 -> C4 and Down arrow P4 -> + -> P3 */}
         <line x1="72" y1="98" x2="72" y2="66" class="vert" marker-end="url(#fpn-arr)" />
-        <line x1="234" y1="64" x2="234" y2="94" class="vert-td" marker-end="url(#fpn-arr-ac)" />
-        <text x="244" y="83" class="tiny-ac">2× up</text>
+        <path d="M 234 62 L 234 82 L 186 82 L 186 105" fill="none" class="vert-td" marker-end="url(#fpn-arr-ac)" />
+        <text x="242" y="79" class="tiny-ac">2× up</text>
 
         {/* Level 3 (middle) */}
         <rect x="30" y="100" width="84" height="32" rx="4" class="bu c3" />
         <text x="72" y="120" class="lbl" text-anchor="middle">C3 · 1/8</text>
 
-        <line x1="116" y1="116" x2="178" y2="116" class="lat" marker-end="url(#fpn-arr)" />
+        <line x1="116" y1="116" x2="176" y2="116" class="lat" marker-end="url(#fpn-arr)" />
         <circle cx="186" cy="116" r="8" class="plus" />
         <text x="186" y="120" class="plustxt" text-anchor="middle">+</text>
+        <line x1="194" y1="116" x2="202" y2="116" class="vert-td" />
 
-        <rect x="196" y="100" width="76" height="32" rx="4" class="td p3" />
-        <text x="234" y="120" class="lbl-td" text-anchor="middle">P3</text>
+        <rect x="204" y="100" width="68" height="32" rx="4" class="td p3" />
+        <text x="238" y="120" class="lbl-td" text-anchor="middle">P3</text>
 
         <line x1="274" y1="116" x2="294" y2="116" class="lat" marker-end="url(#fpn-arr)" />
         <rect x="300" y="102" width="74" height="28" rx="4" class="pred mid" />
         <text x="337" y="120" class="plbl muted" text-anchor="middle">mid objs</text>
 
-        {/* Up arrow C2 -> C3 and Down arrow P3 -> P2 */}
+        {/* Up arrow C2 -> C3 and Down arrow P3 -> + -> P2 */}
         <line x1="72" y1="168" x2="72" y2="136" class="vert" marker-end="url(#fpn-arr)" />
-        <line x1="234" y1="134" x2="234" y2="164" class="vert-td" marker-end="url(#fpn-arr-ac)" />
-        <text x="244" y="153" class="tiny-ac">2× up</text>
+        <path d="M 238 132 L 238 152 L 172 152 L 172 177" fill="none" class="vert-td" marker-end="url(#fpn-arr-ac)" />
+        <text x="246" y="149" class="tiny-ac">2× up</text>
 
         {/* Level 2 (bottom, fine, now semantically strong!) */}
         <rect x="14" y="170" width="116" height="36" rx="4" class="bu c2" />
         <text x="72" y="186" class="lbl" text-anchor="middle">C2 · 1/4 res</text>
         <text x="72" y="199" class="sub" text-anchor="middle">sharp, low-level</text>
 
-        <line x1="132" y1="188" x2="164" y2="188" class="lat" marker-end="url(#fpn-arr)" />
+        <line x1="132" y1="188" x2="162" y2="188" class="lat" marker-end="url(#fpn-arr)" />
         <circle cx="172" cy="188" r="8" class="plus" />
         <text x="172" y="192" class="plustxt" text-anchor="middle">+</text>
+        <line x1="180" y1="188" x2="188" y2="188" class="vert-td" />
 
-        <rect x="182" y="170" width="104" height="36" rx="4" class="td p2" />
-        <text x="234" y="186" class="lbl-td" text-anchor="middle">P2 · 1/4 res</text>
-        <text x="234" y="199" class="sub-td" text-anchor="middle">sharp + semantic</text>
+        <rect x="190" y="170" width="94" height="36" rx="4" class="td p2" />
+        <text x="237" y="186" class="lbl-td" text-anchor="middle">P2 · 1/4 res</text>
+        <text x="237" y="199" class="sub-td" text-anchor="middle">sharp + semantic</text>
 
-        <line x1="288" y1="188" x2="296" y2="188" class="out-sm" />
+        <line x1="286" y1="188" x2="294" y2="188" class="out-sm" marker-end="url(#fpn-arr-pos)" />
         <rect x="300" y="172" width="74" height="32" rx="4" class="pred sm" />
         <text x="337" y="186" class="plbl sm" text-anchor="middle">small obj</text>
         <text x="337" y="198" class="psub" text-anchor="middle">{pick.small.name}</text>

@@ -101,7 +101,7 @@ for (let br = 0; br < 2; br++) {
       <div class="panel">
         <div class="head">RoIPool <span class="pill warn">quantized</span></div>
         <svg class="grid" viewBox={`0 0 ${G} ${G}`} role="img" aria-label="RoIPool snaps the continuous RoI box onto integer feature-map grid lines, shifting the pooled features off the object boundary">
-          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} opacity="0.48" />
+          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} preserveAspectRatio="none" opacity="0.48" />
           {/* 5x5 integer feature-map grid */}
           {Array.from({ length: CELLS + 1 }, (_, i) => (
             <>
@@ -127,7 +127,7 @@ for (let br = 0; br < 2; br++) {
       <div class="panel">
         <div class="head">RoIAlign <span class="pill ok">bilinear</span></div>
         <svg class="grid" viewBox={`0 0 ${G} ${G}`} role="img" aria-label="RoIAlign preserves exact floating-point RoI coordinates and samples four bilinear points inside each of the four equal bins">
-          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} opacity="0.48" />
+          <image href={url(pickedImg.src)} x={-cropX * (G / cropW)} y={-cropY * (G / cropH)} width={W * (G / cropW)} height={H * (G / cropH)} preserveAspectRatio="none" opacity="0.48" />
           {/* 5x5 integer feature-map grid */}
           {Array.from({ length: CELLS + 1 }, (_, i) => (
             <>

@@ -11,6 +11,7 @@ const img = s?.rows.find((r) => r.row.image?.src)?.row.image as
 
 const W = img?.width ?? 2048;
 const H = img?.height ?? 1024;
+const sw = Math.max(8, Math.round(W / 80));
 
 const scales = [
   { n: 1, label: '1×1', desc: 'whole scene', color: 'var(--c-foundations)' },
@@ -41,11 +42,11 @@ const scales = [
               <rect x="0" y="0" width={W} height={H} fill={sc.color} fill-opacity="0.16" />
               {Array.from({ length: sc.n - 1 }, (_, i) => (
                 <>
-                  <line x1={((i + 1) * W) / sc.n} y1="0" x2={((i + 1) * W) / sc.n} y2={H} stroke={sc.color} stroke-width="26" stroke-opacity="0.92" />
-                  <line x1="0" y1={((i + 1) * H) / sc.n} x2={W} y2={((i + 1) * H) / sc.n} stroke={sc.color} stroke-width="26" stroke-opacity="0.92" />
+                  <line x1={((i + 1) * W) / sc.n} y1="0" x2={((i + 1) * W) / sc.n} y2={H} stroke={sc.color} stroke-width={sw} stroke-opacity="0.92" />
+                  <line x1="0" y1={((i + 1) * H) / sc.n} x2={W} y2={((i + 1) * H) / sc.n} stroke={sc.color} stroke-width={sw} stroke-opacity="0.92" />
                 </>
               ))}
-              <rect x="13" y="13" width={W - 26} height={H - 26} fill="none" stroke={sc.color} stroke-width="26" />
+              <rect x={sw / 2} y={sw / 2} width={W - sw} height={H - sw} fill="none" stroke={sc.color} stroke-width={sw} />
             </svg>
             <div class="glbl">
               <span class="tag-bin" style={`color:${sc.color};border-color:${sc.color}`}>{sc.label}</span>

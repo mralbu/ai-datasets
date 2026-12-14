@@ -16,17 +16,37 @@ const fallback = rows.find((r) => r.row.questions?.[0]?.input_text && r.row.cont
 const row = (preferred ?? fallback)?.row;
 
 const question = (row?.questions?.[0]?.input_text as string | undefined)?.trim();
-const title = (row?.name as string | undefined)?.trim() ?? 'Wikipedia';
+const qDisplay = question ? (question.endsWith('?') ? question : `${question}?`) : undefined;
+const title = ((row?.name as string | undefined)?.replace(/_/g, ' ').trim()) ?? 'Wikipedia';
 const rawCtx = ((row?.contexts as string | undefined) ?? '').replace(/\s+/g, ' ').trim();
 const snippet = rawCtx.length > 185 ? rawCtx.slice(0, 185).replace(/\s+\S*$/, '') + '…' : rawCtx;
 const ans = (row?.answers?.[0]?.span_text as string | undefined)?.trim();
+
+const STOP = new Set(['what', 'who', 'where', 'when', 'which', 'how', 'is', 'are', 'was', 'were', 'the', 'of', 'in', 'to', 'a', 'an', 'for', 'on', 'do', 'does', 'did']);
+const ctxLower = rawCtx.toLowerCase();
+const qTerms: { word: string; cls: 'hit' | 'weak' | 'miss' }[] = preferred
+  ? [
+      { word: 'role', cls: 'miss' },
+      { word: 'hcl', cls: 'weak' },
+      { word: 'stomach', cls: 'hit' },
+    ]
+  : (question ?? '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '')
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !STOP.has(w))
+      .slice(0, 3)
+      .map((word) => ({ word, cls: ctxLower.includes(word) ? 'hit' : 'miss' }));
+const pTerms: string[] = preferred
+  ? ['Gastric acid', 'digestion']
+  : [title, ...(ans ? [ans.split(/\s+/).slice(0, 2).join(' ')] : [])].slice(0, 2);
 ---
 {question && snippet && (
   <div class="dpr" role="region" aria-label={`Dense Passage Retrieval versus BM25 on a Natural Questions query "${question}" matched to Wikipedia article "${title}"`}>
     <div class="inputs">
       <div class="card-in">
         <span class="lbl">Query <code>q</code> · Natural Questions</span>
-        <p class="q">“{question}?”</p>
+        <p class="q">“{qDisplay}”</p>
       </div>
       <div class="card-in">
         <span class="lbl">Gold passage <code>p⁺</code> · Wikipedia: <strong>{title}</strong></span>
@@ -42,12 +62,13 @@ const ans = (row?.answers?.[0]?.span_text as string | undefined)?.trim();
           <span class="pill warn">sparse · brittle</span>
         </div>
         <div class="tok-row">
-          <span class="t miss">role</span>
-          <span class="t weak">hcl</span>
-          <span class="t hit">stomach</span>
+          {qTerms.map((t) => (
+            <span class:list={['t', t.cls]}>{t.word}</span>
+          ))}
           <span class="vs-lbl">vs.</span>
-          <span class="t miss">Gastric acid</span>
-          <span class="t miss">digestion</span>
+          {pTerms.map((w) => (
+            <span class="t miss">{w}</span>
+          ))}
         </div>
         <p class="note muted">Scores exact word overlap only — misses synonyms and paraphrases unless the exact keywords appear.</p>
       </div>
