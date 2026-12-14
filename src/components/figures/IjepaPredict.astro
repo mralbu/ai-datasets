@@ -1,0 +1,231 @@
+---
+// I-JEPA: multi-block latent prediction on the same 224×224 ImageNet photo as ViT, MAE and DINO.
+// Four large semantic target blocks are masked out of a single large context block.
+// The momentum-averaged (EMA, stop-grad) target ViT encodes the full unmasked image and slices out
+// target-block representations s_y; the context ViT encodes only the visible context patches, and a
+// lightweight predictor conditioned on target positions predicts ŝ_y directly in latent space.
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const sample = vitSample();
+const img = sample?.row.row.image as { src: string; width: number; height: number } | undefined;
+const label = sample?.label ?? 'ImageNet photo';
+const crop = img && { x: (img.width - 224) / 2, y: (img.height - 224) / 2 };
+
+const P = 16; // 16×16 px patches
+const N = 14; // 14×14 = 196 patches
+const SIZE = P * N; // 224
+
+// Context block: ~86% of the 14×14 grid (scale 0.85–1.0 in I-JEPA), cols 0..12, rows 0..12.
+const ctxBox = { r0: 0, c0: 0, r1: 12, c1: 12 };
+
+// Four large rectangular target blocks (in 14×14 patch coordinates, inclusive start, exclusive end)
+// positioned on distinct semantic regions of the black swan photo.
+const targets = [
+  { id: 'T1', r0: 2, c0: 2, r1: 6, c1: 6, desc: 'head & beak (4×4 patches)' },
+  { id: 'T2', r0: 5, c0: 7, r1: 9, c1: 11, desc: 'wing (4×4 patches)' },
+  { id: 'T3', r0: 9, c0: 9, r1: 12, c1: 13, desc: 'tail & water (3×4 patches)' },
+  { id: 'T4', r0: 10, c0: 3, r1: 13, c1: 7, desc: 'reflection (3×4 patches)' },
+];
+
+const inTarget = (r: number, c: number) =>
+  targets.some((t) => r >= t.r0 && r < t.r1 && c >= t.c0 && c < t.c1);
+const inContext = (r: number, c: number) =>
+  r >= ctxBox.r0 && r <= ctxBox.r1 && c >= ctxBox.c0 && c <= ctxBox.c1 && !inTarget(r, c);
+
+const cells = Array.from({ length: N * N }, (_, idx) => {
+  const r = Math.floor(idx / N);
+  const c = idx % N;
+  return { r, c, target: inTarget(r, c), context: inContext(r, c) };
+});
+
+const patchPath = (list: typeof cells) =>
+  list.map((cell) => `M${cell.c * P} ${cell.r * P}h${P}v${P}h-${P}Z`).join('');
+
+const outsidePath = patchPath(cells.filter((cell) => !cell.context && !cell.target));
+const contextPath = patchPath(cells.filter((cell) => cell.context));
+const targetPath = patchPath(cells.filter((cell) => cell.target));
+const contextCount = cells.filter((cell) => cell.context).length;
+const targetCount = cells.filter((cell) => cell.target).length;
+---
+{img && crop && (
+  <div
+    class="ijepa"
+    role="region"
+    aria-label={`I-JEPA multi-block latent prediction on an ImageNet photo (${label}): a context ViT and predictor infer the representations of four masked target blocks produced by an EMA target ViT`}
+  >
+    <div class="src">
+      <div class="subhead">Multi-block masking <span class="muted">(14×14)</span></div>
+      <svg
+        class="base"
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        role="img"
+        aria-label={`ImageNet photo of ${label} divided into 196 patches with ${contextCount} visible context patches and four masked target blocks T1 to T4 (${targetCount} patches)`}
+      >
+        <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+        <path class="cell outside" d={outsidePath}><title>Patches outside the sampled context block</title></path>
+        <path class="cell ctx" d={contextPath}><title>{contextCount} visible context patches fed to the context ViT</title></path>
+        <rect
+          class="ctxbox"
+          x={ctxBox.c0 * P + 0.75}
+          y={ctxBox.r0 * P + 0.75}
+          width={(ctxBox.c1 - ctxBox.c0 + 1) * P - 1.5}
+          height={(ctxBox.r1 - ctxBox.r0 + 1) * P - 1.5}
+          rx="2"
+        />
+        <path class="cell tgt-mask" d={targetPath}><title>{targetCount} masked target patches removed from context</title></path>
+        {targets.map((t) => (
+          <g>
+            <rect
+              class="tbox"
+              x={t.c0 * P + 0.75}
+              y={t.r0 * P + 0.75}
+              width={(t.c1 - t.c0) * P - 1.5}
+              height={(t.r1 - t.r0) * P - 1.5}
+              rx="2"
+            >
+              <title>Target block {t.id}: {t.desc}</title>
+            </rect>
+            <rect class="tbadge" x={t.c0 * P + 2} y={t.r0 * P + 2} width="20" height="13" rx="2.5" />
+            <text class="tlabel" x={t.c0 * P + 12} y={t.r0 * P + 11.5}>{t.id}</text>
+          </g>
+        ))}
+      </svg>
+      <div class="legend">
+        <span><i class="sw ctx" />Context ({contextCount})</span>
+        <span><i class="sw tgt" />4 targets (T1–T4)</span>
+      </div>
+    </div>
+
+    <div class="branches">
+      <div class="branch target">
+        <div class="bhead">
+          <strong>Target ViT</strong>
+          <span class="pill t">EMA · stop-grad</span>
+        </div>
+        <div class="pipe">
+          <div class="thumb-wrap" title="Target encoder sees the full unmasked image (all 196 patches)">
+            <svg class="mini-img" viewBox={`0 0 ${SIZE} ${SIZE}`} width="48" height="48" aria-hidden="true">
+              <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+            </svg>
+            <small>all 196</small>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="op">encode full image</span>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="chips" title="Slice out target block representations s_y">
+            {targets.map((t) => <span class="chip t">{t.id}</span>)}
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <code>s<sub>y</sub></code>
+        </div>
+      </div>
+
+      <div class="loss-row">
+        <span class="loss-pill">L2 loss <code>‖ŝ<sub>y</sub> − s<sub>y</sub>‖²</code> in latent space</span>
+        <span class="muted ema-note">↑ EMA update · no pixel decoder or view augmentations</span>
+      </div>
+
+      <div class="branch context">
+        <div class="bhead">
+          <strong>Context ViT + Predictor</strong>
+          <span class="pill c">gradient updates</span>
+        </div>
+        <div class="pipe">
+          <div class="thumb-wrap" title="Context encoder sees only the unmasked context patches">
+            <svg class="mini-img" viewBox={`0 0 ${SIZE} ${SIZE}`} width="48" height="48" aria-hidden="true">
+              <image href={url(img.src)} x={-crop.x} y={-crop.y} width={img.width} height={img.height} />
+              <path class="mini-mask" d={outsidePath + targetPath} />
+            </svg>
+            <small>{contextCount} ctx</small>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="op">context ViT</span>
+          <span class="arr" aria-hidden="true">→</span>
+          <span class="op pred">predictor <small>+ pos T1–T4</small></span>
+          <span class="arr" aria-hidden="true">→</span>
+          <code>ŝ<sub>y</sub></code>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .ijepa { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+  .src { display: flex; flex-direction: column; gap: 6px; width: min(192px, 100%); flex: none; }
+  .subhead { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .subhead .muted { font-weight: 400; }
+  .base { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+
+  .cell.outside { fill: var(--code-bg); fill-opacity: 0.55; stroke: var(--border); stroke-width: 0.5; }
+  .cell.ctx { fill: none; stroke: #fff; stroke-opacity: 0.32; stroke-width: 0.55; }
+  .ctxbox { fill: none; stroke: var(--c-vision); stroke-width: 1.8; pointer-events: none; }
+  .cell.tgt-mask { fill: var(--code-bg); fill-opacity: 0.84; stroke: var(--border); stroke-width: 0.5; }
+
+  .tbox { fill: color-mix(in srgb, var(--c-tabular) 18%, transparent); stroke: var(--c-tabular); stroke-width: 1.8; stroke-dasharray: 4 2.5; }
+  .tbadge { fill: var(--c-tabular); }
+  .tlabel {
+    fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 0.72rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 2px solid; }
+  .sw.ctx { border-color: var(--c-vision); background: color-mix(in srgb, var(--c-vision) 15%, transparent); }
+  .sw.tgt { border-color: var(--c-tabular); border-style: dashed; background: color-mix(in srgb, var(--c-tabular) 18%, transparent); }
+
+  .branches { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 280px; }
+  .branch {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg);
+  }
+  .branch.target { border-left: 3px solid var(--c-vision); }
+  .branch.context { border-left: 3px solid var(--c-tabular); }
+
+  .bhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.8rem; }
+  .pill {
+    font-size: 0.69rem; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .pill.t { background: color-mix(in srgb, var(--c-vision) 15%, transparent); color: var(--c-vision); }
+  .pill.c { background: color-mix(in srgb, var(--c-tabular) 15%, transparent); color: var(--c-tabular); }
+
+  .pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; font-size: 0.75rem; color: var(--muted); }
+  .thumb-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+  .mini-img { border-radius: 4px; border: 1px solid var(--border); display: block; }
+  .mini-mask { fill: var(--code-bg); fill-opacity: 0.92; }
+  .thumb-wrap small { font-size: 0.65rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+  .op {
+    padding: 3px 8px; border-radius: 5px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--text); font-size: 0.73rem; font-weight: 500;
+  }
+  .op.pred { border-style: dashed; border-color: var(--c-tabular); }
+  .op small { color: var(--muted); font-weight: 400; font-family: ui-monospace, Menlo, monospace; font-size: 0.68rem; }
+
+  .chips { display: inline-flex; gap: 3px; }
+  .chip {
+    font-size: 0.67rem; font-weight: 700; padding: 2px 5px; border-radius: 4px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .chip.t {
+    background: color-mix(in srgb, var(--c-vision) 14%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--c-vision) 45%, transparent);
+    color: var(--c-vision);
+  }
+
+  .pipe code { font-weight: 700; color: var(--text); font-size: 0.82rem; }
+  .arr { color: var(--muted); }
+
+  .loss-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding: 0 4px; font-size: 0.74rem;
+  }
+  .loss-pill {
+    padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    background: color-mix(in srgb, var(--pos) 13%, transparent); color: var(--pos);
+  }
+  .loss-pill code { font-weight: 700; }
+  .ema-note { font-size: 0.72rem; }
+</style>

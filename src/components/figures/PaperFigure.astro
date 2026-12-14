@@ -42,6 +42,7 @@ import BoxJenkinsAirline from './BoxJenkinsAirline.astro';
 import PatchTstPatches from './PatchTstPatches.astro';
 import ChronosTokens from './ChronosTokens.astro';
 import DinoCrops from './DinoCrops.astro';
+import IjepaPredict from './IjepaPredict.astro';
 import MaskRcnnAlign from './MaskRcnnAlign.astro';
 import SamPrompts from './SamPrompts.astro';
 import PspnetPyramid from './PspnetPyramid.astro';
@@ -69,7 +70,7 @@ interface Props { p: Paper }
 const { p } = Astro.props;
 // `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
 // so the card is left out too.
-const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' || p.id === 'dino' ? vitSample()?.label : undefined;
+const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' || p.id === 'dino' || p.id === 'i-jepa' ? vitSample()?.label : undefined;
 const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
 const FIGURES: Record<string, { C: any; caption: string; needs?: string | string[] }> = {
   vit: {
@@ -81,6 +82,11 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
     C: MaeMask,
     needs: 'imagenet',
     caption: `The same 224×224 ImageNet photo${vitPhrase} cut into 196 patches, with 75% (147 patches) dropped at random. MAE runs the heavy ViT encoder only on the 49 visible patches, then inserts learned [mask] tokens and uses a small decoder—discarded after pretraining—to reconstruct the missing pixels.`,
+  },
+  'i-jepa': {
+    C: IjepaPredict,
+    needs: 'imagenet',
+    caption: `The same 224×224 ImageNet photo${vitPhrase} under I-JEPA's multi-block masking. Four large target blocks (T1–T4) are carved out of a single context block. A momentum-averaged target ViT (stop-grad) encodes the full unmasked image and slices out target representations s<sub>y</sub>, while the context ViT and a lightweight position-conditioned predictor infer ŝ<sub>y</sub> directly in latent space—skipping both pixel reconstruction and hand-crafted view augmentations.`,
   },
   swin: {
     C: SwinWindows,
