@@ -3,10 +3,10 @@ categories: [vision]
 one_liner: From contrastive queues that beat supervised ImageNet transfer to frozen billion-parameter ViT features trained without labels.
 intro: >-
   Teaching vision models without labels took a quick run of simplifications. Contrastive learning
-  first beat supervised ImageNet pretraining on transfer by matching two crops of a photo against
-  many negatives; self-distillation then dropped negatives and found object structure in ViTs;
-  masked autoencoders brought BERT-style reconstruction to images; and DINOv2 combined both on
-  curated data.
+  first beat supervised ImageNet transfer using negative pairs; self-distillation dropped negatives
+  and found object structure in ViTs; masked modeling shifted from reconstructing pixels to
+  predicting latent representations; and DINOv2 combined self-distillation with masked prediction
+  on curated data.
 links:
   - title: "Lil'Log: Contrastive Representation Learning"
     url: https://lilianweng.github.io/posts/2021-05-31-contrastive/
@@ -24,5 +24,7 @@ steps:
     note: Negative-free self-distillation had been proven on CNNs while ViTs still needed massive labeled datasets; applying student–teacher self-distillation to Vision Transformers unlocked emergent object segmentation.
   - paper: mae
     note: Joint-embedding methods like DINO still depended on hand-tuned multi-crop augmentations; masking 75% of image patches and reconstructing pixels brought BERT-style pretraining to vision at scale.
+  - paper: i-jepa
+    note: MAE spent capacity reconstructing low-level pixels; predicting masked blocks in a momentum encoder's latent space learned semantic features without hand-crafted augmentations.
   - paper: dinov2
-    note: MAE features needed fine-tuning and DINO stalled on uncurated web data; combining self-distillation with masked patch prediction on 142M curated images gave universal frozen features.
+    note: Masked predictors still trailed on frozen dense tasks; combining DINO self-distillation with masked patch prediction on 142M curated images gave universal frozen features.

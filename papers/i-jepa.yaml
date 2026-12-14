@@ -1,0 +1,25 @@
+title: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture
+short: I-JEPA
+year: 2023
+venue: CVPR 2023
+authors: Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas
+category: vision
+arxiv: "2301.08243"
+one_liner: Predicted the latent representations of masked image blocks from a single context block, learning semantic visual features without pixel reconstruction or hand-crafted augmentations.
+idea: >-
+  Split an image into patch tokens, feed a single large context block to a ViT encoder, and use a
+  lightweight predictor conditioned on target positions to predict the representations of several
+  masked target blocks produced by a momentum-averaged target encoder. Working in abstract
+  representation space instead of raw pixels lets the model discard unpredictable local detail while
+  avoiding the hand-tuned multi-crop augmentations of view-invariant methods.
+result: >-
+  Reached 79.3% linear-probe top-1 accuracy on ImageNet with a ViT-H/14 trained in under 72 hours
+  on 16 A100 GPUs (81.1% at 448×448), 73.3% with only 1% of ImageNet labels, and 87.5% linear
+  transfer on CIFAR-100—beating MAE on frozen features while running several times faster.
+why: >-
+  Self-supervised vision was split between view-invariant methods that relied on hand-crafted
+  augmentations and masked autoencoders that spent capacity reconstructing low-level pixels. I-JEPA
+  turned Yann LeCun's Joint-Embedding Predictive Architecture into a practical, fast ViT recipe
+  that scaled cleanly and launched the JEPA family across images, video and world models.
+datasets: [imagenet, cifar100]
+builds_on: [mae, byol, vit, cpc]
