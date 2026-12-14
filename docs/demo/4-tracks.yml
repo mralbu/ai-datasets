@@ -1,0 +1,13 @@
+url: {{SITE}}/tracks
+viewport: {width: 1280, height: 720}
+cursor: true
+wait_for: "a[href$='/t/llm-scaling']"
+scenes:
+- name: Tracks
+  do:
+  - pause: 2.5
+  - scroll: {to: "a[href$='/t/llm-scaling']", duration: 2}
+  - pause: 1.5
+  - js: "document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }, true)"
+  - click: "a[href$='/t/llm-scaling']"
+  - pause: 0.6

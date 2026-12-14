@@ -1,0 +1,15 @@
+url: {{SITE}}/d/swe-bench
+viewport: {width: 1280, height: 720}
+cursor: true
+wait_for: "h1"
+scenes:
+- name: SWE-bench
+  do:
+  - pause: 2.5
+  - scroll: {y: 640, duration: 1.8}
+  - pause: 2.5
+  - click: "summary:has-text('gold patch') >> nth=0"
+  - pause: 3
+  - js: "document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }, true)"
+  - click: "header a:has-text('Tracks')"
+  - pause: 0.6

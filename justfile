@@ -55,6 +55,10 @@ new id like:
     cp datasets/{{like}}.yaml datasets/{{id}}.yaml
     @echo "Edit datasets/{{id}}.yaml, then: just fetch {{id}} && just dev"
 
+# Record the site tour video into docs/demo/ (live site, or e.g. http://localhost:4321)
+demo-video site="https://mralbu.github.io/ai-datasets":
+    docs/demo/build.sh {{site}}
+
 # Run the deploy workflow on GitHub, re-fetching the given ids (or "all") even if unchanged
 deploy-refetch +ids:
     gh workflow run deploy.yml -f refetch="{{ids}}"

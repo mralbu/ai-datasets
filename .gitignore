@@ -10,3 +10,5 @@ src/generated/
 # downloads cached by scripts/papers.py
 .cache/
 .direnv/
+# recorded by `just demo-video`
+docs/demo/*.mp4

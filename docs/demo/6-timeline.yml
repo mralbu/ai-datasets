@@ -1,0 +1,12 @@
+url: {{SITE}}/timeline?track=llm-scaling
+viewport: {width: 1280, height: 720}
+cursor: true
+wait_for: "[data-track-banner]:not([hidden])"
+scenes:
+- name: Track on the timeline
+  do:
+  - pause: 3
+  - scroll: {y: 650, duration: 2.5}
+  - pause: 2
+  - scroll: {y: 650, duration: 2.5}
+  - pause: 2.5

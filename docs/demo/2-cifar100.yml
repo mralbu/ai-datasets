@@ -1,0 +1,21 @@
+url: {{SITE}}/d/cifar100
+viewport: {width: 1280, height: 720}
+cursor: true
+wait_for: "h1"
+scenes:
+- name: CIFAR-100
+  do:
+  - pause: 2.5
+  - scroll: {y: 600, duration: 1.8}
+  - pause: 2
+  - click: "main button:has-text('Actual pixel size')"
+  - pause: 2.5
+  - click: "main button:has-text('Actual pixel size')"
+  - pause: 1.8
+  - click: "header .search-btn"
+  - pause: 0.6
+  - type: {into: "dialog.search input", text: "SWE-bench", delay_ms: 90}
+  - pause: 1.5
+  - js: "document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }, true)"
+  - click: "dialog.search a[href$='/d/swe-bench']"
+  - pause: 0.6

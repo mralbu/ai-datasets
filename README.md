@@ -68,6 +68,7 @@ just dev       # http://localhost:4321
 | `just new <id> <like>` | start `datasets/<id>.yaml` from an existing entry |
 | `just paper-pages [ids…]` | render the first-page image of papers that have none yet (needs `pdftoppm`) |
 | `just paper-figures [names…]` | recompute the data behind the paper figures drawn from site datasets |
+| `just demo-video [url]` | record the site tour into `docs/demo/ai-datasets-demo.mp4` from the storyboards there (needs `shot-scraper` and `ffmpeg`) |
 | `just deploy-refetch ids…` | run the deploy workflow on GitHub with forced re-fetches (needs `gh`) |
 | `just clean` | remove build output and caches (keeps `.samples/`) |
 

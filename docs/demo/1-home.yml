@@ -1,0 +1,13 @@
+url: {{SITE}}/
+viewport: {width: 1280, height: 720}
+cursor: true
+wait_for: "a.card.entry[href$='/d/cifar100']"
+scenes:
+- name: Home
+  do:
+  - pause: 2.5
+  - scroll: {to: "a.card.entry[href$='/d/cifar100']", duration: 1.8}
+  - pause: 1.2
+  - js: "document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }, true)"
+  - click: "a.card.entry[href$='/d/cifar100']"
+  - pause: 0.6
