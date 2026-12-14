@@ -89,7 +89,7 @@ const sample = vitSample();
   }
   .sub { font-size: 0.68rem; text-align: center; }
 
-  .arch { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .arch { display: flex; flex-direction: column; gap: 6px; min-width: 0; container-type: inline-size; }
   .gpu-row {
     display: grid;
     grid-template-columns: 44px 1fr;
@@ -123,6 +123,11 @@ const sample = vitSample();
   }
   .l strong { font-size: 0.67rem; color: var(--text); }
   .l span { font-size: 0.58rem; font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+  @container (max-width: 380px) {
+    .gpu-row { grid-template-columns: 1fr; padding-inline: 4px; }
+    .l { padding-inline: 1px; }
+    .l span { overflow-wrap: anywhere; }
+  }
   .l.cross {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
     background: color-mix(in srgb, var(--accent) 10%, var(--surface));

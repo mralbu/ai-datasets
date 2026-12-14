@@ -43,6 +43,13 @@ const pairs = (s?.rows ?? []).slice(0, 4).map((r) => ({
   .cap span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .cell { display: grid; place-items: center; border-radius: 4px; background: color-mix(in srgb, var(--muted) 10%, transparent); color: var(--surface); font-weight: 700; font-size: 1rem; }
   .match { background: var(--accent); }
-  @media (max-width: 600px) { .clip { --cell: 64px; } }
-  @media (max-width: 400px) { .clip { --cell: 46px; font-size: 0.72rem; } .cap span { -webkit-line-clamp: 3; } }
+  @media (max-width: 640px) {
+    /* Put the caption above its scores so the full text fits without hover. */
+    .clip { grid-template-columns: repeat(4, 1fr); grid-auto-rows: auto; }
+    .corner { display: none; }
+    .img { aspect-ratio: 1; min-width: 0; }
+    .cap { grid-column: 1 / -1; padding: 6px 0 1px; }
+    .cap span { display: block; overflow: visible; }
+    .cell { height: 22px; }
+  }
 </style>

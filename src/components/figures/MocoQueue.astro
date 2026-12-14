@@ -1,210 +1,63 @@
 ---
-// MoCo (Momentum Contrast): query encoder + momentum key encoder + FIFO dictionary queue
-// of negative keys, drawn on the site's shared ImageNet photo.
 import { vitSample } from './vit-sample';
 
 const sample = vitSample();
 ---
 {sample && (
-  <div class="moco" role="region" aria-label={`MoCo query encoder, momentum key encoder, and rolling FIFO negative key queue on an ImageNet photo of a ${sample.label}`}>
-    <div class="branches">
-      {/* Query branch */}
-      <div class="branch q">
-        <div class="bhead">
-          <span class="btitle">Query branch</span>
-          <span class="pill grad">backprop</span>
-        </div>
-        <div class="pipe">
-          <div class="thumb">
-            <img src={sample.src} alt={`Query view of ${sample.label}`} class="crop-q" />
-            <span class="vtag">x<sup>q</sup></span>
-          </div>
-          <span class="arr">→</span>
-          <div class="enc">Encoder <strong>f<sub>q</sub></strong><span>(θ<sub>q</sub>)</span></div>
-          <span class="arr">→</span>
-          <div class="vec qv">q</div>
-        </div>
-      </div>
-
-      {/* Momentum sync */}
-      <div class="ema-bar">
-        <span>↓ momentum update: <code>θ<sub>k</sub> ← 0.999·θ<sub>k</sub> + 0.001·θ<sub>q</sub></code></span>
-      </div>
-
-      {/* Key branch */}
-      <div class="branch k">
-        <div class="bhead">
-          <span class="btitle">Momentum key branch</span>
-          <span class="pill stop">stop-grad</span>
-        </div>
-        <div class="pipe">
-          <div class="thumb">
-            <img src={sample.src} alt={`Key view of ${sample.label}`} class="crop-k" />
-            <span class="vtag">x<sup>k</sup></span>
-          </div>
-          <span class="arr">→</span>
-          <div class="enc ema">Encoder <strong>f<sub>k</sub></strong><span>(θ<sub>k</sub>)</span></div>
-          <span class="arr">→</span>
-          <div class="vec kv">k<sup>+</sup></div>
-        </div>
-      </div>
+  <div class="moco" role="region" aria-label={`MoCo training with two views of the same ImageNet photo of a ${sample.label}`}>
+    <div class="path">
+      <img src={sample.src} alt={`Query crop of ${sample.label}`} />
+      <span>→</span>
+      <div class="encoder">Query encoder <b>f<sub>q</sub></b><small>Gradient updates</small></div>
+      <span>→</span><b class="vector">q</b>
     </div>
-
-    {/* FIFO Dictionary Queue + InfoNCE */}
-    <div class="dict">
-      <div class="dhead">
-        <span class="btitle">Rolling FIFO queue</span>
-        <span class="pill">K = 65,536 negatives</span>
-      </div>
-      <div class="queue">
-        <span class="slot pos">k<sup>+</sup></span>
-        <span class="slot neg">k<sub>1</sub><sup>−</sup></span>
-        <span class="slot neg">k<sub>2</sub><sup>−</sup></span>
-        <span class="slot neg">k<sub>3</sub><sup>−</sup></span>
-        <span class="slot dots">…</span>
-        <span class="slot old">k<sub>K</sub><sup>−</sup></span>
-      </div>
-      <div class="qops">
-        <span class="enq">↑ enqueue newest</span>
-        <span class="deq">dequeue oldest ↓</span>
-      </div>
-      <div class="loss">
-        <strong>InfoNCE:</strong> match <code>q</code> to <code>k<sup>+</sup></code> against all <code>K</code> queued keys — decouples dictionary size from batch size.
-      </div>
+    <div class="ema">↓ Momentum update · θ<sub>k</sub> ← 0.999 θ<sub>k</sub> + 0.001 θ<sub>q</sub></div>
+    <div class="path key">
+      <img src={sample.src} alt={`Flipped key crop of ${sample.label}`} />
+      <span>→</span>
+      <div class="encoder">Key encoder <b>f<sub>k</sub></b><small>Stop gradient</small></div>
+      <span>→</span><b class="vector">k⁺</b>
     </div>
+    <div class="loss"><strong>InfoNCE</strong> · Match <b>q</b> to <b>k⁺</b> against the 65,536 queued negatives below.</div>
+    <div class="queue">
+      <div class="labels"><strong>Negative keys</strong><span>Oldest → newest</span></div>
+      <div class="slots"><span>k₁</span><span>k₂</span><span>…</span><span>k<sub>K−1</sub></span><span>k<sub>K</sub></span></div>
+      <div class="labels"><span>↓ Remove oldest</span><strong>Add current keys ↑</strong></div>
+    </div>
+    <div class="muted">After each step, the batch’s positive keys enter the queue as negatives for future batches.</div>
   </div>
 )}
 
 <style>
-  .moco {
+  .moco { max-width: 560px; font-size: 0.78rem; line-height: 1.4; }
+  .path {
+    --ink: var(--accent);
     display: grid;
-    grid-template-columns: minmax(270px, 1.35fr) minmax(220px, 1fr);
-    gap: 12px;
-    align-items: stretch;
-    max-width: 680px;
-  }
-  @media (max-width: 620px) { .moco { grid-template-columns: 1fr; } }
-
-  .branches { display: flex; flex-direction: column; gap: 6px; }
-  .branch, .dict {
-    padding: 9px 11px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .branch.q { border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); }
-  .branch.k { border-color: color-mix(in srgb, var(--c-vision) 42%, var(--border)); }
-
-  .bhead, .dhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .btitle { font-size: 0.74rem; font-weight: 700; color: var(--text); }
-  .pill {
-    font-size: 0.63rem;
-    font-weight: 700;
-    font-family: ui-monospace, Menlo, monospace;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--code-bg);
+    grid-template-columns: 46px auto 1fr auto 36px;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
     color: var(--muted);
   }
-  .pill.grad { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-  .pill.stop { background: color-mix(in srgb, var(--c-vision) 14%, transparent); color: var(--c-vision); }
-
-  .pipe { display: flex; align-items: center; gap: 6px; }
-  .thumb {
-    position: relative;
-    width: 48px;
-    height: 48px;
+  .key { --ink: var(--pos); }
+  img { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; object-position: left; }
+  .key img { object-position: right; transform: scaleX(-1); filter: saturate(1.6) hue-rotate(15deg); }
+  .encoder, .vector {
+    background: color-mix(in srgb, var(--ink) 9%, var(--surface));
     border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .crop-q { transform: scale(1.25) translate(-6%, -4%); }
-  .crop-k { transform: scale(1.25) scaleX(-1) translate(5%, 5%); filter: saturate(0.75) contrast(1.08); }
-  .vtag {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    font-size: 0.58rem;
-    font-weight: 700;
-    font-family: ui-monospace, Menlo, monospace;
-    padding: 0 3px;
-    border-radius: 3px;
-    background: rgba(0, 0, 0, 0.72);
-    color: #fff;
-  }
-
-  .arr { color: var(--muted); font-weight: 700; font-size: 0.8rem; }
-  .enc {
-    flex: 1;
-    padding: 6px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--code-bg);
-    text-align: center;
-    font-size: 0.72rem;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-  }
-  .enc span { font-size: 0.64rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
-  .enc.ema { border-style: dashed; border-color: color-mix(in srgb, var(--c-vision) 55%, var(--border)); }
-
-  .vec {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    display: grid;
-    place-items: center;
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .qv { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); border: 1px solid var(--accent); }
-  .kv { background: color-mix(in srgb, var(--pos) 16%, transparent); color: var(--pos); border: 1px solid var(--pos); }
-
-  .ema-bar {
-    text-align: center;
-    font-size: 0.66rem;
-    color: var(--c-vision);
+    padding: 6px 2px;
+    color: var(--ink);
     font-weight: 600;
   }
-  .ema-bar code { font-size: 0.65rem; }
-
-  .queue { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 2px; }
-  .slot {
-    padding: 7px 2px;
-    border-radius: 5px;
-    text-align: center;
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    border: 1px solid var(--border);
-  }
-  .slot.pos { background: color-mix(in srgb, var(--pos) 16%, var(--surface)); border-color: var(--pos); color: var(--pos); }
-  .slot.neg { background: var(--code-bg); color: var(--text); }
-  .slot.dots { background: transparent; border-style: dashed; color: var(--muted); }
-  .slot.old { background: color-mix(in srgb, var(--neg) 10%, var(--surface)); border-color: color-mix(in srgb, var(--neg) 45%, var(--border)); color: var(--neg); }
-
-  .qops { display: flex; justify-content: space-between; font-size: 0.63rem; font-family: ui-monospace, Menlo, monospace; }
-  .enq { color: var(--pos); font-weight: 600; }
-  .deq { color: var(--neg); font-weight: 600; }
-
-  .loss {
-    margin-top: auto;
-    padding: 7px 8px;
-    border-radius: 6px;
-    background: var(--code-bg);
-    font-size: 0.7rem;
-    line-height: 1.38;
-    color: var(--muted);
-  }
-  .loss strong { color: var(--text); }
-  .loss code { color: var(--accent); font-weight: 700; }
+  small { display: block; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+  .ema { text-align: center; color: var(--muted); font-size: 0.71rem; padding: 6px 0; }
+  .loss { background: var(--accent-soft); padding: 9px 12px; border-radius: 6px; margin: 12px 0; }
+  .loss strong { color: var(--accent); }
+  .queue { padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+  .labels { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; color: var(--muted); font-size: 0.71rem; }
+  .labels strong { color: var(--text); }
+  .labels:last-child strong { color: var(--pos); }
+  .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0; }
+  .slots span { background: var(--code-bg); text-align: center; padding: 6px 0; border-radius: 4px; }
+  .muted { margin-top: 6px; font-size: 0.72rem; }
 </style>
