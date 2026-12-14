@@ -66,11 +66,25 @@ import FasterRcnnAnchors from './FasterRcnnAnchors.astro';
 import TransformerAttention from './TransformerAttention.astro';
 import CotFaithfulness from './CotFaithfulness.astro';
 import DprBiencoder from './DprBiencoder.astro';
+import Word2vecWindow from './Word2vecWindow.astro';
+import GloveCooccur from './GloveCooccur.astro';
+import FasttextNgrams from './FasttextNgrams.astro';
+import SbertSiamese from './SbertSiamese.astro';
+import SimcseDropout from './SimcseDropout.astro';
+import E5Contrastive from './E5Contrastive.astro';
+import MatryoshkaDims from './MatryoshkaDims.astro';
+import AlexnetArch from './AlexnetArch.astro';
+import VggReceptive from './VggReceptive.astro';
+import ConvnextBlock from './ConvnextBlock.astro';
+import MocoQueue from './MocoQueue.astro';
+import ByolBootstrap from './ByolBootstrap.astro';
+import Dinov2Losses from './Dinov2Losses.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
 // `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
 // so the card is left out too.
-const vitLabel = p.id === 'vit' || p.id === 'mae' || p.id === 'swin' || p.id === 'dino' || p.id === 'i-jepa' ? vitSample()?.label : undefined;
+const VIT_IDS = new Set(['vit', 'mae', 'swin', 'dino', 'i-jepa', 'alexnet', 'moco', 'byol', 'dinov2']);
+const vitLabel = VIT_IDS.has(p.id) ? vitSample()?.label : undefined;
 const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
 const FIGURES: Record<string, { C: any; caption: string; needs?: string | string[] }> = {
   vit: {
@@ -366,6 +380,64 @@ const FIGURES: Record<string, { C: any; caption: string; needs?: string | string
     C: DprBiencoder,
     needs: 'natural-questions',
     caption: 'A real Natural Questions query and its gold Wikipedia passage under BM25 versus Dense Passage Retrieval. Lexical search struggles when the question uses different wording from the passage; DPR encodes queries and passages with dual BERT encoders so semantically matching pairs land close together in 768-dimensional embedding space.',
+  },
+  word2vec: {
+    C: Word2vecWindow,
+    caption: 'Word2Vec\'s two shallow log-linear objectives on a sliding context window—CBOW predicts the center word from its neighbors, while Skip-gram predicts each neighbor from the center word. Trained over billions of tokens with negative sampling, the resulting word vectors organize semantic and syntactic relations into parallel linear offsets.',
+  },
+  glove: {
+    C: GloveCooccur,
+    caption: 'GloVe\'s co-occurrence probability ratios from Table 1 of the paper alongside its weighted log-bilinear factorization objective. Rather than scanning local windows one pair at a time, GloVe factorizes the global log co-occurrence matrix so vector differences directly reflect probability ratios—separating ice- and steam-specific words from shared or irrelevant ones.',
+  },
+  fasttext: {
+    C: FasttextNgrams,
+    caption: 'fastText represents each word as the sum of its boundary-marked character n-gram vectors plus the full word itself. Unlike word-level lookup tables that collapse unseen words to [UNK], an out-of-vocabulary word like “whereabouts” still receives a meaningful embedding from its shared roots and affixes.',
+  },
+  'sentence-bert': {
+    C: SbertSiamese,
+    needs: 'snli',
+    caption: 'A real SNLI sentence pair under a raw BERT cross-encoder versus Sentence-BERT. Concatenating every pair makes finding the closest match among 10,000 sentences an O(n²) bottleneck (~65 hours); SBERT\'s weight-tied Siamese encoders with mean pooling produce reusable sentence vectors in O(n) time so cosine search takes seconds.',
+  },
+  simcse: {
+    C: SimcseDropout,
+    needs: 'snli',
+    caption: 'Unsupervised SimCSE on a real SNLI sentence. Passing the exact same sentence through BERT twice with two independent random dropout masks produces a positive pair (hᵢ, hᵢ⁺) with zero hand-crafted text augmentation, while other sentences in the mini-batch serve as negatives—aligning positive pairs and spreading embeddings uniformly on the hypersphere.',
+  },
+  e5: {
+    C: E5Contrastive,
+    caption: 'E5\'s asymmetric task prefixes (“query:” and “passage:”) and two-stage training recipe. Weakly supervised contrastive pretraining on 270 million curated web pairs with large in-batch negatives already beats BM25 zero-shot, and supervised fine-tuning with mined hard negatives produces a single general-purpose text encoder.',
+  },
+  matryoshka: {
+    C: MatryoshkaDims,
+    caption: 'Matryoshka Representation Learning trains nested prefix slices (64, 128, 256, 512, and 2048 dimensions) inside a single embedding vector with parallel task losses. Because coarse-to-fine information is front-loaded into earlier coordinates, the same model can be truncated to any storage or latency budget at deployment with zero retraining.',
+  },
+  alexnet: {
+    C: AlexnetArch,
+    needs: 'imagenet',
+    caption: `The same 224×224 ImageNet photo${vitPhrase} flowing through AlexNet's 8-layer architecture (five convolutional layers and three fully connected layers). Because the model exceeded a single 3 GB GTX 580's memory, it was split across two GPUs that synchronized only at Conv3 and the fully connected layers—combining ReLU, overlapping pooling, and dropout to win ILSVRC 2012.`,
+  },
+  vgg: {
+    C: VggReceptive,
+    caption: 'VGG\'s core design insight: stacking two 3×3 convolutions covers the exact same 5×5 receptive field as a single 5×5 filter with 28% fewer parameters and two ReLU non-linearities instead of one (and three stacked 3×3 layers match a 7×7 filter with 45% fewer parameters), enabling uniform 16- and 19-layer ConvNets.',
+  },
+  convnext: {
+    C: ConvnextBlock,
+    caption: 'A classic ResNet-50 bottleneck block compared side-by-side with a modernized ConvNeXt block. Adopting Vision Transformer design choices—large 7×7 depthwise convolutions, an inverted 4× bottleneck, LayerNorm instead of BatchNorm, and a single GELU activation—lets a pure ConvNet match Swin Transformer without self-attention.',
+  },
+  moco: {
+    C: MocoQueue,
+    needs: 'imagenet',
+    caption: `The same ImageNet photo${vitPhrase} under Momentum Contrast (MoCo). A query encoder trained by backprop matches its view against a positive key from a slowly moving EMA key encoder and a rolling FIFO queue of 65,536 negative keys—decoupling dictionary size from mini-batch size so contrastive learning scales without giant batches.`,
+  },
+  byol: {
+    C: ByolBootstrap,
+    needs: 'imagenet',
+    caption: `BYOL (Bootstrap Your Own Latent) takes two views of the same ImageNet photo${vitPhrase}. The online network predicts the target network’s projection of the other view. Only the online network receives gradients. The target encoder and projector track their online counterparts through an exponential moving average (EMA). After training, only the online encoder is kept for downstream tasks.`,
+  },
+  dinov2: {
+    C: Dinov2Losses,
+    needs: 'imagenet',
+    caption: `The same ImageNet photo${vitPhrase} under DINOv2's combined training objectives on 142M curated images (LVD-142M). Pairing image-level DINO self-distillation with patch-level iBOT masked prediction and KoLeo feature-spreading produces frozen ViT features that excel at both global classification and dense pixel tasks.`,
   },
 };
 const entry = FIGURES[p.id];

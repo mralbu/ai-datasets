@@ -1,0 +1,101 @@
+---
+// VGG: receptive-field equivalence showing how stacking 3x3 convolutions covers
+// the same spatial field as 5x5 and 7x7 filters with far fewer parameters and more ReLUs.
+---
+<div class="vgg" role="region" aria-label="VGG receptive field equivalence: two stacked 3x3 convolutions match a 5x5 filter with 28 percent fewer parameters, and three 3x3 convolutions match a 7x7 filter with 45 percent fewer parameters">
+  <svg viewBox="0 0 640 218" role="img" aria-label="Comparison of a single 5x5 convolution versus two stacked 3x3 convolutions, and parameter savings for 7x7 versus three 3x3 convolutions">
+    <defs>
+      <marker id="vgg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-fill" />
+      </marker>
+    </defs>
+
+    {/* Left: Single 5x5 filter */}
+    <text x="135" y="18" text-anchor="middle" class="title">Single 5×5 conv</text>
+    <text x="135" y="33" text-anchor="middle" class="sub">25 C² params · 1 ReLU</text>
+
+    {/* 5x5 input grid */}
+    <g transform="translate(80, 48)">
+      {Array.from({ length: 5 }).map((_, r) =>
+        Array.from({ length: 5 }).map((__, c) => (
+          <rect x={c * 22} y={r * 22} width="20" height="20" rx="3" class="cell big" />
+        ))
+      )}
+      <text x="55" y="126" text-anchor="middle" class="cap">5×5 receptive field</text>
+    </g>
+
+    <line x1="198" y1="103" x2="228" y2="103" class="wire" marker-end="url(#vgg-arr)" />
+    <rect x="234" y="91" width="24" height="24" rx="4" class="cell out" />
+    <text x="246" y="130" text-anchor="middle" class="cap">1×1</text>
+
+    {/* Divider */}
+    <line x1="286" y1="14" x2="286" y2="176" class="div" />
+
+    {/* Right: Two stacked 3x3 filters */}
+    <text x="462" y="18" text-anchor="middle" class="title acc">Two stacked 3×3 convs (VGG)</text>
+    <text x="462" y="33" text-anchor="middle" class="sub acc">18 C² params (−28%) · 2 ReLUs</text>
+
+    {/* 5x5 input */}
+    <g transform="translate(306, 48)">
+      {Array.from({ length: 5 }).map((_, r) =>
+        Array.from({ length: 5 }).map((__, c) => (
+          <rect x={c * 22} y={r * 22} width="20" height="20" rx="3" class:list={['cell', (r < 3 && c < 3) ? 'hi' : 'base']} />
+        ))
+      )}
+      <rect x="-2" y="-2" width="68" height="68" rx="4" class="frame" />
+      <text x="54" y="126" text-anchor="middle" class="cap">5×5 input</text>
+    </g>
+
+    <line x1="422" y1="103" x2="452" y2="103" class="wire" marker-end="url(#vgg-arr)" />
+    <text x="437" y="95" text-anchor="middle" class="step">3×3</text>
+
+    {/* 3x3 intermediate */}
+    <g transform="translate(460, 70)">
+      {Array.from({ length: 3 }).map((_, r) =>
+        Array.from({ length: 3 }).map((__, c) => (
+          <rect x={c * 22} y={r * 22} width="20" height="20" rx="3" class="cell mid" />
+        ))
+      )}
+      <rect x="-2" y="-2" width="68" height="68" rx="4" class="frame2" />
+      <text x="32" y="82" text-anchor="middle" class="cap">3×3 + ReLU</text>
+    </g>
+
+    <line x1="534" y1="103" x2="564" y2="103" class="wire" marker-end="url(#vgg-arr)" />
+    <text x="549" y="95" text-anchor="middle" class="step">3×3</text>
+
+    <rect x="572" y="91" width="24" height="24" rx="4" class="cell out" />
+    <text x="584" y="130" text-anchor="middle" class="cap">1×1</text>
+
+    {/* Bottom summary banner for 7x7 vs 3x(3x3) */}
+    <rect x="20" y="184" width="600" height="26" rx="6" class="banner" />
+    <text x="320" y="201" text-anchor="middle" class="btxt">
+      3 stacked 3×3 convs = 7×7 field · 27 C² vs 49 C² (−45% params)
+    </text>
+  </svg>
+</div>
+
+<style>
+  .vgg svg { width: 100%; max-width: 640px; height: auto; display: block; }
+  .title { fill: var(--text); font-size: 13px; font-weight: 700; }
+  .title.acc { fill: var(--accent); }
+  .sub { fill: var(--muted); font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+  .sub.acc { fill: var(--pos); font-weight: 600; }
+  .cap { fill: var(--muted); font-size: 10.5px; }
+  .step { fill: var(--accent); font-size: 10px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+
+  .cell { stroke-width: 1; }
+  .cell.big { fill: color-mix(in srgb, var(--c-tabular) 22%, var(--surface)); stroke: var(--c-tabular); }
+  .cell.base { fill: var(--code-bg); stroke: var(--border); }
+  .cell.hi { fill: color-mix(in srgb, var(--accent) 24%, var(--surface)); stroke: var(--accent); }
+  .cell.mid { fill: color-mix(in srgb, var(--c-vision) 24%, var(--surface)); stroke: var(--c-vision); }
+  .cell.out { fill: color-mix(in srgb, var(--pos) 26%, var(--surface)); stroke: var(--pos); stroke-width: 1.5; }
+
+  .frame { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 4 2.5; }
+  .frame2 { fill: none; stroke: var(--c-vision); stroke-width: 1.8; }
+  .wire { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arr-fill { fill: var(--muted); }
+  .div { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+
+  .banner { fill: color-mix(in srgb, var(--pos) 12%, var(--surface)); stroke: color-mix(in srgb, var(--pos) 42%, var(--border)); stroke-width: 1; }
+  .btxt { fill: var(--text); font-size: 10.5px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+</style>

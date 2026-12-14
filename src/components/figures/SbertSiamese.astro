@@ -1,0 +1,128 @@
+---
+// Sentence-BERT: contrasts O(n^2) BERT cross-encoding against O(n) Siamese bi-encoding
+// with mean pooling and cosine similarity on a real SNLI sentence pair.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('snli');
+const rows = s?.rows ?? [];
+const entail = rows.find((r) => r.row.label === 0 && r.row.premise && r.row.hypothesis) ?? rows[0];
+const sentA = (entail?.row.premise as string | undefined)?.trim();
+const sentB = (entail?.row.hypothesis as string | undefined)?.trim();
+---
+{sentA && sentB && (
+  <div class="sbert" role="region" aria-label="Cross-Encoder BERT versus Siamese Sentence-BERT on a real SNLI sentence pair">
+    <div class="pair">
+      <div class="sent-card">
+        <span class="slbl">Sentence A · SNLI</span>
+        <p>“{sentA}”</p>
+      </div>
+      <div class="sent-card">
+        <span class="slbl">Sentence B · SNLI</span>
+        <p>“{sentB}”</p>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="panel slow">
+        <div class="phead">
+          <span>Cross-Encoder (raw BERT)</span>
+          <span class="pill warn">O(n²) · ~65h for 10k</span>
+        </div>
+        <div class="pipe">
+          <div class="box mono">[CLS] A [SEP] B [SEP]</div>
+          <span class="v-arr">↓</span>
+          <div class="box">BERT (full cross-attention)</div>
+          <span class="v-arr">↓</span>
+          <div class="box res">pair score</div>
+        </div>
+        <p class="note muted">Must re-run BERT on every pair — cannot precompute sentence vectors for search or clustering.</p>
+      </div>
+
+      <div class="panel fast">
+        <div class="phead">
+          <span>Siamese Bi-Encoder (SBERT)</span>
+          <span class="pill ok">O(n) · ~5s for 10k</span>
+        </div>
+        <div class="siamese">
+          <div class="tower">
+            <div class="box mono">Sentence A</div>
+            <span class="v-arr">↓</span>
+            <div class="box enc">BERT (tied)</div>
+            <span class="v-arr">↓</span>
+            <div class="box pool">Mean pool → <strong>u</strong></div>
+          </div>
+          <div class="tower">
+            <div class="box mono">Sentence B</div>
+            <span class="v-arr">↓</span>
+            <div class="box enc">BERT (tied)</div>
+            <span class="v-arr">↓</span>
+            <div class="box pool">Mean pool → <strong>v</strong></div>
+          </div>
+        </div>
+        <div class="cos-bar">cos(u, v) = u · v / (‖u‖ ‖v‖)</div>
+        <p class="note muted">Encodes each sentence once into a fixed vector; cosine search across 10k sentences takes milliseconds.</p>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .sbert { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .sent-card {
+    padding: 8px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+  }
+  .slbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 3px; }
+  .sent-card p { margin: 0; font-size: 0.78rem; color: var(--text); line-height: 1.38; }
+
+  .compare { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(260px, 1.25fr); gap: 10px; }
+  @media (max-width: 600px) { .compare { grid-template-columns: 1fr; } }
+
+  .panel {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .panel.slow { border-color: color-mix(in srgb, var(--neg) 38%, var(--border)); }
+  .panel.fast { border-color: color-mix(in srgb, var(--pos) 42%, var(--border)); }
+  .phead { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--text); flex-wrap: wrap; }
+  .pill { font-size: 0.64rem; font-weight: 700; font-family: ui-monospace, Menlo, monospace; padding: 1px 7px; border-radius: 999px; }
+  .pill.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pill.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  .pipe, .tower { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .siamese { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .box {
+    width: 100%;
+    text-align: center;
+    padding: 4px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    font-size: 0.7rem;
+    color: var(--text);
+  }
+  .box.mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.67rem; }
+  .box.enc { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); font-weight: 600; }
+  .box.pool { font-size: 0.68rem; }
+  .box.res { font-weight: 700; }
+  .v-arr { font-size: 0.72rem; color: var(--muted); line-height: 1; }
+  .cos-bar {
+    text-align: center;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--pos);
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--pos) 12%, transparent);
+  }
+  .note { margin: 0; font-size: 0.71rem; line-height: 1.35; margin-top: auto; }
+</style>

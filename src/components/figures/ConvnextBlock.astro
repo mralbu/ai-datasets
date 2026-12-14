@@ -1,0 +1,122 @@
+---
+// ConvNeXt: side-by-side comparison of a classic ResNet-50 bottleneck block versus
+// a modernized ConvNeXt block (7x7 depthwise conv, inverted bottleneck, LayerNorm, GELU).
+---
+<div class="cnx" role="region" aria-label="ResNet-50 bottleneck block compared side-by-side with a modernized ConvNeXt block">
+  <svg viewBox="0 0 640 278" role="img" aria-label="ResNet-50 bottleneck block using 1x1, 3x3, and 1x1 convolutions with BatchNorm and three ReLUs versus ConvNeXt block using 7x7 depthwise convolution, LayerNorm, inverted 4x 1x1 bottleneck, and single GELU">
+    <defs>
+      <marker id="cnx-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-fill" />
+      </marker>
+      <marker id="cnx-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1,1.5 L8.5,5 L1,8.5 Z" class="arr-acc" />
+      </marker>
+    </defs>
+
+    {/* Left: ResNet-50 bottleneck */}
+    <g transform="translate(0, 0)">
+      <text x="148" y="20" text-anchor="middle" class="title">ResNet-50 bottleneck</text>
+      <text x="148" y="35" text-anchor="middle" class="sub">narrow middle · 3× BN + 3× ReLU</text>
+
+      <text x="122" y="57" text-anchor="middle" class="var">x (256d)</text>
+      <line x1="122" y1="62" x2="122" y2="78" class="wire" marker-end="url(#cnx-arr)" />
+
+      {/* Identity skip */}
+      <circle cx="122" cy="68" r="3" class="dot-m" />
+      <path d="M 122 68 L 234 68 Q 250 68 250 84 L 250 222 Q 250 238 234 238 L 136 238" class="skip muted-s" marker-end="url(#cnx-arr)" />
+
+      <rect x="44" y="81" width="156" height="30" rx="6" class="layer" />
+      <text x="122" y="100" text-anchor="middle" class="lbl">1×1 conv · 256 → 64</text>
+
+      <line x1="122" y1="111" x2="122" y2="129" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="131" y="123" class="act">BN + ReLU</text>
+
+      <rect x="44" y="132" width="156" height="30" rx="6" class="layer" />
+      <text x="122" y="151" text-anchor="middle" class="lbl">3×3 conv · 64 → 64</text>
+
+      <line x1="122" y1="162" x2="122" y2="180" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="131" y="174" class="act">BN + ReLU</text>
+
+      <rect x="44" y="183" width="156" height="30" rx="6" class="layer" />
+      <text x="122" y="202" text-anchor="middle" class="lbl">1×1 conv · 64 → 256</text>
+
+      <line x1="122" y1="213" x2="122" y2="225" class="wire" marker-end="url(#cnx-arr)" />
+      <circle cx="122" cy="238" r="10" class="add muted-a" />
+      <text x="122" y="242" text-anchor="middle" class="plus muted-p">+</text>
+
+      <line x1="122" y1="248" x2="122" y2="262" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="134" y="261" class="act">BN + ReLU</text>
+    </g>
+
+    {/* Divider */}
+    <line x1="296" y1="16" x2="296" y2="266" class="div" />
+
+    {/* Right: ConvNeXt block */}
+    <g transform="translate(316, 0)">
+      <text x="156" y="20" text-anchor="middle" class="title acc">ConvNeXt block</text>
+      <text x="156" y="35" text-anchor="middle" class="sub acc">inverted bottleneck · 1× LN + 1× GELU</text>
+
+      <text x="124" y="57" text-anchor="middle" class="var">x (96d)</text>
+      <line x1="124" y1="62" x2="124" y2="78" class="wire" marker-end="url(#cnx-arr)" />
+
+      {/* Identity skip */}
+      <circle cx="124" cy="68" r="3" class="dot-acc" />
+      <path d="M 124 68 L 246 68 Q 262 68 262 84 L 262 222 Q 262 238 246 238 L 138 238" class="skip" marker-end="url(#cnx-arr-acc)" />
+      <text x="270" y="156" class="skip-lbl">x</text>
+
+      <rect x="34" y="81" width="180" height="30" rx="6" class="layer hi" />
+      <text x="124" y="100" text-anchor="middle" class="lbl hi">7×7 depthwise conv · 96</text>
+
+      <line x1="124" y1="111" x2="124" y2="129" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="133" y="123" class="act acc">LayerNorm</text>
+
+      <rect x="34" y="132" width="180" height="30" rx="6" class="layer hi2" />
+      <text x="124" y="151" text-anchor="middle" class="lbl">1×1 conv · 96 → 384 (4×)</text>
+
+      <line x1="124" y1="162" x2="124" y2="180" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="133" y="174" class="act acc">GELU</text>
+
+      <rect x="34" y="183" width="180" height="30" rx="6" class="layer hi2" />
+      <text x="124" y="202" text-anchor="middle" class="lbl">1×1 conv · 384 → 96</text>
+
+      <line x1="124" y1="213" x2="124" y2="225" class="wire" marker-end="url(#cnx-arr)" />
+      <circle cx="124" cy="238" r="10" class="add" />
+      <text x="124" y="242" text-anchor="middle" class="plus">+</text>
+
+      <line x1="124" y1="248" x2="124" y2="262" class="wire" marker-end="url(#cnx-arr)" />
+      <text x="136" y="261" class="act">no post-add ReLU</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .cnx svg { width: 100%; max-width: 640px; height: auto; display: block; }
+  .title { fill: var(--text); font-size: 13px; font-weight: 700; }
+  .title.acc { fill: var(--accent); }
+  .sub { fill: var(--muted); font-size: 10.5px; font-family: ui-monospace, Menlo, monospace; }
+  .sub.acc { fill: var(--pos); font-weight: 600; }
+  .var { fill: var(--text); font-size: 12px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .lbl { fill: var(--text); font-size: 11px; font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+  .lbl.hi { fill: var(--accent); }
+  .act { fill: var(--muted); font-size: 10px; font-family: ui-monospace, Menlo, monospace; }
+  .act.acc { fill: var(--c-vision); font-weight: 700; }
+
+  .layer { fill: var(--code-bg); stroke: var(--border); stroke-width: 1.3; }
+  .layer.hi { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
+  .layer.hi2 { fill: color-mix(in srgb, var(--c-vision) 10%, var(--surface)); stroke: color-mix(in srgb, var(--c-vision) 55%, var(--border)); }
+
+  .wire { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arr-fill { fill: var(--muted); }
+  .arr-acc { fill: var(--accent); }
+  .dot-m { fill: var(--muted); }
+  .dot-acc { fill: var(--accent); }
+  .skip { stroke: var(--accent); stroke-width: 2; fill: none; }
+  .skip.muted-s { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .skip-lbl { fill: var(--accent); font-size: 13px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+
+  .add { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); stroke-width: 1.6; }
+  .add.muted-a { fill: var(--code-bg); stroke: var(--muted); }
+  .plus { fill: var(--accent); font-size: 14px; font-weight: 700; }
+  .plus.muted-p { fill: var(--muted); }
+  .div { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+</style>

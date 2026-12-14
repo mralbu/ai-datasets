@@ -1,0 +1,114 @@
+---
+// E5: asymmetric "query:" / "passage:" prefixes + two-stage contrastive training
+// (weakly supervised web pairs -> supervised fine-tuning with hard negatives).
+---
+<div class="e5" role="region" aria-label="E5 asymmetric query and passage prefixes with two-stage contrastive pretraining and fine-tuning">
+  <div class="prefixes">
+    <div class="pcard q">
+      <span class="ptag">query:</span>
+      <span class="ptxt">how do vaccines train immune cells?</span>
+    </div>
+    <div class="pcard p">
+      <span class="ptag">passage:</span>
+      <span class="ptxt">Vaccines expose adaptive T and B cells to harmless antigens…</span>
+    </div>
+  </div>
+
+  <div class="stages">
+    <div class="stage">
+      <div class="shead">
+        <span class="stitle">Stage 1 · Weakly-supervised pretraining</span>
+        <span class="pill">270M CCPairs</span>
+      </div>
+      <div class="sbody">
+        <div class="row"><span>Data</span><code>(title, body) · (question, answer) · (post, comment)</code></div>
+        <div class="row"><span>Negatives</span><code>in-batch negatives (batch size 32k)</code></div>
+        <div class="row"><span>Result</span><span class="hi">beats BM25 zero-shot on BEIR</span></div>
+      </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage s2">
+      <div class="shead">
+        <span class="stitle">Stage 2 · Supervised fine-tuning</span>
+        <span class="pill acc">MS MARCO + NQ + NLI</span>
+      </div>
+      <div class="sbody">
+        <div class="row"><span>Data</span><code>labeled (query, pos, mined hard neg)</code></div>
+        <div class="row"><span>Prefixes</span><code>query: / passage: unify asymmetric &amp; symmetric tasks</code></div>
+        <div class="row"><span>Result</span><span class="hi ok">one general-purpose encoder (retrieval, STS, clustering)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .e5 { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .prefixes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .pcard {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+  .pcard.q { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .pcard.p { border-color: color-mix(in srgb, var(--c-vision) 45%, var(--border)); }
+  .ptag {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .pcard.q .ptag { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  .pcard.p .ptag { background: color-mix(in srgb, var(--c-vision) 16%, transparent); color: var(--c-vision); }
+  .ptxt { color: var(--text); }
+
+  .stages {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 620px) {
+    .stages { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); text-align: center; }
+  }
+  .arrow { font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+  .stage {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+  }
+  .stage.s2 { border-color: color-mix(in srgb, var(--pos) 42%, var(--border)); }
+  .shead { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .stitle { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+  .pill {
+    font-size: 0.64rem;
+    font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    color: var(--muted);
+  }
+  .pill.acc { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .sbody { display: flex; flex-direction: column; gap: 5px; font-size: 0.71rem; }
+  .row { display: grid; grid-template-columns: 62px 1fr; gap: 6px; align-items: baseline; }
+  .row > span:first-child { color: var(--muted); font-weight: 600; font-size: 0.68rem; }
+  .row code { font-size: 0.68rem; color: var(--text); }
+  .hi { font-weight: 600; color: var(--accent); }
+  .hi.ok { color: var(--pos); }
+</style>

@@ -1,0 +1,121 @@
+---
+// GloVe: the paper's iconic ice/steam co-occurrence probability ratio table
+// paired with the weighted log-bilinear factorization objective.
+const rows = [
+  { word: 'solid',   pIce: '1.9×10⁻⁴', pSteam: '2.2×10⁻⁵', ratio: '8.9',  cls: 'hi',  note: 'ice-specific' },
+  { word: 'gas',     pIce: '6.6×10⁻⁵', pSteam: '7.8×10⁻⁴', ratio: '0.085', cls: 'lo', note: 'steam-specific' },
+  { word: 'water',   pIce: '3.0×10⁻³', pSteam: '2.2×10⁻³', ratio: '1.36', cls: 'mid', note: 'shared context' },
+  { word: 'fashion', pIce: '1.7×10⁻⁵', pSteam: '1.8×10⁻⁵', ratio: '0.96', cls: 'mid', note: 'unrelated' },
+];
+---
+<div class="glove" role="region" aria-label="GloVe co-occurrence probability ratios for ice and steam paired with log-bilinear matrix factorization">
+  <div class="panel">
+    <div class="head">
+      <span class="title">Global co-occurrence ratios (Table 1 of paper)</span>
+      <span class="tag">P(k | ice) / P(k | steam)</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Probe word <code>k</code></th>
+          <th>P(k | ice)</th>
+          <th>P(k | steam)</th>
+          <th>Ratio</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="w">{r.word}</td>
+            <td class="num">{r.pIce}</td>
+            <td class="num">{r.pSteam}</td>
+            <td class:list={['ratio', r.cls]}>{r.ratio}</td>
+            <td class="note">{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="obj">
+    <div class="eq">
+      <span class="eq-lhs">w<sub>i</sub><sup>T</sup> w̃<sub>j</sub> + b<sub>i</sub> + b̃<sub>j</sub></span>
+      <span class="eq-op">=</span>
+      <span class="eq-rhs">log X<sub>ij</sub></span>
+    </div>
+    <p class="desc muted">
+      Factorizing the log co-occurrence matrix <code>X</code> directly ensures that vector differences
+      <code>w<sub>ice</sub> − w<sub>steam</sub></code> encode probability ratios <code>P(k|ice)/P(k|steam)</code>,
+      separating relevant words (<code>solid</code>, <code>gas</code>) from noise (<code>water</code>, <code>fashion</code>).
+    </p>
+  </div>
+</div>
+
+<style>
+  .glove { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .panel {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow-x: auto;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .title { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+  th {
+    text-align: left;
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 5px 6px; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+  tr:last-child td { border-bottom: none; }
+  .w { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--text); }
+  .num { font-family: ui-monospace, Menlo, monospace; color: var(--muted); font-size: 0.71rem; }
+  .ratio {
+    font-family: ui-monospace, Menlo, monospace;
+    font-weight: 700;
+    font-size: 0.73rem;
+  }
+  .ratio.hi { color: var(--c-vision); }
+  .ratio.lo { color: var(--c-tabular); }
+  .ratio.mid { color: var(--muted); }
+  .note { font-size: 0.7rem; color: var(--muted); }
+
+  .obj {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .eq {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .eq-lhs { color: var(--accent); }
+  .eq-op { color: var(--muted); }
+  .eq-rhs { color: var(--pos); }
+  .desc { margin: 0; font-size: 0.73rem; line-height: 1.42; }
+  .desc code { font-size: 0.71rem; color: var(--text); }
+</style>

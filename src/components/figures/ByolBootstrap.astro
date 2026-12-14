@@ -1,0 +1,136 @@
+---
+import { url } from '../../lib/data';
+import { vitSample } from './vit-sample';
+
+const sample = vitSample();
+const stages = [
+  { name: 'Encoder', symbol: 'f', output: 'y' },
+  { name: 'Projector', symbol: 'g', output: 'z' },
+];
+const image = sample?.row.row.image as { src: string } | undefined;
+const src = image && url(image.src);
+---
+{sample && src && (
+  <div class="byol" role="region" aria-label={`BYOL training on two views of the same ImageNet photo of ${sample.label}`}>
+    <div class="source">
+      <img src={src} alt={sample.label} />
+      <strong>Image x</strong>
+      <span class="muted">Two random augmentations</span>
+    </div>
+    <div class="fork" aria-hidden="true"></div>
+
+    <div class="graph">
+      <div class="head online">
+        <div class="thumb"><img src={src} alt="Cropped view" /><b>v</b></div>
+        <div><strong>Online θ</strong><span>Gradient updates</span></div>
+      </div>
+      <div class="head target">
+        <div class="thumb"><img src={src} alt="Flipped, color-jittered crop" /><b>v′</b></div>
+        <div><strong>Target ξ</strong><span>EMA updates</span></div>
+      </div>
+      {stages.map(({ name, symbol, output }) => (
+        <>
+          <div class="node online">{name} <strong>{symbol}<sub>θ</sub></strong></div>
+          <div class="ema" aria-label={`${name} weights move from online to target by exponential moving average`}>EMA</div>
+          <div class="node target">{name} <strong>{symbol}<sub>ξ</sub></strong></div>
+          <div class="edge online"><span>{output}<sub>θ</sub>{output === 'y' && <b> · features</b>}</span></div>
+          <div class="edge target"><span>{output}′<sub>ξ</sub></span></div>
+        </>
+      ))}
+      <div class="node online predictor">Predictor <strong>q<sub>θ</sub></strong></div>
+      <div class="stop target">Stop gradient</div>
+      <div class="edge online"><span>q<sub>θ</sub>(z<sub>θ</sub>)</span></div>
+      <div class="edge target"><span>z′<sub>ξ</sub></span></div>
+      <strong class="online">L2 normalize</strong>
+      <strong class="target">L2 normalize</strong>
+    </div>
+
+    <div class="fork join" aria-hidden="true"></div>
+    <div class="loss">
+      <strong>Squared distance ℓ(v, v′)</strong>
+      <span>Swap the views and sum both losses: <b>ℓ(v, v′) + ℓ(v′, v)</b></span>
+    </div>
+    <div class="notes">
+      <span>EMA: ξ ← τξ + (1 − τ)θ</span>
+      <strong>No negative pairs</strong>
+    </div>
+  </div>
+)}
+
+<style>
+  .byol {
+    container-type: inline-size;
+    max-width: 560px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    text-align: center;
+    --gap: 14%;
+  }
+  .source {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 9px;
+    text-align: left;
+  }
+  .source img { grid-row: span 2; }
+  .source img, .thumb { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; }
+  .fork {
+    position: relative;
+    width: calc(50% + var(--gap) / 2);
+    height: 10px;
+    margin: 13px auto 0;
+    border: 1px solid var(--muted);
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+  }
+  .fork::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 10px; border-left: 1px solid var(--muted); }
+  .join { transform: rotate(180deg); margin: 4px auto 10px; }
+  .graph {
+    display: grid;
+    grid-template-columns: 1fr var(--gap) 1fr;
+    align-items: center;
+  }
+  .online { grid-column: 1; --ink: var(--accent); }
+  .target { grid-column: 3; --ink: var(--c-vision); }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 2px;
+    margin-bottom: 6px;
+    background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+    border-radius: 8px;
+  }
+  .head span { display: block; color: var(--ink); font-size: 0.68rem; }
+  .thumb { position: relative; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.4) translate(-9%, -7%); }
+  .target img { transform: scale(-1.25, 1.25) translate(-8%, 8%); filter: hue-rotate(18deg) saturate(1.4); }
+  .thumb b { position: absolute; bottom: 2px; right: 2px; padding: 0 4px; border-radius: 3px; background: #000b; color: white; }
+  .node { background: var(--code-bg); padding: 6px 0; border: 1px solid var(--border); border-radius: 6px; }
+  .node.target { border: 1px dashed var(--ink); }
+  .predictor { border-color: var(--ink); background: var(--accent-soft); color: var(--ink); }
+  .ema, .stop, .notes { font: 600 0.68rem ui-monospace, Menlo, monospace; color: var(--c-vision); }
+  .ema { position: relative; padding-bottom: 3px; border-bottom: 1px dashed currentColor; }
+  .ema::after {
+    content: ''; position: absolute; right: 0; bottom: -4px;
+    width: 6px; height: 6px; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg);
+  }
+  .edge { display: flex; flex-direction: column; align-items: center; font-size: 0.71rem; }
+  .edge::before { content: ''; height: 5px; border-left: 1px solid var(--muted); }
+  .edge::after { content: '↓'; color: var(--muted); line-height: 1; }
+  .edge b { color: var(--accent); }
+  .stop { justify-self: center; border-radius: 999px; padding: 4px 7px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .loss { padding: 8px; background: color-mix(in srgb, var(--pos) 10%, var(--surface)); border-radius: 8px; }
+  .loss strong { display: block; color: var(--pos); margin-bottom: 3px; }
+  .loss b { white-space: nowrap; }
+  .notes { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .notes strong { color: var(--text); }
+  @container (max-width: 380px) {
+    .head { flex-direction: column; gap: 3px; }
+    .edge b { font-size: 0.64rem; }
+    .notes { justify-content: center; }
+  }
+</style>

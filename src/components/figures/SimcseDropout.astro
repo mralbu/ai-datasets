@@ -1,0 +1,117 @@
+---
+// SimCSE: unsupervised contrastive learning by passing the exact same sentence through
+// BERT twice with two independent random dropout masks (z and z') to form a positive pair.
+import { getSamples } from '../../lib/data';
+
+const s = getSamples('snli');
+const rows = s?.rows ?? [];
+const sent1 = (rows[0]?.row.premise as string | undefined)?.trim();
+const sent2 = (rows[1]?.row.premise as string | undefined)?.trim();
+---
+{sent1 && (
+  <div class="simcse" role="region" aria-label="SimCSE passes the same sentence twice through BERT with two different dropout masks to create a positive contrastive pair">
+    <div class="input-sent">
+      <span class="lbl">Single input sentence x<sub>i</sub> · SNLI (zero text augmentation)</span>
+      <p>“{sent1}”</p>
+    </div>
+
+    <div class="branches">
+      <div class="pass">
+        <div class="phead">
+          <span>Pass 1 · dropout mask <code>z</code></span>
+          <span class="rate">p = 0.1</span>
+        </div>
+        <div class="mask-viz" aria-hidden="true">
+          {[1, 0, 1, 1, 1, 1, 0, 1, 1, 1].map((on) => (
+            <span class:list={['u', on ? 'on' : 'off']} />
+          ))}
+        </div>
+        <div class="out">f<sub>θ</sub>(x<sub>i</sub>, z) → <strong>h<sub>i</sub></strong></div>
+      </div>
+
+      <div class="pass">
+        <div class="phead">
+          <span>Pass 2 · dropout mask <code>z'</code></span>
+          <span class="rate">p = 0.1</span>
+        </div>
+        <div class="mask-viz" aria-hidden="true">
+          {[1, 1, 1, 0, 1, 1, 1, 1, 0, 1].map((on) => (
+            <span class:list={['u', on ? 'on' : 'off']} />
+          ))}
+        </div>
+        <div class="out">f<sub>θ</sub>(x<sub>i</sub>, z') → <strong>h<sub>i</sub><sup>+</sup></strong></div>
+      </div>
+    </div>
+
+    <div class="loss-row">
+      <div class="pull">
+        <span class="badge ok">pull together</span>
+        <code>sim(h<sub>i</sub>, h<sub>i</sub><sup>+</sup>) ↑</code>
+        <span class="muted">same sentence, two masks</span>
+      </div>
+      <div class="push">
+        <span class="badge warn">push apart</span>
+        <code>sim(h<sub>i</sub>, h<sub>j</sub>) ↓</code>
+        <span class="muted">other batch sentences{sent2 ? ` (e.g. “${sent2.slice(0, 34)}…”)` : ''}</span>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .simcse { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .input-sent {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+  }
+  .lbl { font-size: 0.69rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 3px; }
+  .input-sent p { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--text); }
+
+  .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .pass {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .phead { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--text); }
+  .phead code { color: var(--accent); }
+  .rate {
+    font-size: 0.65rem;
+    font-family: ui-monospace, Menlo, monospace;
+    color: var(--muted);
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .mask-viz { display: flex; gap: 5px; justify-content: center; padding: 6px; border-radius: 6px; background: var(--code-bg); }
+  .u { width: 14px; height: 14px; border-radius: 50%; }
+  .u.on { background: var(--accent); }
+  .u.off { background: transparent; border: 1.5px dashed var(--muted); opacity: 0.55; }
+  .out { text-align: center; font-size: 0.75rem; font-family: ui-monospace, Menlo, monospace; color: var(--text); }
+  .out strong { color: var(--accent); }
+
+  .loss-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .pull, .push {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+  }
+  .pull { border-color: color-mix(in srgb, var(--pos) 42%, var(--border)); }
+  .push { border-color: color-mix(in srgb, var(--neg) 38%, var(--border)); }
+  .badge { font-size: 0.65rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+  .badge.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+  .badge.warn { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+  .pull code, .push code { font-weight: 700; color: var(--text); }
+</style>

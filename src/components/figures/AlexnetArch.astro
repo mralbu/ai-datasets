@@ -1,0 +1,174 @@
+---
+// AlexNet: the 8-layer CNN pipeline split across two 3 GB GTX 580 GPUs,
+// starting from the site's shared 224x224 ImageNet photo.
+import { vitSample } from './vit-sample';
+
+const sample = vitSample();
+---
+{sample && (
+  <div class="alexnet" role="region" aria-label={`AlexNet 8-layer architecture split across two GPUs processing an ImageNet photo of a ${sample.label}`}>
+    <div class="input">
+      <div class="thumb">
+        <img src={sample.src} alt={`ImageNet photo: ${sample.label}`} />
+        <span class="badge">224×224×3</span>
+      </div>
+      <span class="sub muted">{sample.label}</span>
+    </div>
+
+    <div class="arch">
+      <div class="gpu-row">
+        <span class="glbl">GPU 1</span>
+        <div class="layers">
+          <div class="l conv"><strong>Conv1</strong><span>11×11/s4 · 48</span></div>
+          <div class="l conv"><strong>Conv2</strong><span>5×5 · 128</span></div>
+          <div class="l conv cross"><strong>Conv3</strong><span>3×3 · 192</span></div>
+          <div class="l conv"><strong>Conv4–5</strong><span>3×3 · 128</span></div>
+          <div class="l fc cross"><strong>FC6–7</strong><span>2048 · Drop</span></div>
+        </div>
+      </div>
+
+      <div class="sync">
+        <span>no cross-GPU links</span>
+        <span class="sync-hi">↕ cross-GPU sync at Conv3 &amp; FC6–8</span>
+      </div>
+
+      <div class="gpu-row">
+        <span class="glbl">GPU 2</span>
+        <div class="layers">
+          <div class="l conv"><strong>Conv1</strong><span>11×11/s4 · 48</span></div>
+          <div class="l conv"><strong>Conv2</strong><span>5×5 · 128</span></div>
+          <div class="l conv cross"><strong>Conv3</strong><span>3×3 · 192</span></div>
+          <div class="l conv"><strong>Conv4–5</strong><span>3×3 · 128</span></div>
+          <div class="l fc cross"><strong>FC6–7</strong><span>2048 · Drop</span></div>
+        </div>
+      </div>
+
+      <div class="out-bar">
+        <span class="out-pill">FC8 → 1000-way Softmax</span>
+        <span class="chips">
+          <span>ReLU (6× faster than tanh)</span>
+          <span>Overlapping MaxPool</span>
+          <span>Dropout 0.5</span>
+        </span>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .alexnet {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: center;
+    max-width: 680px;
+  }
+  @media (max-width: 600px) { .alexnet { grid-template-columns: 1fr; } }
+
+  .input { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .thumb {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+  }
+  .sub { font-size: 0.68rem; text-align: center; }
+
+  .arch { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .gpu-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .glbl {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .l {
+    padding: 5px 4px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .l strong { font-size: 0.67rem; color: var(--text); }
+  .l span { font-size: 0.58rem; font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+  .l.cross {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+  .l.fc {
+    border-color: color-mix(in srgb, var(--c-vision) 55%, var(--border));
+    background: color-mix(in srgb, var(--c-vision) 10%, var(--surface));
+  }
+
+  .sync {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 0 8px;
+    color: var(--muted);
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sync-hi { color: var(--accent); font-weight: 700; }
+
+  .out-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .out-pill {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pos) 14%, transparent);
+    color: var(--pos);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips span {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+</style>

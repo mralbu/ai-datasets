@@ -1,0 +1,121 @@
+---
+// Matryoshka Representation Learning (MRL): nested prefix dimensions supervised in parallel
+// inside a single embedding vector so deployment can truncate to any compute/storage budget.
+const slices = [
+  { d: 64,   w: 16, loss: 'L(z₁:₆₄)',   use: '32× smaller · fast coarse search' },
+  { d: 128,  w: 28, loss: 'L(z₁:₁₂₈)',  use: '16× smaller · edge / mobile' },
+  { d: 256,  w: 44, loss: 'L(z₁:₂₅₆)',  use: '8× smaller · balanced retrieval' },
+  { d: 512,  w: 66, loss: 'L(z₁:₅₁₂)',  use: '4× smaller · near-full accuracy' },
+  { d: 2048, w: 100, loss: 'L(z₁:₂₀₄₈)', use: '1× full vector · fine rerank' },
+];
+---
+<div class="mrl" role="region" aria-label="Matryoshka Representation Learning supervises nested prefix slices of 64, 128, 256, 512, and 2048 dimensions inside one vector">
+  <div class="mhead">
+    <span class="mtitle">Single embedding vector <code>z ∈ ℝ<sup>2048</sup></code></span>
+    <span class="pill">Σ<sub>m ∈ M</sub> c<sub>m</sub> · L(z<sub>1:m</sub>)</span>
+  </div>
+
+  <div class="stack">
+    {slices.map((s, idx) => (
+      <div class="row">
+        <span class="dim">{s.d}-d</span>
+        <div class="track">
+          <div class:list={['bar', `b${idx}`]} style={`width: ${s.w}%`}>
+            <span class="blbl">z<sub>1:{s.d}</sub></span>
+          </div>
+          {s.w < 100 && <span class="trunc">truncated at deploy</span>}
+        </div>
+        <span class="meta">
+          <code>{s.loss}</code>
+          <span class="muted">{s.use}</span>
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <div class="foot muted">
+    Coarse-to-fine information is front-loaded into earlier dimensions — slice to any budget with <strong>zero retraining</strong>.
+  </div>
+</div>
+
+<style>
+  .mrl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 680px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mtitle { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .mtitle code { color: var(--accent); }
+  .pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+
+  .stack { display: flex; flex-direction: column; gap: 7px; }
+  .row {
+    display: grid;
+    grid-template-columns: 48px minmax(150px, 1.3fr) minmax(175px, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 580px) {
+    .row { grid-template-columns: 44px 1fr; }
+    .meta { grid-column: 2; }
+  }
+  .dim {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+  .track {
+    position: relative;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--code-bg);
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .b0 { background: color-mix(in srgb, var(--accent) 42%, var(--surface)); border-right: 2px solid var(--accent); }
+  .b1 { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); border-right: 2px solid var(--accent); }
+  .b2 { background: color-mix(in srgb, var(--c-vision) 30%, var(--surface)); border-right: 2px solid var(--c-vision); }
+  .b3 { background: color-mix(in srgb, var(--c-vision) 22%, var(--surface)); border-right: 2px solid var(--c-vision); }
+  .b4 { background: color-mix(in srgb, var(--pos) 24%, var(--surface)); border-right: 2px solid var(--pos); }
+
+  .trunc {
+    margin-left: auto;
+    padding-right: 6px;
+    font-size: 0.62rem;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+  .meta { display: flex; flex-direction: column; font-size: 0.68rem; line-height: 1.25; }
+  .meta code { font-size: 0.69rem; font-weight: 700; color: var(--accent); }
+  .foot { font-size: 0.72rem; padding-top: 4px; border-top: 1px solid var(--border); }
+</style>

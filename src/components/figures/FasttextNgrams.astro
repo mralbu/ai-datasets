@@ -1,0 +1,133 @@
+---
+// fastText: character n-gram decomposition and out-of-vocabulary generalization.
+const ngrams = ['<wh', 'whe', 'her', 'ere', 're>'];
+const oovShared = ['<wh', 'whe', 'her', 'ere'];
+const oovExtra = ['rea', 'eab', 'bou', 'out', 'ts>'];
+---
+<div class="ft" role="region" aria-label="fastText decomposes words into character n-grams so unseen out-of-vocabulary words still receive meaningful embeddings">
+  <div class="col">
+    <div class="chead">
+      <span class="ctitle">In-vocabulary word</span>
+      <span class="badge">n = 3</span>
+    </div>
+    <div class="word-box">&lt;where&gt;</div>
+    <div class="arrow-down">↓ split into character n-grams + full word</div>
+    <div class="grams">
+      {ngrams.map((g) => <span class="gram hit">{g}</span>)}
+      <span class="gram full">&lt;where&gt;</span>
+    </div>
+    <div class="sum-row">
+      <code>v("where") = Σ z<sub>g</sub></code>
+      <span class="muted">sum of subword vectors</span>
+    </div>
+  </div>
+
+  <div class="col oov">
+    <div class="chead">
+      <span class="ctitle">Unseen OOV word</span>
+      <span class="badge ok">zero [UNK]</span>
+    </div>
+    <div class="word-box oov-w">&lt;whereabouts&gt;</div>
+    <div class="compare-row">
+      <span class="tag-bad">Word2Vec / GloVe: <code>[UNK]</code></span>
+    </div>
+    <div class="grams">
+      {oovShared.map((g) => <span class="gram hit">{g}</span>)}
+      {oovExtra.map((g) => <span class="gram other">{g}</span>)}
+    </div>
+    <div class="sum-row">
+      <code>v("whereabouts")</code>
+      <span class="muted">inherits shared root &amp; affixes</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ft {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    max-width: 680px;
+  }
+  .col {
+    padding: 11px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .col.oov { border-color: color-mix(in srgb, var(--pos) 40%, var(--border)); }
+  .chead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ctitle { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    color: var(--muted);
+  }
+  .badge.ok { background: color-mix(in srgb, var(--pos) 15%, transparent); color: var(--pos); }
+
+  .word-box {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+  .word-box.oov-w {
+    color: var(--pos);
+    border-color: color-mix(in srgb, var(--pos) 40%, var(--border));
+  }
+  .arrow-down { font-size: 0.7rem; color: var(--muted); text-align: center; }
+  .compare-row { display: flex; justify-content: center; }
+  .tag-bad {
+    font-size: 0.69rem;
+    color: var(--neg);
+    background: color-mix(in srgb, var(--neg) 10%, var(--surface));
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .tag-bad code { font-weight: 700; color: var(--neg); }
+
+  .grams { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+  .gram {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .gram.hit {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    color: var(--accent);
+  }
+  .gram.full {
+    background: color-mix(in srgb, var(--c-vision) 14%, var(--surface));
+    border-color: color-mix(in srgb, var(--c-vision) 50%, var(--border));
+    color: var(--c-vision);
+  }
+  .gram.other { background: var(--code-bg); color: var(--text); }
+
+  .sum-row {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.7rem;
+  }
+  .sum-row code { font-size: 0.73rem; font-weight: 700; color: var(--text); }
+</style>
