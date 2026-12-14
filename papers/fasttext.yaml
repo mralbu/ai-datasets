@@ -12,7 +12,7 @@ idea: >-
   rich words share prefixes, stems and suffixes, and completely unseen words can be embedded on the
   fly from their character pieces.
 result: >-
-  Improved syntactic analogy accuracy on English word analogies over Skip-gram (74.9% vs 69.7%)
+  Improved syntactic analogy accuracy on English word analogies over Skip-gram (74.9% vs 70.1%)
   and delivered much larger gains on morphologically rich languages such as German, Czech and
   Russian, as well as rare-word similarity benchmarks.
 why: >-
