@@ -1,0 +1,27 @@
+---
+import WorkedExample from './WorkedExample.astro';
+import { getSamples } from '../../lib/data';
+const [demo, query] = (getSamples('gsm8k')?.rows ?? []).map(({row}) => {
+  const [body, answer] = String(row.answer).split('####');
+  return { question: String(row.question), steps: body.replace(/<<[^>]+>>/g,'').trim().split('\n'), answer: answer?.trim() };
+}).filter(d => d.answer && d.steps.length >= 2).sort((a,b) =>
+  a.question.length + a.steps.join('').length - b.question.length - b.steps.join('').length);
+---
+{demo && query && <WorkedExample>
+  <div class="panel"><span class="tag">Example question</span>{demo.question}</div>
+  <div class="panels">
+    <div class="panel"><span class="tag">Direct answer</span><strong>{demo.answer}</strong></div>
+    <div class="panel focus"><span class="tag">Worked answer</span>
+      <ol>{demo.steps.map(step => <li>{step}</li>)}</ol><strong>Answer · {demo.answer}</strong>
+    </div>
+  </div>
+  <div class="panel"><span class="tag">↓ Append the same new question to either prompt</span>{query.question}
+    <details><summary>Show GSM8K solution</summary>
+      <ol>{query.steps.map(step => <li>{step}</li>)}</ol><strong>Answer · {query.answer}</strong>
+    </details>
+  </div>
+</WorkedExample>}
+<style>
+  ol { padding-left: 1.3em; margin: 6px 0; }
+  details { margin-top: 8px; }
+</style>

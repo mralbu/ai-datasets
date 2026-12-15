@@ -1,0 +1,88 @@
+---
+import WorkedExample from './WorkedExample.astro';
+
+const methods = [
+  { name: 'SGD', rate: .085, color: 'var(--muted)' },
+  { name: 'Momentum', rate: .05, color: 'var(--neg)' },
+  { name: 'AdaGrad', rate: .45, color: 'var(--pos)' },
+  { name: 'Adam', rate: .15, color: 'var(--accent)' },
+];
+const paths = methods.map(({name, rate, color}) => {
+  const m = [0,0], v = [0,0];
+  let point = [3,1];
+  const points = [point];
+  for (let t = 1; t <= 40; t++) {
+    point = point.map((x,i) => {
+      const g = x * (i ? 20 : 1);
+      if (name === 'SGD') return x - rate*g;
+      if (name === 'Momentum') {
+        m[i] = .9*m[i] + g;
+        return x - rate*m[i];
+      }
+      if (name === 'AdaGrad') {
+        v[i] += g*g;
+        return x - rate*g/(Math.sqrt(v[i]) + 1e-8);
+      }
+      m[i] = .9*m[i] + .1*g;
+      v[i] = .999*v[i] + .001*g*g;
+      const corrected = m[i]/(1-.9**t);
+      return x - rate*corrected/(Math.sqrt(v[i]/(1-.999**t)) + 1e-8);
+    });
+    points.push(point);
+  }
+  return { name, rate, color, points: points.map(([x,y]) => ({
+    x: 100 + 40*x, y: 60 - 40*y, loss: ((x*x + 20*y*y)/2).toPrecision(3),
+  })) };
+});
+---
+<WorkedExample>
+  <div class="flow"><strong>● Start (3, 1)</strong><span>◎ Minimum (0, 0)</span><span>L = (x² + 20y²) / 2</span></div>
+  <div class="plots">
+    {paths.map(({name,rate,color,points}) =>
+      <div class="panel" style={`--path:${color}`} data-trajectory={JSON.stringify(points)}>
+        <div class="flow"><strong>{name}</strong><span class="muted">η = {rate}</span></div>
+        <svg viewBox="0 0 240 120" role="img" aria-label={`${name} path across equal-loss contours`}>
+          {[.25,1,3,6,10,15].map(l =>
+            <ellipse cx="100" cy="60" rx={40*Math.sqrt(2*l)} ry={40*Math.sqrt(l/10)} />)}
+          <circle cx="100" cy="60" r="4" fill="none" stroke="var(--text)" />
+          <polyline points={points.map(p=>p.x+','+p.y).join(' ')} />
+          <circle cx="220" cy="20" r="3" fill="var(--text)" />
+          <circle class="end" cx={points[40].x} cy={points[40].y} r="3" fill={color} />
+        </svg>
+        Loss <b>{points[40].loss}</b>
+      </div>)}
+  </div>
+  <label>Step <output>40</output> / 40 <input type="range" min="0" max="40" value="40" /></label>
+</WorkedExample>
+<style>
+  .plots { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 8px; }
+  .panel { text-align:center; }
+  svg { width:100%; display:block; }
+  ellipse { stroke:var(--border); fill:none; }
+  polyline { stroke:var(--path); fill:none; stroke-width:1.7; stroke-linejoin:round; }
+  input { display:block; margin:0; width:100%; accent-color:var(--accent); }
+  @media (max-width: 600px) {
+    .plots { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .plots .panel { padding: 6px; font-size: .8rem; }
+    .plots .flow { flex-direction: column; gap: 0; }
+  }
+</style>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('.plots + label input[type=range]');
+  if (slider) {
+    const plots = Array.from(document.querySelectorAll<HTMLElement>('[data-trajectory]'), el => ({
+      el, points: JSON.parse(el.dataset.trajectory!) as {x:number;y:number;loss:string}[],
+    }));
+    slider.addEventListener('input', () => {
+      const step = slider.valueAsNumber;
+      slider.parentElement!.querySelector('output')!.value = String(step);
+      for (const {el,points} of plots) {
+        const p = points[step];
+        el.querySelector('polyline')!.setAttribute('points', points.slice(0,step+1).map(q=>q.x+','+q.y).join(' '));
+        el.querySelector('.end')!.setAttribute('cx', String(p.x));
+        el.querySelector('.end')!.setAttribute('cy', String(p.y));
+        el.querySelector('b')!.textContent = p.loss;
+      }
+    });
+  }
+</script>

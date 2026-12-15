@@ -1,0 +1,121 @@
+---
+import WorkedExample from './WorkedExample.astro';
+
+// Each edge carries its weight forward and its contribution to the source gradient backward.
+const nodes = [
+  { x: 39, y: 73, name: 'x₁', value: 2, grad: 0 },
+  { x: 39, y: 215, name: 'x₂', value: 1, grad: 3 },
+  { x: 181, y: 73, name: 'h₁', value: 2, grad: 2 },
+  { x: 181, y: 215, name: 'h₂', value: 1, grad: -1 },
+  { x: 331, y: 144, name: 'ŷ', value: 3, grad: 1 },
+];
+const edges = [
+  [0, 2, .5], [1, 2, 1], [0, 3, 1], [1, 3, -1], [2, 4, 2], [3, 4, -1],
+].map(([from, to, weight]) => {
+  const a = nodes[from], b = nodes[to];
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const length = Math.hypot(dx, dy);
+  const at = (t: number) => ({ x: a.x + t*dx, y: a.y + t*dy });
+  return {
+    a, b, start: at(33/length), end: at(1-33/length),
+    label: at(from < 2 && dy ? .29 : .5),
+    weight, contribution: weight*b.grad, highlight: from === 0 && to === 2 || from === 2,
+  };
+});
+const fmt = (n: number) => String(n).replace('-', '−');
+---
+<WorkedExample>
+  <div class="networks">
+    <div class="switch" role="radiogroup" aria-label="Network pass">
+      <label><input type="radio" name="bp-pass" value="forward" checked />Forward →</label>
+      <label><input type="radio" name="bp-pass" value="backward" />← Backward</label>
+    </div>
+    {[false, true].map(back => (
+      <div class:list={['network', { back }]}>
+        <div class="muted">{back ? 'Gradients flow back from the output.' : 'Inputs flow through weighted connections.'}</div>
+        <svg viewBox="-9 0 388 258" role="img" aria-label={back
+          ? 'The output gradient of 1 sends 2 to h₁ and −1 to h₂. At x₁ the contributions cancel. At x₂ they sum to 3.'
+          : 'Two inputs, 2 and 1, connect to both hidden units. Their values, 2 and 1, produce the output 3.'}>
+          <defs>
+            {['path','other'].map(kind => (
+              <marker id={`bp-${back}-${kind}`} markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0 0 L9 4.5 L0 9 Z" fill={kind === 'path' ? 'var(--ink)' : 'var(--muted)'} />
+              </marker>
+            ))}
+          </defs>
+          {['Input','Hidden','Output'].map((title,i) =>
+            <text x={nodes[2*i].x} y="19" class="layer">{title}</text>)}
+          {edges.map(({start,end,highlight}) => {
+            const [a,b] = back ? [end,start] : [start,end];
+            return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+              opacity={highlight ? 1 : .4} stroke={highlight ? 'var(--ink)' : 'var(--muted)'} stroke-width={highlight ? 3 : 1.6}
+              stroke-dasharray={back ? '6 3' : undefined}
+              marker-end={`url(#bp-${back}-${highlight ? 'path' : 'other'})`} />;
+          })}
+          {edges.filter(e => e.highlight).map(({label,weight,contribution,highlight}) =>
+            <g transform={`translate(${label.x} ${label.y})`}>
+              <rect x="-15" y="-11" width="30" height="22" rx="6" fill="var(--surface)" />
+              <text y="5" class:list={{highlight}}>{fmt(back ? contribution : weight)}</text>
+            </g>)}
+          {nodes.map(({x,y,name,value,grad},i) =>
+            <g transform={`translate(${x} ${y})`}>
+              <circle r="30" fill="var(--surface)" stroke={i%2 ? 'var(--muted)' : 'var(--ink)'} stroke-width="2" />
+              <text y="-5" class="symbol">{back ? '∂L/∂' : ''}{name}</text>
+              <text y="17" class:list={['number',{highlight: i%2 === 0}]}>{fmt(back ? grad : value)}</text>
+            </g>)}
+        </svg>
+      </div>
+    ))}
+    <div class="derivative">
+      <span class="muted">Gradient of the weight w from x₁ to h₁</span><br/>
+      ∂L/∂w = (∂L/∂h₁) × x₁ = 2 × 2 = <b>4</b>
+    </div>
+  </div>
+  <details class="panel">
+    <summary>Show the full calculation and weight updates</summary>
+    <div class="panels">
+      <div><b>Forward pass</b><br/>
+        h₁ = 2 × 0.5 + 1 × 1 = 2<br/>
+        h₂ = 2 × 1 + 1 × (−1) = 1<br/>
+        ŷ = 2 × 2 + 1 × (−1) = 3<br/>
+        Target = 2, L = ½(3 − 2)² = 0.5
+      </div>
+      <div><b>Backward pass</b><br/>
+        ∂L/∂ŷ = 3 − 2 = 1<br/>
+        ∂L/∂h₁ = 1 × 2 = 2<br/>
+        ∂L/∂h₂ = 1 × (−1) = −1<br/>
+        ∂L/∂x₁ = 2 × 0.5 − 1 × 1 = 0<br/>
+        ∂L/∂x₂ = 2 × 1 + (−1) × (−1) = 3
+      </div>
+    </div>
+    <b>Learning rate = 0.05</b><br/>
+    Subtract 0.05 times each gradient from its weight. For example, w becomes 0.5 − 0.05 × 4 = 0.3.
+    <div class="updates">
+      {edges.map(({weight,a,b}) => {
+        const gradient = a.value*b.grad;
+        return <div>{a.name} → {b.name}<br/>Gradient <b>{fmt(gradient)}</b><br/>{fmt(weight)} → {fmt(Number((weight-.05*gradient).toFixed(2)))}</div>;
+      })}
+    </div>
+    The hidden values become 1.5 and 1.25. The new output is 1.5 × 1.9 − 1.25 × 1.05 = 1.5375.
+    <b>Loss drops from 0.5 to about 0.107.</b>
+  </details>
+</WorkedExample>
+<style>
+  .networks { text-align:center; --ink:var(--accent); }
+  .switch { display:inline-flex; border:1px solid var(--border); padding:3px; border-radius:10px; margin-bottom:10px; }
+  label { position:relative; cursor:pointer; padding:6px 12px; border-radius:7px; font-weight:600; }
+  input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer; }
+  label:has(:focus-visible) { outline:2px solid var(--ink); }
+  label:has(:checked) { color:var(--ink); background:color-mix(in srgb,var(--ink) 12%,transparent); }
+  .networks:has([value=backward]:checked) { --ink:var(--pos); }
+  .networks:has([value=forward]:checked) .back,
+  .networks:has([value=backward]:checked) .network:not(.back) { display:none; }
+  .highlight { fill:var(--ink); }
+  .derivative b { color:var(--ink); }
+  .panels { margin:12px 0; }
+  svg { display:block; width:100%; max-width:450px; margin:10px auto; }
+  text { text-anchor:middle; fill:var(--text); font-size:16px; font-weight:600; }
+  .symbol, .layer { font-size:14px; fill:var(--muted); }
+  .number { font-size:21px; }
+  .updates { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:12px 0; }
+</style>

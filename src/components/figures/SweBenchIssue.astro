@@ -1,0 +1,38 @@
+---
+import WorkedExample from './WorkedExample.astro';
+import { getSamples } from '../../lib/data';
+
+function tests(value: unknown): string[] {
+  try {
+    const names = typeof value === 'string' ? JSON.parse(value) : value;
+    return Array.isArray(names) ? names.map(String) : [];
+  } catch { return []; }
+}
+const cases = (getSamples('swe-bench')?.rows ?? []).map(({ row }) => ({
+  id: row.instance_id, title: String(row.problem_statement).split('\n')[0],
+  patch: String(row.patch ?? ''), fix: tests(row.FAIL_TO_PASS), keep: tests(row.PASS_TO_PASS),
+})).filter(c => c.fix.length && c.keep.length && c.patch.includes('@@'));
+const example = cases.sort((a,b) => a.patch.length - b.patch.length)[0];
+---
+{example && <WorkedExample>
+  <div class="panel focus"><span class="tag">01 · {example.id}</span><strong>{example.title}</strong></div>
+  <div class="panel">
+    <span class="tag">02 · Reference patch</span>
+    <code>{example.patch.match(/^\+\+\+ b\/(.+)$/m)?.[1]}</code>
+    <pre tabindex="0" aria-label="Reference diff">{example.patch.trimEnd().split('\n').slice(3).map(line =>
+      <span class:list={{add:line.startsWith('+'), del:line.startsWith('-')}}>{line}{'\n'}</span>)}</pre>
+  </div>
+  <span class="tag">03 · Both test groups must pass</span>
+  <div class="panels">
+    {[{ names: example.fix, label: 'Fail → Pass' }, { names: example.keep, label: 'Pass → Pass' }].map(({ names, label }) =>
+      <details class="panel"><summary>{label} · {names.length}</summary>
+        {names.map(name => <code>{name}</code>)}
+      </details>)}
+  </div>
+</WorkedExample>}
+<style>
+  pre { margin: 8px 0 0; max-height: 18rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .add { color: var(--pos); }
+  .del { color: var(--neg); }
+  details code { display: block; margin-top: 6px; }
+</style>

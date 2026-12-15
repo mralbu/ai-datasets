@@ -82,6 +82,12 @@ import ConvnextBlock from './ConvnextBlock.astro';
 import MocoQueue from './MocoQueue.astro';
 import ByolBootstrap from './ByolBootstrap.astro';
 import Dinov2Losses from './Dinov2Losses.astro';
+import SweBenchIssue from './SweBenchIssue.astro';
+import AdamPaths from './AdamPaths.astro';
+import Gpt3Shots from './Gpt3Shots.astro';
+import CotPrompt from './CotPrompt.astro';
+import InstructGptTraining from './InstructGptTraining.astro';
+import BackpropChain from './BackpropChain.astro';
 interface Props { p: Paper }
 const { p } = Astro.props;
 // `needs`: the dataset(s) whose local sample the figure draws; without them the figure renders nothing,
@@ -90,6 +96,33 @@ const VIT_IDS = new Set(['vit', 'mae', 'swin', 'dino', 'i-jepa', 'alexnet', 'moc
 const vitLabel = VIT_IDS.has(p.id) ? vitSample()?.label : undefined;
 const vitPhrase = vitLabel ? ` (${/^[aeiou]/i.test(vitLabel) ? 'an' : 'a'} ${vitLabel})` : '';
 const FIGURES: Record<string, { C: any; caption: string; needs?: string | string[] }> = {
+  'swe-bench': {
+    C: SweBenchIssue,
+    needs: 'swe-bench',
+    caption: 'A real SWE-bench issue and its human reference patch. Expand the test groups to see which failures a proposed fix must resolve and which existing behaviors it must preserve. These are benchmark requirements, not a live test run.',
+  },
+  'adam': {
+    C: AdamPaths,
+    caption: 'Move the slider to compare four optimizers on a toy loss surface. The vertical gradient is 20 times steeper for the same displacement. Adam scales each coordinate using bias-corrected averages of gradients and squared gradients. The learning rates (η) are illustrative. Momentum uses 0.9 and Adam uses β₁ = 0.9 and β₂ = 0.999.',
+  },
+  'gpt-3': {
+    C: Gpt3Shots,
+    needs: 'superglue',
+    caption: 'Three ways to prompt GPT-3 with SuperGLUE’s BoolQ. Expand an example to read its passage. Only the number of labeled examples changes. The model weights stay fixed, and the revealed answer comes from the dataset.',
+  },
+  'chain-of-thought': {
+    C: CotPrompt,
+    needs: 'gsm8k',
+    caption: 'Two versions of one GSM8K demonstration. Including the calculation shows the model how to approach the next question. Both solutions come from GSM8K. The paper used eight worked examples for this task.',
+  },
+  'instructgpt': {
+    C: InstructGptTraining,
+    caption: 'InstructGPT training with an invented example. Human demonstrations teach the initial policy, rankings train a separate reward model, and PPO uses its scores to improve the policy while limiting drift from the supervised model.',
+  },
+  'backprop': {
+    C: BackpropChain,
+    caption: 'Switch passes to trace one path through a linear network. Forward arrows show weights. Backward arrows show how much each path contributes to the gradient.',
+  },
   vit: {
     C: VitPatches,
     needs: 'imagenet',

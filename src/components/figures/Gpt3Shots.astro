@@ -1,0 +1,28 @@
+---
+import WorkedExample from './WorkedExample.astro';
+import { getSamples } from '../../lib/data';
+const rows = getSamples('superglue')?.rows.filter(r => r.config === 'boolq').map(r => r.row) ?? [];
+const [query, ...examples] = rows;
+---
+{query && <WorkedExample>
+  <strong>Answer yes or no using the passage.</strong>
+  <div class="panels">
+    {['Zero-shot','One-shot','Few-shot'].map((mode,i) =>
+      <div class="panel">
+        <span class="tag">{mode}</span>
+        {i === 0 && <span class="muted">No examples</span>}
+        {examples.slice(0,i).map(ex => <details>
+          <summary>{ex.question}? → {ex.label ? 'Yes' : 'No'}</summary>{ex.passage}
+        </details>)}
+      </div>)}
+  </div>
+  <div class="panel focus">
+    <span class="tag">↓ Same final prompt in all three cases</span>
+    {query.passage}
+    <p><strong>Q · {query.question}?</strong></p>
+    <details><summary>Reveal dataset answer</summary>{query.label ? 'Yes' : 'No'}</details>
+  </div>
+</WorkedExample>}
+<style>
+  details + details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+</style>

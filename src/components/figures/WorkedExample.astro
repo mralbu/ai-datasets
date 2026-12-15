@@ -1,0 +1,10 @@
+<div class="worked"><slot /></div>
+<style>
+  .worked { font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; display: grid; gap: 10px; }
+  .worked :global(.panels) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 10px; }
+  .worked :global(.panel) { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px; min-width: 0; }
+  .worked :global(.focus) { background: var(--accent-soft); border-color: transparent; }
+  .worked :global(.tag) { display: block; font-weight: 700; font-size: .78rem; color: var(--accent); margin-bottom: 5px; }
+  .worked :global(summary) { cursor: pointer; font-weight: 600; }
+  .worked :global(.flow) { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; gap: 6px; }
+</style>

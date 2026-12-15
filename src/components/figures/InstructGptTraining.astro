@@ -1,0 +1,31 @@
+---
+import WorkedExample from './WorkedExample.astro';
+---
+<WorkedExample>
+  <div class="panel focus"><span class="tag">Illustrative prompt</span>Explain a rainbow in one sentence to a child.</div>
+  <div class="panels">
+    <div class="panel">
+      <span class="tag">01 · Teach by example</span>
+      A person writes a response.
+      <blockquote>Raindrops split sunlight into colors that make an arc in the sky.</blockquote>
+      <strong>GPT-3 → fine-tuned policy</strong>
+    </div>
+    <div class="panel">
+      <span class="tag">02 · Learn preferences</span>
+      A person ranks two responses from the policy.
+      <blockquote>A · Drops of water spread sunlight into a bow of colors.</blockquote>
+      <blockquote>B · Dispersion occurs.</blockquote>
+      <strong>A ≻ B → train reward model</strong>
+    </div>
+    <div class="panel">
+      <span class="tag">03 · Improve the policy</span>
+      The policy generates a fresh answer.
+      <blockquote>Sunlight shines through raindrops and spreads into a colorful arc.</blockquote>
+      <strong>Reward model → score → PPO update ↻</strong>
+    </div>
+  </div>
+  <div class="flow panel focus"><b>Policy from 01</b> → <span>penalty for drifting too far</span> → <b>update in 03</b></div>
+</WorkedExample>
+<style>
+  blockquote { border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0; }
+</style>
